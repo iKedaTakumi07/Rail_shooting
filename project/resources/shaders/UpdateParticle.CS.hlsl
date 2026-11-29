@@ -73,9 +73,10 @@ void main(uint3 DTid : SV_DispatchThreadID)
                 int32_t freeListIndex;
                 InterlockedAdd(gFreeListIndex[0], 1, freeListIndex);
 
-                if ((freeListIndex + 1) < (int32_t) kMaxParticles)
+                int32_t writeIndex = freeListIndex + 1;
+                if (writeIndex >= 0 && writeIndex < (int32_t) kMaxParticles)
                 {
-                    gFreeList[freeListIndex + 1] = particleIndex;
+                    gFreeList[writeIndex] = particleIndex;
                 }
                 else
                 {
