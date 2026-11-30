@@ -149,12 +149,6 @@ void Player::Draw()
     for (auto& bullet_ : playerBullets_) {
         bullet_->Draw();
     }
-
-    for (auto& afterImage : afterImages_) {
-        if (afterImage.object3d) {
-            afterImage.object3d->Draw();
-        }
-    }
 }
 
 void Player::SpritDraw()
@@ -183,21 +177,6 @@ AllAABB Player::GetAllAABB() const
     AllAABB compound;
     compound.wholeBox = box;
     compound.dividBoxes.push_back(box); // 単一コライダーでも配列に1つ入れることで共通化
-    return compound;
-}
-
-AllOBB Player::GetDodgeOBB() const
-{
-    AllOBB compound = GetAllOBB(); // 本尊の OBB をベースにする
-
-    // XY(Z除外) 方向に ±1.0f 拡大 (半径ベースのため size.x, size.y に +1.0f)
-    compound.wholeBox.size.x += 0.3f;
-    compound.wholeBox.size.y += 0.3f;
-
-    for (auto& box : compound.dividBoxes) {
-        box.size.x += 1.0f;
-        box.size.y += 1.0f;
-    }
     return compound;
 }
 
@@ -271,22 +250,7 @@ void Player::ExecuteActiveControlStep(float deltaTime)
 
 void Player::ExecuteCommonAliveStep(float deltaTime)
 {
-    for (auto it = afterImages_.begin(); it != afterImages_.end();) {
-        it->currentLifeTime += deltaTime;
-        if (it->currentLifeTime >= it->maxLifeTime) {
-            it = afterImages_.erase(it);
-        } else {
-            float progress = it->currentLifeTime / it->maxLifeTime;
-            float currentAlpha = it->alpha * (1.0f - progress);
-
-            if (it->object3d) {
-                it->AfterImageModel->SetMaterialColor(Vector4(1.0f, 1.0f, 1.0f, currentAlpha));
-                it->object3d->Update();
-            }
-            ++it;
-        }
-    }
-
+    (void)deltaTime;
     playerPowerUnitLaser_->NewParticle(PrePos_, transform_, kPowerUnitPos);
 
     playerObject3d->SetTranslate(transform_.translate);
@@ -325,8 +289,17 @@ void Player::ExecuteClearStep(float deltaTime)
 void Player::HandleActiveCollision(Collider* other)
 {
     if (other->GetCollisionGroup() == CollisionGroup::kEnemyBullet || other->GetCollisionGroup() == CollisionGroup::kEnemy) {
+
+        // ローリング中に被弾(無効化)した場合、即時チャージ権利を付与してダメージ無効
+        if (isRolling) {
+            if (!hasInstantCharge_) {
+                hasInstantCharge_ = true;
+                // 残像代わりのパーティクル
+            }
+            return;
+        }
+
         hp_ -= other->GetDamage();
-        hasInstantCharge_ = false;
 
         if (hp_ <= 0) {
             ChangeState(std::make_unique<PlayerDeadState>());
@@ -336,7 +309,6 @@ void Player::HandleActiveCollision(Collider* other)
         ChangeState(std::make_unique<PlayerInvincibleState>());
     } else if (other->GetCollisionGroup() == CollisionGroup::kStageObject) {
         hp_ -= other->GetDamage();
-        hasInstantCharge_ = false;
 
         if (hp_ <= 0) {
             ChangeState(std::make_unique<PlayerExplosionState>());
@@ -396,35 +368,6 @@ bool Player::UpdateDeadStep(float deltaTime)
     return false;
 }
 
-void Player::SetInstantCharge(bool enable)
-{
-    hasInstantCharge_ = enable;
-    if (enable) {
-        CreateAfterImage();
-    }
-}
-
-void Player::CreateAfterImage()
-{
-    AfterImage image;
-    image.transform = transform_;
-    image.alpha = 0.5f;
-    image.maxLifeTime = 0.5f;
-    image.currentLifeTime = 0.0f;
-    image.AfterImageModel = std::make_unique<Model>();
-    image.AfterImageModel->Initialize("resources/player", "Player.obj");
-
-    image.object3d = std::make_unique<Object3d>();
-    image.object3d->Initialize();
-    image.object3d->SetModel(image.AfterImageModel.get());
-    image.object3d->SetTranslate(transform_.translate);
-    image.object3d->SetRotate(transform_.rotate);
-    image.object3d->SetScale(transform_.scale);
-    image.object3d->Update();
-
-    afterImages_.push_back(std::move(image));
-}
-
 void Player::MoveUpdate()
 {
     PrePos_ = transform_.translate;
@@ -470,21 +413,14 @@ void Player::MoveUpdate()
 
     lastDir = inputDir;
 
-    // shift又はLB/RBで高速旋回
-    bool isShift = false;
-    bool isLB = false;
-    bool isRB = false;
-    if (Input::GetInstance()->PushKey(DIK_LSHIFT) || Input::GetInstance()->PushButton(XINPUT_GAMEPAD_LEFT_SHOULDER)) {
-        isShift = true;
-        isLB = true;
-    }
-    if (Input::GetInstance()->PushKey(DIK_RSHIFT) || Input::GetInstance()->PushButton(XINPUT_GAMEPAD_RIGHT_SHOULDER)) {
-        isShift = true;
-        isRB = true;
-    }
+    // J/L又はLB/RBで高速旋回
+    bool isLB = Input::GetInstance()->PushKey(DIK_J) || Input::GetInstance()->PushButton(XINPUT_GAMEPAD_LEFT_SHOULDER);
+    bool isRB = Input::GetInstance()->PushKey(DIK_L) || Input::GetInstance()->PushButton(XINPUT_GAMEPAD_RIGHT_SHOULDER);
+    bool isShift = (isLB != isRB);
 
-    float currentAccel = isShift ? kAcceleration * shiftUpSpeed : kAcceleration; // 加速度
-    float currentMaxSpeed = isShift ? kCharacterSpeed * shiftUpSpeed : kCharacterSpeed; // 速度
+    // 傾けたときの乗算をなくす(導入するとしても左に傾けるなら左旋回限定に変更)
+    float currentAccel = kAcceleration; // 加速度
+    float currentMaxSpeed = kCharacterSpeed; // 速度
 
     // 指定方向に加速
     velocity_.x += inputDir.x * currentAccel;
@@ -514,7 +450,24 @@ void Player::MoveUpdate()
     basetransform_.translate.y = railBasePos_.y + localPos_.y;
     basetransform_.translate.z = railBasePos_.z;
 
-    float maxTheoreticalSpeed = currentAccel / (1.0f - kFriction);
+    RotateUpdate(isLB, isRB, isShift, deltaTime, length);
+    RollingUpdate();
+}
+
+void Player::RotateUpdate(bool isLB, bool isRB, bool isShift, float deltaTime, float length)
+{
+    // ローリング時の挙動
+    if (isRolling) {
+        float lerpSpeed = 12.0f;
+        float t = 1.0f - std::exp(-lerpSpeed * deltaTime);
+        basetransform_.rotate.x += (0.0f - basetransform_.rotate.x) * t;
+        basetransform_.rotate.y += (0.0f - basetransform_.rotate.y) * t;
+        basetransform_.rotate.z += (0.0f - basetransform_.rotate.z) * t;
+        transform_.translate = basetransform_.translate;
+        return;
+    }
+
+    float maxTheoreticalSpeed = kAcceleration / (1.0f - kFriction);
 
     // 機体の回転量
     float ratioX = std::clamp(velocity_.x / maxTheoreticalSpeed, -1.0f, 1.0f);
@@ -527,26 +480,28 @@ void Player::MoveUpdate()
         rollRatio = 1.0f; // 右傾き
     }
 
-    float targetRotateX = -ratioY * kMaxPitchAngle; // Pitch (X軸回転)
-    float targetRotateY = 0.0f; // Yaw   (Y軸回転)
-    float targetRotateZ = 0.0f; // Roll  (Z軸回転)
+    float targetPitchX = -ratioY * kMaxPitchAngle; // Pitch (X軸回転 : 上下)
+    float targetYawY = 0.0f; // Yaw   (Y軸回転 : 左右)
+    float targetRollZ = 0.0f; // Roll  (Z軸回転 : ロール(傾き))
 
-    // シフトを押している場合ロールを90°傾ける
+    // シフト(J/L または LB/RB)を押している場合ロールを90°傾ける
     if (isShift) {
-        targetRotateY = (rollRatio * kMaxYawAngle) * kShiftYawFactor;
-        targetRotateZ = -rollRatio * kMaxRollShift;
+        targetYawY = (rollRatio * kMaxYawAngle) * kShiftYawFactor;
+        targetRollZ = -rollRatio * kMaxRollShift;
     } else {
-        targetRotateY = rollRatio * kMaxYawAngle;
-        targetRotateZ = -rollRatio * kMaxRollNormal;
+        targetYawY = rollRatio * kMaxYawAngle;
+        targetRollZ = -rollRatio * kMaxRollNormal;
     }
+
+    Vector3 targetRotateXYZ = ConvertZXYToXYZ(targetRollZ, targetPitchX, targetYawY);
 
     // 補間処理 (フレームレート非依存)
     float lerpSpeed = 8.0f;
     float t = 1.0f - std::exp(-lerpSpeed * deltaTime);
 
-    basetransform_.rotate.x += (targetRotateX - basetransform_.rotate.x) * t;
-    basetransform_.rotate.y += (targetRotateY - basetransform_.rotate.y) * t;
-    basetransform_.rotate.z += (targetRotateZ - basetransform_.rotate.z) * t;
+    basetransform_.rotate.x += (targetRotateXYZ.x - basetransform_.rotate.x) * t;
+    basetransform_.rotate.y += (targetRotateXYZ.y - basetransform_.rotate.y) * t;
+    basetransform_.rotate.z += (targetRotateXYZ.z - basetransform_.rotate.z) * t;
 
     // 揺れの計算(操作していない時のみ)
     HoverUpdate(length);
@@ -578,10 +533,7 @@ void Player::HoverUpdate(float length)
 
 void Player::ReticleUpdate()
 {
-    Vector3 forwardDir;
-    forwardDir.x = std::sin(basetransform_.rotate.y) * std::cos(basetransform_.rotate.x);
-    forwardDir.y = -std::sin(basetransform_.rotate.x);
-    forwardDir.z = std::cos(basetransform_.rotate.y) * std::cos(basetransform_.rotate.x);
+    Vector3 forwardDir = GetForwardDirection(basetransform_.rotate);
 
     // ベクトルの正規化
     float len = std::sqrt(forwardDir.x * forwardDir.x + forwardDir.y * forwardDir.y + forwardDir.z * forwardDir.z);
@@ -616,10 +568,7 @@ void Player::BulletUpdate()
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
 
     // バクとる
-    Vector3 forwardDir;
-    forwardDir.x = std::sin(basetransform_.rotate.y) * std::cos(basetransform_.rotate.x);
-    forwardDir.y = -std::sin(basetransform_.rotate.x);
-    forwardDir.z = std::cos(basetransform_.rotate.y) * std::cos(basetransform_.rotate.x);
+    Vector3 forwardDir = GetForwardDirection(basetransform_.rotate);
 
     // ベクトルの正規化
     float len = std::sqrt(forwardDir.x * forwardDir.x + forwardDir.y * forwardDir.y + forwardDir.z * forwardDir.z);
@@ -851,9 +800,11 @@ AllOBB Player::GetAllOBB() const
 
     obb.center = basetransform_.translate;
 
-    Matrix4x4 rotX = MakeRotateXMatrix(basetransform_.rotate.x);
-    Matrix4x4 rotY = MakeRotateYMatrix(basetransform_.rotate.y);
-    Matrix4x4 rotZ = MakeRotateZMatrix(basetransform_.rotate.z);
+    const Vector3& collisionRotate = isRolling ? transform_.rotate : basetransform_.rotate;
+
+    Matrix4x4 rotX = MakeRotateXMatrix(collisionRotate.x);
+    Matrix4x4 rotY = MakeRotateYMatrix(collisionRotate.y);
+    Matrix4x4 rotZ = MakeRotateZMatrix(collisionRotate.z);
     Matrix4x4 rotMat = Multiply(rotX, Multiply(rotY, rotZ));
 
     obb.orientations[0] = Normalize({ rotMat.m[0][0], rotMat.m[0][1], rotMat.m[0][2] });
@@ -927,4 +878,98 @@ void Player::UpdateExplosion()
     std::erase_if(playerBullets_, [](const std::unique_ptr<PlayerBullet>& bullet) {
         return bullet->IsDead();
     });
+}
+
+void Player::RollingInitialize(float direction)
+{
+    isRolling = true;
+    rollingDirection_ = direction; // -1.0f: 左, +1.0f: 右
+    rollingTimer = kRollingTimer;
+
+    leftFirstInput = false;
+    rightFirstInput = false;
+    inputReceptionHours = 0.0f;
+}
+
+void Player::RollingUpdate()
+{
+    // 入力受け付け
+    float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
+
+    // 同時発動しない
+    if (leftFirstInput || rightFirstInput) {
+        inputReceptionHours -= deltaTime;
+
+        if (inputReceptionHours <= 0.0f) {
+            leftFirstInput = false;
+            rightFirstInput = false;
+        }
+    }
+
+    // クールタイム消費まで再度使えない
+    if (rollingCoolTimer > 0.0f) {
+        rollingCoolTimer -= deltaTime;
+    }
+    if (!isRolling && rollingCoolTimer <= 0.0f) {
+        RollingInput();
+    }
+
+    // ローリング処理
+    if (isRolling) {
+        float progress = 1.0f - std::clamp(rollingTimer / kRollingTimer, 0.0f, 1.0f);
+        float easeT = EaseOutCubic(progress);
+
+        // 2回転する
+        constexpr float RollingRotate = static_cast<float>(std::numbers::pi * 4.0f);
+
+        // ローリング中は旋回の回転を代入しナス(オイラー角を代入しているから入れても変な向きにはならないはずけど)
+        float currentRollZ = -rollingDirection_ * RollingRotate * easeT;
+
+        transform_.translate = basetransform_.translate;
+        transform_.rotate = basetransform_.rotate;
+        transform_.rotate.z += currentRollZ;
+
+        rollingTimer -= deltaTime;
+        if (rollingTimer <= 0.0f) {
+            isRolling = false;
+            rollingDirection_ = 0.0f;
+            rollingCoolTimer = kRollingCoolTimer;
+            transform_.rotate = basetransform_.rotate;
+        }
+    }
+}
+
+void Player::RollingInput()
+{
+    bool triggerLeft = Input::GetInstance()->TriggerKey(DIK_J) || Input::GetInstance()->TriggerButton(XINPUT_GAMEPAD_LEFT_SHOULDER);
+    bool triggerRight = Input::GetInstance()->TriggerKey(DIK_L) || Input::GetInstance()->TriggerButton(XINPUT_GAMEPAD_RIGHT_SHOULDER);
+
+    // 左右同時押しはダブルタップとして扱わない
+    if (triggerLeft && triggerRight) {
+        leftFirstInput = false;
+        rightFirstInput = false;
+        return;
+    }
+
+    // 左ローリング（J または LB を2回押し）
+    if (triggerLeft) {
+        if (leftFirstInput && inputReceptionHours > 0.0f) {
+            RollingInitialize(-1.0f); // 左回転発動
+        } else {
+            leftFirstInput = true;
+            rightFirstInput = false;
+            inputReceptionHours = kInputReceptionHours;
+        }
+    }
+
+    // 右ローリング（L または RB を2回押し）
+    if (triggerRight) {
+        if (rightFirstInput && inputReceptionHours > 0.0f) {
+            RollingInitialize(1.0f); // 右回転発動
+        } else {
+            rightFirstInput = true;
+            leftFirstInput = false;
+            inputReceptionHours = kInputReceptionHours;
+        }
+    }
 }

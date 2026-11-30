@@ -21,15 +21,6 @@ class baseEnemy;
 
 class Player : public Collider {
 public:
-    struct AfterImage {
-        Transform transform;
-        float alpha = 0.2f; // 初期透明度
-        float maxLifeTime = 0.2f; // 表示時間
-        float currentLifeTime = 0.0f;
-        std::unique_ptr<Object3d> object3d;
-        std::unique_ptr<Model> AfterImageModel;
-    };
-
     void Initialize();
 
     void Update();
@@ -49,7 +40,6 @@ public:
     float GetLimitX() const { return kMoveLimitX; }
     float GetLimitY() const { return kMoveLimitY; }
     AllAABB GetAllAABB() const override;
-    AllOBB GetDodgeOBB() const; // 極限回避座標
     AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kPlayer; }
     int GetDamage() const override { return damage_; }
@@ -66,9 +56,7 @@ public:
     // その他
     void OnCollision(Collider* other) override;
     bool HasInstantCharge() const { return hasInstantCharge_; }
-    void SetInstantCharge(bool enable);
-
-    void CreateAfterImage(); // 残像生成
+    void SetInstantCharge(bool enable) { hasInstantCharge_ = enable; }
 
 public:
     void ChangeState(std::unique_ptr<IPlayerState> nextState);
@@ -76,20 +64,29 @@ public:
     void UpdateInvincibleBlink(float remainingTime);
     void ResetMaterialColor();
 
+    // ステートごとのふるまい更新
     void ExecuteIntroStep(float progress);
     void ExecuteActiveControlStep(float deltaTime);
     void ExecuteCommonAliveStep(float deltaTime);
     void ExecuteClearStep(float deltaTime);
     void HandleActiveCollision(Collider* other);
 
+    // 死亡演出
     void DeadInitialize();
     bool UpdateDeadStep(float deltaTime);
     void explosionInitialize();
     void UpdateExplosion();
 
+    // ローリング関連
+    void RollingInitialize(float direction);
+    void RollingUpdate();
+    void RollingInput();
+    bool IsRolling() const { return isRolling; }
+
 private:
     // 更新系列
     void MoveUpdate();
+    void RotateUpdate(bool LB, bool RB, bool isShift, float deltaTime, float length);
     void HoverUpdate(float length);
     void ReticleUpdate();
 
@@ -166,6 +163,18 @@ private:
     // チャージショット
     static constexpr float kTriggerThreshold = 0.1f; // 閾値
 
+    // ローリング設定
+    bool isRolling = false; // ローリング状態[敵の攻撃一時無敵]かどうか
+    float rollingDirection_ = 0.0f; // -1.0f: 左ロール, 1.0f: 右ロール
+    float rollingTimer = 0.0f; // ローリング時間
+    const float kRollingTimer = 0.6f;
+    float rollingCoolTimer = 0.0f; // 再度ローリングできるまでの時間
+    const float kRollingCoolTimer = 1.0f;
+    float inputReceptionHours = 0.0f;
+    const float kInputReceptionHours = 0.35f; // ダブルタップ受付時間
+    bool leftFirstInput = false;
+    bool rightFirstInput = false;
+
     float chargeTimer_ = 0.0f; // チャージ時間
     const float kChargeTime = 1.0f; // チャージ完了までの時間
     const float kLockonAngleThreshold = 0.99f; // ロックオン範囲(円錐)<0.0fが90°,0.99fが約11°>
@@ -174,8 +183,8 @@ private:
     uint32_t keepLookOnId_ = 0; // ロックオン範囲内に敵がいない時の最後にロックオンした敵
     int keepLookOnIndex_ = 0; // ロックオン範囲内に敵がいない時の最後にロックオンした敵のパーツ番号
     // 3d照準の距離
-    const float kChageReticle = 100.0f; // ロックオン検出距離
-    const float kLongDistancePlayerTo3DReticle = 75.0f; // 長距離射程(実際は130.0fぐらい飛ぶ)
+    const float kChageReticle = 160.0f; // ロックオン検出距離
+    const float kLongDistancePlayerTo3DReticle = 75.0f; // 長距離射程(実際は160.0f~210.0fぐらい飛ぶ)
     const float kShortDistancePlayerTo3DReticle = 50.0f; // 半分ぐらいの距離
     bool isChargeLocked_ = false;
 
@@ -189,8 +198,6 @@ private:
     std::unique_ptr<Sprite> LongReticleSprite;
 
     std::unique_ptr<Sprite> ChargeReticleSprite;
-
-    std::vector<AfterImage> afterImages_; // 残像
 
     // UI(スプライト)
     std::unique_ptr<Sprite> PlayerMaxHpUI;

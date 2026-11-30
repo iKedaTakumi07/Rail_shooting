@@ -71,6 +71,11 @@ void PlayerPowerUnitLaser::NewParticle(const Vector3& prePos, const Transform& e
     float targetRotateX = std::atan2(-exhaustDir.y, std::sqrt(exhaustDir.x * exhaustDir.x + exhaustDir.z * exhaustDir.z));
     float targetRotateZ = 0.0f;
 
+    float cosX = std::cos(targetRotateX);
+    float sinX = std::sin(targetRotateX);
+    float cosY = std::cos(targetRotateY);
+    float sinY = std::sin(targetRotateY);
+
     Transform targetTransform = emitTransform;
     targetTransform.rotate = { targetRotateX, targetRotateY, targetRotateZ };
 

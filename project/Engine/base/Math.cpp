@@ -442,6 +442,45 @@ Matrix4x4 MakeScaleMatrix(const Vector3& scale)
     return result;
 }
 
+Vector3 ConvertZXYToXYZ(float rollZ, float pitchX, float yawY)
+{
+    Matrix4x4 rotZ = MakeRotateZMatrix(rollZ);
+    Matrix4x4 rotX = MakeRotateXMatrix(pitchX);
+    Matrix4x4 rotY = MakeRotateYMatrix(yawY);
+
+    Matrix4x4 zxyMat = Multiply(Multiply(rotZ, rotX), rotY);
+
+    // [修正] M = Rx * Ry * Rz の展開結果に基づき、M[0][2] = -sin(y) のため符号を反転
+    float sinY = std::clamp(-zxyMat.m[0][2], -1.0f, 1.0f);
+    float outY = std::asin(sinY);
+    float cosY = std::cos(outY);
+
+    float outX = 0.0f;
+    float outZ = 0.0f;
+    if (std::abs(cosY) > 1e-5f) {
+        // [修正] M[1][2] = sin(x)cos(y), M[0][1] = cos(y)sin(z) のためマイナスを除去
+        outX = std::atan2(zxyMat.m[1][2], zxyMat.m[2][2]);
+        outZ = std::atan2(zxyMat.m[0][1], zxyMat.m[0][0]);
+    } else {
+        // [修正] ジンバルロック時(z = 0): M[2][1] = -sin(x), M[1][1] = cos(x)
+        outX = std::atan2(-zxyMat.m[2][1], zxyMat.m[1][1]);
+        outZ = 0.0f;
+    }
+
+    return { outX, outY, outZ };
+}
+
+Vector3 GetForwardDirection(const Vector3& rotate)
+{
+    Matrix4x4 rotX = MakeRotateXMatrix(rotate.x);
+    Matrix4x4 rotY = MakeRotateYMatrix(rotate.y);
+    Matrix4x4 rotZ = MakeRotateZMatrix(rotate.z);
+    Matrix4x4 rotMat = Multiply(rotX, Multiply(rotY, rotZ));
+
+    // 行ベクトル形式におけるローカルZ軸(機首方向)
+    return Normalize({ rotMat.m[2][0], rotMat.m[2][1], rotMat.m[2][2] });
+}
+
 Matrix4x4 MakeTranslateMatrix(const Vector3& translate)
 {
     Matrix4x4 result { 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, translate.x, translate.y, translate.z, 1.0f };
