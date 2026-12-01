@@ -103,3 +103,16 @@ private:
     D3D12_VERTEX_BUFFER_VIEW vertexBufferView_ { };
     uint32_t vertexCount_ = 0;
 };
+
+// LineMesh
+class LineMesh : public IParticleMesh {
+public:
+    LineMesh(ID3D12Device* device, float width = 0.05f, float length = 1.0f);
+    const D3D12_VERTEX_BUFFER_VIEW& GetVertexBufferView() const override { return vertexBufferView_; }
+    uint32_t GetVertexCount() const override { return vertexCount_; }
+
+private:
+    Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource_;
+    D3D12_VERTEX_BUFFER_VIEW vertexBufferView_ { };
+    uint32_t vertexCount_ = 0;
+};

@@ -107,6 +107,12 @@ public:
     void SetEmitterPhysics(size_t emitterIndex, const Vector3& gravity, const Vector3& accel, float drag);
     void SetEmitterParticleLifeTime(size_t emitterIndex, float lifeTime);
 
+    // ブレーキ・ブースト等の変速表現用動的パラメータ更新
+    void SetEmitterFrequency(size_t emitterIndex, float frequency);
+    void SetEmitterSpeedRange(size_t emitterIndex, float minSpeed, float maxSpeed, const Vector3& minVel, const Vector3& maxVel);
+    void SetEmitterScaleRange(size_t emitterIndex, const Vector3& minStartScale, const Vector3& maxStartScale, const Vector3& minEndScale, const Vector3& maxEndScale);
+    void SetEmitterEmitBox(size_t emitterIndex, const Vector3& minOffset, const Vector3& maxOffset, int32_t emitType = 1);
+
     // CSInitialize
     void PrepareCSInitialize();
     void CSInitialize(GPUParticleGroup& group);

@@ -372,3 +372,43 @@ HalfConeMesh::HalfConeMesh(ID3D12Device* device, uint32_t divide, float bottomRa
 
     vertexResource_->Unmap(0, nullptr);
 }
+
+LineMesh::LineMesh(ID3D12Device* device, float width, float length)
+{
+    // X-Z平面の板(2三角形=6頂点) + Y-Z平面の板(2三角形=6頂点) = 12頂点
+    vertexCount_ = 12;
+    size_t size = sizeof(VertexData) * vertexCount_;
+    vertexResource_ = CreateBuffer(device, size);
+
+    vertexBufferView_.BufferLocation = vertexResource_->GetGPUVirtualAddress();
+    vertexBufferView_.SizeInBytes = static_cast<UINT>(size);
+    vertexBufferView_.StrideInBytes = sizeof(VertexData);
+
+    VertexData* vertexData = nullptr;
+    vertexResource_->Map(0, nullptr, reinterpret_cast<void**>(&vertexData));
+
+    float halfW = width * 0.5f;
+    float halfL = length * 0.5f;
+
+    // X-Z平面（水平リボン）
+    Vector3 normalY = { 0.0f, 1.0f, 0.0f };
+    vertexData[0] = { { -halfW, 0.0f, halfL, 1.0f }, { 0.0f, 0.0f }, normalY };
+    vertexData[1] = { { halfW, 0.0f, halfL, 1.0f }, { 1.0f, 0.0f }, normalY };
+    vertexData[2] = { { -halfW, 0.0f, -halfL, 1.0f }, { 0.0f, 1.0f }, normalY };
+
+    vertexData[3] = { { -halfW, 0.0f, -halfL, 1.0f }, { 0.0f, 1.0f }, normalY };
+    vertexData[4] = { { halfW, 0.0f, halfL, 1.0f }, { 1.0f, 0.0f }, normalY };
+    vertexData[5] = { { halfW, 0.0f, -halfL, 1.0f }, { 1.0f, 1.0f }, normalY };
+
+    // Y-Z平面（垂直リボン）
+    Vector3 normalX = { 1.0f, 0.0f, 0.0f };
+    vertexData[6] = { { 0.0f, halfW, halfL, 1.0f }, { 0.0f, 0.0f }, normalX };
+    vertexData[7] = { { 0.0f, -halfW, halfL, 1.0f }, { 1.0f, 0.0f }, normalX };
+    vertexData[8] = { { 0.0f, halfW, -halfL, 1.0f }, { 0.0f, 1.0f }, normalX };
+
+    vertexData[9] = { { 0.0f, halfW, -halfL, 1.0f }, { 0.0f, 1.0f }, normalX };
+    vertexData[10] = { { 0.0f, -halfW, halfL, 1.0f }, { 1.0f, 0.0f }, normalX };
+    vertexData[11] = { { 0.0f, -halfW, -halfL, 1.0f }, { 1.0f, 1.0f }, normalX };
+
+    vertexResource_->Unmap(0, nullptr);
+}
