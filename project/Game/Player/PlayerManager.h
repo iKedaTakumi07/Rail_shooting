@@ -11,6 +11,7 @@ public:
     void UpdateClear();
     void UpdatePause();
     void Draw();
+    void DrawImGui();
     void SpritDraw();
 
     // ゲッター/セッター

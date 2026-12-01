@@ -150,6 +150,7 @@ void GamePlayScene::Update()
     }
 
     stageDataEditor_->DrawImGui();
+    playerManager_->DrawImGui();
 
 #endif // DEBUG
 

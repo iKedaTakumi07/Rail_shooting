@@ -21,6 +21,7 @@
 #include "PlayerBullet.h"
 
 #include "../../Engine/base/WinApp.h"
+#include "../Loder/PlayerStausLoader.h"
 #include <cstdlib>
 #include <utility>
 
@@ -80,6 +81,11 @@ void Player::Initialize()
     ResetPrevPosition(basetransform_.translate);
 
     ChangeState(std::make_unique<PlayerIntroState>());
+
+    statusLoader_ = std::make_unique<PlayerStatusLoader>("resources/json/playerStatus.json");
+    statusLoader_->Load();
+    status_ = statusLoader_->GetStatus();
+    hp_ = status_.maxHp;
 }
 
 void Player::ChangeState(std::unique_ptr<IPlayerState> nextState)
@@ -136,7 +142,7 @@ void Player::UpdatePause()
     }
 
     if (playerPowerUnitLaser_) {
-        playerPowerUnitLaser_->NewParticle(PrePos_, transform_, kPowerUnitPos);
+        playerPowerUnitLaser_->NewParticle(PrePos_, transform_, status_.powerUnitPos);
     }
 }
 
@@ -148,6 +154,22 @@ void Player::Draw()
 
     for (auto& bullet_ : playerBullets_) {
         bullet_->Draw();
+    }
+}
+
+void Player::DrawImgui()
+{
+    if (!statusLoader_) {
+        return;
+    }
+
+    if (statusLoader_->DrawImGui()) {
+        int prevMaxHp = status_.maxHp;
+        status_ = statusLoader_->GetStatus();
+
+        if (status_.maxHp != prevMaxHp) {
+            hp_ = status_.maxHp;
+        }
     }
 }
 
@@ -171,8 +193,8 @@ void Player::SpritDraw()
 AllAABB Player::GetAllAABB() const
 {
     AABB box;
-    box.min = { basetransform_.translate.x - size, basetransform_.translate.y - size, basetransform_.translate.z - size };
-    box.max = { basetransform_.translate.x + size, basetransform_.translate.y + size, basetransform_.translate.z + size };
+    box.min = { basetransform_.translate.x - status_.colliderRadius, basetransform_.translate.y - status_.colliderRadius, basetransform_.translate.z - status_.colliderRadius };
+    box.max = { basetransform_.translate.x + status_.colliderRadius, basetransform_.translate.y + status_.colliderRadius, basetransform_.translate.z + status_.colliderRadius };
 
     AllAABB compound;
     compound.wholeBox = box;
@@ -232,7 +254,7 @@ void Player::ExecuteIntroStep(float progress)
     HoverUpdate(0.0f);
     ReticleUpdate();
 
-    playerPowerUnitLaser_->NewParticle(PrePos_, transform_, kPowerUnitPos);
+    playerPowerUnitLaser_->NewParticle(PrePos_, transform_, status_.powerUnitPos);
 
     playerObject3d->SetTranslate(transform_.translate);
     playerObject3d->SetRotate(transform_.rotate);
@@ -251,7 +273,7 @@ void Player::ExecuteActiveControlStep(float deltaTime)
 void Player::ExecuteCommonAliveStep(float deltaTime)
 {
     (void)deltaTime;
-    playerPowerUnitLaser_->NewParticle(PrePos_, transform_, kPowerUnitPos);
+    playerPowerUnitLaser_->NewParticle(PrePos_, transform_, status_.powerUnitPos);
 
     playerObject3d->SetTranslate(transform_.translate);
     playerObject3d->SetRotate(transform_.rotate);
@@ -328,7 +350,7 @@ void Player::DeadInitialize()
     deadAngularVelocity_.y = 2.0f;
     deadAngularVelocity_.z = 5.0f;
 
-    velocity_.z = kCharacterSpeed * 0.8f;
+    velocity_.z = status_.characterSpeed * 0.8f;
     velocity_.y = 0.0f;
 }
 
@@ -342,7 +364,7 @@ bool Player::UpdateDeadStep(float deltaTime)
     constexpr float kGravity = 15.0f;
     velocity_.y -= kGravity * deltaTime;
 
-    localPos_.x += (lastDir.x * kAcceleration + velocity_.x) * 0.5f;
+    localPos_.x += (lastDir.x * status_.acceleration + velocity_.x) * 0.5f;
     localPos_.y += velocity_.y * deltaTime;
 
     basetransform_.translate.x = railBasePos_.x + localPos_.x;
@@ -419,16 +441,16 @@ void Player::MoveUpdate()
     bool isShift = (isLB != isRB);
 
     // 傾けたときの乗算をなくす(導入するとしても左に傾けるなら左旋回限定に変更)
-    float currentAccel = kAcceleration; // 加速度
-    float currentMaxSpeed = kCharacterSpeed; // 速度
+    float currentAccel = status_.acceleration; // 加速度
+    float currentMaxSpeed = status_.characterSpeed; // 速度
 
     // 指定方向に加速
     velocity_.x += inputDir.x * currentAccel;
     velocity_.y += inputDir.y * currentAccel;
 
     // 摩擦による減速
-    velocity_.x *= kFriction;
-    velocity_.y *= kFriction;
+    velocity_.x *= status_.friction;
+    velocity_.y *= status_.friction;
 
     // 最高速の制限
     float speed = velocity_.x * velocity_.x + velocity_.y * velocity_.y;
@@ -442,8 +464,8 @@ void Player::MoveUpdate()
     localPos_.x += velocity_.x;
     localPos_.y += velocity_.y;
     // オーバーしていたら戻す
-    localPos_.x = std::clamp(localPos_.x, -kMoveLimitX, kMoveLimitX);
-    localPos_.y = std::clamp(localPos_.y, -kMoveLimitY, kMoveLimitY);
+    localPos_.x = std::clamp(localPos_.x, -status_.moveLimitX, status_.moveLimitX);
+    localPos_.y = std::clamp(localPos_.y, -status_.moveLimitY, status_.moveLimitY);
 
     // レール座標を加算
     basetransform_.translate.x = railBasePos_.x + localPos_.x;
@@ -467,7 +489,7 @@ void Player::RotateUpdate(bool isLB, bool isRB, bool isShift, float deltaTime, f
         return;
     }
 
-    float maxTheoreticalSpeed = kAcceleration / (1.0f - kFriction);
+    float maxTheoreticalSpeed = status_.acceleration / (1.0f - status_.friction);
 
     // 機体の回転量
     float ratioX = std::clamp(velocity_.x / maxTheoreticalSpeed, -1.0f, 1.0f);
@@ -480,17 +502,17 @@ void Player::RotateUpdate(bool isLB, bool isRB, bool isShift, float deltaTime, f
         rollRatio = 1.0f; // 右傾き
     }
 
-    float targetPitchX = -ratioY * kMaxPitchAngle; // Pitch (X軸回転 : 上下)
+    float targetPitchX = -ratioY * status_.maxPitchAngle; // Pitch (X軸回転 : 上下)
     float targetYawY = 0.0f; // Yaw   (Y軸回転 : 左右)
     float targetRollZ = 0.0f; // Roll  (Z軸回転 : ロール(傾き))
 
     // シフト(J/L または LB/RB)を押している場合ロールを90°傾ける
     if (isShift) {
-        targetYawY = (rollRatio * kMaxYawAngle) * kShiftYawFactor;
-        targetRollZ = -rollRatio * kMaxRollShift;
+        targetYawY = (rollRatio * status_.maxYawAngle) * status_.shiftYawFactor;
+        targetRollZ = -rollRatio * status_.maxRollShift;
     } else {
-        targetYawY = rollRatio * kMaxYawAngle;
-        targetRollZ = -rollRatio * kMaxRollNormal;
+        targetYawY = rollRatio * status_.maxYawAngle;
+        targetRollZ = -rollRatio * status_.maxRollNormal;
     }
 
     Vector3 targetRotateXYZ = ConvertZXYToXYZ(targetRollZ, targetPitchX, targetYawY);
@@ -517,13 +539,13 @@ void Player::HoverUpdate(float length)
     }
 
     // 揺れを含む座標系
-    float hoverY = std::sin(idleTimer_ * kHoverSpeed) * kHoverAmount;
+    float hoverY = std::sin(idleTimer_ * status_.hoverSpeed) * status_.hoverAmount;
     transform_.translate = basetransform_.translate;
     transform_.translate.y += hoverY;
 
     // 揺れ込みの回転角
-    float swayZ = std::sin(idleTimer_ * kSwaySpeed) * kSwayAmountZ;
-    float swayX = std::cos(idleTimer_ * kSwaySpeed * 0.7f) * kSwayAmountX;
+    float swayZ = std::sin(idleTimer_ * status_.swaySpeed) * status_.swayAmountZ;
+    float swayX = std::cos(idleTimer_ * status_.swaySpeed * 0.7f) * status_.swayAmountX;
 
     transform_.rotate.z = basetransform_.rotate.z + swayZ;
     transform_.rotate.x = basetransform_.rotate.x + swayX;
@@ -544,14 +566,14 @@ void Player::ReticleUpdate()
     }
 
     Vector3 shortPos;
-    shortPos.x = basetransform_.translate.x + (forwardDir.x * kShortDistancePlayerTo3DReticle);
-    shortPos.y = basetransform_.translate.y + (forwardDir.y * kShortDistancePlayerTo3DReticle);
-    shortPos.z = basetransform_.translate.z + (forwardDir.z * kShortDistancePlayerTo3DReticle);
+    shortPos.x = basetransform_.translate.x + (forwardDir.x * status_.shortReticleDist);
+    shortPos.y = basetransform_.translate.y + (forwardDir.y * status_.shortReticleDist);
+    shortPos.z = basetransform_.translate.z + (forwardDir.z * status_.shortReticleDist);
 
     Vector3 longPos;
-    longPos.x = basetransform_.translate.x + (forwardDir.x * kLongDistancePlayerTo3DReticle);
-    longPos.y = basetransform_.translate.y + (forwardDir.y * kLongDistancePlayerTo3DReticle);
-    longPos.z = basetransform_.translate.z + (forwardDir.z * kLongDistancePlayerTo3DReticle);
+    longPos.x = basetransform_.translate.x + (forwardDir.x * status_.longReticleDist);
+    longPos.y = basetransform_.translate.y + (forwardDir.y * status_.longReticleDist);
+    longPos.z = basetransform_.translate.z + (forwardDir.z * status_.longReticleDist);
 
     Vector2 shortScreenPos = WorldToScreen(shortPos, camera_);
     Vector2 longScreenPos = WorldToScreen(longPos, camera_);
@@ -594,7 +616,7 @@ void Player::BulletUpdate()
 
         uint32_t bestCandidateId = 0;
         int bestCandidateIndex = 0;
-        float maxDot = kLockonAngleThreshold;
+        float maxDot = status_.lockonAngleThreshold;
 
         // エラー回避
         if (enemyManager_ != nullptr) {
@@ -614,7 +636,7 @@ void Player::BulletUpdate()
                     // 正規化
 
                     float dist = std::sqrt(toEnemy.x * toEnemy.x + toEnemy.y * toEnemy.y + toEnemy.z * toEnemy.z);
-                    if (dist > kChageReticle || dist <= 0.0f) {
+                    if (dist > status_.chargeReticleDist || dist <= 0.0f) {
                         continue;
                     }
 
@@ -648,7 +670,7 @@ void Player::BulletUpdate()
         BulletCharge();
     } else {
         // チャージ時間が満たしているならちゃ―初
-        if (chargeTimer_ >= kChargeTime) {
+        if (chargeTimer_ >= status_.chargeTime) {
             auto playerbullet = std::make_unique<PlayerBullet>();
             playerbullet->Initialize(camera_, basetransform_.translate, basetransform_.rotate);
             playerbullet->SetisChargeBullet(true); // チャージショット扱い
@@ -657,14 +679,14 @@ void Player::BulletUpdate()
                 playerbullet->SetTarget(lockonTargetId_, lockonTargetIndex_, enemyManager_);
             }
             playerBullets_.push_back(std::move(playerbullet));
-            coolTime = kCoolTime;
+            coolTime = status_.shotCoolTime;
 
         } else if (chargeTimer_ > 0.0f && coolTime <= 0.0f) {
             // チャージ時間未達なら通常化
             auto playerbullet = std::make_unique<PlayerBullet>();
             playerbullet->Initialize(camera_, basetransform_.translate, basetransform_.rotate);
             playerBullets_.push_back(std::move(playerbullet));
-            coolTime = kCoolTime;
+            coolTime = status_.shotCoolTime;
         }
 
         // リセット
@@ -718,7 +740,7 @@ void Player::BulletCharge()
 
     // イージングもどき
     if (isChargeLocked_) {
-        float progress = hasInstantCharge_ ? 1.0f : (chargeTimer_ / kChargeTime);
+        float progress = hasInstantCharge_ ? 1.0f : (chargeTimer_ / status_.chargeTime);
 
         if (progress > 1.0f)
             progress = 1.0f; // t
@@ -751,7 +773,7 @@ void Player::BulletCharge()
 
 void Player::UIUpdate()
 {
-    float hpRate = static_cast<float>(hp_) / static_cast<float>(maxHp_);
+    float hpRate = static_cast<float>(hp_) / static_cast<float>(status_.maxHp);
     hpRate = std::clamp(hpRate, 0.0f, 1.0f);
 
     PlayerHpUI->SetGaugeRateRight(hpRate);
@@ -793,9 +815,9 @@ AllOBB Player::GetAllOBB() const
 {
     OBB obb;
     obb.size = {
-        kModelExtents.x * basetransform_.scale.x,
-        kModelExtents.y * basetransform_.scale.y,
-        kModelExtents.z * basetransform_.scale.z
+        status_.modelExtents.x * basetransform_.scale.x,
+        status_.modelExtents.y * basetransform_.scale.y,
+        status_.modelExtents.z * basetransform_.scale.z
     };
 
     obb.center = basetransform_.translate;
@@ -848,8 +870,8 @@ void Player::ColliderUpdate(Collider* other)
             velocity_.y = 0.0f;
         }
 
-        float clampedX = std::clamp(localPos_.x, -kMoveLimitX, kMoveLimitX);
-        float clampedY = std::clamp(localPos_.y, -kMoveLimitY, kMoveLimitY);
+        float clampedX = std::clamp(localPos_.x, -status_.moveLimitX, status_.moveLimitX);
+        float clampedY = std::clamp(localPos_.y, -status_.moveLimitY, status_.moveLimitY);
 
         // 押し出し位置がレール範囲外なら
         if (clampedX != localPos_.x || clampedY != localPos_.y) {
@@ -884,7 +906,7 @@ void Player::RollingInitialize(float direction)
 {
     isRolling = true;
     rollingDirection_ = direction; // -1.0f: 左, +1.0f: 右
-    rollingTimer = kRollingTimer;
+    rollingTimer = status_.rollingTimer;
 
     leftFirstInput = false;
     rightFirstInput = false;
@@ -916,7 +938,7 @@ void Player::RollingUpdate()
 
     // ローリング処理
     if (isRolling) {
-        float progress = 1.0f - std::clamp(rollingTimer / kRollingTimer, 0.0f, 1.0f);
+        float progress = 1.0f - std::clamp(rollingTimer / status_.rollingTimer, 0.0f, 1.0f);
         float easeT = EaseOutCubic(progress);
 
         // 2回転する
@@ -933,7 +955,7 @@ void Player::RollingUpdate()
         if (rollingTimer <= 0.0f) {
             isRolling = false;
             rollingDirection_ = 0.0f;
-            rollingCoolTimer = kRollingCoolTimer;
+            rollingCoolTimer = status_.rollingCoolTimer;
             transform_.rotate = basetransform_.rotate;
         }
     }
@@ -958,7 +980,7 @@ void Player::RollingInput()
         } else {
             leftFirstInput = true;
             rightFirstInput = false;
-            inputReceptionHours = kInputReceptionHours;
+            inputReceptionHours = status_.inputReceptionHours;
         }
     }
 
@@ -969,7 +991,7 @@ void Player::RollingInput()
         } else {
             rightFirstInput = true;
             leftFirstInput = false;
-            inputReceptionHours = kInputReceptionHours;
+            inputReceptionHours = status_.inputReceptionHours;
         }
     }
 }

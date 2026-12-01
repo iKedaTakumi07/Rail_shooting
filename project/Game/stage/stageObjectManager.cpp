@@ -11,7 +11,7 @@
 #include <fstream>
 #include <iostream>
 
-using json = nlohmann::json;
+using json = nlohmann::ordered_json;
 
 void stageObjectManager::Initialize(const std::string& filePath, Player* player)
 {

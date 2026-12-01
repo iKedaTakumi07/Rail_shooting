@@ -39,6 +39,11 @@ void PlayerManager::Draw()
         player_->Draw();
 }
 
+void PlayerManager::DrawImGui()
+{
+    player_->DrawImgui();
+}
+
 void PlayerManager::SpritDraw()
 {
     if (player_)
@@ -50,7 +55,7 @@ void PlayerManager::RegisterColliders(CollisionManager* collisionManager)
     if (!collisionManager || !player_)
         return;
 
-   // 自機本体と自機弾のみ登録
+    // 自機本体と自機弾のみ登録
     collisionManager->AddCollider(player_.get());
     for (auto& bullet : player_->GetBullets()) {
         collisionManager->AddCollider(bullet.get());
