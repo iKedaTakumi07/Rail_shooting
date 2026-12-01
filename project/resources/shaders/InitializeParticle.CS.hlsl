@@ -24,6 +24,7 @@ void main(uint32_t3 DTid : SV_DispatchThreadID)
     {
         // Particle構造体の全要素を0で埋めるという書き方
         gParticles[particleIndex] = (Particle) 0;
+        gParticles[particleIndex].color.a = -1.0f;
         gFreeList[particleIndex] = particleIndex;
        
         if (particleIndex == 0)

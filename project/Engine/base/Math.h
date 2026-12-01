@@ -1,4 +1,5 @@
 #pragma once
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdint>
@@ -383,6 +384,10 @@ Matrix4x4 MakeRotateYMatrix(float radian);
 Matrix4x4 MakeRotateZMatrix(float radian);
 
 Matrix4x4 MakeScaleMatrix(const Vector3& scale);
+
+Vector3 ConvertZXYToXYZ(float rollZ, float pitchX, float yawY);
+
+Vector3 GetForwardDirection(const Vector3& rotate);
 
 Matrix4x4 Multiply(const Matrix4x4& m1, const Matrix4x4& m2);
 

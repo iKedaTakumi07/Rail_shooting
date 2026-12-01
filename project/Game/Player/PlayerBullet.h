@@ -98,12 +98,12 @@ private:
     float deathTimer_ = 3.0f; // 弾の寿命（秒）
 
     // 通常弾
-    float normalSpeed_ = 125.0f; // 弾速
+    float normalSpeed_ = 160.0f; // 弾速
     float normalDeathTimer_ = 1.0f; // 弾の寿命（秒）
 
     // チャージ弾
-    float chageSpeed_ = 50.0f; // 弾速
-    float chageDeathTimer_ = 3.0f; // 弾の寿命（秒）
+    float chageSpeed_ = 105.0f; // 弾速
+    float chageDeathTimer_ = 2.0f; // 弾の寿命（秒）
     bool isDead_ = false;
     bool isAlive_ = false; // 衝撃波含め消滅したか
 
