@@ -24,6 +24,8 @@ struct PlayerStatus {
     float friction = 0.87f;
     float moveLimitX = 8.0f;
     float moveLimitY = 5.0f;
+    float moveMinLimitZ = 2.0f;
+    float moveMaxLimitZ = 10.0f;
 
     // 機体の傾き（ラジアン）
     float maxRollShift = 1.5707963f; // pi * 0.5

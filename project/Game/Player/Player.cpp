@@ -390,6 +390,79 @@ bool Player::UpdateDeadStep(float deltaTime)
     return false;
 }
 
+void Player::SpeedChangeInitialize()
+{
+    isSpeedChange = true;
+    speedChangeTimer = status_.speedChangeTimer;
+}
+
+void Player::SpeedChangeUpdate()
+{
+    float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
+
+    // ブースト入力中なら
+    if (isSpeedChange) {
+        speedChangeTimer -= deltaTime;
+        if (speedChangeTimer <= 0.0f) {
+            isSpeedChange = false;
+            // 最後まで使い切ったのならフルのクールタイム
+            speedChangeCoolTimer = status_.speedChangeCoolTimer;
+        }
+    } else {
+        // ブースト未入力なら
+        if (speedChangeCoolTimer > 0.0f) {
+            speedChangeCoolTimer -= deltaTime;
+            if (speedChangeCoolTimer < 0.0f) {
+                speedChangeCoolTimer = 0.0f;
+            }
+        }
+
+        // 最後まで使用していない場合
+        // 残り時間分短縮
+        if (speedChangeTimer > 0.0f) {
+            speedChangeCoolTimer = status_.speedChangeCoolTimer - speedChangeTimer;
+            speedChangeTimer = 0.0f;
+        }
+    }
+}
+
+void Player::SpeedChangeInput(Vector3& inputDir)
+{
+    // 'I' or 'K' でブースト/ブレーキ
+    // 片方入力中の時もう片方の入力を受け付けないか確認->NS2スタフォ
+    bool pushBoost = Input::GetInstance()->PushKey(DIK_I) || Input::GetInstance()->PushButton(XINPUT_GAMEPAD_A);
+    bool pushBrake = Input::GetInstance()->PushKey(DIK_K) || Input::GetInstance()->PushButton(XINPUT_GAMEPAD_B);
+
+    bool hasInput = (pushBoost != pushBrake);
+
+    if (hasInput) {
+        if (!isSpeedChange) {
+            // クールタイム完了済みなら発動開始
+            if (speedChangeCoolTimer <= 0.0f) {
+                SpeedChangeInitialize();
+                speedChangeDir_ = pushBoost ? 1 : -1;
+            }
+        }
+
+        // 発動中（ゲージ残量あり）であればZ軸方向へ入力を反映し続ける
+        if (isSpeedChange) {
+            speedChangeDir_ = pushBoost ? 1 : -1;
+            inputDir.z += pushBoost ? 1.0f : -1.0f;
+        }
+    } else {
+        // 途中でボタンを離した場合は即座に解除し、使用した時間分のクールタイムのみ課す
+        if (isSpeedChange) {
+            isSpeedChange = false;
+            speedChangeDir_ = 0;
+            float usedTime = status_.speedChangeTimer - speedChangeTimer;
+            speedChangeCoolTimer = std::clamp(usedTime, 0.0f, status_.speedChangeCoolTimer);
+            speedChangeTimer = 0.0f;
+        }
+    }
+
+    SpeedChangeUpdate();
+}
+
 void Player::MoveUpdate()
 {
     PrePos_ = transform_.translate;
@@ -411,6 +484,10 @@ void Player::MoveUpdate()
     if (Input::GetInstance()->PushKey(DIK_S)) {
         inputDir.y -= 1.0f;
     }
+
+    // ブースト/ブレーキ入力
+    SpeedChangeInput(inputDir);
+
 #ifdef USE_IMGUI
     // チートコード(一発即発状態にする)
     if (Input::GetInstance()->PushKey(DIK_X)) {

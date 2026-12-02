@@ -1,4 +1,7 @@
+#define NOMINMAX
+
 #include "StageManager.h"
+#include "../../Engine/base/PostProcess.h"
 #include "../../Engine/scene/SceneManager.h"
 #include "../../resources/nlohmann/json.hpp"
 #include <algorithm>
@@ -13,7 +16,12 @@ void StageManager::Initialize(const std::string& filePath)
     jsonFilePath_ = filePath;
     isBossCutscene_ = false;
     isBossBattle_ = false;
-    currentZ_ = -kScrollSpeed * 5.0f; // 進行速度の5秒分
+    scrollSpeedMultiplier_ = 1.0f;
+    targetSpeedMultiplier_ = 1.0f;
+    currentZ_ = -kScrollSpeed * 5.0f; // 進行速度の5秒分前
+
+    PostProcess::GetInstance()->SetRadialBlurParam(Vector2(0.5f, 0.5f), 0.0f);
+    PostProcess::GetInstance()->SetRadialBlur(false);
 
     LoadStageData(jsonFilePath_);
 }
@@ -26,12 +34,52 @@ void StageManager::Update()
 
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
 
-    currentZ_ += kScrollSpeed * deltaTime;
+    float t = 1.0f - std::exp(-kSpeedLerpRate * deltaTime);
+    scrollSpeedMultiplier_ += (targetSpeedMultiplier_ - scrollSpeedMultiplier_) * t;
+
+    currentZ_ += kScrollSpeed * scrollSpeedMultiplier_ * deltaTime;
+    BulrUpdate();
 }
 
 void StageManager::Draw3D()
 {
     // いらぬ
+}
+
+void StageManager::SetScrollSpeedMultiplier(int speedDir)
+{
+    if (speedDir > 0) {
+        targetSpeedMultiplier_ = 1.5f; // ブースト時の目標倍率
+    } else if (speedDir < 0) {
+        targetSpeedMultiplier_ = 0.5f; // ブレーキ時の目標倍率
+    } else {
+        targetSpeedMultiplier_ = 1.0f; // 通常巡行の目標倍率
+    }
+}
+
+void StageManager::BulrUpdate()
+{
+    constexpr float kBlurThreshold = 1.005f;
+
+    // ブラー消去
+    if (scrollSpeedMultiplier_ <= kBlurThreshold) {
+        if (PostProcess::GetInstance()->IsRadialBlur()) {
+            PostProcess::GetInstance()->SetRadialBlurParam(Vector2(0.5f, 0.5f), 0.0f);
+            PostProcess::GetInstance()->SetRadialBlur(false);
+        }
+        return;
+    }
+
+    // ブースト域（1.0 < scrollSpeedMultiplier_ <= kBoostMultiplier）のブラー適用
+    if (!PostProcess::GetInstance()->IsRadialBlur()) {
+        PostProcess::GetInstance()->SetRadialBlur(true);
+    }
+
+    float denom = std::max(kBoostMultiplier - 1.0f, 0.0001f);
+    float t = std::clamp((scrollSpeedMultiplier_ - 1.0f) / denom, 0.0f, 1.0f);
+    float kBlurWidth = BlurMultiplier_ * t;
+
+    PostProcess::GetInstance()->SetRadialBlurParam(Vector2(0.5f, 0.5f), kBlurWidth);
 }
 
 Vector3 StageManager::CalcRailPosition()
@@ -76,7 +124,7 @@ void StageManager::LoadStageData(const std::string& filePath)
     if (!file.is_open())
         return;
 
-    json data; 
+    json data;
     try {
         file >> data;
     } catch (const json::parse_error& e) {

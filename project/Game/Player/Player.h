@@ -89,8 +89,9 @@ public:
     // ブースト/ブレーキ関連
     void SpeedChangeInitialize();
     void SpeedChangeUpdate();
-    void SpeedChangeInput();
+    void SpeedChangeInput(Vector3& inputDir);
     bool IsSpeedChange() const { return isSpeedChange; }
+    int GetSpeedChangeDir() const { return isSpeedChange ? speedChangeDir_ : 0; }
 
 private:
     // 更新系列
@@ -151,7 +152,8 @@ private:
     bool rightFirstInput = false;
 
     // ブースト/ブレーキ設定
-    bool isSpeedChange = true;
+    bool isSpeedChange = false;
+    int speedChangeDir_ = 0;
     float speedChangeTimer = 0.0f; // カウント用
     float speedChangeCoolTimer = 0.0f;
 

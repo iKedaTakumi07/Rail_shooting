@@ -41,7 +41,8 @@ void IntroState::Update(GamePlayScene& scene, float deltaTime)
 
     // 進行速度の5秒分
     float currentZ = stageManager->GetCurrentZ();
-    float progress = (currentZ - (-100.0f)) / 100.0f;
+    constexpr float kIntroDistance = 50.0f;
+    float progress = (currentZ - (-kIntroDistance)) / kIntroDistance;
 
     bool isFinished = false;
     if (progress >= 1.0f) {
@@ -81,7 +82,6 @@ void PlayState::Update(GamePlayScene& scene, float deltaTime)
     auto* playerManager = scene.GetPlayerManager();
     auto* enemyManager = scene.GetEnemyManager();
 
-    stageManager->Update();
     Vector3 railPos = stageManager->CalcRailPosition();
 
     pauseUI->Update();
@@ -93,6 +93,9 @@ void PlayState::Update(GamePlayScene& scene, float deltaTime)
     Player* player = playerManager->GetPlayer();
     player->SetBasePosition(railPos);
     playerManager->Update();
+    stageManager->SetScrollSpeedMultiplier(player->GetSpeedChangeDir());
+
+    stageManager->Update();
 
     if (player->IsExplosion()) {
         scene.ChangeState(std::make_unique<GameOverState>(true));
