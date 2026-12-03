@@ -304,10 +304,10 @@ size_t GPUParticleManager::AddEmitter(const std::string& groupName,
     newEmitter.mappedData->maxEndRotation = Vector3(0.0f, 0.0f, 6.28f);
 
     // グラデーション
-    newEmitter.mappedData->minStartColor = Vector4(1.0f, 0.0f, 0.0f, 1.0f);
-    newEmitter.mappedData->maxStartColor = Vector4(1.0f, 0.2f, 0.0f, 1.0f);
-    newEmitter.mappedData->minEndColor = Vector4(1.0f, 0.0f, 0.0f, 0.0f);
-    newEmitter.mappedData->maxEndColor = Vector4(1.0f, 0.2f, 0.0f, 0.0f);
+    newEmitter.mappedData->minStartColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+    newEmitter.mappedData->maxStartColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+    newEmitter.mappedData->minEndColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+    newEmitter.mappedData->maxEndColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
 
     emitters_.push_back(std::move(newEmitter));
     return emitters_.size() - 1;
@@ -371,6 +371,13 @@ void GPUParticleManager::SetEmitterParticleLifeTime(size_t emitterIndex, float l
 {
     if (emitterIndex < emitters_.size() && emitters_[emitterIndex].mappedData) {
         emitters_[emitterIndex].mappedData->particleLifeTime = lifeTime;
+    }
+}
+
+void GPUParticleManager::SetEmitterCount(size_t emitterIndex, uint32_t count)
+{
+    if (emitterIndex < emitters_.size() && emitters_[emitterIndex].mappedData) {
+        emitters_[emitterIndex].mappedData->count = count;
     }
 }
 
@@ -939,6 +946,7 @@ void GPUParticleManager::ResourceInitialize()
     meshes_[ParticleMeshType::kCone] = std::make_unique<ConeMesh>(device, 32, 1.0f, 2.0f);
     meshes_[ParticleMeshType::kHalfCone] = std::make_unique<HalfConeMesh>(device, 32, 1.0f, 2.0f);
     meshes_[ParticleMeshType::kLine] = std::make_unique<LineMesh>(device, 0.06f, 1.0f);
+    meshes_[ParticleMeshType::kBox] = std::make_unique<BoxMesh>(device, 1.0f, 1.0f, 1.0f);
 
     // カメラ
     perViewResource = dxCommon->CreateBufferResource(sizeof(PerView));

@@ -5,7 +5,7 @@
 void blackSmokeParticle::Initialize()
 {
     // 事前に読み込ませるため多分?
-    CPUParticleManager::getInstance()->CreateParticleGroup("blackSmoke", "resources/platicle/blackSmoke.png", ParticleMeshType::kPlane);
+    CPUParticleManager::getInstance()->CreateParticleGroup("blackSmoke", "resources/particle/blackSmoke.png", ParticleMeshType::kPlane);
     CPUParticleManager::getInstance()->CreateParticleGroup("fireCircle", "resources/circle.png", ParticleMeshType::kPlane, BlendMode::kBlendModeAdd);
 
     StartColor = Vector4(0.1f, 0.1f, 0.1f, 0.8f);

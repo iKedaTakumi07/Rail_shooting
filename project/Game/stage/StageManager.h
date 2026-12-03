@@ -1,5 +1,7 @@
 #include "../../Engine/base/Math.h"
+#include "../Particle/field/WindStreakParitcle.h"
 #include <vector>
+#include <memory>
 
 struct StageData {
     int stageID;
@@ -70,4 +72,6 @@ private:
     bool isPaused_ = false; // 特殊停止
     bool isBossCutscene_ = false; // 演出
     bool isBossBattle_ = false; // ボス戦中フラグ
+
+    std::unique_ptr<WindStreakParitcle> windStreakParitcle_;
 };

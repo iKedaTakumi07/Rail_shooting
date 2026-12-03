@@ -412,3 +412,50 @@ LineMesh::LineMesh(ID3D12Device* device, float width, float length)
 
     vertexResource_->Unmap(0, nullptr);
 }
+
+BoxMesh::BoxMesh(ID3D12Device* device, float width, float height, float depth)
+{
+    // 6*2*3 = 36
+    vertexCount_ = 36;
+    size_t size = sizeof(VertexData) * vertexCount_;
+    vertexResource_ = CreateBuffer(device, size);
+
+    vertexBufferView_.BufferLocation = vertexResource_->GetGPUVirtualAddress();
+    vertexBufferView_.SizeInBytes = static_cast<UINT>(size);
+    vertexBufferView_.StrideInBytes = sizeof(VertexData);
+
+    VertexData* v = nullptr;
+    vertexResource_->Map(0, nullptr, reinterpret_cast<void**>(&v));
+
+    float hx = width * 0.5f;
+    float hy = height * 0.5f;
+    float hz = depth * 0.5f;
+
+    // 各面の6頂点を書き込む
+    uint32_t idx = 0;
+    auto AddFace = [&](const Vector4& p0, const Vector4& p1, const Vector4& p2, const Vector4& p3, const Vector3& normal) {
+        // 三角形1 (左上 -> 右上 -> 左下)
+        v[idx++] = { p0, { 0.0f, 0.0f }, normal };
+        v[idx++] = { p1, { 1.0f, 0.0f }, normal };
+        v[idx++] = { p2, { 0.0f, 1.0f }, normal };
+        // 三角形2 (左下 -> 右上 -> 右下)
+        v[idx++] = { p2, { 0.0f, 1.0f }, normal };
+        v[idx++] = { p1, { 1.0f, 0.0f }, normal };
+        v[idx++] = { p3, { 1.0f, 1.0f }, normal };
+    };
+
+    // 前面 (+Z)
+    AddFace({ -hx, hy, hz, 1.0f }, { hx, hy, hz, 1.0f }, { -hx, -hy, hz, 1.0f }, { hx, -hy, hz, 1.0f }, { 0.0f, 0.0f, 1.0f });
+    // 背面 (-Z)
+    AddFace({ hx, hy, -hz, 1.0f }, { -hx, hy, -hz, 1.0f }, { hx, -hy, -hz, 1.0f }, { -hx, -hy, -hz, 1.0f }, { 0.0f, 0.0f, -1.0f });
+    // 右面 (+X)
+    AddFace({ hx, hy, hz, 1.0f }, { hx, hy, -hz, 1.0f }, { hx, -hy, hz, 1.0f }, { hx, -hy, -hz, 1.0f }, { 1.0f, 0.0f, 0.0f });
+    // 左面 (-X)
+    AddFace({ -hx, hy, -hz, 1.0f }, { -hx, hy, hz, 1.0f }, { -hx, -hy, -hz, 1.0f }, { -hx, -hy, hz, 1.0f }, { -1.0f, 0.0f, 0.0f });
+    // 上面 (+Y)
+    AddFace({ -hx, hy, -hz, 1.0f }, { hx, hy, -hz, 1.0f }, { -hx, hy, hz, 1.0f }, { hx, hy, hz, 1.0f }, { 0.0f, 1.0f, 0.0f });
+    // 下面 (-Y)
+    AddFace({ -hx, -hy, hz, 1.0f }, { hx, -hy, hz, 1.0f }, { -hx, -hy, -hz, 1.0f }, { hx, -hy, -hz, 1.0f }, { 0.0f, -1.0f, 0.0f });
+
+    vertexResource_->Unmap(0, nullptr);
+}

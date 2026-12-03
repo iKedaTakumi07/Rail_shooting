@@ -8,6 +8,7 @@
 
 #include <fstream>
 #include <iostream>
+#include "../Particle/field/WindStreakParitcle.h"
 
 using json = nlohmann::json;
 
@@ -22,6 +23,9 @@ void StageManager::Initialize(const std::string& filePath)
 
     PostProcess::GetInstance()->SetRadialBlurParam(Vector2(0.5f, 0.5f), 0.0f);
     PostProcess::GetInstance()->SetRadialBlur(false);
+
+    windStreakParitcle_ = std::make_unique<WindStreakParitcle>();
+    windStreakParitcle_->Initialize();
 
     LoadStageData(jsonFilePath_);
 }
@@ -39,6 +43,8 @@ void StageManager::Update()
 
     currentZ_ += kScrollSpeed * scrollSpeedMultiplier_ * deltaTime;
     BulrUpdate();
+
+    windStreakParitcle_->Update(scrollSpeedMultiplier_);
 }
 
 void StageManager::Draw3D()
