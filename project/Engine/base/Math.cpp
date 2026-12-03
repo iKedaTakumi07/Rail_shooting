@@ -382,7 +382,7 @@ Matrix4x4 Inverse(const Matrix4x4& m)
     return num;
 }
 
-Vector3 Multiply(const Vector3& m1, const float& m2)
+Vector3 Multiply(const Vector3& m1, float m2)
 {
     Vector3 num;
     num.x = m1.x * m2;
@@ -417,7 +417,7 @@ Matrix4x4 operator*(const Matrix4x4& m1, const Matrix4x4& m2)
 {
     return Multiply(m1, m2);
 }
-Vector3 operator*(const Vector3& m1, const float& m2) { return Multiply(m1, m2); }
+Vector3 operator*(const Vector3& m1, float m2) { return Multiply(m1, m2); }
 Vector3& operator+=(Vector3& lhv, const Vector3& rhv)
 {
     lhv.x += rhv.x;

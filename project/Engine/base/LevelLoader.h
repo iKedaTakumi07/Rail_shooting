@@ -1,5 +1,6 @@
 #pragma once
 #include "Math.h"
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -27,5 +28,5 @@ public:
     /// <param name="fileName">ファイル名</param>
     /// <param name="Extension">拡張子</param>
     /// <returns>読み込まれたレベルデータ（要delete）</returns>
-    static LevelData* Load(const std::string& DefaultBaseDirectory, const std::string& fileName, const std::string Extension);
+    static std::unique_ptr<LevelData> Load(const std::string& DefaultBaseDirectory, const std::string& fileName, const std::string& Extension);
 };

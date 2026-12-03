@@ -5,8 +5,8 @@ std::unique_ptr<stageDataLoad> stageDataLoad::instance_ = nullptr;
 stageDataLoad* stageDataLoad::GetInstance()
 {
     if (!instance_) {
-        // privateコンストラクタのため new を使って unique_ptr を生成
-        instance_ = std::unique_ptr<stageDataLoad>(new stageDataLoad());
+
+        instance_ = std::make_unique<stageDataLoad>(ConstructorKey());
     }
     return instance_.get();
 }
