@@ -56,11 +56,19 @@ void Player::Initialize()
 
     PlayerMaxHpUI = std::make_unique<Sprite>();
     PlayerMaxHpUI->Initialize("resources/player/playerHpUI2.png");
-    PlayerMaxHpUI->SetPosition(Vector2(WinApp::KClientWidth / 1280.0f, WinApp::KClientHeight / 720.0f));
+    PlayerMaxHpUI->SetPosition(Vector2(WinApp::KClientWidth / 1280.0f, WinApp::KClientHeight / 720.0f * 12.0f));
 
     PlayerHpUI = std::make_unique<Sprite>();
     PlayerHpUI->Initialize("resources/player/playerHpUI3.png");
-    PlayerHpUI->SetPosition(Vector2(WinApp::KClientWidth / 1280.0f, WinApp::KClientHeight / 720.0f));
+    PlayerHpUI->SetPosition(Vector2(WinApp::KClientWidth / 1280.0f, WinApp::KClientHeight / 720.0f * 12.0f));
+
+    playerBoostFrameUI_ = std::make_unique<Sprite>();
+    playerBoostFrameUI_->Initialize("resources/player/playerBoostFrame.png");
+    playerBoostFrameUI_->SetPosition(Vector2(WinApp::KClientWidth / 1280.0f, WinApp::KClientHeight / 720.0f * 48.0f));
+
+    playerBoostGaugeUI_ = std::make_unique<Sprite>();
+    playerBoostGaugeUI_->Initialize("resources/player/playerBoostGauge.png");
+    playerBoostGaugeUI_->SetPosition(Vector2(WinApp::KClientWidth / 1280.0f, WinApp::KClientHeight / 720.0f * 48.0f));
 
     playerPowerUnitLaser_ = std::make_unique<PlayerPowerUnitLaser>();
     playerPowerUnitLaser_->Initialize();
@@ -174,6 +182,9 @@ void Player::SpritDraw()
 
     PlayerMaxHpUI->Draw();
     PlayerHpUI->Draw();
+
+    playerBoostFrameUI_->Draw();
+    playerBoostGaugeUI_->Draw();
 
     if (isChargeLocked_) {
         ChargeReticleSprite->Draw();
@@ -843,6 +854,7 @@ void Player::BulletCharge()
 
 void Player::UIUpdate()
 {
+    // 体力
     float hpRate = static_cast<float>(hp_) / static_cast<float>(status_.maxHp);
     hpRate = std::clamp(hpRate, 0.0f, 1.0f);
 
@@ -850,6 +862,48 @@ void Player::UIUpdate()
 
     PlayerMaxHpUI->Update();
     PlayerHpUI->Update();
+
+    // ブーストゲージ
+    float boostRate = 1.0f;
+
+    // 使用中
+    if (isSpeedChange) {
+        boostRate = std::clamp(speedChangeTimer / status_.speedChangeTimer, 0.0f, 1.0f);
+
+        playerBoostGaugeUI_->SetTexture("resources/player/playerBoostUsedGauge.png");
+
+        // 使用中点滅する
+        constexpr float kMinAlpha = 0.3f;
+        constexpr float kMaxAlpha = 1.0f;
+        float t = (std::sin(speedChangeTimer * 20.0f) + 1.0f) * 0.5f;
+        float colorA = kMinAlpha + (kMaxAlpha - kMinAlpha) * t;
+        playerBoostGaugeUI_->SetColor(Vector4(1.0f, 1.0f, 1.0f, colorA));
+    } else {
+        // リチャージか判別
+        if (speedChangeCoolTimer > 0.01f) {
+            boostRate = 1.0f - std::clamp(speedChangeCoolTimer / status_.speedChangeCoolTimer, 0.0f, 1.0f);
+
+            playerBoostGaugeUI_->SetTexture("resources/player/playerBoostRechargeGauge.png");
+
+            // 回復中点滅する
+            constexpr float kMinAlpha = 0.5f;
+            constexpr float kMaxAlpha = 1.0f;
+            float t = (std::sin(speedChangeCoolTimer * 10.0f) + 1.0f) * 0.5f;
+            float colorA = kMinAlpha + (kMaxAlpha - kMinAlpha) * t;
+            playerBoostGaugeUI_->SetColor(Vector4(1.0f, 1.0f, 1.0f, colorA));
+        } else {
+            boostRate = 1.0f;
+
+            playerBoostGaugeUI_->SetTexture("resources/player/playerBoostGauge.png");
+            if (playerBoostGaugeUI_->GetColor().w != 1.0f) {
+                playerBoostGaugeUI_->SetColor(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
+            }
+        }
+    }
+    playerBoostGaugeUI_->SetGaugeRateRight(boostRate);
+
+    playerBoostFrameUI_->Update();
+    playerBoostGaugeUI_->Update();
 }
 
 Vector2 Player::WorldToScreen(const Vector3& worldPos, Camera* camera)

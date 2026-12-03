@@ -180,6 +180,8 @@ private:
     // UI(スプライト)
     std::unique_ptr<Sprite> PlayerMaxHpUI;
     std::unique_ptr<Sprite> PlayerHpUI;
+    std::unique_ptr<Sprite> playerBoostGaugeUI_;
+    std::unique_ptr<Sprite> playerBoostFrameUI_;
 
     // カメラ
     Camera* camera_;
