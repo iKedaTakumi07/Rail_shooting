@@ -70,7 +70,7 @@ void CameraController::Update(const Vector3& railPos)
     Vector3 newPos;
     newPos.x = currentPos.x + (targetCameraPos.x - currentPos.x) * t;
     newPos.y = currentPos.y + (targetCameraPos.y - currentPos.y) * t;
-    newPos.z = targetCameraPos.z; // ブースト実装まで補間抜き
+    newPos.z = currentPos.z + (targetCameraPos.z - currentPos.z) * t;
 
     // カメラ座標の設定と行列計算の更新
     camera_->SetTranslate(newPos);

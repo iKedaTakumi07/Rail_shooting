@@ -7,10 +7,6 @@
 
 void GameOverUI::Initialize()
 {
-    TextureManager::getInstance()->LoadTexture("resources/UI/Game/GameOverUI.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/Game/RetirementUI.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/Game/RetryUI.png");
-    TextureManager::getInstance()->FlushUploads();
 
     GameOver = std::make_unique<Sprite>();
     GameOver->Initialize("resources/UI/Game/GameOverUI.png");

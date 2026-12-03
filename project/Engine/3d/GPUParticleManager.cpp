@@ -1,3 +1,5 @@
+#define NOMINMAX
+
 #include "GPUParticleManager.h"
 #include "../3d/Camera.h"
 #include "../base/DirectXCommon.h"
@@ -8,6 +10,7 @@
 #include "../base/WinApp.h"
 #include "../scene/SceneManager.h"
 #include "CameraManager.h"
+#include <algorithm>
 #include <memory>
 #include <numbers>
 #include <string.h>
@@ -301,10 +304,10 @@ size_t GPUParticleManager::AddEmitter(const std::string& groupName,
     newEmitter.mappedData->maxEndRotation = Vector3(0.0f, 0.0f, 6.28f);
 
     // グラデーション
-    newEmitter.mappedData->minStartColor = Vector4(1.0f, 0.0f, 0.0f, 1.0f);
-    newEmitter.mappedData->maxStartColor = Vector4(1.0f, 0.2f, 0.0f, 1.0f);
-    newEmitter.mappedData->minEndColor = Vector4(1.0f, 0.0f, 0.0f, 0.0f);
-    newEmitter.mappedData->maxEndColor = Vector4(1.0f, 0.2f, 0.0f, 0.0f);
+    newEmitter.mappedData->minStartColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+    newEmitter.mappedData->maxStartColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+    newEmitter.mappedData->minEndColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+    newEmitter.mappedData->maxEndColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
 
     emitters_.push_back(std::move(newEmitter));
     return emitters_.size() - 1;
@@ -368,6 +371,56 @@ void GPUParticleManager::SetEmitterParticleLifeTime(size_t emitterIndex, float l
 {
     if (emitterIndex < emitters_.size() && emitters_[emitterIndex].mappedData) {
         emitters_[emitterIndex].mappedData->particleLifeTime = lifeTime;
+    }
+}
+
+void GPUParticleManager::SetEmitterCount(size_t emitterIndex, uint32_t count)
+{
+    if (emitterIndex < emitters_.size() && emitters_[emitterIndex].mappedData) {
+        emitters_[emitterIndex].mappedData->count = count;
+    }
+}
+
+void GPUParticleManager::SetEmitterFrequency(size_t emitterIndex, float frequency)
+{
+    // 登録済みエミッターにデータがあるなら
+    if (emitterIndex < emitters_.size() && emitters_[emitterIndex].mappedData) {
+        emitters_[emitterIndex].mappedData->frequency = (std::max(0.001f, frequency));
+    }
+}
+
+void GPUParticleManager::SetEmitterSpeedRange(size_t emitterIndex, float minSpeed, float maxSpeed, const Vector3& minVel, const Vector3& maxVel)
+{
+    // 登録済みエミッターにデータがあるなら
+    if (emitterIndex < emitters_.size() && emitters_[emitterIndex].mappedData) {
+        auto* data = emitters_[emitterIndex].mappedData;
+        data->minSpeed = minSpeed;
+        data->maxSpeed = maxSpeed;
+        data->minVelocity = minVel;
+        data->maxVelocity = maxVel;
+    }
+}
+
+void GPUParticleManager::SetEmitterScaleRange(size_t emitterIndex, const Vector3& minStartScale, const Vector3& maxStartScale, const Vector3& minEndScale, const Vector3& maxEndScale)
+{
+    // 登録済みエミッターにデータがあるなら
+    if (emitterIndex < emitters_.size() && emitters_[emitterIndex].mappedData) {
+        auto* data = emitters_[emitterIndex].mappedData;
+        data->minStartScale = minStartScale;
+        data->maxStartScale = maxStartScale;
+        data->minEndScale = minEndScale;
+        data->maxEndScale = maxEndScale;
+    }
+}
+
+void GPUParticleManager::SetEmitterEmitBox(size_t emitterIndex, const Vector3& minOffset, const Vector3& maxOffset, int32_t emitType)
+{
+    // 登録済みエミッターにデータがあるなら
+    if (emitterIndex < emitters_.size() && emitters_[emitterIndex].mappedData) {
+        auto* data = emitters_[emitterIndex].mappedData;
+        data->minEmitOffset = minOffset;
+        data->maxEmitOffset = maxOffset;
+        data->emitType = emitType;
     }
 }
 
@@ -892,6 +945,8 @@ void GPUParticleManager::ResourceInitialize()
     meshes_[ParticleMeshType::kTorus] = std::make_unique<TorusMesh>(device, 24, 12, 0.5f, 0.2f);
     meshes_[ParticleMeshType::kCone] = std::make_unique<ConeMesh>(device, 32, 1.0f, 2.0f);
     meshes_[ParticleMeshType::kHalfCone] = std::make_unique<HalfConeMesh>(device, 32, 1.0f, 2.0f);
+    meshes_[ParticleMeshType::kLine] = std::make_unique<LineMesh>(device, 0.06f, 1.0f);
+    meshes_[ParticleMeshType::kBox] = std::make_unique<BoxMesh>(device, 1.0f, 1.0f, 1.0f);
 
     // カメラ
     perViewResource = dxCommon->CreateBufferResource(sizeof(PerView));

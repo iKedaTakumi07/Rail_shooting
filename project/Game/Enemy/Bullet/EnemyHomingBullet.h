@@ -66,8 +66,7 @@ private:
     Vector3 targetPos_ { }; // 追跡対象、または狙う場所
 
     // 3dモデル
-    std::unique_ptr<Model> model;
-    std::unique_ptr<Object3d> object3d;
+ 
 
     std::unique_ptr<LaserParticle> laserParticle_;
 };

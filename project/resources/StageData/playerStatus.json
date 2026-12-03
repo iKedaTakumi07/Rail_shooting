@@ -1,0 +1,45 @@
+{
+   "player": {
+        "maxHp": 100,
+        "damage": 2,
+        "invincibleTime": 1.0,
+        "colliderRadius": 0.4,
+        "modelExtents": {
+            "x": 2.8,
+            "y": 0.6,
+            "z": 2.3
+        },
+        "powerUnitPos": {
+            "x": 0.0,
+            "y": 0.05,
+            "z": -0.75
+        },
+        "characterSpeed": 0.4,
+        "acceleration": 0.02,
+        "shiftUpSpeed": 1.25,
+        "friction": 0.87,
+        "moveLimitX": 8.0,
+        "moveLimitY": 5.0,
+        "maxRollShift": 1.5707963,
+        "maxRollNormal": 0.35,
+        "maxPitchAngle": 0.45,
+        "maxYawAngle": 0.35,
+        "shiftYawFactor": 0.2,
+        "hoverSpeed": 2.5,
+        "hoverAmount": 0.015,
+        "swaySpeed": 4.0,
+        "swayAmountZ": 0.025,
+        "swayAmountX": 0.015,
+        "rollingTimer": 0.6,
+        "rollingCoolTimer": 1.0,
+        "inputReceptionHours": 0.35,
+        "speedChangeTimer": 3.0,
+        "speedChangeCoolTimer": 3.0,
+        "shotCoolTime": 0.2,
+        "chargeTime": 1.0,
+        "lockonAngleThreshold": 0.99,
+        "chargeReticleDist": 160.0,
+        "longReticleDist": 75.0,
+        "shortReticleDist": 50.0
+    }
+}

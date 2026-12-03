@@ -13,6 +13,7 @@
 
 #include "../../3d/CPUParticle/CPUParticleManager.h"
 #include "../../3d/CPUParticle/ParticleEmitter.h"
+#include "../../Loder/TextureLoader.h"
 
 #include "../../3d/Skybox/SkyBoxCommon.h"
 #include "../../3d/Skybox/Skybox.h"
@@ -54,6 +55,9 @@ GamePlayScene::~GamePlayScene() = default;
 
 void GamePlayScene::Initialize()
 {
+    TextureLoader::getInstance()->Load(SceneAssetGroup::kGamePlay);
+    GPUParticleManager::getInstance()->ParticleGroupClrea();
+
     CameraManager::GetInstance()->Clear();
     GameScoreManager::GetInstance()->Reset();
 
@@ -64,19 +68,11 @@ void GamePlayScene::Initialize()
     Camera* bossCamera = CameraManager::GetInstance()->CreateCamera("PlayBoss");
     bossCamera->SetTranslate({ 0.0f, 10.0f, -40.0f });
 
-    TextureManager::getInstance()->LoadTexture("resources/uvChecker.png");
-    TextureManager::getInstance()->LoadTexture("resources/monsterBall.png");
-    TextureManager::getInstance()->LoadTexture("resources/rostock_laage_airport_4k.dds");
-    TextureManager::getInstance()->FlushUploads();
+    // skydox = std::make_unique<Skybox>();
+    // skydox->Initialize("resources/rostock_laage_airport_4k.dds");
 
-    skydox = std::make_unique<Skybox>();
-    skydox->Initialize("resources/rostock_laage_airport_4k.dds");
-
-    ModelManager::GetInstance()->LoadModel("Plane.obj");
-    ModelManager::GetInstance()->LoadModel("axis.obj");
-
-    fanfare.SoundLoadFile("resources/fanfare.wav");
-    clearSe.SoundLoadFile("resources/stage.mp3");
+    // fanfare.SoundLoadFile("resources/fanfare.wav");
+    // clearSe.SoundLoadFile("resources/stage.mp3");
 
     StageManager_ = std::make_unique<StageManager>();
     StageManager_->Initialize(stageDataLoad::GetInstance()->GetStageData());
@@ -150,6 +146,7 @@ void GamePlayScene::Update()
     }
 
     stageDataEditor_->DrawImGui();
+    playerManager_->DrawImGui();
 
 #endif // DEBUG
 

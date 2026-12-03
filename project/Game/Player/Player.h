@@ -7,6 +7,7 @@
 #include <list>
 #include <memory>
 
+#include "../Loder/PlayerStausLoader.h"
 #include "../OnCollison/Collider.h"
 
 #include "../Particle/ExplosionParticle.h"
@@ -30,6 +31,8 @@ public:
 
     void Draw();
 
+    void DrawImgui();
+
     void SpritDraw();
 
 public:
@@ -37,12 +40,12 @@ public:
     Vector3 GetTranslate() const { return basetransform_.translate; } // 座標の取得
     Transform GetTransform() const { return basetransform_; } // 回転角含む
     const std::list<std::unique_ptr<PlayerBullet>>& GetBullets() const { return playerBullets_; } // 弾の入手
-    float GetLimitX() const { return kMoveLimitX; }
-    float GetLimitY() const { return kMoveLimitY; }
+    float GetLimitX() const { return status_.moveLimitX; }
+    float GetLimitY() const { return status_.moveLimitY; }
     AllAABB GetAllAABB() const override;
     AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kPlayer; }
-    int GetDamage() const override { return damage_; }
+    int GetDamage() const override { return status_.damage; }
 
     bool IsDead() const { return currentState_ && currentState_->IsDeadState(); }
     bool IsExplosion() const { return currentState_ && currentState_->IsExplosionState(); }
@@ -60,7 +63,7 @@ public:
 
 public:
     void ChangeState(std::unique_ptr<IPlayerState> nextState);
-    float GetInvincibleDuration() const { return kInvincibleTime; }
+    float GetInvincibleDuration() const { return status_.invincibleTime; }
     void UpdateInvincibleBlink(float remainingTime);
     void ResetMaterialColor();
 
@@ -82,6 +85,13 @@ public:
     void RollingUpdate();
     void RollingInput();
     bool IsRolling() const { return isRolling; }
+
+    // ブースト/ブレーキ関連
+    void SpeedChangeInitialize();
+    void SpeedChangeUpdate();
+    void SpeedChangeInput(Vector3& inputDir);
+    bool IsSpeedChange() const { return isSpeedChange; }
+    int GetSpeedChangeDir() const { return isSpeedChange ? speedChangeDir_ : 0; }
 
 private:
     // 更新系列
@@ -109,10 +119,10 @@ private:
     Vector3 railBasePos_ = { 0.0f, 0.0f, 0.0f }; // レール座標
     Vector3 PrePos_ = { 0.0f, 0.0f, 0.0f };
 
-    // 当たり判定
-    float size = 0.4f; // AABB
-    static constexpr Vector3 kModelExtents = { 2.8f, 0.6f, 2.3f }; // objの大きさ
-    static constexpr Vector3 kPowerUnitPos = { 0.0f, 0.05f, -0.75f }; // 動力射出位置
+    // ローダー及びステータス
+    std::unique_ptr<PlayerStatusLoader> statusLoader_;
+    PlayerStatus status_;
+    int hp_ = 100;
 
     // ステートパターン
     std::unique_ptr<IPlayerState> currentState_ = nullptr;
@@ -123,42 +133,11 @@ private:
     Vector3 deadAngularVelocity_ { 0.0f, 0.0f, 0.0f };
     float fallingSpeed = 2.0f;
 
-    // 体力
-    int hp_ = 100; // 現体力
-    int maxHp_ = 100; // 最大体力
-    int damage_ = 2; // 接触ダメージ
-
-    // 被弾時の無敵時間
-    const float kInvincibleTime = 1.0f;
-
     // 移動系パラメータ,移動速度
     Vector3 velocity_ = { 0.0f, 0.0f, 0.0f };
-    const float kCharacterSpeed = 0.4f; // 最高速度
-    const float kAcceleration = 0.02f; // 加速度
-    const float shiftUpSpeed = 1.25f; // シフト(高速旋回)乗算倍率
-    const float kFriction = 0.87f; // 摩擦抵抗
-
-    // 移動限界座標(暫定)
-    const float kMoveLimitX = 8.0f;
-    const float kMoveLimitY = 5.0f;
-
-    // 機体の傾き
-    const float kMaxRollShift = std::numbers::pi_v<float> * 0.5f; // AD+shift時90°Z軸回転
-    const float kMaxRollNormal = 0.35f; // 非shift時、横移動時の回転
-    const float kMaxPitchAngle = 0.45f; // 上下移動時の回転
-    const float kMaxYawAngle = 0.35f; // 横移動時の回転
-    const float kShiftYawFactor = 0.2f; // shift時にy回転を抑える減衰係数
-
-    // 静止時の揺れ(当たり判定に関係しない)
-    const float kHoverSpeed = 2.5f; // 浮遊の速さ
-    const float kHoverAmount = 0.015f; // 浮遊の揺れ幅
-    const float kSwaySpeed = 4.0f; // 揺れる速さ
-    const float kSwayAmountZ = 0.025f; // Rollの揺れ幅
-    const float kSwayAmountX = 0.015f; // Pitchの揺れ幅
     float idleTimer_ = 0.0f; // 揺れタイマー
 
     // 弾の詳細設定
-    const float kCoolTime = 0.20f;
     float coolTime = 0.0f;
     // チャージショット
     static constexpr float kTriggerThreshold = 0.1f; // 閾値
@@ -167,25 +146,24 @@ private:
     bool isRolling = false; // ローリング状態[敵の攻撃一時無敵]かどうか
     float rollingDirection_ = 0.0f; // -1.0f: 左ロール, 1.0f: 右ロール
     float rollingTimer = 0.0f; // ローリング時間
-    const float kRollingTimer = 0.6f;
     float rollingCoolTimer = 0.0f; // 再度ローリングできるまでの時間
-    const float kRollingCoolTimer = 1.0f;
     float inputReceptionHours = 0.0f;
-    const float kInputReceptionHours = 0.35f; // ダブルタップ受付時間
     bool leftFirstInput = false;
     bool rightFirstInput = false;
 
+    // ブースト/ブレーキ設定
+    bool isSpeedChange = false;
+    int speedChangeDir_ = 0;
+    float speedChangeTimer = 0.0f; // カウント用
+    float speedChangeCoolTimer = 0.0f;
+
     float chargeTimer_ = 0.0f; // チャージ時間
-    const float kChargeTime = 1.0f; // チャージ完了までの時間
-    const float kLockonAngleThreshold = 0.99f; // ロックオン範囲(円錐)<0.0fが90°,0.99fが約11°>
     uint32_t lockonTargetId_ = 0; // ロックオン対象
     int lockonTargetIndex_ = 0; // ロックオン対象のパーツ番号
     uint32_t keepLookOnId_ = 0; // ロックオン範囲内に敵がいない時の最後にロックオンした敵
     int keepLookOnIndex_ = 0; // ロックオン範囲内に敵がいない時の最後にロックオンした敵のパーツ番号
+
     // 3d照準の距離
-    const float kChageReticle = 160.0f; // ロックオン検出距離
-    const float kLongDistancePlayerTo3DReticle = 75.0f; // 長距離射程(実際は160.0f~210.0fぐらい飛ぶ)
-    const float kShortDistancePlayerTo3DReticle = 50.0f; // 半分ぐらいの距離
     bool isChargeLocked_ = false;
 
     bool hasInstantCharge_ = false;

@@ -8,9 +8,6 @@
 
 void ResultObject::Initialize()
 {
-    TextureManager::getInstance()->LoadTexture("resources/player/1x1white.png");
-    TextureManager::getInstance()->FlushUploads();
-
     ModelManager::GetInstance()->LoadModel("player/Player.obj");
 
     playerObject3d_ = std::make_unique<Object3d>();

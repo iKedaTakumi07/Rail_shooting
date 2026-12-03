@@ -14,11 +14,6 @@ void stageSelectUI::Initialize(SelectUIObject* selectObject)
     // ポインター保持
     selectUIObject_ = selectObject;
 
-    TextureManager::getInstance()->LoadTexture("resources/UI/SelectUIStage1.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/SelectUIStage2.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/SelectUI1.png");
-    TextureManager::getInstance()->FlushUploads();
-
     transition_ = std::make_unique<SceneTransition>();
     transition_->Initialize("resources/noise5.png");
     transition_->Start(SceneTransition::State::In, 1.0f);

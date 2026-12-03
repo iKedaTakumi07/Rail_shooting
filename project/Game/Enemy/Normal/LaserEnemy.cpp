@@ -18,9 +18,7 @@
 
 void LaserEnemy::Initialize(Vector3 pos)
 {
-    TextureManager::getInstance()->LoadTexture("resources/test/uvChecker.png");
-    TextureManager::getInstance()->FlushUploads();
-    ModelManager::GetInstance()->LoadModel("test/test.obj");
+    ModelManager::GetInstance()->LoadModel("baseEnemy/TestEnemy.obj");
 
     fromPointObject3d = std::make_unique<Object3d>();
     fromPointObject3d->Initialize();
@@ -28,7 +26,7 @@ void LaserEnemy::Initialize(Vector3 pos)
     toStopObject3d->Initialize();
 
     laserModel = std::make_unique<Model>();
-    laserModel->Initialize("resources/test", "test.obj");
+    laserModel->Initialize("resources/baseEnemy", "TestEnemy.obj");
     fromPointObject3d->SetModel(laserModel.get());
     toStopObject3d->SetModel(laserModel.get());
 

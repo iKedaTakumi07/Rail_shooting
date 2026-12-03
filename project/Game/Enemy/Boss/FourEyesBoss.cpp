@@ -27,14 +27,6 @@ void FourEyesBoss::Initialize(Vector3 pos)
     std::random_device seedGenerator;
     randomEngine = std::mt19937(seedGenerator());
 
-    TextureManager::getInstance()->LoadTexture("resources/baseEnemy/FixedEnemy.png");
-    TextureManager::getInstance()->LoadTexture("resources/baseEnemy/bossEnemy.png");
-    TextureManager::getInstance()->LoadTexture("resources/baseEnemy/bossEnemyBrokenGun.png");
-    TextureManager::getInstance()->LoadTexture("resources/EnemyUI/bossHpBar.png");
-    TextureManager::getInstance()->LoadTexture("resources/EnemyUI/bossHpTank.png");
-    TextureManager::getInstance()->LoadTexture("resources/EnemyUI/WARNING.png");
-    TextureManager::getInstance()->FlushUploads();
-
     ModelManager::GetInstance()->LoadModel("baseEnemy/bossEnemy.obj");
     ModelManager::GetInstance()->LoadModel("baseEnemy/bossEnemyGun.obj");
 

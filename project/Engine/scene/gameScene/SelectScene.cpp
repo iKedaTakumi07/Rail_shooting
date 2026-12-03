@@ -13,7 +13,7 @@
 #include "../../3d/CameraManager.h"
 #include "../../3d/Object3dCommon.h"
 #include "../../3d/Skybox/SkyBoxCommon.h"
-#include "../../base/TextureManager.h"
+#include "../../Loder/TextureLoader.h"
 #include "../../io/Input.h"
 
 SelectScene::SelectScene()
@@ -28,6 +28,9 @@ void SelectScene::Finalize()
 
 void SelectScene::Initialize()
 {
+    TextureLoader::getInstance()->Load(SceneAssetGroup::kCommon); // 必要ないはず。念入りに
+    TextureLoader::getInstance()->Load(SceneAssetGroup::kSelect);
+
     Camera* mainCamera = CameraManager::GetInstance()->CreateCamera("PlayMain");
     mainCamera->SetTranslate({ 0.0f, 2.0f, -15.0f });
 

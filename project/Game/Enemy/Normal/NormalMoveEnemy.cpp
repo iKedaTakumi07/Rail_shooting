@@ -13,9 +13,7 @@
 
 void NormalMoveEnemy::Initialize(Vector3 pos)
 {
-    TextureManager::getInstance()->LoadTexture("resources/test/uvChecker.png");
-    TextureManager::getInstance()->FlushUploads();
-    ModelManager::GetInstance()->LoadModel("test/test.obj");
+    ModelManager::GetInstance()->LoadModel("baseEnemy/TestEnemy.obj");
 
     object3d = std::make_unique<Object3d>();
     object3d->Initialize();
@@ -24,7 +22,7 @@ void NormalMoveEnemy::Initialize(Vector3 pos)
     isDead_ = false;
 
     model = std::make_unique<Model>();
-    model->Initialize("resources/test", "test.obj");
+    model->Initialize("resources/baseEnemy", "TestEnemy.obj");
     // model->SetEvnTexturefilePath(skydox->GetTextureFilePath()); // 反射が必要なら
     object3d->SetModel(model.get());
 

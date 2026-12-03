@@ -42,7 +42,7 @@ private:
     const Player* player_ = nullptr;
 
     // カメラ座標設定
-    Vector3 defaultCameraPos_ = { 0.0f, 0.0f, -10.0f }; // カメラの基準位置
+    Vector3 defaultCameraPos_ = { 0.0f, 0.0f, -15.0f }; // カメラの基準位置
     float defaultOffsetZ_ = -15.0f; // プレイヤーから離す範囲
 
     // プレイヤーが移動してもカメラが動かない範囲

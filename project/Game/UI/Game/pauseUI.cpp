@@ -6,12 +6,6 @@
 
 void pauseUI::Initialize()
 {
-    TextureManager::getInstance()->LoadTexture("resources/UI/PauseUI1.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/PauseUI2.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/PauseUI3.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/PauseUI4.png");
-    TextureManager::getInstance()->FlushUploads();
-
     PauseUI1 = std::make_unique<Sprite>();
     PauseUI1->Initialize("resources/UI/PauseUI1.png");
     PauseUI1->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 8.0f * 1.0f));

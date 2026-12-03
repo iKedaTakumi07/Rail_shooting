@@ -20,22 +20,6 @@ void ResultUI::Initialize()
     std::random_device seedGenerator;
     randomEngine = std::mt19937(seedGenerator());
 
-    for (int i = 0; i < 10; ++i) {
-        numberList_[i] = "resources/UI/number/GameNumber" + std::to_string(i) + ".png";
-        TextureManager::getInstance()->LoadTexture(numberList_[i]);
-    }
-    TextureManager::getInstance()->FlushUploads();
-
-    TextureManager::getInstance()->LoadTexture("resources/UI/ResultUI1.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/ResultUI2.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/ResultUI3.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/ResultUI4_a.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/ResultUI4_b.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/ResultWindow.png"); // 500*620のサイズ
-    TextureManager::getInstance()->LoadTexture("resources/UI/medal.png"); // 64*64のサイズ
-
-    TextureManager::getInstance()->FlushUploads();
-
     // ステージの敵の数を調べる
     PopEnemyFilePath_ = stageDataLoad::GetInstance()->GetEnemyPopData();
     maxEnemies();

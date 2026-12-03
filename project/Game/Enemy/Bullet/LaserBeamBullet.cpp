@@ -26,21 +26,10 @@ void LaserBeamBullet::Initialize(Vector3 pos, const Vector3& rotation)
     TextureManager::getInstance()->FlushUploads();
     ModelManager::GetInstance()->LoadModel("test/enemytest.obj");
 
-    object3d = std::make_unique<Object3d>();
-    object3d->Initialize();
-
-    model = std::make_unique<Model>();
-    model->Initialize("resources/test", "enemytest.obj");
-    // model->SetEvnTexturefilePath(skydox->GetTextureFilePath()); // 反射が必要なら
-    object3d->SetModel(model.get());
-
     // 座標セット
     transform_.translate = pos;
     transform_.rotate = rotation;
     transform_.scale = { laserRadius_, laserRadius_, 1.0f };
-
-    object3d->SetTranslate(transform_.translate);
-    object3d->SetRotate(transform_.rotate);
 
     enemyLaserParticle_ = std::make_unique<EnemyLaserParticle>();
     enemyLaserParticle_->Initialize();
@@ -95,10 +84,6 @@ void LaserBeamBullet::Update(float deltaTime)
     };
 
     pointLight_.position = transform_.translate;
-    object3d->SetTranslate(transform_.translate);
-    object3d->SetRotate(transform_.rotate);
-    object3d->SetScale(transform_.scale);
-    object3d->Update();
 }
 
 void LaserBeamBullet::UpdatePause()
@@ -108,7 +93,6 @@ void LaserBeamBullet::UpdatePause()
 
 void LaserBeamBullet::Draw()
 {
-    // object3d->Draw();
 }
 
 AllAABB LaserBeamBullet::GetAllAABB() const

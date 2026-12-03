@@ -21,18 +21,6 @@ PlayerBullet::~PlayerBullet()
 
 void PlayerBullet::Initialize(Camera* camera, const Vector3& position, const Vector3& rotation)
 {
-    TextureManager::getInstance()->LoadTexture("resources/test/uvChecker.png");
-    TextureManager::getInstance()->FlushUploads();
-
-    ModelManager::GetInstance()->LoadModel("test/test.obj");
-
-    object3d = std::make_unique<Object3d>();
-    object3d->Initialize();
-
-    model = std::make_unique<Model>();
-    model->Initialize("resources/test", "test.obj");
-    object3d->SetModel(model.get());
-
     // 座標セット
     transform_.translate = position;
     transform_.rotate = rotation;
@@ -53,9 +41,6 @@ void PlayerBullet::Initialize(Camera* camera, const Vector3& position, const Vec
 
     Vector3 renderRotate = transform_.rotate;
     renderRotate.x *= -1.0f;
-
-    object3d->SetTranslate(transform_.translate);
-    object3d->SetRotate(renderRotate);
 
     // トレイルエフェクト
     laserParticle_ = std::make_unique<LaserParticle>();
@@ -176,10 +161,6 @@ void PlayerBullet::Update(float deltaTime)
 
     pointLight_.position = transform_.translate;
 
-    object3d->SetTranslate(transform_.translate);
-    object3d->SetRotate(transform_.rotate);
-    object3d->Update();
-
     laserParticle_->NewParticle(transform_);
     laserParticle_->NewParticle(Pretransform_);
 }
@@ -197,10 +178,6 @@ void PlayerBullet::UpdatePause()
 
 void PlayerBullet::Draw()
 {
-    if (!isShockWave) {
-        object3d->Draw();
-    }
-
     if (laserParticle_) {
         laserParticle_->NewParticle(transform_);
         laserParticle_->NewParticle(Pretransform_);

@@ -11,12 +11,10 @@
 #include <fstream>
 #include <iostream>
 
-using json = nlohmann::json;
+using json = nlohmann::ordered_json;
 
 void stageObjectManager::Initialize(const std::string& filePath, Player* player)
 {
-    TextureManager::getInstance()->LoadTexture("resources/stage/stageGraunod.png");
-    TextureManager::getInstance()->FlushUploads();
     ModelManager::GetInstance()->LoadModel("stage/stageGraunod.obj");
 
     PopObjFilePath_ = filePath;

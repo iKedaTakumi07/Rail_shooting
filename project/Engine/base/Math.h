@@ -254,7 +254,9 @@ enum class ParticleMeshType {
     kSphere,
     kTorus,
     kCone,
-    kHalfCone
+    kHalfCone,
+    kLine,
+    kBox
 };
 
 struct EmitterSphereData {

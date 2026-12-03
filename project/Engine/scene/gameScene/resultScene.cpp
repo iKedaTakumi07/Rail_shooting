@@ -18,6 +18,7 @@
 
 #include "../../3d/Skybox/SkyBoxCommon.h"
 #include "../../3d/Skybox/Skybox.h"
+#include "../../Loder/TextureLoader.h"
 
 #include "../../3d/CPUParticle/CPUParticleManager.h"
 #include "../../3d/CPUParticle/ParticleEmitter.h"
@@ -42,6 +43,7 @@ resultScene::~resultScene() = default;
 void resultScene::Initialize()
 {
     GPUParticleManager::getInstance()->ParticleGroupClrea();
+    TextureLoader::getInstance()->Load(SceneAssetGroup::kResult);
 
     Camera* mainCamera = CameraManager::GetInstance()->CreateCamera("PlayMain");
     mainCamera->SetTranslate({ 0.0f, 2.0f, -15.0f });
