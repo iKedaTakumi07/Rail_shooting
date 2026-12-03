@@ -69,7 +69,7 @@ void shockWaveParticle::Initialize()
     }
 }
 
-void shockWaveParticle::Emit(Vector3 pos) const
+void shockWaveParticle::Emit(const Vector3& pos) const
 {
     auto* gpuParticleMgr = GPUParticleManager::getInstance();
 

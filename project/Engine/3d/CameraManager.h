@@ -5,9 +5,15 @@
 #include <unordered_map>
 
 class CameraManager {
-    friend struct std::default_delete<CameraManager>;
-
 public:
+    class ConstructorKey {
+    private:
+        ConstructorKey() = default;
+        friend class CameraManager;
+    };
+
+    explicit CameraManager(ConstructorKey) { }
+
     static CameraManager* GetInstance();
 
     CameraManager(const CameraManager&) = delete;
@@ -52,8 +58,9 @@ public:
     const std::string& GetActiveCameraName() const { return activeCameraName_; } // カメラの名前
 
 private:
-    CameraManager() = default;
     ~CameraManager() = default;
+
+    friend struct std::default_delete<CameraManager>;
 
 private:
     static std::unique_ptr<CameraManager> instance_;

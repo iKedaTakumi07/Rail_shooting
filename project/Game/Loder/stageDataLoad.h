@@ -4,9 +4,15 @@
 #include <unordered_map>
 
 class stageDataLoad {
-    friend struct std::default_delete<stageDataLoad>;
-
 public:
+    class ConstructorKey {
+    private:
+        ConstructorKey() = default;
+        friend class stageDataLoad;
+    };
+
+    explicit stageDataLoad(ConstructorKey) { }
+
     static stageDataLoad* GetInstance();
 
     stageDataLoad(const stageDataLoad&) = delete;
@@ -22,7 +28,8 @@ public:
     const int GetMaxStage() const { return maxStage; }
 
 private:
-    stageDataLoad() = default;
+    friend struct std::default_delete<stageDataLoad>;
+
     ~stageDataLoad() = default;
 
 private:

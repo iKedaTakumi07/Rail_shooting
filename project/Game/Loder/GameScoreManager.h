@@ -4,9 +4,16 @@
 #include <unordered_map>
 
 class GameScoreManager {
-    friend struct std::default_delete<GameScoreManager>;
 
 public:
+    class ConstructorKey {
+    private:
+        ConstructorKey() = default;
+        friend class GameScoreManager;
+    };
+
+    explicit GameScoreManager(ConstructorKey) { }
+
     static GameScoreManager* GetInstance();
 
     GameScoreManager(const GameScoreManager&) = delete;
@@ -50,7 +57,7 @@ public:
     bool HasEarnedMedal() const { return HasEarnedMedal(currentStageId_); }
 
 private:
-    GameScoreManager() = default;
+    friend struct std::default_delete<GameScoreManager>;
     ~GameScoreManager() = default;
 
 private:
