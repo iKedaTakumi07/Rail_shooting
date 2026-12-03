@@ -87,6 +87,7 @@ std::vector<std::string> TextureLoader::GetTexturePaths(SceneAssetGroup group) c
             "resources/player/ChargeReticle.png",
             "resources/player/playerHpUI2.png",
             "resources/player/playerHpUI3.png",
+            "resources/player/playerHpWindowUI.png",
             "resources/player/playerBoostFrame.png",
             "resources/player/playerBoostUsedGauge.png",
             "resources/player/playerBoostRechargeGauge.png",

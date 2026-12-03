@@ -88,6 +88,21 @@ void StageManager::BulrUpdate()
     PostProcess::GetInstance()->SetRadialBlurParam(Vector2(0.5f, 0.5f), kBlurWidth);
 }
 
+void StageManager::ResetBoostEffects()
+{
+    targetSpeedMultiplier_ = 1.0f;
+    scrollSpeedMultiplier_ = 1.0f;
+
+    if (PostProcess::GetInstance()->IsRadialBlur()) {
+        PostProcess::GetInstance()->SetRadialBlurParam(Vector2(0.5f, 0.5f), 0.0f);
+        PostProcess::GetInstance()->SetRadialBlur(false);
+    }
+
+    if (windStreakParitcle_) {
+        windStreakParitcle_->Update(scrollSpeedMultiplier_);
+    }
+}
+
 Vector3 StageManager::CalcRailPosition()
 {
     auto& points = stageData_.controlPoints;

@@ -182,6 +182,7 @@ private:
     std::unique_ptr<Sprite> PlayerHpUI;
     std::unique_ptr<Sprite> playerBoostGaugeUI_;
     std::unique_ptr<Sprite> playerBoostFrameUI_;
+    std::unique_ptr<Sprite> playerHpWindowUI_;
 
     // カメラ
     Camera* camera_;

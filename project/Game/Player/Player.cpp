@@ -70,6 +70,10 @@ void Player::Initialize()
     playerBoostGaugeUI_->Initialize("resources/player/playerBoostGauge.png");
     playerBoostGaugeUI_->SetPosition(Vector2(WinApp::KClientWidth / 1280.0f, WinApp::KClientHeight / 720.0f * 48.0f));
 
+    playerHpWindowUI_ = std::make_unique<Sprite>();
+    playerHpWindowUI_->Initialize("resources/player/playerHpWindowUI.png");
+    playerHpWindowUI_->SetPosition(Vector2(WinApp::KClientWidth / 1280.0f, WinApp::KClientHeight / 720.0f));
+
     playerPowerUnitLaser_ = std::make_unique<PlayerPowerUnitLaser>();
     playerPowerUnitLaser_->Initialize();
 
@@ -179,6 +183,8 @@ void Player::SpritDraw()
     if (currentState_ && !currentState_->ShouldDrawHud()) {
         return;
     }
+
+    playerHpWindowUI_->Draw();
 
     PlayerMaxHpUI->Draw();
     PlayerHpUI->Draw();
@@ -337,6 +343,9 @@ void Player::HandleActiveCollision(Collider* other)
         hp_ -= other->GetDamage();
 
         if (hp_ <= 0) {
+
+            isSpeedChange = false;
+            speedChangeDir_ = 0;
             ChangeState(std::make_unique<PlayerExplosionState>());
             return;
         }
@@ -349,6 +358,7 @@ void Player::HandleActiveCollision(Collider* other)
 void Player::DeadInitialize()
 {
     ExplosionTimer = kExplosionTimer;
+    isSpeedChange = false;
 
     deadAngularVelocity_.x = 3.0f;
     deadAngularVelocity_.y = 2.0f;
@@ -904,6 +914,7 @@ void Player::UIUpdate()
 
     playerBoostFrameUI_->Update();
     playerBoostGaugeUI_->Update();
+    playerHpWindowUI_->Update();
 }
 
 Vector2 Player::WorldToScreen(const Vector3& worldPos, Camera* camera)
