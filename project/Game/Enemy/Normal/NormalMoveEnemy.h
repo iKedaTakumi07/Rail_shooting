@@ -10,7 +10,7 @@ class Model;
 
 class NormalMoveEnemy : public baseEnemy {
 public:
-    void Initialize(Vector3 posh) override;
+    void Initialize(const Vector3& pos) override;
 
     void Update() override;
     void UpdatePause() override;
@@ -32,8 +32,8 @@ public:
     void SetTargetPlayer(Player* target) override { player_ = target; }
     void SetIsDead(bool num) { isDead_ = num; }
     void SetScore(int num) override { Score_ = num; };
-    void SetMove(Vector3 num) override { move = num; }
-    void SetbasePos(Vector3 num) override { basePos = num; } // 折り返し地点の中心位置
+    void SetMove(const Vector3& num) override { move = num; }
+    void SetbasePos(const Vector3& num) override { basePos = num; } // 折り返し地点の中心位置
     void SetUseBullet(int num) override { useBullet = num; }
     void SetHomingPower(float num) override { homingPower = num; }
     void SetHp(int num) override { health_ = num; }

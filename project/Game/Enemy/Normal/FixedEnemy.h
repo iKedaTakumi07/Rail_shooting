@@ -12,7 +12,7 @@ class Model;
 
 class FixedEnemy : public baseEnemy {
 public:
-    void Initialize(Vector3 pos) override;
+    void Initialize(const Vector3& pos) override;
 
     void Update() override;
     void UpdatePause() override;

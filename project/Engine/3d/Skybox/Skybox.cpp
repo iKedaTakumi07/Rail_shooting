@@ -3,7 +3,7 @@
 #include "../../base/TextureManager.h"
 #include "SkyBoxCommon.h"
 
-void Skybox::Initialize(std::string texturefilePath)
+void Skybox::Initialize(const std::string& texturefilePath)
 {
     SkyBoxCommon_ = SkyBoxCommon::GetInstance();
 

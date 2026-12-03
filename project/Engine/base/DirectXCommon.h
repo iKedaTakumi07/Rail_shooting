@@ -60,7 +60,7 @@ public:
 
     Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> createDescriptorHeap(D3D12_DESCRIPTOR_HEAP_TYPE heapType, UINT numDescriptors, bool shaderVisible);
     // オフスクリーンレンダリング用テクスチャの生成（汎用化）
-    Microsoft::WRL::ComPtr<ID3D12Resource> CreateRenderTextureResource(uint32_t width, uint32_t height, DXGI_FORMAT format, Vector4& clearColor);
+    Microsoft::WRL::ComPtr<ID3D12Resource> CreateRenderTextureResource(uint32_t width, uint32_t height, DXGI_FORMAT format,const Vector4& clearColor);
 
     size_t GetSwapChainResourcesNum() const { return swapChainResources.size(); }
 

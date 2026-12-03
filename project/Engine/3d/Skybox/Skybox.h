@@ -15,7 +15,7 @@ class TextureManager;
 class Skybox {
 public:
     // 初期化
-    void Initialize(std::string texturefilePath);
+    void Initialize(const std::string& texturefilePath);
 
     // 更新
     void Update();

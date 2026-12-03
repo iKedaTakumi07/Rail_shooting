@@ -16,7 +16,7 @@ TargetBullet::~TargetBullet()
     // 弾破棄時に自動解約
     LightManager::GetInstance()->UnregisterPointLight(&pointLight_);
 }
-void TargetBullet::Initialize(Vector3 pos, const Vector3& rotation)
+void TargetBullet::Initialize(const Vector3& pos, const Vector3& rotation)
 {
     TextureManager::getInstance()->LoadTexture("resources/test/uvChecker.png");
     TextureManager::getInstance()->FlushUploads();
@@ -141,7 +141,7 @@ void TargetBullet::OnCollision(Collider* other)
     }
 }
 
-void TargetBullet::SetTargetPosition(Vector3 Pos)
+void TargetBullet::SetTargetPosition(const Vector3& Pos)
 {
     // 狙う場所を設定
     targetPos_ = Pos;

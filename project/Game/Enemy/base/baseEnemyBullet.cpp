@@ -1,6 +1,6 @@
 #include "baseEnemyBullet.h"
 
-void baseEnemyBullet::Initialize(Vector3 pos, const Vector3& rotation)
+void baseEnemyBullet::Initialize(const Vector3&, const Vector3& rotation)
 {
 }
 

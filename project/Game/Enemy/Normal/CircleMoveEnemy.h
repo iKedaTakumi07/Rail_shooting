@@ -11,7 +11,7 @@ class Model;
 
 class CircleMoveEnemy : public baseEnemy {
 public:
-    void Initialize(Vector3 pos) override;
+    void Initialize(const Vector3& pos) override;
     void Update() override;
     void UpdatePause() override;
     void Draw() override;
@@ -29,13 +29,13 @@ public:
 
     // set関数
     void SetTargetPlayer(Player* target) override { player_ = target; }
-    void SetIsDead(bool num) { isDead_ = num; }
-    void SetMove(Vector3 num) override { num; }
-    void SetbasePos(Vector3 num) override { centerPos_ = num; } // 中心位置
-    void SetScore(int num) override { Score_ = num; };
-    void SetUseBullet(int num) override { useBullet = num; }
-    void SetHomingPower(float num) override { homingPower = num; }
-    void SetHp(int num) override { health_ = num; }
+    void SetIsDead(const bool num) { isDead_ = num; }
+    void SetMove(const Vector3& num) override { num; }
+    void SetbasePos(const Vector3& num) override { centerPos_ = num; } // 中心位置
+    void SetScore(const int num) override { Score_ = num; };
+    void SetUseBullet(const int num) override { useBullet = num; }
+    void SetHomingPower(const float num) override { homingPower = num; }
+    void SetHp(const int num) override { health_ = num; }
     int GetScore() override { return Score_; }
 
 private:

@@ -21,7 +21,7 @@ struct BossPart {
 
 class FourEyesBoss : public baseBossEnemy {
 public:
-    void Initialize(Vector3 pos) override;
+    void Initialize(const Vector3& pos) override;
     void Update() override;
     void UpdatePause() override;
 
@@ -30,11 +30,11 @@ public:
 
 public:
     void SetTargetPlayer(Player* target) override { player_ = target; }
-    void SetIsDead(bool num) { isDead_ = num; }
-    void SetMove(Vector3 num) override { num; }
-    void SetbasePos(Vector3 num) override { centerPos_ = num; } // 中心位置
-    void SetHp(int num) override;
-    void SetScore(int num) override { Score_ = num; };
+    void SetIsDead(const bool num) { isDead_ = num; }
+    void SetMove(const Vector3& num) override { num; }
+    void SetbasePos(const Vector3& num) override { centerPos_ = num; } // 中心位置
+    void SetHp(const int num) override;
+    void SetScore(const int num) override { Score_ = num; };
 
     float GetHpRate() const override { return static_cast<float>(currentHp_) / maxHp_; }
     int GetCurrentPhase() const override { return currentPhase_; }

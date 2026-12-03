@@ -160,6 +160,10 @@ void DeadState::Update(GamePlayScene& scene, float deltaTime)
 // ゲームオーバー
 void GameOverState::Enter(GamePlayScene& scene)
 {
+    if (auto* stageManager = scene.GetStageManager()) {
+        stageManager->ResetBoostEffects();
+    }
+
     if (isImmediateExplosion_) {
         scene.GetGameOverUI()->Start(true);
     }

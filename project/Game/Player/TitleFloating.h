@@ -15,9 +15,9 @@ public:
 
 public:
     // Set関数
-    void SetPostiton(Vector3 pos) { transform_.translate = pos; }
-    void SetStartPos(Vector3 pos) { StartPos = pos; }
-    void SetEndPos(Vector3 pos) { EndPos = pos; }
+    void SetPostiton(const Vector3& pos) { transform_.translate = pos; }
+    void SetStartPos(const Vector3& pos) { StartPos = pos; }
+    void SetEndPos(const Vector3& pos) { EndPos = pos; }
     void SetSortie(bool num) { isSortie = num; }
     // Get関数
     Vector3 GetPosition() const { return transform_.translate; }

@@ -18,7 +18,7 @@ EnemyHomingBullet::~EnemyHomingBullet()
     LightManager::GetInstance()->UnregisterPointLight(&pointLight_);
 }
 
-void EnemyHomingBullet::Initialize(Vector3 pos, const Vector3& rotation)
+void EnemyHomingBullet::Initialize(const Vector3& pos, const Vector3& rotation)
 {
    
   
@@ -147,7 +147,7 @@ void EnemyHomingBullet::OnCollision(Collider* other)
     }
 }
 
-void EnemyHomingBullet::SetTargetPosition(Vector3 Pos)
+void EnemyHomingBullet::SetTargetPosition(const Vector3& Pos)
 {
     // 狙う場所を設定
     targetPos_ = Pos;

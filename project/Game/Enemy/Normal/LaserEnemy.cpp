@@ -16,7 +16,7 @@
 #include "../Bullet/TargetBullet.h"
 #include <algorithm>
 
-void LaserEnemy::Initialize(Vector3 pos)
+void LaserEnemy::Initialize(const Vector3& pos)
 {
     ModelManager::GetInstance()->LoadModel("baseEnemy/TestEnemy.obj");
 

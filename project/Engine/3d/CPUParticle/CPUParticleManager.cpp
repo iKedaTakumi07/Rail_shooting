@@ -10,6 +10,7 @@
 #include "../IParticleMesh.h"
 #include <cassert>
 #include <numbers>
+#include <string>
 
 CPUParticle MakeNewParticle(std::mt19937& randomEngine, const Transform& translate, const EmitterParam& param)
 {
@@ -450,7 +451,7 @@ void CPUParticleManager::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     }
 }
 
-void CPUParticleManager::CreateParticleGroup(const std::string name, const std::string textureFilePath, ParticleMeshType meshType, BlendMode blendMode)
+void CPUParticleManager::CreateParticleGroup(const std::string& name, const std::string& textureFilePath, const ParticleMeshType& meshType, const BlendMode& blendMode)
 {
     // 登録済みチェック
     auto it = particleGroups.find(name);

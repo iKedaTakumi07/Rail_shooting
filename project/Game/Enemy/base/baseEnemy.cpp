@@ -3,7 +3,7 @@
 #include "baseEnemyBullet.h"
 #include <vector>
 
-void baseEnemy::Initialize(Vector3 pos)
+void baseEnemy::Initialize(const Vector3& pos)
 {
 }
 

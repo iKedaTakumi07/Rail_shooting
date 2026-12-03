@@ -42,6 +42,7 @@ public:
     void SetScrollSpeedMultiplier(int speedDir);
     float GetScrollSpeedMultiplier() const { return scrollSpeedMultiplier_; }
     void BulrUpdate();
+    void ResetBoostEffects();
 
     // レールの中心座標を求める
     Vector3 CalcRailPosition();

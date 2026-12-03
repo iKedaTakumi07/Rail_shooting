@@ -146,26 +146,26 @@ public:
     bool IsFade() const { return enableFade_; }
 
     // set
-    void SetDepthSrvHandle(D3D12_GPU_DESCRIPTOR_HANDLE handle) { this->depthSrvHandle = handle; }
+    void SetDepthSrvHandle(const D3D12_GPU_DESCRIPTOR_HANDLE& handle) { this->depthSrvHandle = handle; }
 
     void SetDefaultCamera(Camera* camera) { this->defaultCamera_ = camera; }
-    void SetsrvHandle(D3D12_GPU_DESCRIPTOR_HANDLE srvHandle) { this->srvHandle = srvHandle; }
+    void SetsrvHandle(const D3D12_GPU_DESCRIPTOR_HANDLE& srvHandle) { this->srvHandle = srvHandle; }
 
-    void SetEnableGrayscale(bool enable) { enableGrayscale_ = enable; }
-    void SetGrayscaleIntensity(float intensity) { GrayScaleParam_.intensity = intensity; } // グレイスケールパラメーターセット
+    void SetEnableGrayscale(const bool enable) { enableGrayscale_ = enable; }
+    void SetGrayscaleIntensity(const float intensity) { GrayScaleParam_.intensity = intensity; } // グレイスケールパラメーターセット
 
-    void SetEnableSepiascale(bool enable) { enableSepiascale_ = enable; }
-    void SetSepiascaleIntensity(float intensity) { SepiascaleParam_.intensity = intensity; } // セピアスケールパラメーターセット
+    void SetEnableSepiascale(const bool enable) { enableSepiascale_ = enable; }
+    void SetSepiascaleIntensity(const float intensity) { SepiascaleParam_.intensity = intensity; } // セピアスケールパラメーターセット
 
-    void SetEnableVignette(bool enable) { enableVignette_ = enable; }
-    void SetVignetteParam(float scale, float exponent) // ヴィネッティングパラメーターセット
+    void SetEnableVignette(const bool enable) { enableVignette_ = enable; }
+    void SetVignetteParam(const float scale, const float& exponent) // ヴィネッティングパラメーターセット
     {
         vignetteParam_.scale = scale;
         vignetteParam_.exponent = exponent;
     }
 
-    void SetEnableBoxFilter(bool enable) { enableBoxFilter_ = enable; }
-    void SetKernelSizeBoxFilter(int KernelSize) // ボックスフィルターパラメーターセット
+    void SetEnableBoxFilter(const bool& enable) { enableBoxFilter_ = enable; }
+    void SetKernelSizeBoxFilter(const int& KernelSize) // ボックスフィルターパラメーターセット
     {
         boxKernelSize_ = KernelSize;
         if (boxKernelSize_ % 2 == 0)
@@ -206,7 +206,7 @@ public:
     /// <param name="Edegcolor">閾値に近い部分の色</param>
     /// <param name="gthreshold">閾値の値</param>
     /// <param name="edgeWidth">閾値に近い範囲</param>
-    void SetDissolveParam(Vector4 thresholdcolor, Vector3 Edegcolor, float gthreshold, float edgeWidth)
+    void SetDissolveParam(const Vector4& thresholdcolor,const Vector3& Edegcolor, float gthreshold, float edgeWidth)
     {
         dissolveParam_.thresholdcolor = thresholdcolor;
         dissolveParam_.Edegcolor = Edegcolor;

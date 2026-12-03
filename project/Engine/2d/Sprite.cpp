@@ -5,7 +5,7 @@
 #include "../externals/imgui/imgui.h"
 #endif // USE_IMGUI
 
-void Sprite::Initialize(std::string texturefilePath)
+void Sprite::Initialize(const std::string& texturefilePath)
 {
     texturefilePath_ = texturefilePath;
 
@@ -120,7 +120,7 @@ void Sprite::TransferVertices()
     vertexData[3].normal = { 0.0f, 0.0f, -1.0f };
 }
 
-void Sprite::AdjustTextureSize(std::string texturefilePath)
+void Sprite::AdjustTextureSize(const std::string& texturefilePath)
 {
     // テクスチャメタデータを取得
     const DirectX::TexMetadata& metadata = TextureManager::getInstance()->GetMetadata(texturefilePath);
