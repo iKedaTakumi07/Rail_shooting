@@ -15,7 +15,7 @@ public:
     EnemyHomingBullet();
     ~EnemyHomingBullet() override;
 
-    void Initialize(Vector3 pos, const Vector3& rotation) override;
+    void Initialize(const Vector3& pos, const Vector3& rotation) override;
 
     void Update(float deltaTime) override;
     void UpdatePause() override;
@@ -33,9 +33,9 @@ public:
     int GetDamage() const override { return dameg_; }
 
     // Set関数
-    void SetTargetPosition(Vector3 Pos);
-    void SetIsDead(bool num) { isDead_ = num; }
-    void SetPlayerPos(Vector3 pos) override { targetPos_ = pos; }
+    void SetTargetPosition(const Vector3& Pos);
+    void SetIsDead(const bool num) { isDead_ = num; }
+    void SetPlayerPos(const Vector3& pos) override { targetPos_ = pos; }
 
 private:
     void MoveUpdate();

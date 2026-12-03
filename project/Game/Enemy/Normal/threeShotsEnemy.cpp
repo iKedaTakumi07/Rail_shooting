@@ -10,7 +10,7 @@
 #include "../Bullet/EnemyHomingBullet.h"
 #include "../Bullet/TargetBullet.h"
 
-void threeShotsEnemy::Initialize(Vector3 pos)
+void threeShotsEnemy::Initialize(const Vector3& pos)
 {
     ModelManager::GetInstance()->LoadModel("baseEnemy/TestEnemy.obj");
 

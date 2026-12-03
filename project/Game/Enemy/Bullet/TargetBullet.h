@@ -15,7 +15,7 @@ public:
     TargetBullet();
     ~TargetBullet() override; // デストラクタ宣言
 
-    void Initialize(Vector3 pos, const Vector3& rotation) override;
+    void Initialize(const Vector3&, const Vector3& rotation) override;
 
     void Update(float deltaTime) override;
     void UpdatePause() override;
@@ -33,9 +33,9 @@ public:
     int GetDamage() const override { return dameg_; }
 
     // Set関数
-    void SetTargetPosition(Vector3 Pos);
+    void SetTargetPosition(const Vector3& Pos);
     void SetIsDead(bool num) { isDead_ = num; }
-    void SetPlayerPos(Vector3 pos) override { pos; }
+    void SetPlayerPos(const Vector3& pos) override { (void)pos; }
 
 private:
     void MoveUpdate();

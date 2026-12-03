@@ -11,7 +11,7 @@ class Player;
 
 class baseEnemy : public Collider {
 public:
-    virtual void Initialize(Vector3 pos) = 0;
+    virtual void Initialize(const Vector3& pos) = 0;
 
     virtual void Update() = 0;
     virtual void UpdatePause() = 0;
@@ -50,11 +50,11 @@ public:
     virtual void SetTargetPlayer(Player* target) { }; // 対象に向かわせる
     virtual void SetHp(int num) { };
     virtual void SetUseBullet(int num) { };
-    virtual void SetHomingPower(float num) { };
-    virtual void SetMove(Vector3 num) { }
-    virtual void SetbasePos(Vector3 num) { }
+    virtual void SetHomingPower(float num) { (void)num; };
+    virtual void SetMove(const Vector3& num) { (void)num; }
+    virtual void SetbasePos(const Vector3& num) { (void)num; }
     virtual void SetId(uint32_t id) { id_ = id; }
-    virtual void SetLastStopPos(Vector3 num) { };
+    virtual void SetLastStopPos(const Vector3& num) { (void)num; };
     virtual void SetScore(int num) { };
 
     /* Get関数 */

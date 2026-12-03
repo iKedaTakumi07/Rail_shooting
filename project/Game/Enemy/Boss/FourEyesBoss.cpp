@@ -18,7 +18,7 @@
 #include "../Bullet/TargetBullet.h"
 #include <memory>
 
-void FourEyesBoss::Initialize(Vector3 pos)
+void FourEyesBoss::Initialize(const Vector3& pos)
 {
     // スポーン位置を中心座標としてセット
     centerPos_ = pos;

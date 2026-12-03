@@ -11,7 +11,7 @@
 #include "../Bullet/EnemyHomingBullet.h"
 #include "../Bullet/TargetBullet.h"
 
-void FixedEnemy::Initialize(Vector3 pos)
+void FixedEnemy::Initialize(const Vector3& pos)
 {
     ModelManager::GetInstance()->LoadModel("baseEnemy/FixedEnemy.obj");
 

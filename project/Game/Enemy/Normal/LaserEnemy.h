@@ -13,7 +13,7 @@ class Camera;
 
 class LaserEnemy : public baseEnemy {
 public:
-    void Initialize(Vector3 pos) override;
+    void Initialize(const Vector3& pos) override;
 
     void Update() override;
     void UpdatePause() override;
@@ -37,11 +37,11 @@ public:
 
     // set関数
     void SetTargetPlayer(Player* target) override { player_ = target; }
-    void SetLastStopPos(Vector3 num) override { ToStopTransform_.translate = num; }
-    void SetIsDead(bool num) { allIsAvile_ = num; }
-    void SetUseBullet(int num) override { useBullet = num; }
-    void SetHomingPower(float num) override { homingPower = num; }
-    void SetHp(int num) override
+    void SetLastStopPos(const Vector3& num) override { ToStopTransform_.translate = num; }
+    void SetIsDead(const bool num) { allIsAvile_ = num; }
+    void SetUseBullet(const int num) override { useBullet = num; }
+    void SetHomingPower(const float num) override { homingPower = num; }
+    void SetHp(const int num) override
     {
         // 両方同じに
         starthealth_ = num;

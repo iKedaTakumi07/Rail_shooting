@@ -15,7 +15,7 @@ public:
     LaserBeamBullet();
     ~LaserBeamBullet() override; // デストラクタ宣言
 
-    void Initialize(Vector3 pos, const Vector3& rotation) override;
+    void Initialize(const Vector3& pos, const Vector3& rotation) override;
 
     void Update(float deltaTime) override;
     void UpdatePause() override;
@@ -33,8 +33,8 @@ public:
     int GetDamage() const override { return dameg_; }
 
     // Set関数
-    void SetIsDead(bool num) { isDead_ = num; }
-    void SetPlayerPos(Vector3 pos) override { pos; }
+    void SetIsDead(const bool num) { isDead_ = num; }
+    void SetPlayerPos(const Vector3& pos) override { pos; }
     void SetPositions(const Vector3& start, const Vector3& end);
 
 private:

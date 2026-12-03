@@ -20,7 +20,7 @@ LaserBeamBullet::~LaserBeamBullet()
     LightManager::GetInstance()->UnregisterPointLight(&pointLight_);
 }
 
-void LaserBeamBullet::Initialize(Vector3 pos, const Vector3& rotation)
+void LaserBeamBullet::Initialize(const Vector3& pos, const Vector3& rotation)
 {
     TextureManager::getInstance()->LoadTexture("resources/test/uvChecker.png");
     TextureManager::getInstance()->FlushUploads();
