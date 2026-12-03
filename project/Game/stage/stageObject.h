@@ -30,7 +30,7 @@ public:
     int GetDamage() const override { return dameg_; }
 
     // Set
-    void setPatan(std::string patan) { objPatan_ = patan; }
+    void setPatan(const std::string& patan) { objPatan_ = patan; }
 
 private:
 private:

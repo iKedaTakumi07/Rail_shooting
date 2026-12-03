@@ -102,7 +102,7 @@ public:
 
     void Draw();
 
-    void CreateParticleGroup(const std::string name, const std::string textureFilePath, ParticleMeshType meshType, BlendMode blendMode = BlendMode::kBlendModeNormal);
+    void CreateParticleGroup(const std::string& name, const std::string& textureFilePath, const ParticleMeshType& meshType, const BlendMode& blendMode = BlendMode::kBlendModeNormal);
 
     void Emit(const std::string name, const Transform& transform, uint32_t count, const EmitterParam& param);
 

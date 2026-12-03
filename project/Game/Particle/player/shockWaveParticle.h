@@ -5,7 +5,7 @@ class shockWaveParticle {
 public:
     void Initialize();
 
-    void Emit(Vector3 pos) const; // autoEmitの場合いらぬ
+    void Emit(cont Vector3& pos) const; // autoEmitの場合いらぬ
 
 private:
     // パーティクル番号

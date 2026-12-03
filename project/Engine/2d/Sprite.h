@@ -13,7 +13,7 @@ class TextureManager;
 class Sprite {
 public:
     // 初期化
-    void Initialize(std::string texturefilePath);
+    void Initialize(const std::string& texturefilePath);
 
     // 更新
     void Update();
@@ -36,7 +36,7 @@ public:
     // setter
     void SetTexture(const std::string& texturefilePath, bool resetSize = true);
     void SetPosition(const Vector2& position) { this->position = position; }
-    void SetRotation(float rotation) { this->rotation = rotation; }
+    void SetRotation(const float rotation) { this->rotation = rotation; }
     void SetColor(const Vector4& color) { materialData->color = color; }
     void SetSize(const Vector2& size) { this->size = size; }
     void SetAnchorPoint(const Vector2& anchorPoint)
@@ -127,6 +127,6 @@ private:
     // テクスチャ切り出しサイズ
     Vector2 textureSize = { 100.0f, 100.0f };
 
-    void AdjustTextureSize(std::string texturefilePath);
+    void AdjustTextureSize(const std::string& texturefilePath);
     std::string texturefilePath_;
 };

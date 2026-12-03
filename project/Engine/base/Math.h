@@ -393,7 +393,7 @@ Vector3 GetForwardDirection(const Vector3& rotate);
 
 Matrix4x4 Multiply(const Matrix4x4& m1, const Matrix4x4& m2);
 
-Vector3 Multiply(const Vector3& m1, const float& m2);
+Vector3 Multiply(const Vector3& m1,  float m2);
 
 Matrix4x4 Transpose(const Matrix4x4& m);
 
@@ -417,7 +417,7 @@ Vector3 Cross(const Vector3& v1, const Vector3& v2);
 // 行列の掛け算
 Matrix4x4 operator*(const Matrix4x4& m1, const Matrix4x4& m2);
 
-Vector3 operator*(const Vector3& m1, const float& m2);
+Vector3 operator*(const Vector3& m1,  float m2);
 Vector3& operator+=(Vector3& lhv, const Vector3& rhv);
 Vector3& operator-=(Vector3& lhv, const Vector3& rhv);
 

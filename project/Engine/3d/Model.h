@@ -22,9 +22,9 @@ public:
 
     // Set
     void SetTextureFilePath(const std::string& textureFilePath) { modelData.material.textureFilePath = textureFilePath; }
-    void SetEvnTexturefilePath(std::string texturefilePath) { texturefilePath_ = texturefilePath; }
-    void SetMaterialDataEvnironmentCoefficient(float num) { materialData->evnironmentCoefficient = num; }
-    void SetMaterialColor(Vector4 color) { materialData->color = color; }
+    void SetEvnTexturefilePath(const std::string& texturefilePath) { texturefilePath_ = texturefilePath; }
+    void SetMaterialDataEvnironmentCoefficient(const float num) { materialData->evnironmentCoefficient = num; }
+    void SetMaterialColor(const Vector4& color) { materialData->color = color; }
 
     SkinCluster CreateSkinCluster(const Microsoft::WRL::ComPtr<ID3D12Device>& device, const Skeleton& skeleton, const ModelData& modelData,
         const Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>& descriptorHeap, uint32_t descriptorSize);

@@ -12,8 +12,8 @@ public:
     void NewParticle(const Transform& emitterTransform);
 
 public:
-    void SetStartColor(Vector4 color) { StartColor = color; }
-    void SetEndColor(Vector4 color) { EndColor = color; }
+    void SetStartColor(const Vector4& color) { StartColor = color; }
+    void SetEndColor(const Vector4& color) { EndColor = color; }
 
 private:
     // ステータス設定。
