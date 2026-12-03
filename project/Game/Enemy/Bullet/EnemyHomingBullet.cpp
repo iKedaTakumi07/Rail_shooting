@@ -20,24 +20,14 @@ EnemyHomingBullet::~EnemyHomingBullet()
 
 void EnemyHomingBullet::Initialize(Vector3 pos, const Vector3& rotation)
 {
-    TextureManager::getInstance()->LoadTexture("resources/test/uvChecker.png");
-    TextureManager::getInstance()->FlushUploads();
-    ModelManager::GetInstance()->LoadModel("test/test.obj");
-
-    object3d = std::make_unique<Object3d>();
-    object3d->Initialize();
-
-    model = std::make_unique<Model>();
-    model->Initialize("resources/test", "test.obj");
-    // model->SetEvnTexturefilePath(skydox->GetTextureFilePath()); // 反射が必要なら
-    object3d->SetModel(model.get());
+   
+  
 
     // 座標セット
     transform_.translate = pos;
     transform_.rotate = rotation;
 
-    object3d->SetTranslate(transform_.translate);
-    object3d->SetRotate(transform_.rotate);
+
 
     laserParticle_ = std::make_unique<LaserParticle>();
     laserParticle_->Initialize();
@@ -72,9 +62,6 @@ void EnemyHomingBullet::Update(float deltaTime)
     }
 
     pointLight_.position = transform_.translate;
-    object3d->SetTranslate(transform_.translate);
-    object3d->SetRotate(transform_.rotate);
-    object3d->Update();
 
     particleTimer_ += deltaTime;
 }
@@ -86,7 +73,7 @@ void EnemyHomingBullet::UpdatePause()
 
 void EnemyHomingBullet::Draw()
 {
-    object3d->Draw();
+   
 
     if (particleTimer_ >= kParticleInterval_) {
         // リセット

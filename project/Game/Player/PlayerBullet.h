@@ -128,8 +128,6 @@ private:
     PointLigth pointLight_ { };
 
     // 3dモデル
-    std::unique_ptr<Model> model;
-    std::unique_ptr<Object3d> object3d;
 
     std::unique_ptr<LaserParticle> laserParticle_;
     std::unique_ptr<chargeParticle> chargeParticle_;

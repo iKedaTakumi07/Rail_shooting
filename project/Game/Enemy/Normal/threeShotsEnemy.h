@@ -12,6 +12,7 @@ class Model;
 class Camera;
 
 class threeShotsEnemy : public baseEnemy {
+public:
     void Initialize(Vector3 pos) override;
 
     void Update() override;

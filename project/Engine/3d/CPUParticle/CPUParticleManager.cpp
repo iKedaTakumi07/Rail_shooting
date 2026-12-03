@@ -482,9 +482,7 @@ void CPUParticleManager::CreateParticleGroup(const std::string name, const std::
     // マテリアルにファイルパス設定
     group.material.textureFilePath = textureFilePath;
 
-    // テクスチャ読み込み
-    TextureManager::getInstance()->LoadTexture(textureFilePath);
-    TextureManager::getInstance()->FlushUploads();
+    // テクスチャ読み込み[TextureLoadで先読みに変更]
 
     // SRVインデクス取得
     uint32_t textureSrvIndex = TextureManager::getInstance()->GetSrvIndex(textureFilePath);

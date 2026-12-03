@@ -6,7 +6,6 @@
 
 void WindStreakParitcle::Initialize()
 {
-    TextureManager::getInstance()->LoadTexture("resources/particle/gradationLine.png");
     Camera* camera_ = CameraManager::GetInstance()->GetActiveCamera();
 
     auto* pm = GPUParticleManager::getInstance();

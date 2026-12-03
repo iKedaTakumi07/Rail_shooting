@@ -6,13 +6,6 @@
 
 void TitleUI::Initialize()
 {
-    TextureManager::getInstance()->LoadTexture("resources/UI/Title/titleSelect.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/Title/titleNotSelect.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/Title/titleSelectEnd.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/Title/titleSelectStart.png");
-    TextureManager::getInstance()->LoadTexture("resources/UI/Title/Title.png");
-    TextureManager::getInstance()->FlushUploads();
-
     TitleScene_ = std::make_unique<Sprite>();
     TitleScene_->Initialize("resources/UI/Title/Title.png");
     TitleScene_->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 8.0f * 1.0f));

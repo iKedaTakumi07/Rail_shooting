@@ -4,9 +4,6 @@
 
 void shockWaveParticle::Initialize()
 {
-    TextureManager::getInstance()->LoadTexture("resources/powerUnitLaser.png");
-    TextureManager::getInstance()->LoadTexture("resources/gradationLine.png");
-
     auto* gpuParticleMgr = GPUParticleManager::getInstance();
     // 新規登録
     gpuParticleMgr->CreateParticleGroup(
@@ -38,7 +35,7 @@ void shockWaveParticle::Initialize()
         emitterData->minEndRotation = Vector3(0.0f, 0.0f, 3.14f);
         emitterData->maxEndRotation = Vector3(0.0f, 0.0f, 6.28f);
 
-        // [時間経過グラデーション設定] 
+        // [時間経過グラデーション設定]
         emitterData->minStartColor = Vector4(1.0f, 1.0f, 1.0f, 0.4f);
         emitterData->maxStartColor = Vector4(1.0f, 1.0f, 1.0f, 0.4f);
         emitterData->minEndColor = Vector4(1.0f, 1.0f, 1.0f, 0.0f);

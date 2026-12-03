@@ -22,6 +22,8 @@
 
 #include "../../io/Input.h"
 
+#include "../../Loder/TextureLoader.h"
+
 #include "../../../Game/Particle/GalaxyParticle.h"
 #include "../../../Game/Player/TitleFloating.h"
 #include "../../../Game/SceneTransition.h"
@@ -39,6 +41,9 @@ TitleScene::~TitleScene() = default;
 
 void TitleScene::Initialize()
 {
+    TextureLoader::getInstance()->Load(SceneAssetGroup::kCommon);
+    TextureLoader::getInstance()->Load(SceneAssetGroup::kTitle);
+
     Camera* mainCamera = CameraManager::GetInstance()->CreateCamera("PlayMain");
     mainCamera->SetTranslate({ 0.0f, 0.0f, -30.0f });
 
@@ -46,15 +51,6 @@ void TitleScene::Initialize()
     subCamera->SetTranslate({ 0.0f, 10.0f, -40.0f });
 
     CameraManager::GetInstance()->SetActiveCamera("PlayMain");
-
-    TextureManager::getInstance()->LoadTexture("resources/rostock_laage_airport_4k.dds");
-    TextureManager::getInstance()->LoadTexture("resources/uvChecker.png");
-    TextureManager::getInstance()->LoadTexture("resources/grass.png");
-    TextureManager::getInstance()->LoadTexture("resources/AnimatedCube_BaseColor.png");
-    TextureManager::getInstance()->LoadTexture("resources/AnimatedCube_MetallicRoughness.png");
-    TextureManager::getInstance()->LoadTexture("resources/simpleSkin/uvChecker.png");
-    // TextureManager::getInstance()->LoadTexture("resources/human/white.png");
-    TextureManager::getInstance()->FlushUploads();
 
     ModelManager::GetInstance()->LoadModel("axis.obj");
     ModelManager::GetInstance()->LoadModel("terrain.obj");

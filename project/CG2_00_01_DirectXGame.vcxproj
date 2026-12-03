@@ -305,6 +305,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\scene\gameState\ResultSceneState.cpp" />
     <ClCompile Include="Game\Particle\field\WindStreakParitcle.cpp" />
     <ClCompile Include="Game\Loder\PlayerStausLoader.cpp" />
+    <ClCompile Include="Engine\Loder\TextureLoader.cpp" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="resources\shaders\Particle.PS.hlsl">
@@ -730,6 +731,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Game\UI\Result\ResultObject.h" />
     <ClInclude Include="Engine\scene\gameState\ResultSceneState.h" />
     <ClInclude Include="Game\Particle\field\WindStreakParitcle.h" />
+    <ClInclude Include="Engine\Loder\TextureLoader.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="externals\DirectXTex\DirectXTex_Desktop_2022_Win10.vcxproj">

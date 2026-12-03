@@ -43,10 +43,6 @@ private:
     Transform transform_ { };
     PointLigth pointLight_ { }; // 敵弾固有の PointLight パラメータ
 
-    // 3dモデル
-    std::unique_ptr<Model> model;
-    std::unique_ptr<Object3d> object3d;
-
     Vector3 FromPos_ { };
     Vector3 ToPos_ { };
     float laserRadius_ = 0.25f;

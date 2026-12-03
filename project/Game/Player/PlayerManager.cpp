@@ -35,19 +35,23 @@ void PlayerManager::UpdatePause()
 
 void PlayerManager::Draw()
 {
-    if (player_)
+    if (player_) {
         player_->Draw();
+    }
 }
 
 void PlayerManager::DrawImGui()
 {
-    player_->DrawImgui();
+    if (player_) {
+        player_->DrawImgui();
+    }
 }
 
 void PlayerManager::SpritDraw()
 {
-    if (player_)
+    if (player_) {
         player_->SpritDraw();
+    }
 }
 
 void PlayerManager::RegisterColliders(CollisionManager* collisionManager)

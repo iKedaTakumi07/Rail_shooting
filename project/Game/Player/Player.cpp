@@ -27,14 +27,7 @@
 
 void Player::Initialize()
 {
-    TextureManager::getInstance()->LoadTexture("resources/player/1x1white.png");
     ModelManager::GetInstance()->LoadModel("player/Player.obj");
-    TextureManager::getInstance()->LoadTexture("resources/player/playerReticle.png");
-
-    TextureManager::getInstance()->LoadTexture("resources/player/ChargeReticle.png");
-    TextureManager::getInstance()->LoadTexture("resources/player/playerHpUI2.png");
-    TextureManager::getInstance()->LoadTexture("resources/player/playerHpUI3.png");
-    TextureManager::getInstance()->FlushUploads();
 
     camera_ = CameraManager::GetInstance()->GetActiveCamera();
 
