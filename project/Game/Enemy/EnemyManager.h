@@ -7,7 +7,7 @@
 class baseEnemy;
 class FixedEnemy;
 class Camera;
-#include "../Player/Player.h"
+#include "../Player/MainBody/Player.h"
 
 struct EnemyPopData {
     std::string enemyPopType; // 敵の種類

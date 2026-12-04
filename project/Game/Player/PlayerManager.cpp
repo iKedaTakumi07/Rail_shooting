@@ -1,16 +1,23 @@
 #include "PlayerManager.h"
+#include "../../Engine/3d/CameraManager.h"
 #include "../OnCollison/CollisionManager.h"
 
 void PlayerManager::Initialize()
 {
     player_ = std::make_unique<Player>();
     player_->Initialize();
+
+    playerHUD_ = std::make_unique<PlayerHUD>();
+    playerHUD_->Initialize();
 }
 
 void PlayerManager::Update()
 {
     if (player_) {
         player_->Update();
+        if (playerHUD_) {
+            playerHUD_->Update(player_->GetHudViewData(), CameraManager::GetInstance()->GetActiveCamera());
+        }
     }
 }
 
@@ -18,6 +25,9 @@ void PlayerManager::UpdateIntro(float progress)
 {
     if (player_) {
         player_->UpdateIntro(progress);
+        if (playerHUD_) {
+            playerHUD_->Update(player_->GetHudViewData(), CameraManager::GetInstance()->GetActiveCamera());
+        }
     }
 }
 
@@ -49,8 +59,8 @@ void PlayerManager::DrawImGui()
 
 void PlayerManager::SpritDraw()
 {
-    if (player_) {
-        player_->SpritDraw();
+    if (player_ && playerHUD_) {
+        playerHUD_->Draw(player_->ShouldDrawHud());
     }
 }
 

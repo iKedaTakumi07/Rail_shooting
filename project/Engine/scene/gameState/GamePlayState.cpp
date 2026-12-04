@@ -7,7 +7,7 @@
 #include "../../../Game/Camera/CameraController.h"
 #include "../../../Game/Enemy/EnemyManager.h"
 #include "../../../Game/OnCollison/CollisionManager.h"
-#include "../../../Game/Player/Player.h"
+#include "../../../Game/Player/MainBody/Player.h"
 #include "../../../Game/Player/PlayerManager.h"
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI/Game/GameOverUI.h"

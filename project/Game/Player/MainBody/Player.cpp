@@ -5,23 +5,23 @@
 #include <cmath>
 #include <numbers>
 
-#include "../../Engine/3d/CameraManager.h"
-#include "../../Engine/3d/ModelManager.h"
-#include "../../Engine/3d/Object3d.h"
-#include "../../Engine/base/Math.h"
-#include "../../Engine/base/TextureManager.h"
-#include "../../Engine/io/Input.h"
-#include "../../Engine/scene/SceneManager.h"
+#include "../../../Engine/3d/CameraManager.h"
+#include "../../../Engine/3d/ModelManager.h"
+#include "../../../Engine/3d/Object3d.h"
+#include "../../../Engine/base/Math.h"
+#include "../../../Engine/base/TextureManager.h"
+#include "../../../Engine/io/Input.h"
+#include "../../../Engine/scene/SceneManager.h"
 
-#include "../Enemy/EnemyManager.h"
-#include "../Enemy/base/baseEnemy.h"
-#include "../Enemy/base/baseEnemyBullet.h"
+#include "../../Enemy/EnemyManager.h"
+#include "../../Enemy/base/baseEnemy.h"
+#include "../../Enemy/base/baseEnemyBullet.h"
 
-#include "../../Engine/base/WinApp.h"
-#include "PlayerBullet.h"
+#include "../../../Engine/base/WinApp.h"
+#include "../PlayerBullet.h"
 
-#include "../../Engine/base/WinApp.h"
-#include "../Loder/PlayerStausLoader.h"
+#include "../../../Engine/base/WinApp.h"
+#include "../../Loder/PlayerStausLoader.h"
 #include <cstdlib>
 #include <utility>
 
@@ -38,41 +38,6 @@ void Player::Initialize()
     playerModel->Initialize("resources/player", "Player.obj");
     playerObject3d->SetModel(playerModel.get());
     playerObject3d->SetScale(basetransform_.scale);
-
-    ShortReticleSprite = std::make_unique<Sprite>();
-    ShortReticleSprite->Initialize("resources/player/playerReticle.png");
-    ShortReticleSprite->SetAnchorPoint(Vector2(0.5f, 0.5f));
-    ShortReticleSprite->SetSize({ 64.0f, 64.0f }); // 近距離用サイズ調整
-    ShortReticleSprite->SetColor(Vector4(1.0f, 1.0f, 1.0f, 0.6f));
-
-    LongReticleSprite = std::make_unique<Sprite>();
-    LongReticleSprite->Initialize("resources/player/playerReticle.png");
-    LongReticleSprite->SetAnchorPoint(Vector2(0.5f, 0.5f));
-    LongReticleSprite->SetSize({ 48.0f, 48.0f }); // 長距離用サイズ調整
-
-    ChargeReticleSprite = std::make_unique<Sprite>();
-    ChargeReticleSprite->Initialize("resources/player/ChargeReticle.png");
-    ChargeReticleSprite->SetAnchorPoint(Vector2(0.5f, 0.5f));
-
-    PlayerMaxHpUI = std::make_unique<Sprite>();
-    PlayerMaxHpUI->Initialize("resources/player/playerHpUI2.png");
-    PlayerMaxHpUI->SetPosition(Vector2(WinApp::KClientWidth / 1280.0f, WinApp::KClientHeight / 720.0f * 12.0f));
-
-    PlayerHpUI = std::make_unique<Sprite>();
-    PlayerHpUI->Initialize("resources/player/playerHpUI3.png");
-    PlayerHpUI->SetPosition(Vector2(WinApp::KClientWidth / 1280.0f, WinApp::KClientHeight / 720.0f * 12.0f));
-
-    playerBoostFrameUI_ = std::make_unique<Sprite>();
-    playerBoostFrameUI_->Initialize("resources/player/playerBoostFrame.png");
-    playerBoostFrameUI_->SetPosition(Vector2(WinApp::KClientWidth / 1280.0f, WinApp::KClientHeight / 720.0f * 48.0f));
-
-    playerBoostGaugeUI_ = std::make_unique<Sprite>();
-    playerBoostGaugeUI_->Initialize("resources/player/playerBoostGauge.png");
-    playerBoostGaugeUI_->SetPosition(Vector2(WinApp::KClientWidth / 1280.0f, WinApp::KClientHeight / 720.0f * 48.0f));
-
-    playerHpWindowUI_ = std::make_unique<Sprite>();
-    playerHpWindowUI_->Initialize("resources/player/playerHpWindowUI.png");
-    playerHpWindowUI_->SetPosition(Vector2(WinApp::KClientWidth / 1280.0f, WinApp::KClientHeight / 720.0f));
 
     playerPowerUnitLaser_ = std::make_unique<PlayerPowerUnitLaser>();
     playerPowerUnitLaser_->Initialize();
@@ -178,28 +143,6 @@ void Player::DrawImgui()
     }
 }
 
-void Player::SpritDraw()
-{
-    if (currentState_ && !currentState_->ShouldDrawHud()) {
-        return;
-    }
-
-    playerHpWindowUI_->Draw();
-
-    PlayerMaxHpUI->Draw();
-    PlayerHpUI->Draw();
-
-    playerBoostFrameUI_->Draw();
-    playerBoostGaugeUI_->Draw();
-
-    if (isChargeLocked_) {
-        ChargeReticleSprite->Draw();
-    }
-
-    ShortReticleSprite->Draw();
-    LongReticleSprite->Draw();
-}
-
 AllAABB Player::GetAllAABB() const
 {
     AABB box;
@@ -262,14 +205,12 @@ void Player::ExecuteIntroStep(float progress)
     basetransform_.translate.z += zOffset;
 
     HoverUpdate(0.0f);
-    ReticleUpdate();
 
     playerPowerUnitLaser_->NewParticle(PrePos_, transform_, status_.powerUnitPos);
 
     playerObject3d->SetTranslate(transform_.translate);
     playerObject3d->SetRotate(transform_.rotate);
     playerObject3d->Update();
-    UIUpdate();
 }
 
 void Player::ExecuteActiveControlStep(float deltaTime)
@@ -277,7 +218,6 @@ void Player::ExecuteActiveControlStep(float deltaTime)
     (void)deltaTime;
     MoveUpdate();
     BulletUpdate();
-    ReticleUpdate();
 }
 
 void Player::ExecuteCommonAliveStep(float deltaTime)
@@ -290,8 +230,6 @@ void Player::ExecuteCommonAliveStep(float deltaTime)
 
     playerObject3d->Update();
     playerObject3d->DrawImGui("Player");
-
-    UIUpdate();
 }
 
 void Player::ExecuteClearStep(float deltaTime)
@@ -644,38 +582,6 @@ void Player::HoverUpdate(float length)
     transform_.rotate.y = basetransform_.rotate.y;
 }
 
-void Player::ReticleUpdate()
-{
-    Vector3 forwardDir = GetForwardDirection(basetransform_.rotate);
-
-    // ベクトルの正規化
-    float len = std::sqrt(forwardDir.x * forwardDir.x + forwardDir.y * forwardDir.y + forwardDir.z * forwardDir.z);
-    if (len > 0.0f) {
-        forwardDir.x /= len;
-        forwardDir.y /= len;
-        forwardDir.z /= len;
-    }
-
-    Vector3 shortPos;
-    shortPos.x = basetransform_.translate.x + (forwardDir.x * status_.shortReticleDist);
-    shortPos.y = basetransform_.translate.y + (forwardDir.y * status_.shortReticleDist);
-    shortPos.z = basetransform_.translate.z + (forwardDir.z * status_.shortReticleDist);
-
-    Vector3 longPos;
-    longPos.x = basetransform_.translate.x + (forwardDir.x * status_.longReticleDist);
-    longPos.y = basetransform_.translate.y + (forwardDir.y * status_.longReticleDist);
-    longPos.z = basetransform_.translate.z + (forwardDir.z * status_.longReticleDist);
-
-    Vector2 shortScreenPos = WorldToScreen(shortPos, camera_);
-    Vector2 longScreenPos = WorldToScreen(longPos, camera_);
-
-    ShortReticleSprite->SetPosition(shortScreenPos);
-    ShortReticleSprite->Update();
-
-    LongReticleSprite->SetPosition(longScreenPos);
-    LongReticleSprite->Update();
-}
-
 void Player::BulletUpdate()
 {
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
@@ -814,9 +720,6 @@ void Player::BulletCharge()
             if (keepLookOnIndex_ >= 0 && keepLookOnIndex_ < static_cast<int>(targetPositions.size())) {
                 pos = targetPositions[keepLookOnIndex_];
             }
-
-            Vector2 screenPos = WorldToScreen(pos, CameraManager::GetInstance()->GetActiveCamera());
-            ChargeReticleSprite->SetPosition(screenPos);
             isChargeLocked_ = true;
         } else {
 
@@ -831,119 +734,33 @@ void Player::BulletCharge()
 
     // イージングもどき
     if (isChargeLocked_) {
-        float progress = hasInstantCharge_ ? 1.0f : (chargeTimer_ / status_.chargeTime);
-
-        if (progress > 1.0f)
-            progress = 1.0f; // t
-
-        float easeT = progress * progress * progress; // EaseInCubic
-
-        const float kStartScale = 1.5f;
-        const float kEndScale = 1.0f;
-        float currentScale = kStartScale + (kEndScale - kStartScale) * easeT;
-
-        // 回転
-        const float kMaxRotateZ = static_cast<float>(std::numbers::pi) * 2.0f;
-        float currentRotateZ = (1.0f - easeT) * kMaxRotateZ;
-
-        Vector2 baseSize = ChargeReticleSprite->GetextureSize();
-        ChargeReticleSprite->SetSize({ baseSize.x * currentScale, baseSize.y * currentScale });
-        ChargeReticleSprite->SetRotation(currentRotateZ);
-
-        if (progress <= 0.15f) {
-            ChargeReticleSprite->SetColor(Vector4(1.0f, 1.0f, 1.0f, 0.0f)); // 始めの10%は透明
-        } else if (progress >= 1.0f) {
-            ChargeReticleSprite->SetColor(Vector4(1.0f, 0.2f, 0.2f, 1.0f)); // チャージ完了時（赤）
-        } else {
-            ChargeReticleSprite->SetColor(Vector4(1.0f, 1.0f, 1.0f, 1.0f)); // チャージ中（白）
-        }
-    }
-
-    ChargeReticleSprite->Update();
-}
-
-void Player::UIUpdate()
-{
-    // 体力
-    float hpRate = static_cast<float>(hp_) / static_cast<float>(status_.maxHp);
-    hpRate = std::clamp(hpRate, 0.0f, 1.0f);
-
-    PlayerHpUI->SetGaugeRateRight(hpRate);
-
-    PlayerMaxHpUI->Update();
-    PlayerHpUI->Update();
-
-    // ブーストゲージ
-    float boostRate = 1.0f;
-
-    // 使用中
-    if (isSpeedChange) {
-        boostRate = std::clamp(speedChangeTimer / status_.speedChangeTimer, 0.0f, 1.0f);
-
-        playerBoostGaugeUI_->SetTexture("resources/player/playerBoostUsedGauge.png");
-
-        // 使用中点滅する
-        constexpr float kMinAlpha = 0.3f;
-        constexpr float kMaxAlpha = 1.0f;
-        float t = (std::sin(speedChangeTimer * 20.0f) + 1.0f) * 0.5f;
-        float colorA = kMinAlpha + (kMaxAlpha - kMinAlpha) * t;
-        playerBoostGaugeUI_->SetColor(Vector4(1.0f, 1.0f, 1.0f, colorA));
+        chargeProgress_ = hasInstantCharge_ ? 1.0f : std::clamp(chargeTimer_ / status_.chargeTime, 0.0f, 1.0f);
     } else {
-        // リチャージか判別
-        if (speedChangeCoolTimer > 0.01f) {
-            boostRate = 1.0f - std::clamp(speedChangeCoolTimer / status_.speedChangeCoolTimer, 0.0f, 1.0f);
-
-            playerBoostGaugeUI_->SetTexture("resources/player/playerBoostRechargeGauge.png");
-
-            // 回復中点滅する
-            constexpr float kMinAlpha = 0.5f;
-            constexpr float kMaxAlpha = 1.0f;
-            float t = (std::sin(speedChangeCoolTimer * 10.0f) + 1.0f) * 0.5f;
-            float colorA = kMinAlpha + (kMaxAlpha - kMinAlpha) * t;
-            playerBoostGaugeUI_->SetColor(Vector4(1.0f, 1.0f, 1.0f, colorA));
-        } else {
-            boostRate = 1.0f;
-
-            playerBoostGaugeUI_->SetTexture("resources/player/playerBoostGauge.png");
-            if (playerBoostGaugeUI_->GetColor().w != 1.0f) {
-                playerBoostGaugeUI_->SetColor(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
-            }
-        }
+        chargeProgress_ = 0.0f;
     }
-    playerBoostGaugeUI_->SetGaugeRateRight(boostRate);
-
-    playerBoostFrameUI_->Update();
-    playerBoostGaugeUI_->Update();
-    playerHpWindowUI_->Update();
 }
 
-Vector2 Player::WorldToScreen(const Vector3& worldPos, Camera* camera)
+PlayerHudViewData Player::GetHudViewData() const
 {
-    if (!camera) {
-        return Vector2(0.0f, 0.0f);
-    }
+    Vector3 forwardDir = Normalize(GetForwardDirection(basetransform_.rotate));
 
-    const Matrix4x4& vp = camera->GetViewProjectionMatrix();
+    PlayerHudViewData data;
+    data.hp = hp_;
+    data.maxHp = status_.maxHp;
 
-    // ビュー変換
-    float x = worldPos.x * vp.m[0][0] + worldPos.y * vp.m[1][0] + worldPos.z * vp.m[2][0] + vp.m[3][0];
-    float y = worldPos.x * vp.m[0][1] + worldPos.y * vp.m[1][1] + worldPos.z * vp.m[2][1] + vp.m[3][1];
-    float z = worldPos.x * vp.m[0][2] + worldPos.y * vp.m[1][2] + worldPos.z * vp.m[2][2] + vp.m[3][2];
-    float w = worldPos.x * vp.m[0][3] + worldPos.y * vp.m[1][3] + worldPos.z * vp.m[2][3] + vp.m[3][3];
+    data.isSpeedChange = isSpeedChange;
+    data.speedChangeTimer = speedChangeTimer;
+    data.speedChangeMaxTimer = status_.speedChangeTimer;
+    data.speedChangeCoolTimer = speedChangeCoolTimer;
+    data.speedChangeMaxCoolTimer = status_.speedChangeCoolTimer;
 
-    // 背面にあるなら動かさない(動作しない)
-    if (w <= 0.0f) {
-        return Vector2(0.0f, 0.0f);
-    }
+    data.shortReticleWorldPos = basetransform_.translate + (forwardDir * status_.shortReticleDist);
+    data.longReticleWorldPos = basetransform_.translate + (forwardDir * status_.longReticleDist);
 
-    // w除算
-    float ndcX = x / w;
-    float ndcY = y / w;
-
-    float screenX = (ndcX + 1.0f) * 0.5f * static_cast<float>(WinApp::KClientWidth);
-    float screenY = (1.0f - ndcY) * 0.5f * static_cast<float>(WinApp::KClientHeight);
-
-    return Vector2(screenX, screenY);
+    data.isChargeLocked = isChargeLocked_;
+    data.lockonTargetWorldPos = lockonTargetWorldPos_;
+    data.chargeProgress = chargeProgress_;
+    return data;
 }
 
 AllOBB Player::GetAllOBB() const

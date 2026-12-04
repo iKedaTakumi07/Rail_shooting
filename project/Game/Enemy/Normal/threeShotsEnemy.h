@@ -6,7 +6,7 @@
 #include "../../../Engine/base/Math.h"
 
 #include "../../OnCollison/Collider.h"
-#include "../../Player/Player.h"
+#include "../../Player/MainBody/Player.h"
 
 class Model;
 class Camera;

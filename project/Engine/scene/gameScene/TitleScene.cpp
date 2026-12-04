@@ -25,7 +25,7 @@
 #include "../../Loder/TextureLoader.h"
 
 #include "../../../Game/Particle/GalaxyParticle.h"
-#include "../../../Game/Player/TitleFloating.h"
+#include "../../../Game/Player/MainBody/TitleFloating.h"
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI/Title/TitleUI.h"
 #include "../../../Game/stage//object/Meteorite.h"

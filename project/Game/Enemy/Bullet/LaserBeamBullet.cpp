@@ -10,7 +10,7 @@
 #include "../../../Engine/io/Input.h"
 
 #include "../../Particle/LaserParticle.h"
-#include "../../Player/Player.h"
+#include "../../Player/MainBody/Player.h"
 
 LaserBeamBullet::LaserBeamBullet() = default;
 

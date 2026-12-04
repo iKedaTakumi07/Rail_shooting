@@ -3,7 +3,7 @@
 #include "../../Engine/3d/CameraManager.h"
 #include "../../Engine/base/PostProcess.h"
 #include "../../Engine/scene/SceneManager.h"
-#include "../Player/Player.h"
+#include "../Player/MainBody/Player.h"
 #include <algorithm>
 #include <cmath>
 
