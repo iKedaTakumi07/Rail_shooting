@@ -1,3 +1,5 @@
+#define NOMINMAX
+
 #include "PlayerHUD.h"
 #include "../../../Engine/3d/Camera.h"
 #include "../../../Engine/base/WinApp.h"
@@ -85,7 +87,7 @@ void PlayerHUD::UpdateHpAndBoost(const PlayerHudViewData& data)
     // ブーストゲージ
     float boostRate = 1.0f;
     if (data.isSpeedChange) {
-        boostRate = std::clamp(data.speedChangeTimer / (std::max)(data.speedChangeMaxTimer, 0.0001f), 0.0f, 1.0f);
+        boostRate = std::clamp(data.speedChangeTimer / std::max(data.speedChangeMaxTimer, 0.0001f), 0.0f, 1.0f);
         playerBoostGaugeUI_->SetTexture("resources/player/playerBoostUsedGauge.png");
 
         constexpr float kMinAlpha = 0.3f;
@@ -93,7 +95,7 @@ void PlayerHUD::UpdateHpAndBoost(const PlayerHudViewData& data)
         float t = (std::sin(data.speedChangeTimer * 20.0f) + 1.0f) * 0.5f;
         playerBoostGaugeUI_->SetColor(Vector4(1.0f, 1.0f, 1.0f, kMinAlpha + (kMaxAlpha - kMinAlpha) * t));
     } else if (data.speedChangeCoolTimer > 0.01f) {
-        boostRate = 1.0f - std::clamp(data.speedChangeCoolTimer / (std::max)(data.speedChangeMaxCoolTimer, 0.0001f), 0.0f, 1.0f);
+        boostRate = 1.0f - std::clamp(data.speedChangeCoolTimer / std::max(data.speedChangeMaxCoolTimer, 0.0001f), 0.0f, 1.0f);
         playerBoostGaugeUI_->SetTexture("resources/player/playerBoostRechargeGauge.png");
 
         constexpr float kMinAlpha = 0.5f;
