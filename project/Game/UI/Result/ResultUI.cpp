@@ -16,6 +16,19 @@ using json = nlohmann::json;
 
 void ResultUI::Initialize()
 {
+    numberList_ = {
+        "resources/UI/number/GameNumber0.png",
+        "resources/UI/number/GameNumber1.png",
+        "resources/UI/number/GameNumber2.png",
+        "resources/UI/number/GameNumber3.png",
+        "resources/UI/number/GameNumber4.png",
+        "resources/UI/number/GameNumber5.png",
+        "resources/UI/number/GameNumber6.png",
+        "resources/UI/number/GameNumber7.png",
+        "resources/UI/number/GameNumber8.png",
+        "resources/UI/number/GameNumber9.png"
+    };
+
     // ランダムエンジン初期化
     std::random_device seedGenerator;
     randomEngine = std::mt19937(seedGenerator());

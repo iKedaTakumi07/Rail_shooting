@@ -88,10 +88,12 @@ std::vector<std::string> TextureLoader::GetTexturePaths(SceneAssetGroup group) c
             "resources/player/playerHpUI2.png",
             "resources/player/playerHpUI3.png",
             "resources/player/playerHpWindowUI.png",
+            "resources/player/playerHpDangerGauge.png",
             "resources/player/playerBoostFrame.png",
             "resources/player/playerBoostUsedGauge.png",
             "resources/player/playerBoostRechargeGauge.png",
             "resources/player/playerBoostGauge.png",
+            "resources/player/playerScoreWindowUI.png",
             "resources/particle/gradationLine.png",
             "resources/particle/blackSmoke.png",
             "resources/circle.png", // 炎上パーティクル[再利用]

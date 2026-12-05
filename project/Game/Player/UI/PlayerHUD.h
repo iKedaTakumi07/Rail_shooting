@@ -2,6 +2,8 @@
 #include "../../../Engine/2d/Sprite.h"
 #include "../../../Engine/3d/Camera.h"
 #include "../../../Engine/base/Math.h"
+#include "../../../Engine/base/WinApp.h"
+#include <array>
 #include <memory>
 
 struct PlayerHudViewData {
@@ -36,6 +38,7 @@ private:
 
 private:
     // レティクルUI
+    float TotalDeltaTime_;
     std::unique_ptr<Sprite> shortReticleSprite_;
     std::unique_ptr<Sprite> longReticleSprite_;
     std::unique_ptr<Sprite> chargeReticleSprite_;
@@ -49,6 +52,15 @@ private:
     std::unique_ptr<Sprite> playerHpWindowUI_;
 
     // スコアUI
+    // 文字のスペース
+    Vector2 size = { 32.0f, 40.0f };
+    float startX = WinApp::KClientWidth - (size.x * 3.0f);
+    float startY = WinApp::KClientHeight / WinApp::KClientHeight;
+
+    int preScore_ = 0;
+    std::array<std::string, 10> numberList_; // マクロもどき
+    std::array<std::unique_ptr<Sprite>, 3> ScoreNumber_;
+    std::unique_ptr<Sprite> ScoreWindowUI_;
 
     // 操作UI(基本半透明)
 };

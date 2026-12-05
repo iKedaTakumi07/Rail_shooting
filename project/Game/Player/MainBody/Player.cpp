@@ -443,7 +443,7 @@ void Player::MoveUpdate()
 #ifdef USE_IMGUI
     // チートコード(一発即発状態にする)
     if (Input::GetInstance()->PushKey(DIK_X)) {
-        hp_ = 1;
+        hp_ = 10;
     }
 #endif // DEBUG
 
@@ -716,9 +716,9 @@ void Player::BulletCharge()
         // 対象が生きているなら
         if (target != nullptr && target->GetIsAvile_()) {
             std::vector<Vector3> targetPositions = target->GetTargetPositions();
-            Vector3 pos = target->GetTranslate();
+            lockonTargetWorldPos_ = target->GetTranslate();
             if (keepLookOnIndex_ >= 0 && keepLookOnIndex_ < static_cast<int>(targetPositions.size())) {
-                pos = targetPositions[keepLookOnIndex_];
+                lockonTargetWorldPos_ = targetPositions[keepLookOnIndex_];
             }
             isChargeLocked_ = true;
         } else {
