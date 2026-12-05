@@ -204,7 +204,7 @@
     <ClCompile Include="Game\Particle\HitParticle.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Player\Player.cpp">
+    <ClCompile Include="Game\Player\MainBody\Player.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Engine\3d\GPUParticleManager.cpp">
@@ -312,7 +312,7 @@
     <ClCompile Include="Game\UI\Select\stageSelectUI.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Player\TitleFloating.cpp">
+    <ClCompile Include="Game\Player\MainBody\TitleFloating.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\stage\object\Meteorite.cpp">
@@ -382,6 +382,9 @@
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Loder\TextureLoader.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Player\UI\PlayerHUD.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
@@ -566,7 +569,7 @@
     <ClInclude Include="Game\Particle\HitParticle.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Player\Player.h">
+    <ClInclude Include="Game\Player\MainBody\Player.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Engine\3d\GPUParticleManager.h">
@@ -677,7 +680,7 @@
     <ClInclude Include="Game\UI\Select\stageSelectUI.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Player\TitleFloating.h">
+    <ClInclude Include="Game\Player\MainBody\TitleFloating.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\stage\object\Meteorite.h">
@@ -747,6 +750,9 @@
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Loder\TextureLoader.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Player\UI\PlayerHUD.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>

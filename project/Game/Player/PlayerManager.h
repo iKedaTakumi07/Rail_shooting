@@ -1,6 +1,7 @@
 #pragma once
 #include "../OnCollison/Collider.h"
-#include "Player.h"
+#include "MainBody/Player.h"
+#include "UI/PlayerHUD.h"
 #include <memory>
 
 class PlayerManager {
@@ -21,4 +22,5 @@ public:
 
 private:
     std::unique_ptr<Player> player_;
+    std::unique_ptr<PlayerHUD> playerHUD_;
 };

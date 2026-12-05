@@ -1,20 +1,20 @@
 #pragma once
-#include "../../Engine/2d/Sprite.h"
-#include "../../Engine/3d/Camera.h"
-#include "../../Engine/3d/Model.h"
-#include "../../Engine/3d/Object3d.h"
-#include "../../Engine/base/Math.h"
+#include "../../../Engine/3d/Camera.h"
+#include "../../../Engine/3d/Model.h"
+#include "../../../Engine/3d/Object3d.h"
+#include "../../../Engine/base/Math.h"
+#include "../UI/PlayerHUD.h"
 #include <list>
 #include <memory>
 
-#include "../Loder/PlayerStausLoader.h"
-#include "../OnCollison/Collider.h"
+#include "../../Loder/PlayerStausLoader.h"
+#include "../../OnCollison/Collider.h"
 
-#include "../Particle/ExplosionParticle.h"
-#include "../Particle/PlayerPowerUnitLaser.h"
-#include "../Particle/blackSmokeParticle.h"
-#include "PlayerBullet.h"
-#include "PlayerState.h"
+#include "../../Particle/ExplosionParticle.h"
+#include "../../Particle/PlayerPowerUnitLaser.h"
+#include "../../Particle/blackSmokeParticle.h"
+#include "../PlayerBullet.h"
+#include "../PlayerState.h"
 #include <numbers>
 #include <vector>
 class EnemyManager;
@@ -33,7 +33,9 @@ public:
 
     void DrawImgui();
 
-    void SpritDraw();
+    // UIに渡すもの
+    PlayerHudViewData GetHudViewData() const;
+    bool ShouldDrawHud() const { return !currentState_ || currentState_->ShouldDrawHud(); }
 
 public:
     // Get関数
@@ -98,15 +100,10 @@ private:
     void MoveUpdate();
     void RotateUpdate(bool LB, bool RB, bool isShift, float deltaTime, float length);
     void HoverUpdate(float length);
-    void ReticleUpdate();
 
     // 弾の制御
     void BulletUpdate();
     void BulletCharge();
-
-    // 体力UIの制御
-    void UIUpdate();
-    Vector2 WorldToScreen(const Vector3& worldPos, Camera* camera);
 
     // 押し出し処理
     void ColliderUpdate(Collider* other);
@@ -163,26 +160,16 @@ private:
     uint32_t keepLookOnId_ = 0; // ロックオン範囲内に敵がいない時の最後にロックオンした敵
     int keepLookOnIndex_ = 0; // ロックオン範囲内に敵がいない時の最後にロックオンした敵のパーツ番号
 
-    // 3d照準の距離
+    // 3d照準の距離/ロックオン座標記録
     bool isChargeLocked_ = false;
+    Vector3 lockonTargetWorldPos_ = { 0.0f, 0.0f, 0.0f };
+    float chargeProgress_ = 0.0f;
 
     bool hasInstantCharge_ = false;
 
     // 3dモデル
     std::unique_ptr<Model> playerModel;
     std::unique_ptr<Object3d> playerObject3d;
-
-    std::unique_ptr<Sprite> ShortReticleSprite;
-    std::unique_ptr<Sprite> LongReticleSprite;
-
-    std::unique_ptr<Sprite> ChargeReticleSprite;
-
-    // UI(スプライト)
-    std::unique_ptr<Sprite> PlayerMaxHpUI;
-    std::unique_ptr<Sprite> PlayerHpUI;
-    std::unique_ptr<Sprite> playerBoostGaugeUI_;
-    std::unique_ptr<Sprite> playerBoostFrameUI_;
-    std::unique_ptr<Sprite> playerHpWindowUI_;
 
     // カメラ
     Camera* camera_;
