@@ -2,15 +2,75 @@
     "Object": [
         {
             "ObjectPatan": "stageCube1",
-            "spawn_z": -25.0,
-            "pos": { "x": -12.0, "y": 0.0, "z": 60.0 },
-            "Scale": {"x": 5.0, "y": 6.0, "z": 5.0 }
+            "spawn_z": 0.0,
+            "pos": { "x": -10.0, "y": 5.0, "z": 150.0 },
+            "Scale": { "x": 5.0, "y": 8.0, "z": 5.0 }
         },
         {
             "ObjectPatan": "stageObjectCube",
-            "spawn_z": -25.0,
-            "pos": { "x": -10.0, "y": 0.0, "z": 90.0 },
-            "Scale": {"x": 5.0, "y": 10.0, "z": 5.0 }
+            "spawn_z": 150.0,
+            "pos": { "x": 15.0, "y": 1.0, "z": 380.0 },
+            "Scale": { "x": 12.0, "y": 1.5, "z": 15.0 }
+        },
+        {
+            "ObjectPatan": "stageCube1",
+            "spawn_z": 380.0,
+            "pos": { "x": -5.0, "y": 15.0, "z": 590.0 },
+            "Scale": { "x": 4.0, "y": 10.0, "z": 4.0 }
+        },
+        {
+            "ObjectPatan": "stageCube1",
+            "spawn_z": 380.0,
+            "pos": { "x": 5.0, "y": 15.0, "z": 590.0 },
+            "Scale": { "x": 4.0, "y": 10.0, "z": 4.0 }
+        },
+        {
+            "ObjectPatan": "stageObjectCube",
+            "spawn_z": 600.0,
+            "pos": { "x": -20.0, "y": 5.0, "z": 800.0 },
+            "Scale": { "x": 14.0, "y": 1.0, "z": 20.0 }
+        },
+        {
+            "ObjectPatan": "stageCube1",
+            "spawn_z": 800.0,
+            "pos": { "x": 15.0, "y": 20.0, "z": 1010.0 },
+            "Scale": { "x": 5.0, "y": 10.0, "z": 5.0 }
+        },
+        {
+            "ObjectPatan": "stageCube1",
+            "spawn_z": 1000.0,
+            "pos": { "x": 0.0, "y": 1.0, "z": 1200.0 },
+            "Scale": { "x": 10.0, "y": 3.0, "z": 5.0 }
+        },
+        {
+            "ObjectPatan": "stageObjectCube",
+            "spawn_z": 1200.0,
+            "pos": { "x": -15.0, "y": 10.0, "z": 1400.0 },
+            "Scale": { "x": 14.0, "y": 1.0, "z": 20.0 }
+        },
+        {
+            "ObjectPatan": "stageCube1",
+            "spawn_z": 1400.0,
+            "pos": { "x": 20.0, "y": 10.0, "z": 1600.0 },
+            "Scale": { "x": 5.0, "y": 12.0, "z": 5.0 }
+        },
+        {
+            "ObjectPatan": "stageCube1",
+            "spawn_z": 1600.0,
+            "pos": { "x": -6.0, "y": 15.0, "z": 1800.0 },
+            "Scale": { "x": 4.0, "y": 10.0, "z": 4.0 }
+        },
+        {
+            "ObjectPatan": "stageCube1",
+            "spawn_z": 1600.0,
+            "pos": { "x": 6.0, "y": 15.0, "z": 1800.0 },
+            "Scale": { "x": 4.0, "y": 10.0, "z": 4.0 }
+        },
+        {
+            "ObjectPatan": "stageObjectCube",
+            "spawn_z": 1800.0,
+            "pos": { "x": 0.0, "y": 4.0, "z": 2100.0 },
+            "Scale": { "x": 20.0, "y": 1.0, "z": 250.0 }
         }
     ]
 }
