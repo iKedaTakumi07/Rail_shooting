@@ -4,7 +4,7 @@
 #include "../../Engine/3d/Object3d.h"
 #include "../../Engine/base/Math.h"
 #include "../../Engine/base/TextureManager.h"
-#include "../Player/Player.h"
+#include "../Player/MainBody/Player.h"
 
 #include "../../resources/nlohmann/json.hpp"
 #include <algorithm>
