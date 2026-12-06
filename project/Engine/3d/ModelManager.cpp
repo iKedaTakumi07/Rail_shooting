@@ -4,6 +4,7 @@
 #include "ModelCommon.h"
 #include <cassert>
 
+namespace MyEngine {
 std::unique_ptr<ModelManager> ModelManager::instance = nullptr;
 bool ModelManager::finalized = false;
 
@@ -48,4 +49,5 @@ void ModelManager::Finalize()
 void ModelManager::Initialize(DirectXCommon* dxCommon)
 {
     ModelCommon::GetInstance()->Initialize(dxCommon);
+}
 }

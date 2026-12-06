@@ -2,7 +2,7 @@
 #include <string>
 
 // 文字コードユーティリティ
-namespace StringUtility {
+namespace MyEngine::StringUtility {
 // stringをwstringに変換する
 std::wstring ConvertString(const std::string& str);
 

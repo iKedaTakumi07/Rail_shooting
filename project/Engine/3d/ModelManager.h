@@ -5,6 +5,7 @@
 
 #include "Model.h"
 
+namespace MyEngine {
 class DirectXCommon;
 class ModelCommon;
 
@@ -58,3 +59,4 @@ private:
     static std::unique_ptr<ModelManager> instance;
     static bool finalized;
 };
+}

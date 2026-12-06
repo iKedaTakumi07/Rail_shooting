@@ -16,10 +16,7 @@ enum class ColliderShape {
     kSphere,
 };
 
-struct Segment {
-    Vector3 origin; // 開始点 (前フレームの座標)
-    Vector3 diff; // 移動量ベクトル (現在座標 - 前フレーム座標)
-};
+
 
 class Collider {
 public:
@@ -27,9 +24,9 @@ public:
 
     virtual ~Collider() = default;
 
-    virtual AllAABB GetAllAABB() const = 0;
-    virtual AllOBB GetAllOBB() const = 0;
-    virtual Sphere GetSphere() const { return Sphere { currentPosition_, 1.0f }; }
+    virtual MyEngine::AllAABB GetAllAABB() const = 0;
+    virtual MyEngine::AllOBB GetAllOBB() const = 0;
+    virtual MyEngine::Sphere GetSphere() const { return MyEngine::Sphere { currentPosition_, 1.0f }; }
 
     virtual CollisionGroup GetCollisionGroup() const = 0;
     virtual ColliderShape GetColliderShape() const { return ColliderShape::kOBB; }
@@ -55,29 +52,29 @@ public:
     /// 毎フレームの座標更新処理 (現在座標を渡して過去座標をシフト保存)
     /// </summary>
     /// <param name="currentPos">現在のワールド座標</param>
-    void UpdatePrevPosition(const Vector3& currentPos);
+    void UpdatePrevPosition(const MyEngine::Vector3& currentPos);
 
     /// <summary>
     /// 初期か
     /// </summary>
-    void ResetPrevPosition(const Vector3& pos);
+    void ResetPrevPosition(const MyEngine::Vector3& pos);
 
     /// <summary>
     /// 前フレームの座標を取得
     /// </summary>
-    const Vector3& GetPrevPosition() const { return prevPosition_; }
+    const MyEngine::Vector3& GetPrevPosition() const { return prevPosition_; }
 
     /// <summary>
     /// 現在の座標を取得
     /// </summary>
-    const Vector3& GetCurrentPosition() const { return currentPosition_; }
+    const MyEngine::Vector3& GetCurrentPosition() const { return currentPosition_; }
 
     /// <summary>
     /// 前フレーム〜現フレームの移動線分（Sweep Segment）を取得
     /// </summary>
-    Segment GetSweepSegment() const
+    MyEngine::Segment GetSweepSegment() const
     {
-        return Segment { prevPosition_, currentPosition_ - prevPosition_ };
+        return MyEngine::Segment { prevPosition_, currentPosition_ - prevPosition_ };
     }
 
     /// <summary>
@@ -86,7 +83,7 @@ public:
     bool IsPrevPositionInitialized() const { return isPrevPositionInitialized_; }
 
 private:
-    Vector3 prevPosition_ { 0.0f, 0.0f, 0.0f };
-    Vector3 currentPosition_ { 0.0f, 0.0f, 0.0f };
+    MyEngine::Vector3 prevPosition_ { 0.0f, 0.0f, 0.0f };
+    MyEngine::Vector3 currentPosition_ { 0.0f, 0.0f, 0.0f };
     bool isPrevPositionInitialized_ = false;
 };

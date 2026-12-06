@@ -1,17 +1,15 @@
 #pragma once
-
 #include "../../../Engine/base/Math.h"
-#include "baseEnemyBullet.h"
-#include <memory>
-class Camera;
-class Player;
-
 #include "../../OnCollison/Collider.h"
+#include "baseEnemyBullet.h"
 #include <functional>
+#include <memory>
 
+class Player;
+class Camera;
 class baseEnemy : public Collider {
 public:
-    virtual void Initialize(const Vector3& pos) = 0;
+    virtual void Initialize(const MyEngine::Vector3& pos) = 0;
 
     virtual void Update() = 0;
     virtual void UpdatePause() = 0;
@@ -30,7 +28,7 @@ public:
     void RemoveBulletsIf(const std::function<bool(const baseEnemyBullet*)>& predicate); // 特定の要素を削除する
 
     // 弾の更新
-    void UpdateBullets(float deltaTime, const Vector3& playerPos);
+    void UpdateBullets(float deltaTime, const MyEngine::Vector3& playerPos);
     void UpdatePauseBullet();
 
     // 描画
@@ -51,20 +49,20 @@ public:
     virtual void SetHp(int num) { };
     virtual void SetUseBullet(int num) { };
     virtual void SetHomingPower(float num) { (void)num; };
-    virtual void SetMove(const Vector3& num) { (void)num; }
-    virtual void SetbasePos(const Vector3& num) { (void)num; }
+    virtual void SetMove(const MyEngine::Vector3& num) { (void)num; }
+    virtual void SetbasePos(const MyEngine::Vector3& num) { (void)num; }
     virtual void SetId(uint32_t id) { id_ = id; }
-    virtual void SetLastStopPos(const Vector3& num) { (void)num; };
+    virtual void SetLastStopPos(const MyEngine::Vector3& num) { (void)num; };
     virtual void SetScore(int num) { };
 
     /* Get関数 */
     const std::vector<std::unique_ptr<baseEnemyBullet>>& GetBullets() const { return enemyBullet_; }
-    virtual Vector3 GetTranslate() = 0;
+    virtual MyEngine::Vector3 GetTranslate() = 0;
     virtual bool GetIsAvile_() = 0;
     virtual bool GetIsDead() = 0;
     virtual int GetScore() = 0;
     virtual uint32_t GetId() const { return id_; }
-    virtual std::vector<Vector3> GetTargetPositions() { return { GetTranslate() }; }
+    virtual std::vector<MyEngine::Vector3> GetTargetPositions() { return { GetTranslate() }; }
 
 private:
     // 弾

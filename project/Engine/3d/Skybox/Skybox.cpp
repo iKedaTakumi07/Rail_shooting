@@ -3,6 +3,7 @@
 #include "../../base/TextureManager.h"
 #include "SkyBoxCommon.h"
 
+namespace MyEngine {
 void Skybox::Initialize(const std::string& texturefilePath)
 {
     SkyBoxCommon_ = SkyBoxCommon::GetInstance();
@@ -17,16 +18,16 @@ void Skybox::Initialize(const std::string& texturefilePath)
 
 void Skybox::Update()
 {
-    Matrix4x4 worldMatrix = MakeIdentity4x4();
+    MyEngine::Matrix4x4 worldMatrix = MakeIdentity4x4();
 
     // 2. View行列（カメラの回転だけを反映し、平行移動を無効化する）
-    Matrix4x4 viewMatrix = camera->GetViewMatrix();
+    MyEngine::Matrix4x4 viewMatrix = camera->GetViewMatrix();
     viewMatrix.m[3][0] = 0.0f; // X移動をリセット
     viewMatrix.m[3][1] = 0.0f; // Y移動をリセット
     viewMatrix.m[3][2] = 0.0f; // Z移動をリセット
 
     // 3. Projection行列（遠近投影行列を使用）
-    Matrix4x4 projectionMatrix = camera->GetProjectionMatrix();
+    MyEngine::Matrix4x4 projectionMatrix = camera->GetProjectionMatrix();
 
     // 合成：WVP
     transformationMatrixData->WVP = Multiply(worldMatrix, Multiply(viewMatrix, projectionMatrix));
@@ -171,4 +172,5 @@ void Skybox::TransMatrixResourceInitialize()
     // 単位行列を書き込む
     transformationMatrixData->WVP = MakeIdentity4x4();
     transformationMatrixData->world = MakeIdentity4x4();
+}
 }

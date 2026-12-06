@@ -6,6 +6,7 @@
 #include <cstring>
 #include <memory>
 
+namespace MyEngine {
 Input* Input::GetInstance()
 {
     static std::unique_ptr<Input> instance = std::make_unique<Input>(ConstructorKey());
@@ -171,4 +172,5 @@ float Input::GetRightTrigger() const
         return 0.0f;
     }
     return static_cast<float>(trigger - XINPUT_GAMEPAD_TRIGGER_THRESHOLD) / (kTriggerMax - XINPUT_GAMEPAD_TRIGGER_THRESHOLD);
+}
 }

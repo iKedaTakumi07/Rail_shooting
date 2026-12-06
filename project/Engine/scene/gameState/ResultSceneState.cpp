@@ -7,7 +7,7 @@
 #include "../../io/Input.h"
 #include "../gameScene/resultScene.h"
 #include <memory>
-
+namespace MyEngine {
 void SceneChange::Enter(resultScene& scene)
 {
     scene.GetTransition()->Start(SceneTransition::State::In, 1.0f);
@@ -110,4 +110,5 @@ void ReturnSelect::Update(resultScene& scene, float deltaTime)
         scene.FinishAndChangeScene("SELECT");
         return;
     }
+}
 }

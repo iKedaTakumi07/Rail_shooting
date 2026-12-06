@@ -5,6 +5,7 @@
 #include "Object3dCommon.h"
 #include <cassert>
 
+namespace MyEngine {
 std::unique_ptr<CameraManager> CameraManager::instance_ = nullptr;
 
 CameraManager* CameraManager::GetInstance()
@@ -82,4 +83,5 @@ void CameraManager::Clear()
     cameras_.clear();
     activeCamera_ = nullptr;
     activeCameraName_ = "";
+}
 }

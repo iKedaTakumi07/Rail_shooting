@@ -2,7 +2,7 @@
 #include <chrono>
 #include <dinput.h>
 
-namespace Logger {
+namespace MyEngine::Logger {
 
 void Log(const std::string& message)
 {

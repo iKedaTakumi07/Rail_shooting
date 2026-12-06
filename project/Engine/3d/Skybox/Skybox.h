@@ -5,7 +5,7 @@
 #include <wrl.h>
 
 #include "../../base/Math.h"
-
+namespace MyEngine {
 class SkyBoxCommon;
 class Camera;
 
@@ -46,8 +46,8 @@ private:
     Material* materialData;
 
     // 頂点バッファビューを作る
-    D3D12_VERTEX_BUFFER_VIEW vertexBufferView {};
-    D3D12_INDEX_BUFFER_VIEW indexBufferView {};
+    D3D12_VERTEX_BUFFER_VIEW vertexBufferView { };
+    D3D12_INDEX_BUFFER_VIEW indexBufferView { };
     // Skybox用の頂点リソースを作る
     Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource;
     Microsoft::WRL::ComPtr<ID3D12Resource> indexResource;
@@ -62,3 +62,4 @@ private:
     uint32_t* indexData = nullptr;
     std::string texturefilePath_;
 };
+}

@@ -12,6 +12,7 @@
 #include <dxgi1_6.h>
 #include <wrl.h>
 
+namespace MyEngine {
 class DirectXCommon {
 public:
     D3D12_CPU_DESCRIPTOR_HANDLE GetRTVCPUDescriptorHandle(uint32_t index);
@@ -60,7 +61,7 @@ public:
 
     Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> createDescriptorHeap(D3D12_DESCRIPTOR_HEAP_TYPE heapType, UINT numDescriptors, bool shaderVisible);
     // オフスクリーンレンダリング用テクスチャの生成（汎用化）
-    Microsoft::WRL::ComPtr<ID3D12Resource> CreateRenderTextureResource(uint32_t width, uint32_t height, DXGI_FORMAT format,const Vector4& clearColor);
+    Microsoft::WRL::ComPtr<ID3D12Resource> CreateRenderTextureResource(uint32_t width, uint32_t height, DXGI_FORMAT format, const Vector4& clearColor);
 
     size_t GetSwapChainResourcesNum() const { return swapChainResources.size(); }
 
@@ -154,3 +155,4 @@ private:
     // 記録時間FPS固定用
     std::chrono::steady_clock::time_point reference_;
 };
+}

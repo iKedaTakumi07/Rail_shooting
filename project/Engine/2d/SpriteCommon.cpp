@@ -4,6 +4,7 @@
 #include "../externals/DirectXTex/d3dx12.h"
 #include <cassert>
 
+namespace MyEngine {
 SpriteCommon* SpriteCommon::GetInstance()
 {
     static std::unique_ptr<SpriteCommon> instance = std::make_unique<SpriteCommon>(ConstructorKey());
@@ -30,17 +31,17 @@ void SpriteCommon::PrepareSpriteDraw()
 void SpriteCommon::RootSignatureInitialize(DirectXCommon* dxcommon)
 {
     // RootSignature作成
-    D3D12_ROOT_SIGNATURE_DESC descriptionRootSignature {};
+    D3D12_ROOT_SIGNATURE_DESC descriptionRootSignature { };
     descriptionRootSignature.Flags = D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT;
 
-    D3D12_DESCRIPTOR_RANGE descriptorRange[1] = {};
+    D3D12_DESCRIPTOR_RANGE descriptorRange[1] = { };
     descriptorRange[0].BaseShaderRegister = 0;
     descriptorRange[0].NumDescriptors = 1;
     descriptorRange[0].RangeType = D3D12_DESCRIPTOR_RANGE_TYPE_SRV;
     descriptorRange[0].OffsetInDescriptorsFromTableStart = D3D12_DESCRIPTOR_RANGE_OFFSET_APPEND;
 
     //// RootParameter作成
-    D3D12_ROOT_PARAMETER rootParameters[4] = {};
+    D3D12_ROOT_PARAMETER rootParameters[4] = { };
     rootParameters[0].ParameterType = D3D12_ROOT_PARAMETER_TYPE_CBV;
     rootParameters[0].ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL;
     rootParameters[0].Descriptor.ShaderRegister = 0;
@@ -55,7 +56,7 @@ void SpriteCommon::RootSignatureInitialize(DirectXCommon* dxcommon)
     rootParameters[3].ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL;
     rootParameters[3].Descriptor.ShaderRegister = 1;
 
-    D3D12_STATIC_SAMPLER_DESC staticSamplers[1] = {};
+    D3D12_STATIC_SAMPLER_DESC staticSamplers[1] = { };
     staticSamplers[0].Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR;
     staticSamplers[0].AddressU = D3D12_TEXTURE_ADDRESS_MODE_WRAP;
     staticSamplers[0].AddressV = D3D12_TEXTURE_ADDRESS_MODE_WRAP;
@@ -93,7 +94,7 @@ void SpriteCommon::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     RootSignatureInitialize(dxcommon);
 
     // InputLayout
-    D3D12_INPUT_ELEMENT_DESC inputElementDescs[3] = {};
+    D3D12_INPUT_ELEMENT_DESC inputElementDescs[3] = { };
     inputElementDescs[0].SemanticName = "POSITION";
     inputElementDescs[0].SemanticIndex = 0;
     inputElementDescs[0].Format = DXGI_FORMAT_R32G32B32A32_FLOAT;
@@ -108,12 +109,12 @@ void SpriteCommon::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     inputElementDescs[2].Format = DXGI_FORMAT_R32G32B32_FLOAT;
     inputElementDescs[2].AlignedByteOffset = D3D12_APPEND_ALIGNED_ELEMENT;
 
-    D3D12_INPUT_LAYOUT_DESC inputLayoutDesc {};
+    D3D12_INPUT_LAYOUT_DESC inputLayoutDesc { };
     inputLayoutDesc.pInputElementDescs = inputElementDescs;
     inputLayoutDesc.NumElements = _countof(inputElementDescs);
 
     // BlendStateの設定
-    D3D12_BLEND_DESC blendDesc {};
+    D3D12_BLEND_DESC blendDesc { };
     // 全ての色要素を書き込む
     blendDesc.RenderTarget[0].RenderTargetWriteMask = D3D12_COLOR_WRITE_ENABLE_ALL;
     blendDesc.RenderTarget[0].BlendEnable = true;
@@ -125,7 +126,7 @@ void SpriteCommon::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     blendDesc.RenderTarget[0].DestBlendAlpha = D3D12_BLEND_ZERO;
 
     // RasterizerStateの設定
-    D3D12_RASTERIZER_DESC rasterizerDesc {};
+    D3D12_RASTERIZER_DESC rasterizerDesc { };
     // 裏面(時計回り)を表示しない
     rasterizerDesc.CullMode = D3D12_CULL_MODE_NONE;
     // 三角形の中を塗りつぶす
@@ -138,7 +139,7 @@ void SpriteCommon::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     Microsoft::WRL::ComPtr<IDxcBlob> pixeShaderBlob = dxcommon->CompileShader(L"resources/shaders/Sprite.PS.hlsl", L"ps_6_0");
     assert(pixeShaderBlob != nullptr);
 
-    D3D12_GRAPHICS_PIPELINE_STATE_DESC graphicsPipelineStateDesc {};
+    D3D12_GRAPHICS_PIPELINE_STATE_DESC graphicsPipelineStateDesc { };
     graphicsPipelineStateDesc.pRootSignature = rootSignature.Get();
     graphicsPipelineStateDesc.InputLayout = inputLayoutDesc;
     graphicsPipelineStateDesc.VS = { vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize() };
@@ -155,7 +156,7 @@ void SpriteCommon::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     graphicsPipelineStateDesc.SampleMask = D3D12_DEFAULT_SAMPLE_MASK;
 
     // depthStencilStateの設定
-    D3D12_DEPTH_STENCIL_DESC depthStencilDesc {};
+    D3D12_DEPTH_STENCIL_DESC depthStencilDesc { };
     // depthを有効化
     depthStencilDesc.DepthEnable = true;
     // 書き込み
@@ -171,4 +172,5 @@ void SpriteCommon::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     graphicsPipelineState = nullptr;
     hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&graphicsPipelineState));
     assert(SUCCEEDED(hr));
+}
 }

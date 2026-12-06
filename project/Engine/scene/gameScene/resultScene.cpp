@@ -33,7 +33,7 @@
 #include "../../3d/CameraManager.h"
 #include "math.h"
 #include <utility>
-
+namespace MyEngine {
 resultScene::resultScene()
 {
 }
@@ -123,4 +123,5 @@ void resultScene::FinishAndChangeScene(const std::string& nextSceneName)
 {
     isSceneFinished_ = true;
     SceneManager::GetInstance()->ChangeScene(nextSceneName);
+}
 }

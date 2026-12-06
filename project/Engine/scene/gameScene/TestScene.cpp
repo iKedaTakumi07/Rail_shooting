@@ -36,7 +36,7 @@
 #ifdef USE_IMGUI
 #include "../externals/imgui/imgui.h"
 #endif // USE_IMGUI
-
+namespace MyEngine {
 TestScene::TestScene()
 {
 }
@@ -336,4 +336,5 @@ void TestScene::Draw()
     // skydox->Draw();
 
     SpriteCommon::GetInstance()->PrepareSpriteDraw();
+}
 }

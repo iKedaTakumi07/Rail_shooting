@@ -3,6 +3,7 @@
 #include <cassert>
 #include <fstream>
 
+namespace MyEngine {
 std::unique_ptr<LevelData> LevelLoader::Load(const std::string& DefaultBaseDirectory, const std::string& fileName, const std::string& Extension)
 {
     // フルパスを得る
@@ -73,4 +74,5 @@ std::unique_ptr<LevelData> LevelLoader::Load(const std::string& DefaultBaseDirec
     }
 
     return levelData;
+}
 }

@@ -1,4 +1,6 @@
 #pragma once
+
+namespace MyEngine {
 class GamePlayScene;
 
 class IGamePlayState {
@@ -70,3 +72,4 @@ public:
 private:
     float clearTimer_ = 0.0f;
 };
+}

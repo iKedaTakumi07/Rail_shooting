@@ -12,7 +12,7 @@ class HitParticle;
 class TitleFloating;
 class TitleUI;
 class GalaxyParticle;
-
+namespace MyEngine {
 class Model;
 class Object3d;
 class SceneTransition;
@@ -55,3 +55,4 @@ private:
     std::unique_ptr<TitleFloating> TitleFloating_;
     std::unique_ptr<Meteorite> meteorite_;
 };
+}

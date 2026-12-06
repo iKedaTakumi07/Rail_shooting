@@ -1,6 +1,6 @@
 #pragma once
 #include "AbstractSceneFactory.h"
-
+namespace MyEngine {
 class Input;
 class Camera;
 
@@ -19,3 +19,4 @@ private:
     Input* input_ = nullptr;
     Camera* camera_ = nullptr;
 };
+}

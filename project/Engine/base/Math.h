@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 #include <wrl/client.h>
-
+namespace MyEngine {
 struct Vector2 {
     float x;
     float y;
@@ -47,6 +47,11 @@ struct Sphere {
 struct AABB {
     Vector3 min;
     Vector3 max;
+};
+
+struct Segment {
+    MyEngine::Vector3 origin; // 開始点 (前フレームの座標)
+    MyEngine::Vector3 diff; // 移動量ベクトル (現在座標 - 前フレーム座標)
 };
 
 struct AllAABB {
@@ -393,7 +398,7 @@ Vector3 GetForwardDirection(const Vector3& rotate);
 
 Matrix4x4 Multiply(const Matrix4x4& m1, const Matrix4x4& m2);
 
-Vector3 Multiply(const Vector3& m1,  float m2);
+Vector3 Multiply(const Vector3& m1, float m2);
 
 Matrix4x4 Transpose(const Matrix4x4& m);
 
@@ -417,7 +422,7 @@ Vector3 Cross(const Vector3& v1, const Vector3& v2);
 // 行列の掛け算
 Matrix4x4 operator*(const Matrix4x4& m1, const Matrix4x4& m2);
 
-Vector3 operator*(const Vector3& m1,  float m2);
+Vector3 operator*(const Vector3& m1, float m2);
 Vector3& operator+=(Vector3& lhv, const Vector3& rhv);
 Vector3& operator-=(Vector3& lhv, const Vector3& rhv);
 
@@ -438,3 +443,4 @@ float EaseOutCubic(float t);
 float EaseInQuad(float t);
 
 Vector3 CatmullRom(const Vector3& p0, const Vector3& p1, const Vector3& p2, const Vector3& p3, float t);
+}

@@ -12,6 +12,7 @@
 #include <numbers>
 #include <string>
 
+namespace MyEngine {
 CPUParticle MakeNewParticle(std::mt19937& randomEngine, const Transform& translate, const EmitterParam& param)
 {
     // GPU実用化優先
@@ -544,4 +545,5 @@ void CPUParticleManager::SetGroupScrollSpeed(const std::string& name, const Vect
     if (it != particleGroups.end()) {
         it->second.uvScrollSpeed = speed;
     }
+}
 }

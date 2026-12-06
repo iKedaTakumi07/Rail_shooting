@@ -4,6 +4,7 @@
 #include <numbers>
 
 // バッファリソース生成用
+namespace MyEngine {
 Microsoft::WRL::ComPtr<ID3D12Resource> CreateBuffer(ID3D12Device* device, size_t size)
 {
     Microsoft::WRL::ComPtr<ID3D12Resource> resource;
@@ -458,4 +459,5 @@ BoxMesh::BoxMesh(ID3D12Device* device, float width, float height, float depth)
     AddFace({ -hx, -hy, hz, 1.0f }, { hx, -hy, hz, 1.0f }, { -hx, -hy, -hz, 1.0f }, { hx, -hy, -hz, 1.0f }, { 0.0f, -1.0f, 0.0f });
 
     vertexResource_->Unmap(0, nullptr);
+}
 }

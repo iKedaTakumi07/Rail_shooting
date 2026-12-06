@@ -3,7 +3,7 @@
 #include <d3d12.h>
 #include <string>
 #include <wrl.h>
-
+namespace MyEngine {
 class LightManager {
 public:
     static constexpr size_t kMaxPointLights = 64;
@@ -69,3 +69,4 @@ private:
     Microsoft::WRL::ComPtr<ID3D12Resource> spotLightResource_;
     SpotLigth* spotLightData_ = nullptr;
 };
+}

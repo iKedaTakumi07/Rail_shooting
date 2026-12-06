@@ -9,7 +9,7 @@ class Player;
 
 class LaserParticle;
 class HitParticle;
-
+namespace MyEngine {
 class Model;
 class Object3d;
 class Skybox;
@@ -49,15 +49,11 @@ private:
 
     std::unique_ptr<ParticleEmitter> particleEmitter4;
 
-
-
     std::unique_ptr<LaserParticle> laserTest;
     std::unique_ptr<HitParticle> hitParticle;
     float testTimer = 0.0f;
 
-   
     size_t testGpuEmitterHandle_ = 0;
-   
 
     Vector3 gravity_ = { 0.0f, -9.8f, 0.0f };
     Vector3 acceleration_ = { 0.0f, 2.0f, 0.0f };
@@ -72,3 +68,4 @@ private:
     Vector3 testMinScale_ = { 0.2f, 0.2f, 0.2f };
     Vector3 testMaxScale_ = { 0.8f, 0.8f, 0.8f };
 };
+}

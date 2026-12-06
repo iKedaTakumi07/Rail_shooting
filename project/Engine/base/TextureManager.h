@@ -6,7 +6,7 @@
 #include <string>
 #include <unordered_map>
 #include <wrl.h>
-
+namespace MyEngine {
 class DirectXCommon;
 class SrvManager;
 
@@ -72,3 +72,4 @@ private:
 
     static uint32_t kSRVIndexTop;
 };
+}

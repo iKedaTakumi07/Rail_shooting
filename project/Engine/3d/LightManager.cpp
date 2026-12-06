@@ -8,6 +8,7 @@
 #include "../externals/imgui/imgui.h"
 #endif
 
+namespace MyEngine {
 LightManager* LightManager::GetInstance()
 {
     static LightManager instance;
@@ -157,4 +158,5 @@ void LightManager::spotLightInitialize()
     spotLightData_->cosAngle = std::cos(std::numbers::pi_v<float> / 3.0f);
     spotLightData_->cosFalloffStart = std::cos(std::numbers::pi_v<float> / 4.0f);
     spotLightData_->active = 0;
+}
 }

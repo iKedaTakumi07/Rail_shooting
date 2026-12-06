@@ -9,11 +9,11 @@
 #include <unordered_map>
 #include <wrl.h>
 
+namespace MyEngine {
 class DirectXCommon;
 class SrvManager;
 class Camera;
 class WinApp;
-
 struct GPUParticleGroup {
     std::string name;
     std::string textureFilePath;
@@ -198,3 +198,4 @@ private:
 
     static std::unique_ptr<GPUParticleManager> instance;
 };
+}

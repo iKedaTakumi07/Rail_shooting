@@ -2,11 +2,11 @@
 #include <d3d12.h>
 #include <stdint.h>
 
+#include "../../externals/DirectXTex/DirectXTex.h"
 #include <chrono>
 #include <dxgi1_6.h>
 #include <wrl.h>
-#include "../../externals/DirectXTex/DirectXTex.h"
-
+namespace MyEngine {
 class DirectXCommon;
 
 class SrvManager {
@@ -42,3 +42,4 @@ private:
     // SRV用デスクリプタヒープ
     Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> descriptorHeap;
 };
+}

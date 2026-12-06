@@ -1,6 +1,7 @@
 #include "../3d/Camera.h"
 #include "../base/WinApp.h"
 
+namespace MyEngine {
 Camera::Camera()
     : transform({ { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } })
     , horizontalFov_(0.45f)
@@ -24,4 +25,5 @@ void Camera::Update()
     projectionInverseMatrix = Inverse(projectionMatrix);
 
     viewProjectionMatrix = Multiply(viewMatrix, projectionMatrix);
+}
 }

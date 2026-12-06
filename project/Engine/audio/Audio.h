@@ -7,7 +7,7 @@
 #include <xaudio2.h>
 
 #pragma comment(lib, "xaudio2.lib")
-
+namespace MyEngine {
 class Sound;
 
 class VoiceCallback : public IXAudio2VoiceCallback {
@@ -65,3 +65,4 @@ private:
     std::vector<IXAudio2SourceVoice*> finishedVoices_;
     std::mutex voiceMutex_;
 };
+}

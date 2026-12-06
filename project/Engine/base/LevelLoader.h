@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 
+namespace MyEngine {
 struct LevelData {
     struct ObjectData {
         std::string fileName;
@@ -30,3 +31,4 @@ public:
     /// <returns>読み込まれたレベルデータ（要delete）</returns>
     static std::unique_ptr<LevelData> Load(const std::string& DefaultBaseDirectory, const std::string& fileName, const std::string& Extension);
 };
+}

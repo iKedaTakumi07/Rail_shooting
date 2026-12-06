@@ -22,10 +22,11 @@
 #include "../3d/ModelManager.h"
 #include "../3d/Object3d.h"
 
+#include "../scene/SceneManager.h"
 #include "../scene/base/BaseScene.h"
 #include "../scene/base/SceneFactory.h"
-#include "../scene/SceneManager.h"
 
+namespace MyEngine {
 void Game::Initialize()
 {
     // 基底クラスの初期化処理
@@ -78,4 +79,5 @@ void Game::Finalize()
     Framework::Finalize();
 
     SceneManager::GetInstance()->Finalize();
+}
 }

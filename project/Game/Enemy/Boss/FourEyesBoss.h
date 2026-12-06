@@ -117,7 +117,7 @@ private:
 
     float interval = 3.0f; // 弾を発射する間隔
     static inline const float maxInterval = 3.0f; // 間隔
-    const float offsetPosZ = 50.0f; // カメラと離す距離
+    const float offsetPosZ = 65.0f; // カメラと離す距離
 
     float moveTimer_ = 0.0f; // 移動計算用タイマー
     const float kMoveSpeed = 0.5f; // 8の字周回スピード

@@ -2,6 +2,7 @@
 #include "../base/Math.h"
 #include <d3d12.h>
 #include <wrl.h>
+namespace MyEngine {
 class ModelCommon;
 
 class Model {
@@ -55,3 +56,4 @@ private:
 
     Microsoft::WRL::ComPtr<ID3D12Resource> skinningInformationResource_;
 };
+}

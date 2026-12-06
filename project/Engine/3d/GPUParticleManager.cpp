@@ -15,6 +15,7 @@
 #include <numbers>
 #include <string.h>
 
+namespace MyEngine {
 std::unique_ptr<GPUParticleManager> GPUParticleManager::instance = nullptr;
 
 GPUParticleManager* GPUParticleManager::getInstance()
@@ -956,4 +957,5 @@ void GPUParticleManager::ResourceInitialize()
     randomResource->Map(0, nullptr, reinterpret_cast<void**>(&PreFrameData_));
     PreFrameData_->time = 0;
     PreFrameData_->deltaTime = 0;
+}
 }

@@ -40,7 +40,7 @@
 #include "../../3d/GPUParticleManager.h"
 
 #include "math.h"
-
+namespace MyEngine {
 void GamePlayScene::Finalize()
 {
     fanfare.Unload();
@@ -166,11 +166,11 @@ void GamePlayScene::Draw()
     // モデルデータ
     //
     skydome_->Draw();
+
     stageObject_->Draw();
 
     playerManager_->Draw();
     enemyManager_->Draw();
-
 #ifdef USE_IMGUI
     // リリース版使用不可
     Object3dCommon::GetInstance()->PreLineObjectDraw();
@@ -258,4 +258,5 @@ void GamePlayScene::UpdateCollisions(bool includeStageObjectRoot)
     }
 
     collisionManager_->CheckAllCollisions();
+}
 }

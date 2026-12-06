@@ -15,7 +15,7 @@
 #include "../../3d/Skybox/SkyBoxCommon.h"
 #include "../../Loder/TextureLoader.h"
 #include "../../io/Input.h"
-
+namespace MyEngine {
 SelectScene::SelectScene()
 {
 }
@@ -102,4 +102,5 @@ void SelectScene::Draw()
     stageSelectUI_->SpriteDraw();
 
     CPUParticleManager::getInstance()->Draw();
+}
 }

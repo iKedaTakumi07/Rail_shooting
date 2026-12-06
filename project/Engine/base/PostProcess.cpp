@@ -13,6 +13,7 @@
 #include <d3d12.h>
 #include <wrl.h>
 
+namespace MyEngine {
 PostProcess* PostProcess::GetInstance()
 {
     static std::unique_ptr<PostProcess> instance = std::make_unique<PostProcess>(ConstructorKey());
@@ -937,4 +938,5 @@ void PostProcess::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     pipelineStateFade_ = nullptr;
     hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateFade_));
     assert(SUCCEEDED(hr));
+}
 }

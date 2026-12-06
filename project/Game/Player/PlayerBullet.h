@@ -109,7 +109,7 @@ private:
 
     // チャージ弾衝撃波
     float shockwaveTimer = 0.2f; // 衝撃波の寿命
-    float radius = 1.0f; // 衝撃波の半径
+    float radius = 3.0f; // 衝撃波の半径
     const float kExpandSpeed = 10.0f;
     bool isShockWave = false; // 衝撃波があるか
     bool isShockWaveDead_ = false; //

@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <cassert>
 #include <mfapi.h>
-
+namespace MyEngine {
 void VoiceCallback::OnBufferEnd(void* pBufferContext)
 {
     if (pBufferContext) {
@@ -132,4 +132,5 @@ void Audio::MarkVoiceForDeletion(IXAudio2SourceVoice* voice)
 {
     std::lock_guard<std::mutex> lock(voiceMutex_);
     finishedVoices_.push_back(voice);
+}
 }

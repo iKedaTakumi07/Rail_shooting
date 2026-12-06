@@ -31,6 +31,7 @@
 #pragma comment(lib, "Dbghelp.lib")
 #pragma comment(lib, "dxcompiler.lib")
 
+namespace MyEngine {
 static LONG WINAPI ExportDump(EXCEPTION_POINTERS* excption)
 {
     SYSTEMTIME time;
@@ -182,4 +183,5 @@ void Framework::Finalize()
 bool Framework::IsEndRequst()
 {
     return endRequst_ || SceneManager::GetInstance()->IsEndRequested();
+}
 }

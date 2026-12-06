@@ -1,5 +1,5 @@
 #pragma once
-
+namespace MyEngine {
 class SceneManager;
 class Camera;
 
@@ -22,16 +22,17 @@ public:
     virtual void SetSceneManager(SceneManager* sceneManager) { sceneManager_ = sceneManager; }
 
     // set
-  
+
     void SetCamera(Camera* camera) { camera_ = camera; }
     // get
     virtual SceneManager* GetSceneManager() { return sceneManager_; }
-   
+
     Camera* GetCamera() { return camera_; }
 
 private:
     // シーンマネージャー(貸出)
     SceneManager* sceneManager_ = nullptr;
- 
+
     Camera* camera_ = nullptr;
 };
+}

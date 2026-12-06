@@ -1,7 +1,7 @@
 #include "TextureLoader.h"
 #include "../base/TextureManager.h"
 #include <memory>
-
+namespace MyEngine {
 std::unique_ptr<TextureLoader> TextureLoader::instance = nullptr;
 
 TextureLoader* TextureLoader::getInstance()
@@ -139,4 +139,5 @@ std::vector<std::string> TextureLoader::GetTexturePaths(SceneAssetGroup group) c
 
     // 該当シーンなし
     return { };
+}
 }

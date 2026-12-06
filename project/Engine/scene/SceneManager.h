@@ -3,6 +3,7 @@
 #include <memory>
 
 #include <chrono>
+namespace MyEngine {
 class BaseScene;
 
 class SceneManager {
@@ -64,3 +65,4 @@ private:
     std::chrono::steady_clock::time_point lastTime_; // 前フレームの時刻
     float deltaTime_ = 0.0f; // 前フレームからの経過時間（秒）
 };
+}

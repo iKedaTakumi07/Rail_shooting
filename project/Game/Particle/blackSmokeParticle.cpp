@@ -5,20 +5,20 @@
 void blackSmokeParticle::Initialize()
 {
     // 事前に読み込ませるため多分?
-    CPUParticleManager::getInstance()->CreateParticleGroup("blackSmoke", "resources/particle/blackSmoke.png", ParticleMeshType::kPlane);
-    CPUParticleManager::getInstance()->CreateParticleGroup("fireCircle", "resources/circle.png", ParticleMeshType::kPlane, BlendMode::kBlendModeAdd);
+    MyEngine::CPUParticleManager::getInstance()->CreateParticleGroup("blackSmoke", "resources/particle/blackSmoke.png", MyEngine::ParticleMeshType::kPlane);
+    MyEngine::CPUParticleManager::getInstance()->CreateParticleGroup("fireCircle", "resources/circle.png", MyEngine::ParticleMeshType::kPlane, MyEngine::BlendMode::kBlendModeAdd);
 
-    StartColor = Vector4(0.1f, 0.1f, 0.1f, 0.8f);
-    EndColor = Vector4(0.0f, 0.0f, 0.0f, 0.0f);
-    fireColor = Vector4(1.0f, 0.2f, 0.0f, 1.0f);
+    StartColor = MyEngine::Vector4(0.1f, 0.1f, 0.1f, 0.8f);
+    EndColor = MyEngine::Vector4(0.0f, 0.0f, 0.0f, 0.0f);
+    fireColor = MyEngine::Vector4(1.0f, 0.2f, 0.0f, 1.0f);
 
     std::random_device seedGenerator;
     randomEngine = std::mt19937(seedGenerator());
 }
 
-void blackSmokeParticle::NewParticle(const Transform& emitterTransform)
+void blackSmokeParticle::NewParticle(const MyEngine::Transform& emitterTransform)
 {
-    EmitterParam laserfireParam;
+    MyEngine::EmitterParam laserfireParam;
 
     auto randomFloat = [&](float min, float max) {
         std::uniform_real_distribution<float> dist(min, max);
@@ -39,7 +39,7 @@ void blackSmokeParticle::NewParticle(const Transform& emitterTransform)
     laserfireParam.SetVelocity(Velocity); // その場に固定
     laserfireParam.SetLifeTime(LifeTimer);
 
-    CPUParticleManager::getInstance()->Emit("blackSmoke", emitterTransform, 1, laserfireParam);
+    MyEngine::CPUParticleManager::getInstance()->Emit("blackSmoke", emitterTransform, 1, laserfireParam);
 
     Velocity.x = randomFloat(-1.0f, 1.0f);
     Velocity.y = randomFloat(1.0f, 2.5f);
@@ -55,5 +55,5 @@ void blackSmokeParticle::NewParticle(const Transform& emitterTransform)
     laserfireParam.SetEndColor({ fireColor });
     laserfireParam.SetVelocity(Velocity);
     laserfireParam.SetLifeTime(1.0f);
-    CPUParticleManager::getInstance()->Emit("fireCircle", emitterTransform, 1, laserfireParam);
+    MyEngine::CPUParticleManager::getInstance()->Emit("fireCircle", emitterTransform, 1, laserfireParam);
 }

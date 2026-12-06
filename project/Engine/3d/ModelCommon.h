@@ -2,6 +2,7 @@
 #include "../base/DirectXCommon.h"
 #include <memory>
 
+namespace MyEngine {
 class ModelCommon {
 public:
     // コンストラクタに渡すための鍵
@@ -31,3 +32,4 @@ private:
 private:
     DirectXCommon* dxCommon_ = nullptr;
 };
+}
