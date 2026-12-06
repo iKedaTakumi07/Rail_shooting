@@ -5,10 +5,9 @@
 #include <memory>
 class ResultObject;
 class ResultUI;
-
-namespace MyEngine {
 class skydome;
 
+namespace MyEngine {
 class resultScene : public BaseScene {
 public:
     resultScene();

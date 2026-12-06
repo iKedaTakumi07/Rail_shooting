@@ -9,12 +9,12 @@ class Player;
 
 class LaserParticle;
 class HitParticle;
+
 namespace MyEngine {
 class Model;
 class Object3d;
 class Skybox;
 class skydome;
-
 class TestScene : public BaseScene {
 public:
     TestScene();

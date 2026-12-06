@@ -1,6 +1,4 @@
 #include "SelectScene.h"
-#include "../SceneManager.h"
-
 #include "../../../Game/Loder/stageDataLoad.h"
 #include "../../../Game/Particle/GalaxyParticle.h"
 #include "../../../Game/SceneTransition.h"
@@ -11,10 +9,13 @@
 #include "../../3d/CPUParticle/CPUParticleManager.h"
 #include "../../3d/Camera.h"
 #include "../../3d/CameraManager.h"
+#include "../../3d/Object3d.h"
 #include "../../3d/Object3dCommon.h"
 #include "../../3d/Skybox/SkyBoxCommon.h"
 #include "../../Loder/TextureLoader.h"
 #include "../../io/Input.h"
+#include "../SceneManager.h"
+
 namespace MyEngine {
 SelectScene::SelectScene()
 {

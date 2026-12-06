@@ -1,25 +1,22 @@
 #pragma once
+#include "../../base/Math.h"
 #include "../base/BaseScene.h"
 #include <memory>
 
-#include "../../2d/Sprite.h"
-#include "../../3d/CPUParticle/ParticleEmitter.h"
-#include "../../audio/Sound.h"
 class Player;
-
 class LaserParticle;
 class HitParticle;
 class TitleFloating;
 class TitleUI;
 class GalaxyParticle;
+class Meteorite;
+class skydome;
+class SceneTransition;
+
 namespace MyEngine {
 class Model;
 class Object3d;
-class SceneTransition;
 class Sprite;
-class skydome;
-class Meteorite;
-
 class TitleScene : public BaseScene {
 public:
     TitleScene();
@@ -43,7 +40,7 @@ private:
     bool isChange = false;
     bool titleSceneTransition_ = false;
     float sceneTransitionTimer_ = 1.0f;
-    Vector3 CameraPos = { 0.0f, 0.0f, 0.0f };
+    MyEngine::Vector3 CameraPos = { 0.0f, 0.0f, 0.0f };
 
     float particleTimer_ = 0.0f;
 
