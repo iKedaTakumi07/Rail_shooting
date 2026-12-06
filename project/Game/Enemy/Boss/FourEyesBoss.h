@@ -22,6 +22,9 @@ struct BossPart {
 
 class FourEyesBoss : public baseBossEnemy {
 public:
+    FourEyesBoss();
+    ~FourEyesBoss() override;
+
     void Initialize(const MyEngine::Vector3& pos) override;
     void Update() override;
     void UpdatePause() override;

@@ -12,6 +12,9 @@
 
 using namespace MyEngine;
 
+PlayerHUD::PlayerHUD() = default;
+PlayerHUD::~PlayerHUD() = default;
+
 void PlayerHUD::Initialize()
 {
     numberList_ = {

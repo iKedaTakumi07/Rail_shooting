@@ -3,6 +3,7 @@
 #include "../../../Game/UI//Result/ResultObject.h"
 #include "../../../Game/UI//Result/ResultUI.h"
 #include "../../../Game/stage/skydome.h"
+#include "../../2d/Sprite.h"
 #include "../../2d/SpriteCommon.h"
 #include "../../3d/CPUParticle/CPUParticleManager.h"
 #include "../../3d/CPUParticle/ParticleEmitter.h"

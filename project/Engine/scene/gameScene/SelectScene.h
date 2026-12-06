@@ -2,13 +2,13 @@
 #include "../../2d/Sprite.h"
 #include "../base/BaseScene.h"
 #include <memory>
-namespace MyEngine {
 class SceneTransition;
 class skydome;
 class stageSelectUI;
 class SelectUIObject;
 class GalaxyParticle;
 
+namespace MyEngine {
 class SelectScene : public BaseScene {
 public:
     SelectScene();

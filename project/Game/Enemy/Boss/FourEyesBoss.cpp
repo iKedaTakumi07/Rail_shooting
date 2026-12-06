@@ -1,22 +1,23 @@
 #define NOMINMAX
 
 #include "FourEyesBoss.h"
-#include <algorithm>
-
+#include "../../../Engine/2d/Sprite.h"
 #include "../../../Engine/3d/CameraManager.h"
 #include "../../../Engine/3d/Model.h"
 #include "../../../Engine/3d/ModelManager.h"
-
-#include "../../../Engine/base/TextureManager.h"
-#include "../../Player/MainBody/Player.h"
-
 #include "../../../Engine/3d/Object3d.h"
+#include "../../../Engine/base/TextureManager.h"
 #include "../../../Engine/scene/SceneManager.h"
 #include "../../OnCollison/CollisionManager.h"
+#include "../../Player/MainBody/Player.h"
 #include "../Bullet/EnemyHomingBullet.h"
 #include "../Bullet/LaserBeamBullet.h"
 #include "../Bullet/TargetBullet.h"
+#include <algorithm>
 #include <memory>
+
+FourEyesBoss::FourEyesBoss() = default;
+FourEyesBoss::~FourEyesBoss() = default;
 
 using namespace MyEngine;
 void FourEyesBoss::Initialize(const Vector3& pos)

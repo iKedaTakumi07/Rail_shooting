@@ -8,6 +8,7 @@ namespace MyEngine {
 class Sprite;
 class Camera;
 }
+
 struct PlayerHudViewData {
     int hp = 0;
     int maxHp = 1;
@@ -28,6 +29,9 @@ struct PlayerHudViewData {
 
 class PlayerHUD {
 public:
+    PlayerHUD();
+    ~PlayerHUD();
+
     void Initialize();
     void Update(const PlayerHudViewData& data, MyEngine::Camera* camera);
     void Draw(bool shouldDrawHud);
@@ -40,7 +44,7 @@ private:
 
 private:
     // レティクルUI
-    float TotalDeltaTime_;
+    float TotalDeltaTime_ = 0.0f;
     std::unique_ptr<MyEngine::Sprite> shortReticleSprite_;
     std::unique_ptr<MyEngine::Sprite> longReticleSprite_;
     std::unique_ptr<MyEngine::Sprite> chargeReticleSprite_;

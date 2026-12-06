@@ -1,37 +1,29 @@
 #include "TitleScene.h"
-#include "../SceneManager.h"
-
-#include "../../base/PostProcess.h"
-
-#include <random>
-
-#include "../../3d/Camera.h"
-#include "../../base/WinApp.h"
-
-#include "../../2d/SpriteCommon.h"
-#include "../../base/TextureManager.h"
-
-#include "../../3d/ModelManager.h"
-#include "../../3d/Object3d.h"
-#include "../../3d/Object3dCommon.h"
-
-#include "../../3d/Skybox/SkyBoxCommon.h"
-
-#include "../../3d/CPUParticle/CPUParticleManager.h"
-#include "../../3d/GPUParticleManager.h"
-
-#include "../../io/Input.h"
-
-#include "../../Loder/TextureLoader.h"
-
 #include "../../../Game/Particle/GalaxyParticle.h"
 #include "../../../Game/Player/MainBody/TitleFloating.h"
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI/Title/TitleUI.h"
 #include "../../../Game/stage//object/Meteorite.h"
 #include "../../../Game/stage/skydome.h"
+#include "../../2d/Sprite.h"
+#include "../../2d/SpriteCommon.h"
+#include "../../3d/CPUParticle/CPUParticleManager.h"
+#include "../../3d/Camera.h"
 #include "../../3d/CameraManager.h"
+#include "../../3d/GPUParticleManager.h"
+#include "../../3d/ModelManager.h"
+#include "../../3d/Object3d.h"
+#include "../../3d/Object3dCommon.h"
+#include "../../3d/Skybox/SkyBoxCommon.h"
+#include "../../Loder/TextureLoader.h"
 #include "../../base/Math.h"
+#include "../../base/PostProcess.h"
+#include "../../base/TextureManager.h"
+#include "../../base/WinApp.h"
+#include "../../io/Input.h"
+#include "../SceneManager.h"
+#include <random>
+
 namespace MyEngine {
 TitleScene::TitleScene()
 {
