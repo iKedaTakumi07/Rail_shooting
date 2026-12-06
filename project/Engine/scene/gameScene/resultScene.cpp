@@ -1,38 +1,30 @@
 #include "resultScene.h"
-#include "../SceneManager.h"
-
-#include "../../base/PostProcess.h"
-
-#include <random>
-
-#include "../../3d/Camera.h"
-#include "../../base/WinApp.h"
-
-#include "../../2d/SpriteCommon.h"
-#include "../../base/TextureManager.h"
-
-#include "../../3d/Model.h"
-#include "../../3d/ModelManager.h"
-#include "../../3d/Object3d.h"
-#include "../../3d/Object3dCommon.h"
-
-#include "../../3d/Skybox/SkyBoxCommon.h"
-#include "../../3d/Skybox/Skybox.h"
-#include "../../Loder/TextureLoader.h"
-
-#include "../../3d/CPUParticle/CPUParticleManager.h"
-#include "../../3d/CPUParticle/ParticleEmitter.h"
-#include "../../3d/GPUParticleManager.h"
-
-#include "../../io/Input.h"
-
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI//Result/ResultObject.h"
 #include "../../../Game/UI//Result/ResultUI.h"
 #include "../../../Game/stage/skydome.h"
+#include "../../2d/SpriteCommon.h"
+#include "../../3d/CPUParticle/CPUParticleManager.h"
+#include "../../3d/CPUParticle/ParticleEmitter.h"
+#include "../../3d/Camera.h"
 #include "../../3d/CameraManager.h"
+#include "../../3d/GPUParticleManager.h"
+#include "../../3d/Model.h"
+#include "../../3d/ModelManager.h"
+#include "../../3d/Object3d.h"
+#include "../../3d/Object3dCommon.h"
+#include "../../3d/Skybox/SkyBoxCommon.h"
+#include "../../3d/Skybox/Skybox.h"
+#include "../../Loder/TextureLoader.h"
+#include "../../base/PostProcess.h"
+#include "../../base/TextureManager.h"
+#include "../../base/WinApp.h"
+#include "../../io/Input.h"
+#include "../SceneManager.h"
 #include "math.h"
+#include <random>
 #include <utility>
+
 namespace MyEngine {
 resultScene::resultScene()
 {

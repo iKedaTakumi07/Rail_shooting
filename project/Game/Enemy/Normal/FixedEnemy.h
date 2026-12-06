@@ -1,18 +1,17 @@
 #pragma once
+#include "../../../Engine/base/Math.h"
+#include "../../OnCollison/Collider.h"
+#include "../../Player/MainBody/Player.h"
 #include "../base/baseEnemy.h"
 #include <memory>
 
-#include "../../../Engine/3d/Object3d.h"
-#include "../../../Engine/base/Math.h"
-
-#include "../../OnCollison/Collider.h"
-#include "../../Player/MainBody/Player.h"
-
+namespace MyEngine {
 class Model;
-
+class Object3d;
+}
 class FixedEnemy : public baseEnemy {
 public:
-    void Initialize(const Vector3& pos) override;
+    void Initialize(const MyEngine::Vector3& pos) override;
 
     void Update() override;
     void UpdatePause() override;
@@ -20,15 +19,15 @@ public:
 
 public:
     // Get関数
-    AllAABB GetAllAABB() const override;
-    AllOBB GetAllOBB() const override;
+    MyEngine::AllAABB GetAllAABB() const override;
+    MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemy; }
     void OnCollision(Collider* other) override;
     int GetDamage() const override { return dameg_; }
     bool GetIsAvile_() override { return isAvile_; }
     bool GetIsDead() override { return isDead_; }
     void SetScore(int num) override { Score_ = num; };
-    Vector3 GetTranslate() override { return transform_.translate; }
+    MyEngine::Vector3 GetTranslate() override { return transform_.translate; }
     int GetScore() override { return Score_; }
 
     // set関数
@@ -43,19 +42,19 @@ private:
     void WithdrawalUpdate() override;
 
 private:
-    Camera* camera_ = nullptr; // カメラ(ポインタ)
+    MyEngine::Camera* camera_ = nullptr; // カメラ(ポインタ)
     Player* player_ = nullptr;
 
     // 3dモデル
-    std::unique_ptr<Model> fixedEnemyModel;
-    std::unique_ptr<Object3d> fixedEnemyObject3d;
+    std::unique_ptr<MyEngine::Model> fixedEnemyModel;
+    std::unique_ptr<MyEngine::Object3d> fixedEnemyObject3d;
 
     // 当たり判定
     float size = 0.5f; // OBBに移植後は知らん。
     int useBullet = 0; // 使う弾
     float homingPower = 0.0f;
 
-    Transform transform_ = { 0.0f }; // 座標系
+   MyEngine::Transform transform_ = { 0.0f }; // 座標系
 
     int health_ = 5; // 体力(jsonで設定予定)
     int dameg_ = 5;

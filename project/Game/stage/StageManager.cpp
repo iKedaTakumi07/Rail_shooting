@@ -4,12 +4,12 @@
 #include "../../Engine/base/PostProcess.h"
 #include "../../Engine/scene/SceneManager.h"
 #include "../../resources/nlohmann/json.hpp"
+#include "../Particle/field/WindStreakParitcle.h"
 #include <algorithm>
-
 #include <fstream>
 #include <iostream>
-#include "../Particle/field/WindStreakParitcle.h"
 
+using namespace MyEngine;
 using json = nlohmann::json;
 
 void StageManager::Initialize(const std::string& filePath)

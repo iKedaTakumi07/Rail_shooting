@@ -4,6 +4,7 @@
 #include "../../../Engine/base/Math.h"
 #include "../../../Engine/base/TextureManager.h"
 
+using namespace MyEngine;
 void WindStreakParitcle::Initialize()
 {
     Camera* camera_ = CameraManager::GetInstance()->GetActiveCamera();

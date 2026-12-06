@@ -1,10 +1,9 @@
 #include "IntroUI.h"
 #include "../../../Game/Loder/stageDataLoad.h"
+#include "../Engine/2d/Sprite.h"
 #include "../Engine/base/PostProcess.h"
-#include "../Engine/base/TextureManager.h"
-#include "../Engine/io/Input.h"
-#include "../Engine/scene/SceneManager.h"
 
+using namespace MyEngine;
 void IntroUI::Initialize()
 {
     int i = stageDataLoad::GetInstance()->GetloadNumber();

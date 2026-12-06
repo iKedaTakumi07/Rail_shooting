@@ -5,7 +5,7 @@
 
 struct StageData {
     int stageID;
-    std::vector<Vector3> controlPoints;
+    std::vector<MyEngine::Vector3> controlPoints;
 };
 
 class StageManager {
@@ -45,7 +45,7 @@ public:
     void ResetBoostEffects();
 
     // レールの中心座標を求める
-    Vector3 CalcRailPosition();
+    MyEngine::Vector3 CalcRailPosition();
 
 private:
     /// <summary>

@@ -5,6 +5,7 @@
 #include "../../Engine/3d/Object3d.h"
 #include "../../Engine/base/Math.h"
 #include "../../Engine/base/TextureManager.h"
+using namespace MyEngine;
 
 void stageObject::Initialize(const std::string& patan, const Vector3& pos, const Vector3& scale)
 {

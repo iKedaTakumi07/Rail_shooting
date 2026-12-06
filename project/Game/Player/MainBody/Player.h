@@ -1,24 +1,26 @@
 #pragma once
-#include "../../../Engine/3d/Camera.h"
-#include "../../../Engine/3d/Model.h"
-#include "../../../Engine/3d/Object3d.h"
 #include "../../../Engine/base/Math.h"
-#include "../UI/PlayerHUD.h"
-#include <list>
-#include <memory>
-
 #include "../../Loder/PlayerStausLoader.h"
 #include "../../OnCollison/Collider.h"
-
 #include "../../Particle/ExplosionParticle.h"
 #include "../../Particle/PlayerPowerUnitLaser.h"
 #include "../../Particle/blackSmokeParticle.h"
 #include "../PlayerBullet.h"
 #include "../PlayerState.h"
+#include "../UI/PlayerHUD.h"
+#include <list>
+#include <memory>
 #include <numbers>
 #include <vector>
+
 class EnemyManager;
 class baseEnemy;
+
+namespace MyEngine {
+class Camera;
+class Model;
+class Object3d;
+}
 
 class Player : public Collider {
 public:
@@ -39,13 +41,13 @@ public:
 
 public:
     // Get関数
-    Vector3 GetTranslate() const { return basetransform_.translate; } // 座標の取得
-    Transform GetTransform() const { return basetransform_; } // 回転角含む
+    MyEngine::Vector3 GetTranslate() const { return basetransform_.translate; } // 座標の取得
+    MyEngine::Transform GetTransform() const { return basetransform_; } // 回転角含む
     const std::list<std::unique_ptr<PlayerBullet>>& GetBullets() const { return playerBullets_; } // 弾の入手
     float GetLimitX() const { return status_.moveLimitX; }
     float GetLimitY() const { return status_.moveLimitY; }
-    AllAABB GetAllAABB() const override;
-    AllOBB GetAllOBB() const override;
+    MyEngine::AllAABB GetAllAABB() const override;
+    MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kPlayer; }
     int GetDamage() const override { return status_.damage; }
 
@@ -54,7 +56,7 @@ public:
     bool IsInvincible() const { return currentState_ && currentState_->IsInvincibleState(); }
 
     // set
-    void SetBasePosition(const Vector3& pos) { railBasePos_ = pos; }
+    void SetBasePosition(const MyEngine::Vector3& pos) { railBasePos_ = pos; }
     void SetEnemyManager(EnemyManager* enemyManager) { enemyManager_ = enemyManager; }
     void SetisClear(bool num);
 
@@ -91,7 +93,7 @@ public:
     // ブースト/ブレーキ関連
     void SpeedChangeInitialize();
     void SpeedChangeUpdate();
-    void SpeedChangeInput(Vector3& inputDir);
+    void SpeedChangeInput(MyEngine::Vector3& inputDir);
     bool IsSpeedChange() const { return isSpeedChange; }
     int GetSpeedChangeDir() const { return isSpeedChange ? speedChangeDir_ : 0; }
 
@@ -110,11 +112,11 @@ private:
 
 private:
     // 座標
-    Transform transform_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // モデル座標
-    Transform basetransform_ = { { 0.5f, 0.5f, 0.5f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // 揺れ成分を含まない座標他
-    Vector3 localPos_ = { 0.0f, 0.0f, 0.0f }; // レール中心位置からの座標
-    Vector3 railBasePos_ = { 0.0f, 0.0f, 0.0f }; // レール座標
-    Vector3 PrePos_ = { 0.0f, 0.0f, 0.0f };
+    MyEngine::Transform transform_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // モデル座標
+    MyEngine::Transform basetransform_ = { { 0.5f, 0.5f, 0.5f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // 揺れ成分を含まない座標他
+    MyEngine::Vector3 localPos_ = { 0.0f, 0.0f, 0.0f }; // レール中心位置からの座標
+    MyEngine::Vector3 railBasePos_ = { 0.0f, 0.0f, 0.0f }; // レール座標
+    MyEngine::Vector3 PrePos_ = { 0.0f, 0.0f, 0.0f };
 
     // ローダー及びステータス
     std::unique_ptr<PlayerStatusLoader> statusLoader_;
@@ -126,12 +128,12 @@ private:
 
     float ExplosionTimer = 2.0f;
     const float kExplosionTimer = 2.0f;
-    Vector3 lastDir { 0.0f, 0.0f };
-    Vector3 deadAngularVelocity_ { 0.0f, 0.0f, 0.0f };
+    MyEngine::Vector3 lastDir { 0.0f, 0.0f };
+    MyEngine::Vector3 deadAngularVelocity_ { 0.0f, 0.0f, 0.0f };
     float fallingSpeed = 2.0f;
 
     // 移動系パラメータ,移動速度
-    Vector3 velocity_ = { 0.0f, 0.0f, 0.0f };
+    MyEngine::Vector3 velocity_ = { 0.0f, 0.0f, 0.0f };
     float idleTimer_ = 0.0f; // 揺れタイマー
 
     // 弾の詳細設定
@@ -162,17 +164,17 @@ private:
 
     // 3d照準の距離/ロックオン座標記録
     bool isChargeLocked_ = false;
-    Vector3 lockonTargetWorldPos_ = { 0.0f, 0.0f, 0.0f };
+    MyEngine::Vector3 lockonTargetWorldPos_ = { 0.0f, 0.0f, 0.0f };
     float chargeProgress_ = 0.0f;
 
     bool hasInstantCharge_ = false;
 
     // 3dモデル
-    std::unique_ptr<Model> playerModel;
-    std::unique_ptr<Object3d> playerObject3d;
+    std::unique_ptr<MyEngine::Model> playerModel;
+    std::unique_ptr<MyEngine::Object3d> playerObject3d;
 
     // カメラ
-    Camera* camera_;
+    MyEngine::Camera* camera_;
     EnemyManager* enemyManager_ = nullptr;
 
     // 弾

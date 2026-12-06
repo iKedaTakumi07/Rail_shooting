@@ -1,6 +1,7 @@
 #include "shockWaveParticle.h"
 #include "../../../Engine/3d/GPUParticleManager.h"
 #include "../../../Engine/base/TextureManager.h"
+using namespace MyEngine;
 
 void shockWaveParticle::Initialize()
 {

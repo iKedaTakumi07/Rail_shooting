@@ -1,6 +1,7 @@
 #define NOMINMAX
 
 #include "PlayerHUD.h"
+#include "../../../Engine/2d/Sprite.h"
 #include "../../../Engine/3d/Camera.h"
 #include "../../../Engine/base/WinApp.h"
 #include "../../../Engine/scene/SceneManager.h"
@@ -8,6 +9,8 @@
 #include <algorithm>
 #include <cmath>
 #include <numbers>
+
+using namespace MyEngine;
 
 void PlayerHUD::Initialize()
 {
@@ -123,7 +126,6 @@ void PlayerHUD::UpdateHpAndBoost(const PlayerHudViewData& data)
     if (data.hp < 25) {
         playerHpUI_->SetTexture("resources/player/playerHpDangerGauge.png");
     }
-
 
     playerMaxHpUI_->Update();
     playerHpUI_->Update();

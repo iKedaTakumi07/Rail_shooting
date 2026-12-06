@@ -2,6 +2,7 @@
 #include "../../Engine/3d/CPUParticle/CPUParticleManager.h"
 #include "../../Engine/base/Math.h"
 
+using namespace MyEngine;
 void PlayerPowerUnitLaser::Initialize()
 {
     // 事前に読み込ませるため多分?

@@ -4,6 +4,7 @@
 #include "../../Engine/base/Math.h"
 #include <cmath>
 
+using namespace MyEngine;
 void EnemyLaserParticle::Initialize()
 {
     // 事前に読み込ませるため多分?

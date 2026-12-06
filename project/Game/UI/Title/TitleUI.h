@@ -1,7 +1,9 @@
 #pragma once
-#include "../Engine/2d/Sprite.h"
-#include <memory>
 
+#include <memory>
+namespace MyEngine {
+class Sprite;
+}
 class TitleUI {
 public:
     // 初期化
@@ -39,11 +41,11 @@ private:
     float prevStickY_ = 0.0f;
 
     // UI(スプライト)
-    std::unique_ptr<Sprite> titleSelect_;
-    std::unique_ptr<Sprite> titleNotSelect_;
-    std::unique_ptr<Sprite> titleSelectEnd_;
-    std::unique_ptr<Sprite> titleSelectStart_;
+    std::unique_ptr<MyEngine::Sprite> titleSelect_;
+    std::unique_ptr<MyEngine::Sprite> titleNotSelect_;
+    std::unique_ptr<MyEngine::Sprite> titleSelectEnd_;
+    std::unique_ptr<MyEngine::Sprite> titleSelectStart_;
 
-    std::unique_ptr<Sprite> TitleScene_;
-    std::unique_ptr<Sprite> TitleScenestateUI_;
+    std::unique_ptr<MyEngine::Sprite> TitleScene_;
+    std::unique_ptr<MyEngine::Sprite> TitleScenestateUI_;
 };

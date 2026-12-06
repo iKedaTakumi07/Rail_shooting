@@ -6,9 +6,9 @@
 // windowsアプリでのエントリーポイント(main関数)
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 {
-    std::unique_ptr<Framework> game;
+    std::unique_ptr<MyEngine::Framework> game;
 
-    game = std::make_unique<Game>();
+    game = std::make_unique<MyEngine::Game>();
 
     game->Run();
 

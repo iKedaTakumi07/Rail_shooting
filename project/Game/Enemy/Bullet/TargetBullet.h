@@ -15,7 +15,7 @@ public:
     TargetBullet();
     ~TargetBullet() override; // デストラクタ宣言
 
-    void Initialize(const Vector3&, const Vector3& rotation) override;
+    void Initialize(const MyEngine::Vector3&, const MyEngine::Vector3& rotation) override;
 
     void Update(float deltaTime) override;
     void UpdatePause() override;
@@ -26,31 +26,31 @@ public:
     // Get関数
     bool GetIsDead() const override { return isDead_; };
 
-    AllAABB GetAllAABB() const override;
-    AllOBB GetAllOBB() const override;
+   MyEngine::AllAABB GetAllAABB() const override;
+    MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemyBullet; }
     void OnCollision(Collider* other) override;
     int GetDamage() const override { return dameg_; }
 
     // Set関数
-    void SetTargetPosition(const Vector3& Pos);
+    void SetTargetPosition(const MyEngine::Vector3& Pos);
     void SetIsDead(bool num) { isDead_ = num; }
-    void SetPlayerPos(const Vector3& pos) override { (void)pos; }
+    void SetPlayerPos(const MyEngine::Vector3& pos) override { (void)pos; }
 
 private:
     void MoveUpdate();
     void RoateUpdate();
 
 private:
-    Transform transform_ { };
-    PointLigth pointLight_ { };
+    MyEngine::Transform transform_ { };
+    MyEngine::PointLigth pointLight_ { };
 
     // 当たり判定
     float size = 0.5f; // OBBに移植後は知らん。
 
-    Vector3 acceleration_ { }; // 弾の速さ(個別で設定)
+    MyEngine::Vector3 acceleration_ { }; // 弾の速さ(個別で設定)
     float accelerationScalar = 0.10f; // 加速度の強さ
-    Vector3 velocity_ = { 0.0f, 0.0f, 0.0f }; // 移動ベクトル
+    MyEngine::Vector3 velocity_ = { 0.0f, 0.0f, 0.0f }; // 移動ベクトル
     static inline const float maxSpeed = 1.20f; // 弾の最高速度(青天井でおk)
     float deathTimer_ = 3.0f; // 弾の寿命（秒）
     bool isDead_ = false;
@@ -60,7 +60,7 @@ private:
 
     int dameg_ = 2;
 
-    Vector3 targetPos_ { }; // 追跡対象、または狙う場所
+   MyEngine::Vector3 targetPos_ { }; // 追跡対象、または狙う場所
 
     std::unique_ptr<LaserParticle> laserParticle_;
 };

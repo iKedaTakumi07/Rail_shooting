@@ -5,13 +5,12 @@
 #include <wrl.h>
 
 #include "../../base/Math.h"
+
 namespace MyEngine {
 class SkyBoxCommon;
 class Camera;
-
 class WinApp;
 class TextureManager;
-
 class Skybox {
 public:
     // 初期化

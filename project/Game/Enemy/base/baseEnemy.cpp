@@ -3,6 +3,8 @@
 #include "baseEnemyBullet.h"
 #include <vector>
 
+using namespace MyEngine;
+
 void baseEnemy::Initialize(const MyEngine::Vector3& pos)
 {
 }

@@ -5,6 +5,8 @@
 #include <cmath>
 #include <numbers>
 
+using namespace MyEngine;
+
 void CollisionManager::AddCollider(Collider* collider)
 {
     colliders_.push_back(collider);

@@ -15,12 +15,12 @@ public:
 
 public:
     // Set関数
-    void SetPostiton(const Vector3& pos) { transform_.translate = pos; }
-    void SetStartPos(const Vector3& pos) { StartPos = pos; }
-    void SetEndPos(const Vector3& pos) { EndPos = pos; }
+    void SetPostiton(const MyEngine::Vector3& pos) { transform_.translate = pos; }
+    void SetStartPos(const MyEngine::Vector3& pos) { StartPos = pos; }
+    void SetEndPos(const MyEngine::Vector3& pos) { EndPos = pos; }
     void SetSortie(bool num) { isSortie = num; }
     // Get関数
-    Vector3 GetPosition() const { return transform_.translate; }
+    MyEngine::Vector3 GetPosition() const { return transform_.translate; }
     bool GetIntro() const { return isIntro; }
     bool GetSortie() const { return isSortie; }
 
@@ -86,22 +86,22 @@ private:
     const float kMaxYawAngle = 0.35f; // 横移動時の回転
     const float kShiftYawFactor = 0.05f; // shift時にy回転を抑える減衰係数
 
-    Transform transform_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // モデル座標
-    Vector3 localPos_ = { 0.0f, 0.0f, 0.0f };
-    Vector3 PrePos_ = { 0.0f, 0.0f, 0.0f };
+    MyEngine::Transform transform_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // モデル座標
+    MyEngine::Vector3 localPos_ = { 0.0f, 0.0f, 0.0f };
+    MyEngine::Vector3 PrePos_ = { 0.0f, 0.0f, 0.0f };
 
-    Vector3 startRotate = { 0.0f, 0.0f, 0.0f };
-    Vector3 endRotate = { 0.0f, 0.0f, 0.0f };
-    Vector3 velocity_ = { 0.0f, 0.0f, 0.0f }; // 移動速度
-    Vector3 StartPos = { 0.0f, 0.0f, 0.0f }; // イージング開始座標
-    Vector3 EndPos = { 0.0f, 0.0f, 0.0f }; // 終了座標
-    Vector3 minPos = { 0.0f, -4.0f, -10.0f }; // 動ける範囲(x:進行方向 y:上下 z:左右)
-    Vector3 maxPos = { 0.0f, 4.0f, 5.0f }; // 動ける範囲(x:進行方向 y:上下 z:左右)
-    static constexpr Vector3 kPowerUnitPos = { -0.5f, 0.05f, 0.0f };
+    MyEngine::Vector3 startRotate = { 0.0f, 0.0f, 0.0f };
+    MyEngine::Vector3 endRotate = { 0.0f, 0.0f, 0.0f };
+    MyEngine::Vector3 velocity_ = { 0.0f, 0.0f, 0.0f }; // 移動速度
+    MyEngine::Vector3 StartPos = { 0.0f, 0.0f, 0.0f }; // イージング開始座標
+    MyEngine::Vector3 EndPos = { 0.0f, 0.0f, 0.0f }; // 終了座標
+    MyEngine::Vector3 minPos = { 0.0f, -4.0f, -10.0f }; // 動ける範囲(x:進行方向 y:上下 z:左右)
+    MyEngine::Vector3 maxPos = { 0.0f, 4.0f, 5.0f }; // 動ける範囲(x:進行方向 y:上下 z:左右)
+    static constexpr MyEngine::Vector3 kPowerUnitPos = { -0.5f, 0.05f, 0.0f };
 
     // 3dモデル
-    std::unique_ptr<Model> playerModel;
-    std::unique_ptr<Object3d> playerObject3d;
+    std::unique_ptr<MyEngine::Model> playerModel;
+    std::unique_ptr<MyEngine::Object3d> playerObject3d;
     std::unique_ptr<PlayerPowerUnitLaser> playerPowerUnitLaser_;
     std::unique_ptr<sonicBoomParticle> sonicBoomParticle_;
 };

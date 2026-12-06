@@ -11,15 +11,16 @@
 #include "../Particle/chargeParticle.h"
 #include "../Particle/player/shockWaveParticle.h"
 
+namespace MyEngine {
 class Camera;
+}
 class EnemyManager;
-
 class PlayerBullet : public Collider {
 public:
     PlayerBullet();
     ~PlayerBullet() override;
 
-    void Initialize(Camera* camera, const Vector3& position, const Vector3& rotation);
+    void Initialize(MyEngine::Camera* camera, const MyEngine::Vector3& position, const MyEngine::Vector3& rotation);
 
     void Update(float deltaTime);
     void UpdatePause();
@@ -36,15 +37,15 @@ public:
         return hitColliders_.contains(const_cast<Collider*>(other));
     }
 
-    AllAABB GetAllAABB() const override;
-    AllOBB GetAllOBB() const override;
+    MyEngine::AllAABB GetAllAABB() const override;
+    MyEngine::AllOBB GetAllOBB() const override;
     ColliderShape GetColliderShape() const override
     {
         return isShockWave ? ColliderShape::kSphere : ColliderShape::kOBB;
     }
-    Sphere GetSphere() const override
+    MyEngine::Sphere GetSphere() const override
     {
-        return Sphere { transform_.translate, radius };
+        return MyEngine::Sphere { transform_.translate, radius };
     }
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kPlayerBullet; }
     void OnCollision(Collider* other) override;
@@ -86,13 +87,13 @@ private:
     std::unordered_set<Collider*> pendingHitColliders_; // 現フレームでヒットしたものを記録
     bool pendingImpact_ = false;
 
-    Transform transform_ = { 0.0f, 0.0f, 0.0f }; // 座標
-    Transform Pretransform_ = { 0.0f, 0.0f, 0.0f }; // 座標
+    MyEngine::Transform transform_ = { 0.0f, 0.0f, 0.0f }; // 座標
+    MyEngine::Transform Pretransform_ = { 0.0f, 0.0f, 0.0f }; // 座標
 
     // 当たり判定
     float size = 0.5f; // OBBに移植後は知らん。
 
-    Vector3 velocity_ = { 0.0f, 0.0f, 0.0f }; // 移動ベクトル
+    MyEngine::Vector3 velocity_ = { 0.0f, 0.0f, 0.0f }; // 移動ベクトル
 
     float speed_ = 50.0f; // 弾速
     float deathTimer_ = 3.0f; // 弾の寿命（秒）
@@ -125,7 +126,7 @@ private:
 
     int life = 2;
 
-    PointLigth pointLight_ { };
+ MyEngine::PointLigth pointLight_ { };
 
     // 3dモデル
 

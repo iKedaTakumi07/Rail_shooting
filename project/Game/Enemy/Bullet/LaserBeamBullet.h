@@ -10,12 +10,13 @@
 #include <memory>
 
 class Player;
+
 class LaserBeamBullet : public baseEnemyBullet {
 public:
     LaserBeamBullet();
     ~LaserBeamBullet() override; // デストラクタ宣言
 
-    void Initialize(const Vector3& pos, const Vector3& rotation) override;
+    void Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector3& rotation) override;
 
     void Update(float deltaTime) override;
     void UpdatePause() override;
@@ -26,25 +27,25 @@ public:
     // Get関数
     bool GetIsDead() const override { return isDead_; };
 
-    AllAABB GetAllAABB() const override;
-    AllOBB GetAllOBB() const override;
+    MyEngine::AllAABB GetAllAABB() const override;
+    MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemyBullet; }
     void OnCollision(Collider* other) override;
     int GetDamage() const override { return dameg_; }
 
     // Set関数
     void SetIsDead(const bool num) { isDead_ = num; }
-    void SetPlayerPos(const Vector3& pos) override { pos; }
-    void SetPositions(const Vector3& start, const Vector3& end);
+    void SetPlayerPos(const MyEngine::Vector3& pos) override { pos; }
+    void SetPositions(const MyEngine::Vector3& start, const MyEngine::Vector3& end);
 
 private:
     // 移動更新するならここに書く
 private:
-    Transform transform_ { };
-    PointLigth pointLight_ { }; // 敵弾固有の PointLight パラメータ
+    MyEngine::Transform transform_ { };
+    MyEngine::PointLigth pointLight_ { }; // 敵弾固有の PointLight パラメータ
 
-    Vector3 FromPos_ { };
-    Vector3 ToPos_ { };
+    MyEngine::Vector3 FromPos_ { };
+    MyEngine::Vector3 ToPos_ { };
     float laserRadius_ = 0.25f;
 
     // 当たり判定

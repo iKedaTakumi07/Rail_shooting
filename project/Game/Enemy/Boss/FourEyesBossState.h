@@ -27,7 +27,7 @@ public:
 private:
     static constexpr float kReturnDuration = 1.0f;
     float timer_ = 0.0f;
-    Vector3 startPos_ = { 0.0f, 0.0f, 0.0f };
+    MyEngine::Vector3 startPos_ = { 0.0f, 0.0f, 0.0f };
 };
 
 // 必殺技

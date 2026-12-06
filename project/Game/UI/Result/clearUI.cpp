@@ -1,7 +1,8 @@
 #include "clearUI.h"
-#include "../Engine/base/TextureManager.h"
+#include "../Engine/2d/Sprite.h"
 #include "../Engine/base/WinApp.h"
 
+using namespace MyEngine;
 void clearUI::Initialize()
 {
     MissionCompletedSprite1 = std::make_unique<MyEngine::Sprite>();

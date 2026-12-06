@@ -1,10 +1,11 @@
 #include "skydome.h"
-
 #include "../../Engine/3d/CameraManager.h"
 #include "../../Engine/3d/ModelManager.h"
 #include "../../Engine/3d/Object3d.h"
 #include "../../Engine/base/Math.h"
 #include "../../Engine/base/TextureManager.h"
+
+using namespace MyEngine;
 
 void skydome::Initialize()
 {

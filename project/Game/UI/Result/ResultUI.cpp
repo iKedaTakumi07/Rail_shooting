@@ -1,6 +1,6 @@
 #include "ResultUI.h"
 #include "../../Loder/GameScoreManager.h"
-#include "../Engine/base/TextureManager.h"
+#include "../Engine/2d/Sprite.h"
 #include "../Engine/base/WinApp.h"
 #include "../Engine/io/Input.h"
 #include "../Engine/scene/SceneManager.h"
@@ -12,6 +12,7 @@
 #include <random>
 #include <string>
 
+using namespace MyEngine;
 using json = nlohmann::json;
 
 void ResultUI::Initialize()

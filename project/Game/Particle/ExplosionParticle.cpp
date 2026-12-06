@@ -2,6 +2,7 @@
 #include "../../Engine/3d/CPUParticle/CPUParticleManager.h"
 #include "../../Engine/base/Math.h"
 
+using namespace MyEngine;
 void ExplosionParticle::Initialize()
 { // 事前に読み込ませるため多分?
     CPUParticleManager::getInstance()->CreateParticleGroup("ExplosionFire", "resources/Cloud_Mask.png", ParticleMeshType::kPlane, BlendMode::kBlendModeAdd);
