@@ -13,13 +13,15 @@
 #include "../Particle/LaserParticle.h"
 #include "../Particle/chargeParticle.h"
 
+using namespace MyEngine;
+
 PlayerBullet::PlayerBullet() = default;
 PlayerBullet::~PlayerBullet()
 {
     LightManager::GetInstance()->UnregisterPointLight(&pointLight_);
 }
 
-void PlayerBullet::Initialize(Camera* camera, const Vector3& position, const Vector3& rotation)
+void PlayerBullet::Initialize(MyEngine::Camera* camera, const MyEngine::Vector3& position, const MyEngine::Vector3& rotation)
 {
     // 座標セット
     transform_.translate = position;

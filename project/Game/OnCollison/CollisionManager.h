@@ -1,8 +1,10 @@
 #pragma once
 #include "Collider.h"
 #include <list>
-class Camera;
 
+namespace MyEngine {
+class Camera;
+}
 class CollisionManager {
 public:
     // 判定対象
@@ -12,7 +14,7 @@ public:
 
     void CheckAllCollisions();
 
-    void DrawDebug(Camera* camera);
+    void DrawDebug(MyEngine::Camera* camera);
 
     static bool CheckOBB(const MyEngine::OBB& a, const MyEngine::OBB& b);
     static bool CheckSphereOBB(const MyEngine::Sphere& sphere, const MyEngine::OBB& obb);

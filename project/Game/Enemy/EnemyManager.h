@@ -1,24 +1,26 @@
 #pragma once
-
+#include "../../Engine/base/Math.h"
 #include <memory>
 #include <unordered_set>
 #include <vector>
 
 class baseEnemy;
 class FixedEnemy;
+class Player;
+namespace MyEngine {
 class Camera;
-#include "../Player/MainBody/Player.h"
+}
 
 struct EnemyPopData {
     std::string enemyPopType; // 敵の種類
     float spawn_Z; // 出現するタイミング
-    Vector3 popPosition; // 出現場所
+    MyEngine::Vector3 popPosition; // 出現場所
     std::string useBullet; // 使う弾の種類
     int hp; // 体力
     int score; // 敵の点数
 
     // 動く系のみ
-    Vector3 moveDirection; // 進行方向
+    MyEngine::Vector3 moveDirection; // 進行方向
     //
 
     // 追尾弾のみ
@@ -51,7 +53,7 @@ public:
     void PopEnemyCheck(const EnemyPopData& data);
 
 private:
-    Camera* camera_ = nullptr; // カメラポインタ
+    MyEngine::Camera* camera_ = nullptr; // カメラポインタ
     Player* player_ = nullptr; // ターゲット用のプレイヤーポインタ
 
     std::vector<std::unique_ptr<baseEnemy>> enemies_; // 生きている敵のリスト

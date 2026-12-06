@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdint>
 
+using namespace MyEngine;
 void SortieChargeParticle::Initialize()
 {
     // 事前に読み込ませるため多分?

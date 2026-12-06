@@ -1,9 +1,9 @@
 #pragma once
 #include "../../../Engine/base/Math.h"
-class Camera;
-
 #include "../../OnCollison/Collider.h"
-
+namespace MyEngine {
+class Camera;
+}
 class baseEnemyBullet : public Collider {
 public:
     virtual void Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector3& rotation);

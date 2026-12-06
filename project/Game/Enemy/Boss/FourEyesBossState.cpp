@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <memory>
+using namespace MyEngine;
 
 void BossReturnToCenterState::Enter(FourEyesBoss& boss)
 {

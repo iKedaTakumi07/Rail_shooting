@@ -14,8 +14,8 @@ struct PlayerStatus {
     int damage = 2;
     float invincibleTime = 1.0f;
     float colliderRadius = 0.4f;
-    Vector3 modelExtents = { 2.8f, 0.6f, 2.3f };
-    Vector3 powerUnitPos = { 0.0f, 0.05f, -0.75f };
+    MyEngine::Vector3 modelExtents = { 2.8f, 0.6f, 2.3f };
+    MyEngine::Vector3 powerUnitPos = { 0.0f, 0.05f, -0.75f };
 
     // 移動・速度・制限範囲
     float characterSpeed = 0.4f;
@@ -76,8 +76,8 @@ public:
     PlayerStatus& GetMutableStatus() { return status_; }
 
 private:
-    static json Vector3ToJson(const Vector3& v);
-    static Vector3 JsonToVector3(const json& j, const Vector3& defaultVal);
+    static json Vector3ToJson(const MyEngine::Vector3& v);
+    static MyEngine::Vector3 JsonToVector3(const json& j, const MyEngine::Vector3& defaultVal);
 
 private:
     std::string filePath_;

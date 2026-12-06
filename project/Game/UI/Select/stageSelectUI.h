@@ -1,11 +1,14 @@
 #pragma once
-#include "../../../Engine/2d/Sprite.h"
 #include "../../../Engine/base/Math.h"
 #include <array>
 #include <memory>
 
 class SceneTransition;
 class SelectUIObject;
+
+namespace MyEngine {
+class Sprite;
+}
 
 class stageSelectUI {
 public:
@@ -52,9 +55,9 @@ private:
     SelectUIObject* selectUIObject_ = nullptr;
 
     std::unique_ptr<SceneTransition> transition_;
-    std::array<std::unique_ptr<Sprite>, maxStage> stageSprite;
-    std::array<Vector2, maxStage> stageSpriteBaseSize_;
-    std::unique_ptr<Sprite> UI;
+    std::array<std::unique_ptr<MyEngine::Sprite>, maxStage> stageSprite;
+    std::array<MyEngine::Vector2, maxStage> stageSpriteBaseSize_;
+    std::unique_ptr<MyEngine::Sprite> UI;
 
     float uiAnimTimer_ = 0.0f;
     const float kUIAnimDuration_ = 0.3f;

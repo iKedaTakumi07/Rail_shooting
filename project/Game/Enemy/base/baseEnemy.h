@@ -6,7 +6,10 @@
 #include <memory>
 
 class Player;
+
+namespace MyEngine {
 class Camera;
+}
 class baseEnemy : public Collider {
 public:
     virtual void Initialize(const MyEngine::Vector3& pos) = 0;

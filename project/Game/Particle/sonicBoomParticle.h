@@ -9,16 +9,16 @@ public:
     void Initialize();
 
     // 生成
-    void NewParticle(const Vector3& emitterTransformA, const Vector3& emitterTransformB) const;
+    void NewParticle(const MyEngine::Vector3& emitterTransformA, const MyEngine::Vector3& emitterTransformB) const;
 
 public:
-    void SetStartColor(const Vector4 color) { StartColor = color; }
-    void SetEndColor(const Vector4 color) { EndColor = color; }
+    void SetStartColor(const MyEngine::Vector4 color) { StartColor = color; }
+    void SetEndColor(const MyEngine::Vector4 color) { EndColor = color; }
 
 private:
     // ステータス設定。
-    Vector4 StartColor;
-    Vector4 EndColor;
+    MyEngine::Vector4 StartColor;
+    MyEngine::Vector4 EndColor;
 
-    Vector3 EndScale = { 10.0f, 10.0f, 10.0f };
+    MyEngine::Vector3 EndScale = { 10.0f, 10.0f, 10.0f };
 };

@@ -1,5 +1,7 @@
 #include "SceneTransition.h"
 
+using namespace MyEngine;
+
 void SceneTransition::Initialize(const std::string& maskTexturePath)
 {
     PostProcess::GetInstance()->AddMaskTexture(maskTexturePath);

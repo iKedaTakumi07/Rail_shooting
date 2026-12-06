@@ -1,20 +1,21 @@
 #pragma once
-#include "../../Engine/3d/Camera.h"
-#include "../../Engine/3d/Model.h"
-#include "../../Engine/3d/Object3d.h"
 #include "../../Engine/base/Math.h"
-#include "stageObject.h"
-
 #include "../OnCollison/Collider.h"
+#include "stageObject.h"
 #include <memory>
 #include <vector>
 class Player;
 
+namespace MyEngine {
+class Camera;
+class Model;
+class Object3d;
+}
 struct stageObjectPopData {
     std::string ObjectPatan; // 敵の種類
     float spawn_Z; // 出現するタイミング
-    Vector3 popPosition; // 出現場所
-    Vector3 sizeScale; // 大きさ
+    MyEngine::Vector3 popPosition; // 出現場所
+    MyEngine::Vector3 sizeScale; // 大きさ
 };
 
 class stageObjectManager : public Collider {
@@ -30,8 +31,8 @@ public:
     void LoadJsonPopData(const std::string& filePath);
 
     // 当たり判定は死亡状態時のみ登録
-    AllAABB GetAllAABB() const override;
-    AllOBB GetAllOBB() const override;
+    MyEngine::AllAABB GetAllAABB() const override;
+    MyEngine::AllOBB GetAllOBB() const override;
 
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kStageObject; }
     void OnCollision(Collider* other) override { }
@@ -55,12 +56,12 @@ private:
     size_t currentSpawnIndex_ = 0; // 次に出現させる敵のインデックス
     std::string PopObjFilePath_; // 現在読み込んでいるファイル
 
-    Vector3 center_ { 0.0f, -7.5f, 0.0f }; // 地面高さ
-    Vector3 size_ { 500.0f, 1.0f, 200.0f };
+    MyEngine::Vector3 center_ { 0.0f, -7.5f, 0.0f }; // 地面高さ
+    MyEngine::Vector3 size_ { 500.0f, 1.0f, 200.0f };
 
-    Transform grauondtransform_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // 座標
-    Transform grauondtransform2_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
-    Transform grauondtransform3_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
+    MyEngine::Transform grauondtransform_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // 座標
+    MyEngine::Transform grauondtransform2_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
+    MyEngine::Transform grauondtransform3_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
     const float grauondSize = 200.0f;
     int section = 0;
 
@@ -68,8 +69,8 @@ private:
 
     Player* player_ = nullptr; // ポインタ
 
-    std::unique_ptr<Model> grauondModel;
-    std::unique_ptr<Object3d> grauond3d;
-    std::unique_ptr<Object3d> grauond3d2;
-    std::unique_ptr<Object3d> grauond3d3;
+    std::unique_ptr<MyEngine::Model> grauondModel;
+    std::unique_ptr<MyEngine::Object3d> grauond3d;
+    std::unique_ptr<MyEngine::Object3d> grauond3d2;
+    std::unique_ptr<MyEngine::Object3d> grauond3d3;
 };

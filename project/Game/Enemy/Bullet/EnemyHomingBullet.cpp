@@ -11,6 +11,8 @@
 #include "../../Particle/LaserParticle.h"
 #include "../../Player/MainBody/Player.h"
 
+using namespace MyEngine;
+
 EnemyHomingBullet::EnemyHomingBullet() = default;
 
 EnemyHomingBullet::~EnemyHomingBullet()
@@ -20,14 +22,10 @@ EnemyHomingBullet::~EnemyHomingBullet()
 
 void EnemyHomingBullet::Initialize(const Vector3& pos, const Vector3& rotation)
 {
-   
-  
 
     // 座標セット
     transform_.translate = pos;
     transform_.rotate = rotation;
-
-
 
     laserParticle_ = std::make_unique<LaserParticle>();
     laserParticle_->Initialize();
@@ -73,7 +71,6 @@ void EnemyHomingBullet::UpdatePause()
 
 void EnemyHomingBullet::Draw()
 {
-   
 
     if (particleTimer_ >= kParticleInterval_) {
         // リセット
@@ -215,7 +212,7 @@ void EnemyHomingBullet::RoateUpdate()
 
 void EnemyHomingBullet::CheckCameraCulling()
 {
-    Camera* ActiveCamera = CameraManager::GetInstance()->GetCamera("PlayMain");
+    MyEngine::Camera* ActiveCamera = CameraManager::GetInstance()->GetCamera("PlayMain");
 
     Vector3 cameraPos = ActiveCamera->GetTranslate();
 

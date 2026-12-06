@@ -1,12 +1,13 @@
 #pragma once
-#include "../../Engine/3d/Object3d.h"
 #include "../../Engine/base/Math.h"
 #include <memory>
 #include <string>
 
+namespace MyEngine {
 class Model;
 class Camera;
-
+class Object3d;
+}
 class skydome {
 public:
     void Initialize();
@@ -19,11 +20,11 @@ public:
 
 private:
 private:
-    Camera* camera_ = nullptr; // カメラポインタ
+    MyEngine::Camera* camera_ = nullptr; // カメラポインタ
     std::string objPatan_; // オブジェクトバターン
 
-    Transform transform_;
+    MyEngine::Transform transform_;
 
-    std::unique_ptr<Model> ObjectModel;
-    std::unique_ptr<Object3d> Object3d_;
+    std::unique_ptr<MyEngine::Model> ObjectModel;
+    std::unique_ptr<MyEngine::Object3d> Object3d_;
 };

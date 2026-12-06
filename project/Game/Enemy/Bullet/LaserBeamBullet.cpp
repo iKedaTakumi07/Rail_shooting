@@ -12,6 +12,7 @@
 #include "../../Particle/LaserParticle.h"
 #include "../../Player/MainBody/Player.h"
 
+using namespace MyEngine;
 LaserBeamBullet::LaserBeamBullet() = default;
 
 LaserBeamBullet::~LaserBeamBullet()

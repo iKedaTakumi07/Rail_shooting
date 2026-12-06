@@ -1,8 +1,10 @@
 #pragma once
 #include "../OnCollison/Collider.h"
-#include "MainBody/Player.h"
-#include "UI/PlayerHUD.h"
 #include <memory>
+
+class CollisionManager;
+class Player;
+class PlayerHUD;
 
 class PlayerManager {
 public:

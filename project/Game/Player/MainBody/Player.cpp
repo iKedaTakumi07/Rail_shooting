@@ -1,30 +1,25 @@
 #define NOMINMAX
 
 #include "Player.h"
-#include <algorithm>
-#include <cmath>
-#include <numbers>
-
 #include "../../../Engine/3d/CameraManager.h"
 #include "../../../Engine/3d/ModelManager.h"
 #include "../../../Engine/3d/Object3d.h"
 #include "../../../Engine/base/Math.h"
-#include "../../../Engine/base/TextureManager.h"
 #include "../../../Engine/io/Input.h"
 #include "../../../Engine/scene/SceneManager.h"
-
 #include "../../Enemy/EnemyManager.h"
 #include "../../Enemy/base/baseEnemy.h"
 #include "../../Enemy/base/baseEnemyBullet.h"
-
-#include "../../../Engine/base/WinApp.h"
+#include "../../Loder/PlayerStausLoader.h"
 #include "../PlayerBullet.h"
 
-#include "../../../Engine/base/WinApp.h"
-#include "../../Loder/PlayerStausLoader.h"
+#include <algorithm>
+#include <cmath>
 #include <cstdlib>
+#include <numbers>
 #include <utility>
 
+using namespace MyEngine;
 void Player::Initialize()
 {
     ModelManager::GetInstance()->LoadModel("player/Player.obj");

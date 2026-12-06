@@ -1,19 +1,19 @@
 #pragma once
+#include "../../../Engine/base/Math.h"
+#include "../../OnCollison/Collider.h"
+#include "../../Player/MainBody/Player.h"
 #include "../base/baseEnemy.h"
 #include <memory>
 
-#include "../../../Engine/3d/Object3d.h"
-#include "../../../Engine/base/Math.h"
-
-#include "../../OnCollison/Collider.h"
-#include "../../Player/MainBody/Player.h"
-
+namespace MyEngine {
 class Model;
 class Camera;
+class Object3d;
+}
 
 class LaserEnemy : public baseEnemy {
 public:
-    void Initialize(const Vector3& pos) override;
+    void Initialize(const MyEngine::Vector3& pos) override;
 
     void Update() override;
     void UpdatePause() override;
@@ -21,23 +21,23 @@ public:
 
 public:
     // Get関数
-    AllAABB GetAllAABB() const override;
-    AllOBB GetAllOBB() const override;
+    MyEngine::AllAABB GetAllAABB() const override;
+    MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemy; }
     void OnCollision(Collider* other) override;
     int GetDamage() const override { return dameg_; }
     bool GetIsAvile_() override { return allIsAvile_; }
     bool GetIsDead() override { return allIsDead_; }
     void SetScore(int num) override { Score_ = num; };
-    Vector3 GetTranslate() override { return FromPointTransform_.translate; }
+    MyEngine::Vector3 GetTranslate() override { return FromPointTransform_.translate; }
     int GetScore() override { return Score_; }
-    std::vector<Vector3> GetTargetPositions() override; // ホーミング用の座標渡し
+    std::vector<MyEngine::Vector3> GetTargetPositions() override; // ホーミング用の座標渡し
 
     int ConsumeDefeatCount() override;
 
     // set関数
     void SetTargetPlayer(Player* target) override { player_ = target; }
-    void SetLastStopPos(const Vector3& num) override { ToStopTransform_.translate = num; }
+    void SetLastStopPos(const MyEngine::Vector3& num) override { ToStopTransform_.translate = num; }
     void SetIsDead(const bool num) { allIsAvile_ = num; }
     void SetUseBullet(const int num) override { useBullet = num; }
     void SetHomingPower(const float num) override { homingPower = num; }
@@ -54,13 +54,13 @@ private:
     void partsDamage(Collider* other);
 
 private:
-    Camera* camera_ = nullptr; // カメラ(ポインタ)
+    MyEngine::Camera* camera_ = nullptr; // カメラ(ポインタ)
     Player* player_ = nullptr;
 
     // 3dモデル
-    std::unique_ptr<Model> laserModel;
-    std::unique_ptr<Object3d> fromPointObject3d; // 始点側のオブジェ
-    std::unique_ptr<Object3d> toStopObject3d; // 終点側のオブジェ
+    std::unique_ptr<MyEngine::Model> laserModel;
+    std::unique_ptr<MyEngine::Object3d> fromPointObject3d; // 始点側のオブジェ
+    std::unique_ptr<MyEngine::Object3d> toStopObject3d; // 終点側のオブジェ
 
     bool isLaserCleared_ = false;
 
@@ -69,8 +69,8 @@ private:
     int useBullet = 0; // 使う弾
     float homingPower = 0.0f;
 
-    Transform FromPointTransform_ = { 0.0f }; // レーザビーム始点側座標系
-    Transform ToStopTransform_ = { 0.0f }; // レーザビーム終点がわ座標系
+    MyEngine::Transform FromPointTransform_ = { 0.0f }; // レーザビーム始点側座標系
+    MyEngine::Transform ToStopTransform_ = { 0.0f }; // レーザビーム終点がわ座標系
 
     int starthealth_ = 6; // 体力
     int lasthealth_ = 6; // 体力
@@ -78,7 +78,7 @@ private:
     int Score_ = 1;
 
     // 削除予定 //
-    Vector3 move = { 0.0f };
+    MyEngine::Vector3 move = { 0.0f };
 
     float interval = 5.0f; // 弾を発射する間隔
     static inline const float maxInterval = 5.0f; // 間隔

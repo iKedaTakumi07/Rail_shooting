@@ -1,27 +1,4 @@
 #include "GamePlayScene.h"
-#include "../SceneManager.h"
-
-#include "../../base/WinApp.h"
-
-#include "../../2d/SpriteCommon.h"
-#include "../../base/TextureManager.h"
-
-#include "../../3d/Model.h"
-#include "../../3d/ModelManager.h"
-#include "../../3d/Object3d.h"
-#include "../../3d/Object3dCommon.h"
-
-#include "../../3d/CPUParticle/CPUParticleManager.h"
-#include "../../3d/CPUParticle/ParticleEmitter.h"
-#include "../../Loder/TextureLoader.h"
-
-#include "../../3d/Skybox/SkyBoxCommon.h"
-#include "../../3d/Skybox/Skybox.h"
-
-#include "../../io/Input.h"
-
-#include "../../3d/CameraManager.h"
-
 #include "../../../Game/Camera/CameraController.h"
 #include "../../../Game/Enemy/EnemyManager.h"
 #include "../../../Game/Enemy/base/baseEnemy.h"
@@ -29,6 +6,7 @@
 #include "../../../Game/Loder/StageDataEditor.h"
 #include "../../../Game/Loder/stageDataLoad.h"
 #include "../../../Game/OnCollison/CollisionManager.h"
+#include "../../../Game/Player/MainBody/Player.h"
 #include "../../../Game/Player/PlayerManager.h"
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI/Game/IntroUI.h"
@@ -37,9 +15,18 @@
 #include "../../../Game/stage/StageManager.h"
 #include "../../../Game/stage/skydome.h"
 #include "../../../Game/stage/stageObjectManager.h"
+#include "../../2d/Sprite.h"
+#include "../../2d/SpriteCommon.h"
+#include "../../3d/CPUParticle/CPUParticleManager.h"
+#include "../../3d/CameraManager.h"
 #include "../../3d/GPUParticleManager.h"
+#include "../../3d/Object3dCommon.h"
+#include "../../3d/Skybox/SkyBoxCommon.h"
+#include "../../3d/Skybox/Skybox.h"
+#include "../../Loder/TextureLoader.h"
+#include "../../io/Input.h"
+#include "../SceneManager.h"
 
-#include "math.h"
 namespace MyEngine {
 void GamePlayScene::Finalize()
 {

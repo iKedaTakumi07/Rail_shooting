@@ -9,6 +9,7 @@
 
 #include "../../Particle/LaserParticle.h"
 
+using namespace MyEngine;
 TargetBullet::TargetBullet() = default;
 
 TargetBullet::~TargetBullet()

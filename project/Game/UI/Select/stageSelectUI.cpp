@@ -1,13 +1,14 @@
 #include "stageSelectUI.h"
 #include "../../../Engine/2d/Sprite.h"
 #include "../../../Engine/base/PostProcess.h"
-#include "../../../Engine/base/TextureManager.h"
 #include "../../../Engine/base/WinApp.h"
 #include "../../../Engine/io/Input.h"
 #include "../../../Game/Loder/stageDataLoad.h"
 #include "../../../Game/SceneTransition.h"
 #include "SelectUIObject.h"
 #include <algorithm>
+
+using namespace MyEngine;
 
 void stageSelectUI::Initialize(SelectUIObject* selectObject)
 {

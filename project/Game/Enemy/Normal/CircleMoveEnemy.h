@@ -7,31 +7,33 @@
 #include "../../OnCollison/Collider.h"
 
 class Player;
-class Model;
 
+namespace MyEngine {
+class Model;
+}
 class CircleMoveEnemy : public baseEnemy {
 public:
-    void Initialize(const Vector3& pos) override;
+    void Initialize(const MyEngine::Vector3& pos) override;
     void Update() override;
     void UpdatePause() override;
     void Draw() override;
 
 public:
     // Get関数
-    AllAABB GetAllAABB() const override;
-    AllOBB GetAllOBB() const override;
+    MyEngine::AllAABB GetAllAABB() const override;
+    MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemy; }
     void OnCollision(Collider* other) override;
     int GetDamage() const override { return dameg_; }
     bool GetIsAvile_() override { return isAvile_; }
     bool GetIsDead() override { return isDead_; }
-    Vector3 GetTranslate() override { return transform_.translate; }
+    MyEngine::Vector3 GetTranslate() override { return transform_.translate; }
 
     // set関数
     void SetTargetPlayer(Player* target) override { player_ = target; }
     void SetIsDead(const bool num) { isDead_ = num; }
-    void SetMove(const Vector3& num) override { num; }
-    void SetbasePos(const Vector3& num) override { centerPos_ = num; } // 中心位置
+    void SetMove(const MyEngine::Vector3& num) override { num; }
+    void SetbasePos(const MyEngine::Vector3& num) override { centerPos_ = num; } // 中心位置
     void SetScore(const int num) override { Score_ = num; };
     void SetUseBullet(const int num) override { useBullet = num; }
     void SetHomingPower(const float num) override { homingPower = num; }
@@ -43,19 +45,19 @@ private:
     void WithdrawalUpdate() override;
 
 private:
-    Camera* camera_ = nullptr; // カメラ(ポインタ)
+    MyEngine::Camera* camera_ = nullptr; // カメラ(ポインタ)
     Player* player_ = nullptr;
 
     // 3dモデル
-    std::unique_ptr<Model> model;
-    std::unique_ptr<Object3d> object3d;
+    std::unique_ptr<MyEngine::Model> model;
+    std::unique_ptr<MyEngine::Object3d> object3d;
 
     // 当たり判定
     float size = 0.5f; // OBBに移植後は知らん。
     int useBullet = 0; // 使う弾
     float homingPower = 0.0f;
 
-    Transform transform_ = { 0.0f }; // 座標系
+    MyEngine::Transform transform_ = { 0.0f }; // 座標系
 
     int health_ = 5; // 体力(jsonで設定予定)
     int dameg_ = 3;
@@ -64,7 +66,7 @@ private:
     float interval = 3.0f; // 弾を発射する間隔
     static inline const float maxInterval = 3.0f; // 間隔
 
-    Vector3 centerPos_ = { 0.0f }; // 中心位置
+    MyEngine::Vector3 centerPos_ = { 0.0f }; // 中心位置
     float radius_ = 5.0f; // 回転半径
     float speed_ = 1.0f; // 回転速度 (ラジアン/秒)
     float angle_ = 0.0f; // 現在の角度 (ラジアン)

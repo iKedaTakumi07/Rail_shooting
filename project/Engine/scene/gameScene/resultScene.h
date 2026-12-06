@@ -3,10 +3,11 @@
 #include "../base/BaseScene.h"
 #include "../gameState/ResultSceneState.h"
 #include <memory>
-namespace MyEngine {
 class ResultObject;
-class skydome;
 class ResultUI;
+
+namespace MyEngine {
+class skydome;
 
 class resultScene : public BaseScene {
 public:

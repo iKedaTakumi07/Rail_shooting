@@ -1,12 +1,15 @@
 #include "SelectUIObject.h"
 #include "../../../Engine/3d/Camera.h"
 #include "../../../Engine/3d/CameraManager.h"
+#include "../../../Engine/3d/LightManager.h"
 #include "../../../Engine/3d/ModelManager.h"
+#include "../../../Engine/3d/Object3d.h"
 #include "../../../Engine/base/Math.h"
-#include "../../../Engine/base/TextureManager.h"
 #include <algorithm>
 #include <cmath>
 #include <numbers>
+
+using namespace MyEngine;
 
 SelectUIObject::SelectUIObject() = default;
 

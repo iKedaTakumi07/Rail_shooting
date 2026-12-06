@@ -1,4 +1,5 @@
 #pragma once
+
 #include "../../Engine/base/Math.h"
 #include <vector>
 
@@ -11,7 +12,7 @@ public:
     void NewTransform();
 
     // 生成
-    void NewParticle(const Transform& emitterTransform);
+    void NewParticle(const MyEngine::Transform& emitterTransform);
 
     // 毎フレーム更新
     void Update();
@@ -21,6 +22,6 @@ public:
 
 private:
     // 弾の座標を取得できない(エンジン作成がある程度完成するまでは)ため代理の座標
-    std::vector<Transform> Pos;
+    std::vector<MyEngine::Transform> Pos;
     float time = 0.0f;
 };

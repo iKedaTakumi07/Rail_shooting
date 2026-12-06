@@ -18,7 +18,8 @@
 #include <fstream>
 #include <iostream>
 
-using json =  nlohmann::ordered_json;
+using namespace MyEngine;
+using json = nlohmann::ordered_json;
 
 void EnemyManager::Initialize(Player* player, const std::string& filePath)
 {

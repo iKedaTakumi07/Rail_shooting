@@ -1,8 +1,10 @@
 #pragma once
 #include "../../Engine/base/Math.h"
-
-class Camera;
 class Player;
+
+namespace MyEngine {
+class Camera;
+}
 
 class CameraController {
 public:

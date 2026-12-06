@@ -1,8 +1,11 @@
 #pragma once
-#include "../Engine/2d/Sprite.h"
 #include "../Engine/base/Math.h"
 #include <memory>
 #include <random>
+
+namespace MyEngine {
+class Sprite;
+}
 
 class ResultUI {
 public:
@@ -36,17 +39,17 @@ private:
 
     // UI(スプライト)
 
-    std::unique_ptr<Sprite> ResultWindowUI_;
-    std::unique_ptr<Sprite> maxHITUI_;
-    std::unique_ptr<Sprite> ResultUI_;
-    std::unique_ptr<Sprite> Defeats_;
-    std::unique_ptr<Sprite> SelectUI_;
-    std::unique_ptr<Sprite> medalUI_;
+    std::unique_ptr<MyEngine::Sprite> ResultWindowUI_;
+    std::unique_ptr<MyEngine::Sprite> maxHITUI_;
+    std::unique_ptr<MyEngine::Sprite> ResultUI_;
+    std::unique_ptr<MyEngine::Sprite> Defeats_;
+    std::unique_ptr<MyEngine::Sprite> SelectUI_;
+    std::unique_ptr<MyEngine::Sprite> medalUI_;
 
-    Vector2 ResultWindowSize_ { 1.0f, 1.0f };
-    Vector2 maxHITBaseSize_ { 1.0f, 1.0f };
-    Vector2 ResultUIBaseSize_ { 1.0f, 1.0f };
-    Vector2 DefeatsBaseSize_ { 1.0f, 1.0f };
+    MyEngine::Vector2 ResultWindowSize_ { 1.0f, 1.0f };
+    MyEngine::Vector2 maxHITBaseSize_ { 1.0f, 1.0f };
+    MyEngine::Vector2 ResultUIBaseSize_ { 1.0f, 1.0f };
+    MyEngine::Vector2 DefeatsBaseSize_ { 1.0f, 1.0f };
 
     float animatonUITimer_ = 0.5f;
     static constexpr float kAnimatonUIDuration_ = 0.5f;
@@ -58,11 +61,11 @@ private:
     bool isUIAnimationEnd_ = false;
     bool isWindowAnimationEnd_ = false;
 
-    std::array<std::unique_ptr<Sprite>, 3> maxNumber_; // トータル
-    std::array<std::unique_ptr<Sprite>, 3> DefeatsNumber_; // 撃破数
-    std::array<std::unique_ptr<Sprite>, 3> animationDefeatsNumber_; // アニメーション(ドラムロールもどき)
-    std::array<std::unique_ptr<Sprite>, 3> maxHitNumber_; // 最大hit数表示スプライト
-    std::array<std::unique_ptr<Sprite>, 3> animationMaxHitNumber_; // 最大hit数ドラムロール用
+    std::array<std::unique_ptr<MyEngine::Sprite>, 3> maxNumber_; // トータル
+    std::array<std::unique_ptr<MyEngine::Sprite>, 3> DefeatsNumber_; // 撃破数
+    std::array<std::unique_ptr<MyEngine::Sprite>, 3> animationDefeatsNumber_; // アニメーション(ドラムロールもどき)
+    std::array<std::unique_ptr<MyEngine::Sprite>, 3> maxHitNumber_; // 最大hit数表示スプライト
+    std::array<std::unique_ptr<MyEngine::Sprite>, 3> animationMaxHitNumber_; // 最大hit数ドラムロール用
     std::array<std::string, 10> numberList_; // マクロもどき
     std::array<int, 3> digits;
     std::array<int, 3> maxHitDigits { 0, 0, 0 };

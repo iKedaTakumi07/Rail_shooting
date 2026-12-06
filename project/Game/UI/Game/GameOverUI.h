@@ -1,7 +1,11 @@
 #pragma once
-#include "../Engine/2d/Sprite.h"
+#include "../../../Engine/base/Math.h"
 #include <memory>
 #include <vector>
+
+namespace MyEngine {
+class Sprite;
+}
 class GameOverUI {
 public:
     // 演出フェーズの定義
@@ -46,9 +50,9 @@ private:
 
 private:
     // UI(スプライト)
-    std::unique_ptr<Sprite> GameOver;
-    std::unique_ptr<Sprite> RetirementUI;
-    std::unique_ptr<Sprite> RetryUI;
+    std::unique_ptr<MyEngine::Sprite> GameOver;
+    std::unique_ptr<MyEngine::Sprite> RetirementUI;
+    std::unique_ptr<MyEngine::Sprite> RetryUI;
 
     Phase phase_ = Phase::kNone;
     float timer_ = 0.0f;
@@ -62,10 +66,10 @@ private:
     // スケーリングアニメーション用
     float retryScale_ = 1.0f;
     float retireScale_ = 1.0f;
-    Vector2 baseSpriteSize_ = { 200.0f, 100.0f };
+    MyEngine::Vector2 baseSpriteSize_ = { 200.0f, 100.0f };
 
-    Vector2 baseGameOverPos = { 0.0f, 0.0f };
-    Vector2 endGameOverPos = { 0.0f, 0.0f };
+    MyEngine::Vector2 baseGameOverPos = { 0.0f, 0.0f };
+    MyEngine::Vector2 endGameOverPos = { 0.0f, 0.0f };
 
     // 各演出の規定時間（秒）
     static constexpr float kLetterInTime = 0.2f;

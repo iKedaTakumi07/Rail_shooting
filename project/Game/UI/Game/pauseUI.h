@@ -1,6 +1,9 @@
 #pragma once
-#include "../Engine/2d/Sprite.h"
+#include "../../../Engine/base/Math.h"
 #include <memory>
+namespace MyEngine {
+class Sprite;
+}
 
 class pauseUI {
 public:
@@ -35,14 +38,14 @@ private:
     float prevStickY_ = 0.0f;
 
     // UI(スプライト)
-    std::unique_ptr<Sprite> PauseUI1;
-    std::unique_ptr<Sprite> GameReturn;
-    std::unique_ptr<Sprite> Reset;
-    std::unique_ptr<Sprite> ReturnSelect;
+    std::unique_ptr<MyEngine::Sprite> PauseUI1;
+    std::unique_ptr<MyEngine::Sprite> GameReturn;
+    std::unique_ptr<MyEngine::Sprite> Reset;
+    std::unique_ptr<MyEngine::Sprite> ReturnSelect;
 
-    Vector2 gameReturnBaseSize_ { 1.0f, 1.0f };
-    Vector2 resetBaseSize_ { 1.0f, 1.0f };
-    Vector2 returnSelectBaseSize_ { 1.0f, 1.0f };
+    MyEngine::Vector2 gameReturnBaseSize_ { 1.0f, 1.0f };
+    MyEngine::Vector2 resetBaseSize_ { 1.0f, 1.0f };
+    MyEngine::Vector2 returnSelectBaseSize_ { 1.0f, 1.0f };
 
     float Size = 1.0f; // 可変式スケール倍率
     float MaxSize = 1.2f;

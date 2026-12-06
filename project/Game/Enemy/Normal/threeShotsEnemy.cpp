@@ -1,15 +1,15 @@
 #include "threeShotsEnemy.h"
+#include "../../../Engine/3d/Camera.h"
 #include "../../../Engine/3d/CameraManager.h"
 #include "../../../Engine/3d/Model.h"
 #include "../../../Engine/3d/ModelManager.h"
-
 #include "../../../Engine/base/TextureManager.h"
-
 #include "../../../Engine/scene/SceneManager.h"
 
 #include "../Bullet/EnemyHomingBullet.h"
 #include "../Bullet/TargetBullet.h"
 
+using namespace MyEngine;
 void threeShotsEnemy::Initialize(const Vector3& pos)
 {
     ModelManager::GetInstance()->LoadModel("baseEnemy/TestEnemy.obj");

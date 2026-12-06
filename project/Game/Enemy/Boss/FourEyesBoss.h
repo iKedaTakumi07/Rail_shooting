@@ -7,21 +7,22 @@
 #include <random>
 
 class Player;
-class Model;
+namespace MyEngine {
 class Object3d;
 class Sprite;
-
+class Model;
+}
 struct BossPart {
-    Vector3 muzzleOffset; // 弾発射位置オフセット
-    Vector3 aabbMinOffset; // 当たり判定 (AABB min) オフセット
-    Vector3 aabbMaxOffset; // 当たり判定 (AABB max) オフセット
+    MyEngine::Vector3 muzzleOffset; // 弾発射位置オフセット
+    MyEngine::Vector3 aabbMinOffset; // 当たり判定 (AABB min) オフセット
+    MyEngine::Vector3 aabbMaxOffset; // 当たり判定 (AABB max) オフセット
     int hp = 200; // 部位耐久力
     bool isBroken = false;
 };
 
 class FourEyesBoss : public baseBossEnemy {
 public:
-    void Initialize(const Vector3& pos) override;
+    void Initialize(const MyEngine::Vector3& pos) override;
     void Update() override;
     void UpdatePause() override;
 
@@ -31,23 +32,23 @@ public:
 public:
     void SetTargetPlayer(Player* target) override { player_ = target; }
     void SetIsDead(const bool num) { isDead_ = num; }
-    void SetMove(const Vector3& num) override { num; }
-    void SetbasePos(const Vector3& num) override { centerPos_ = num; } // 中心位置
+    void SetMove(const MyEngine::Vector3& num) override { num; }
+    void SetbasePos(const MyEngine::Vector3& num) override { centerPos_ = num; } // 中心位置
     void SetHp(const int num) override;
     void SetScore(const int num) override { Score_ = num; };
 
     float GetHpRate() const override { return static_cast<float>(currentHp_) / maxHp_; }
     int GetCurrentPhase() const override { return currentPhase_; }
 
-    AllAABB GetAllAABB() const override;
-    AllOBB GetAllOBB() const override;
+    MyEngine::AllAABB GetAllAABB() const override;
+    MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemy; }
-    std::vector<Vector3> GetTargetPositions() override; // ホーミング用の座標渡し
+    std::vector<MyEngine::Vector3> GetTargetPositions() override; // ホーミング用の座標渡し
     void OnCollision(Collider* other) override;
     int GetDamage() const override { return dameg_; }
     bool GetIsAvile_() override { return isAvile_; }
     bool GetIsDead() override { return isDead_; }
-    Vector3 GetTranslate() override { return transform_.translate; }
+    MyEngine::Vector3 GetTranslate() override { return transform_.translate; }
     int GetScore() override { return Score_; }
 
 public:
@@ -61,8 +62,8 @@ public:
 public:
     void ChangeSpecialState(std::unique_ptr<IBossSpecialState> nextState);
     void OnSpecialAttackFinished();
-    Vector3 GetSpecialTargetCenter() const;
-    void SetSpecialPosition(const Vector3& pos);
+    MyEngine::Vector3 GetSpecialTargetCenter() const;
+    void SetSpecialPosition(const MyEngine::Vector3& pos);
     void FireMinigunFromNextPart(size_t& partIndex);
 
 private:
@@ -75,38 +76,38 @@ private:
     void ExecuteStaggeredFire();
     void ExecuteLaserFire();
 
-    Vector3 GetPartMuzzleWorldPos(size_t partIndex) const;
+  MyEngine::Vector3 GetPartMuzzleWorldPos(size_t partIndex) const;
     void UpdateGunObjects();
     void UpdateGun();
 
 private:
-    Camera* camera_ = nullptr; // カメラ(ポインタ)
+    MyEngine::Camera* camera_ = nullptr; // カメラ(ポインタ)
     Player* player_ = nullptr;
 
     // 3dモデル
-    std::unique_ptr<Model> mainBodyModel_;
-    std::unique_ptr<Model> gunModel_;
-    std::unique_ptr<Model> gunBrokenModel_;
+    std::unique_ptr<MyEngine::Model> mainBodyModel_;
+    std::unique_ptr<MyEngine::Model> gunModel_;
+    std::unique_ptr<MyEngine::Model> gunBrokenModel_;
 
-    std::unique_ptr<Object3d> mainBodyObject_;
-    std::array<std::unique_ptr<Object3d>, 4> gunObjects_;
+    std::unique_ptr<MyEngine::Object3d> mainBodyObject_;
+    std::array<std::unique_ptr<MyEngine::Object3d>, 4> gunObjects_;
 
     // UI(スプライト)
-    std::unique_ptr<Sprite> BossMaxHpUI;
-    std::unique_ptr<Sprite> BossHpUI;
-    std::unique_ptr<Sprite> BossWarning;
+    std::unique_ptr<MyEngine::Sprite> BossMaxHpUI;
+    std::unique_ptr<MyEngine::Sprite> BossHpUI;
+    std::unique_ptr<MyEngine::Sprite> BossWarning;
 
     float appearanceTimer_ = 0.0f;
     const float kAppearanceDuration = 3.0f;
     float deathTimer = 0.0f;
     const float kdeathTimer = 5.0f;
-    Vector3 deadPos_ = { 0.0f, 0.0f, 0.0f };
+    MyEngine::Vector3 deadPos_ = { 0.0f, 0.0f, 0.0f };
 
     const float kStartOffsetY = 40.0f;
     const float kStartRotateY = std::numbers::pi_v<float>;
 
-    Transform transform_ = { 0.0f }; // 座標系
-    Vector3 centerPos_ = { 0.0f }; // 中心位置
+   MyEngine::Transform transform_ = { 0.0f }; // 座標系
+    MyEngine::Vector3 centerPos_ = { 0.0f }; // 中心位置
 
     int dameg_ = 5;
     int Score_ = 1;

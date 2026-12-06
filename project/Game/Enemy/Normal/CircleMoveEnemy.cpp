@@ -13,7 +13,8 @@
 #include "../Bullet/EnemyHomingBullet.h"
 #include "../Bullet/TargetBullet.h"
 
-void CircleMoveEnemy::Initialize(const Vector3& pos)
+using namespace MyEngine;
+void CircleMoveEnemy::Initialize(const MyEngine::Vector3& pos)
 {
     // スポーン位置を中心座標としてセット
     centerPos_ = pos;

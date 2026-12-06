@@ -11,6 +11,8 @@
 #include "../Bullet/EnemyHomingBullet.h"
 #include "../Bullet/TargetBullet.h"
 
+using namespace MyEngine;
+
 void FixedEnemy::Initialize(const Vector3& pos)
 {
     ModelManager::GetInstance()->LoadModel("baseEnemy/FixedEnemy.obj");

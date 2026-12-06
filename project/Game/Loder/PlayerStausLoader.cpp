@@ -2,6 +2,7 @@
 #include "../../externals/imgui/imgui.h"
 #include <filesystem>
 #include <fstream>
+using namespace MyEngine;
 
 PlayerStatusLoader::PlayerStatusLoader(const std::string& filePath)
     : filePath_(filePath)

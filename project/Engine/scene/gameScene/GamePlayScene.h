@@ -1,29 +1,28 @@
 #pragma once
+#include "../../../Game/UI/Game/GameOverUI.h"
+#include "../../3d/Camera.h"
+#include "../../audio/Sound.h"
 #include "../base/BaseScene.h"
 #include "../gameState/GamePlayState.h"
 #include <memory>
 
-#include "../../3d/Camera.h"
-#include "../../audio/Sound.h"
+class StageDataEditor;
+class IntroUI;
+class skydome;
+class pauseUI;
+class SceneTransition;
+class PlayerManager;
+class EnemyManager;
+class CameraController;
+class clearUI;
+class stageObjectManager;
+class StageManager;
+class CollisionManager;
 
-#include "../../../Game/UI/Game/GameOverUI.h"
 namespace MyEngine {
 class Model;
 class Object3d;
 class Skybox;
-class PlayerManager;
-class clearUI;
-class EnemyManager;
-class CollisionManager;
-class CameraController;
-class stageObjectManager;
-class StageManager;
-class SceneTransition;
-class pauseUI;
-class skydome;
-class IntroUI;
-class StageDataEditor;
-
 class GamePlayScene : public BaseScene {
 public:
     GamePlayScene();

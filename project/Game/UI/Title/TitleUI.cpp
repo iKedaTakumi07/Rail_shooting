@@ -1,8 +1,10 @@
 #include "TitleUI.h"
+#include "../Engine/2d/Sprite.h"
 #include "../Engine/base/PostProcess.h"
-#include "../Engine/base/TextureManager.h"
 #include "../Engine/io/Input.h"
 #include "../Engine/scene/SceneManager.h"
+
+using namespace MyEngine;
 
 void TitleUI::Initialize()
 {

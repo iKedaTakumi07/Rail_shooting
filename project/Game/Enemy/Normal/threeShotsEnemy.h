@@ -1,19 +1,19 @@
 #pragma once
+#include "../../../Engine/base/Math.h"
+#include "../../OnCollison/Collider.h"
+#include "../../Player/MainBody/Player.h"
 #include "../base/baseEnemy.h"
 #include <memory>
 
-#include "../../../Engine/3d/Object3d.h"
-#include "../../../Engine/base/Math.h"
-
-#include "../../OnCollison/Collider.h"
-#include "../../Player/MainBody/Player.h"
-
+namespace MyEngine {
 class Model;
 class Camera;
+class Object3d;
+}
 
 class threeShotsEnemy : public baseEnemy {
 public:
-    void Initialize(const Vector3& pos) override;
+    void Initialize(const MyEngine::Vector3& pos) override;
 
     void Update() override;
     void UpdatePause() override;
@@ -21,14 +21,14 @@ public:
 
 public:
     // Get関数
-    AllAABB GetAllAABB() const override;
-    AllOBB GetAllOBB() const override;
+    MyEngine::AllAABB GetAllAABB() const override;
+    MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemy; }
     void OnCollision(Collider* other) override;
     int GetDamage() const override { return dameg_; }
     bool GetIsAvile_() override { return isAvile_; }
     bool GetIsDead() override { return isDead_; }
-    Vector3 GetTranslate() override { return transform_.translate; }
+    MyEngine::Vector3 GetTranslate() override { return transform_.translate; }
     int GetScore() override { return Score_; }
 
     // set関数
@@ -45,19 +45,19 @@ private:
     void WithdrawalUpdate() override;
 
 private:
-    Camera* camera_ = nullptr; // カメラ(ポインタ)
+    MyEngine::Camera* camera_ = nullptr; // カメラ(ポインタ)
     Player* player_ = nullptr;
 
     // 3dモデル
-    std::unique_ptr<Model> model;
-    std::unique_ptr<Object3d> object3d;
+    std::unique_ptr<MyEngine::Model> model;
+    std::unique_ptr<MyEngine::Object3d> object3d;
 
     // 当たり判定
     float size = 0.5f; // OBBに移植後は知らん。
     int useBullet = 0; // 使う弾
     float homingPower = 0.0f;
 
-    Transform transform_ = { 0.0f }; // 座標系
+    MyEngine::Transform transform_ = { 0.0f }; // 座標系
 
     int health_ = 5; // 体力(jsonで設定予定)
     int dameg_ = 5;
@@ -67,7 +67,7 @@ private:
     static inline const float maxInterval = 2.0f; // 間隔
 
     // 削除予定 //
-    Vector3 move = { 0.0f };
+    MyEngine::Vector3 move = { 0.0f };
     // 移動地点はjson形式予定。 //
 
     bool isAvile_ = true; // 存在しているか
@@ -75,9 +75,9 @@ private:
     bool isRanAway_ = false;
     float RanAwayOffset_ = 30.0f;
 
-    std::array<Vector3, 3> muzzleOffsets_ = {
-        Vector3 { 1.0f, 0.0f, 0.0f },
-        Vector3 { 0.0f, 0.0f, 0.0f },
-        Vector3 { -1.0f, 0.0f, 0.0f }
+    std::array<MyEngine::Vector3, 3> muzzleOffsets_ = {
+        MyEngine::Vector3 { 1.0f, 0.0f, 0.0f },
+        MyEngine::Vector3 { 0.0f, 0.0f, 0.0f },
+        MyEngine::Vector3 { -1.0f, 0.0f, 0.0f }
     };
 };
