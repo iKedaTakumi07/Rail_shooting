@@ -5,6 +5,7 @@
 
 #pragma comment(lib, "xaudio2.lib")
 
+namespace MyEngine {
 struct ChunkHeader {
     char id[4]; // チャンク毎のID
     int32_t size; // チャンクサイズ
@@ -37,3 +38,4 @@ public:
 private:
     SoundData soundData;
 };
+}

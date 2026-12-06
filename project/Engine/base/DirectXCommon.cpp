@@ -11,7 +11,7 @@
 #pragma comment(lib, "dxgi.lib")
 
 using namespace Microsoft::WRL;
-
+namespace MyEngine {
 const uint32_t DirectXCommon::kMaxSRVCount = 512;
 
 D3D12_CPU_DESCRIPTOR_HANDLE DirectXCommon::GetRTVCPUDescriptorHandle(uint32_t index)
@@ -746,4 +746,5 @@ void DirectXCommon::UpdateFixFPS()
     }
     // 現在の時間記録
     reference_ = std::chrono::steady_clock::now();
+}
 }

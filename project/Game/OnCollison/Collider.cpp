@@ -1,6 +1,6 @@
 #include "Collider.h"
 
-void Collider::UpdatePrevPosition(const Vector3& currentPos)
+void Collider::UpdatePrevPosition(const MyEngine::Vector3& currentPos)
 {
     if (!isPrevPositionInitialized_) {
         prevPosition_ = currentPos;
@@ -12,7 +12,7 @@ void Collider::UpdatePrevPosition(const Vector3& currentPos)
     currentPosition_ = currentPos;
 }
 
-void Collider::ResetPrevPosition(const Vector3& pos)
+void Collider::ResetPrevPosition(const MyEngine::Vector3& pos)
 {
     prevPosition_ = pos;
     currentPosition_ = pos;

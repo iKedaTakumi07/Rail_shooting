@@ -1,7 +1,7 @@
 #include "SceneManager.h"
 #include "base/BaseScene.h"
 #include <assert.h>
-
+namespace MyEngine {
 SceneManager::SceneManager(ConstructorKey)
     : lastTime_(std::chrono::steady_clock::now())
     , deltaTime_(0.0f)
@@ -63,4 +63,5 @@ void SceneManager::ChangeScene(const std::string& sceneName)
 
     // 次シーンを生成。
     nextScene_ = sceneFactory_->CreateScene(sceneName);
+}
 }

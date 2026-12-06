@@ -2,7 +2,7 @@
 #include "DirectXCommon.h"
 #include "Math.h"
 #include <cassert>
-
+namespace MyEngine {
 const uint32_t SrvManager::kMaxSRVCount = 512;
 
 void SrvManager::Initialize(DirectXCommon* dxCommon)
@@ -39,7 +39,7 @@ D3D12_GPU_DESCRIPTOR_HANDLE SrvManager::GetGPUDescriptorHandle(uint32_t index)
 
 void SrvManager::CreateSRVforTexture2D(uint32_t srvIndex, ID3D12Resource* pResource, DirectX::TexMetadata metadata, UINT MipLevels)
 {
-    D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc {};
+    D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc { };
     srvDesc.Format = metadata.format;
     srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
     if (metadata.IsCubemap()) {
@@ -58,7 +58,7 @@ void SrvManager::CreateSRVforTexture2D(uint32_t srvIndex, ID3D12Resource* pResou
 
 void SrvManager::CreateSRVforStructuredBuffer(uint32_t srvIndex, ID3D12Resource* pResource, UINT numElements, UINT structureByteStride)
 {
-    D3D12_SHADER_RESOURCE_VIEW_DESC instancingSrvDesc {};
+    D3D12_SHADER_RESOURCE_VIEW_DESC instancingSrvDesc { };
     instancingSrvDesc.Format = DXGI_FORMAT_UNKNOWN;
     instancingSrvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
     instancingSrvDesc.ViewDimension = D3D12_SRV_DIMENSION_BUFFER;
@@ -79,4 +79,5 @@ void SrvManager::PreDraw()
 void SrvManager::SetGraphicsRootDescriptorTable(UINT RootParameterIndex, uint32_t srvIndex)
 {
     directXCommon->GetCommandList()->SetGraphicsRootDescriptorTable(RootParameterIndex, GetGPUDescriptorHandle(srvIndex));
+}
 }

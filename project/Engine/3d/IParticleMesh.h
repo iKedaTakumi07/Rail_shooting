@@ -4,6 +4,7 @@
 #include <wrl.h>
 
 // 形状の基底インターフェース
+namespace MyEngine {
 class IParticleMesh {
 public:
     virtual ~IParticleMesh() = default;
@@ -129,3 +130,4 @@ private:
     D3D12_VERTEX_BUFFER_VIEW vertexBufferView_ { };
     uint32_t vertexCount_ = 0;
 };
+}

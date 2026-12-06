@@ -62,13 +62,13 @@ void CollisionManager::CheckAllCollisions()
     }
 }
 
-void CollisionManager::DrawDebug(Camera* camera)
+void CollisionManager::DrawDebug(MyEngine::Camera* camera)
 {
 #ifdef USE_IMGUI
     if (!camera || colliders_.empty())
         return;
 
-    std::vector<Vector4> allLineVertices;
+    std::vector<MyEngine::Vector4> allLineVertices;
 
     // 登録されている全コライダーの OBB を Vector4 頂点配列に集積
     for (Collider* col : colliders_) {
@@ -80,7 +80,7 @@ void CollisionManager::DrawDebug(Camera* camera)
             allLineVertices.insert(allLineVertices.end(), sphereVerts.begin(), sphereVerts.end());
         } else {
 
-            AllOBB allOBB = col->GetAllOBB();
+            MyEngine::AllOBB allOBB = col->GetAllOBB();
 
             // 全体包囲ボックス
             auto wholeVerts = GenerateOBBLineVertices(allOBB.wholeBox);
@@ -95,19 +95,19 @@ void CollisionManager::DrawDebug(Camera* camera)
     }
 
     // フレームワーク層の描画機能へ処理を委譲（ゲーム層で低レイヤー処理を行わない）
-    Object3dCommon::GetInstance()->DrawLines(allLineVertices, camera);
+    MyEngine::Object3dCommon::GetInstance()->DrawLines(allLineVertices, camera);
 #endif // USE_IMGUI
 }
 
-std::vector<Vector4> CollisionManager::GenerateOBBLineVertices(const OBB& obb)
+std::vector<MyEngine::Vector4> CollisionManager::GenerateOBBLineVertices(const MyEngine::OBB& obb)
 {
-    Vector3 extX = Multiply(obb.orientations[0], obb.size.x);
-    Vector3 extY = Multiply(obb.orientations[1], obb.size.y);
-    Vector3 extZ = Multiply(obb.orientations[2], obb.size.z);
+    MyEngine::Vector3 extX = Multiply(obb.orientations[0], obb.size.x);
+    MyEngine::Vector3 extY = Multiply(obb.orientations[1], obb.size.y);
+    MyEngine::Vector3 extZ = Multiply(obb.orientations[2], obb.size.z);
 
     // OBBの8つの頂点を Vector4 (w = 1.0f) で計算
-    Vector4 v[8];
-    Vector3 p[8] = {
+    MyEngine::Vector4 v[8];
+    MyEngine::Vector3 p[8] = {
         obb.center - extX - extY - extZ,
         obb.center + extX - extY - extZ,
         obb.center + extX + extY - extZ,
@@ -133,9 +133,9 @@ std::vector<Vector4> CollisionManager::GenerateOBBLineVertices(const OBB& obb)
     };
 }
 
-std::vector<Vector4> CollisionManager::GenerateSphereLineVertices(const Sphere& sphere, uint32_t segments)
+std::vector<MyEngine::Vector4> CollisionManager::GenerateSphereLineVertices(const MyEngine::Sphere& sphere, uint32_t segments)
 {
-    std::vector<Vector4> vertices;
+    std::vector<MyEngine::Vector4> vertices;
     float step = 2.0f * std::numbers::pi_v<float> / float(segments);
     for (uint32_t i = 0; i < segments; ++i) {
         float r1 = i * step;
@@ -157,7 +157,7 @@ std::vector<Vector4> CollisionManager::GenerateSphereLineVertices(const Sphere& 
     return vertices;
 }
 
-bool CollisionManager::CheckAABB(const AABB& a, const AABB& b) const
+bool CollisionManager::CheckAABB(const MyEngine::AABB& a, const MyEngine::AABB& b) const
 {
     // AABB
     if (a.min.x <= b.max.x && a.max.x >= b.min.x && a.min.y <= b.max.y && a.max.y >= b.min.y && a.min.z <= b.max.z && a.max.z >= b.min.z) {
@@ -166,7 +166,7 @@ bool CollisionManager::CheckAABB(const AABB& a, const AABB& b) const
     return false;
 }
 
-bool CollisionManager::CheckAllAABBCollision(const AllAABB& a, const AllAABB& b) const
+bool CollisionManager::CheckAllAABBCollision(const MyEngine::AllAABB& a, const MyEngine::AllAABB& b) const
 {
     // 本体自体が当たってないなら早期リターン
     if (!CheckAABB(a.wholeBox, b.wholeBox)) {
@@ -183,7 +183,7 @@ bool CollisionManager::CheckAllAABBCollision(const AllAABB& a, const AllAABB& b)
     return false;
 }
 
-static bool IsSeparatedOnAxis(const Vector3& axis, const OBB& a, const OBB& b, const Vector3& T)
+static bool IsSeparatedOnAxis(const MyEngine::Vector3& axis, const MyEngine::OBB& a, const MyEngine::OBB& b, const MyEngine::Vector3& T)
 {
     // 辺同士が平行な場合、クロス積が零ベクトルになるため判定をスキップ
     float sqrLen = Dot(axis, axis);
@@ -192,7 +192,7 @@ static bool IsSeparatedOnAxis(const Vector3& axis, const OBB& a, const OBB& b, c
     }
 
     // 軸の正規化
-    Vector3 normAxis = Multiply(axis, 1.0f / std::sqrt(sqrLen));
+    MyEngine::Vector3 normAxis = Multiply(axis, 1.0f / std::sqrt(sqrLen));
 
     // 中心距離の投影
     float distance = std::abs(Dot(T, normAxis));
@@ -207,9 +207,9 @@ static bool IsSeparatedOnAxis(const Vector3& axis, const OBB& a, const OBB& b, c
     return distance > (radiusA + radiusB);
 }
 
-bool CollisionManager::CheckOBB(const OBB& a, const OBB& b)
+bool CollisionManager::CheckOBB(const MyEngine::OBB& a, const MyEngine::OBB& b)
 {
-    Vector3 T = {
+    MyEngine::Vector3 T = {
         b.center.x - a.center.x,
         b.center.y - a.center.y,
         b.center.z - a.center.z
@@ -230,7 +230,7 @@ bool CollisionManager::CheckOBB(const OBB& a, const OBB& b)
     // 軸 7~15: OBB A と OBB B の各辺のクロス積 (3x3 = 9軸)
     for (int i = 0; i < 3; ++i) {
         for (int j = 0; j < 3; ++j) {
-            Vector3 crossAxis = Cross(a.orientations[i], b.orientations[j]);
+            MyEngine::Vector3 crossAxis = Cross(a.orientations[i], b.orientations[j]);
             if (IsSeparatedOnAxis(crossAxis, a, b, T))
                 return false;
         }
@@ -240,10 +240,10 @@ bool CollisionManager::CheckOBB(const OBB& a, const OBB& b)
     return true;
 }
 
-bool CollisionManager::CheckSphereOBB(const Sphere& sphere, const OBB& obb)
+bool CollisionManager::CheckSphereOBB(const MyEngine::Sphere& sphere, const MyEngine::OBB& obb)
 {
-    Vector3 d = sphere.center - obb.center;
-    Vector3 closestPoint = obb.center;
+    MyEngine::Vector3 d = sphere.center - obb.center;
+    MyEngine::Vector3 closestPoint = obb.center;
 
     float sizes[3] = { obb.size.x, obb.size.y, obb.size.z };
     for (int i = 0; i < 3; ++i) {
@@ -252,31 +252,31 @@ bool CollisionManager::CheckSphereOBB(const Sphere& sphere, const OBB& obb)
         closestPoint = closestPoint + Multiply(obb.orientations[i], dist);
     }
 
-    Vector3 diff = sphere.center - closestPoint;
+    MyEngine::Vector3 diff = sphere.center - closestPoint;
     float sqDistance = Dot(diff, diff);
 
     return sqDistance <= (sphere.radius * sphere.radius);
 }
 
-bool CollisionManager::CheckSphereSphere(const Sphere& a, const Sphere& b)
+bool CollisionManager::CheckSphereSphere(const MyEngine::Sphere& a, const MyEngine::Sphere& b)
 {
-    Vector3 diff = a.center - b.center;
+    MyEngine::Vector3 diff = a.center - b.center;
     float sqDistance = Dot(diff, diff);
     float radiusSum = a.radius + b.radius;
     return sqDistance <= (radiusSum * radiusSum);
 }
 
-bool CollisionManager::CheckSegmentOBB(const Segment& segment, const OBB& obb)
+bool CollisionManager::CheckSegmentOBB(const MyEngine::Segment& segment, const MyEngine::OBB& obb)
 {
-    Vector3 p = segment.origin - obb.center;
-    Vector3 d = segment.diff; // 移動量ベクトル
+    MyEngine::Vector3 p = segment.origin - obb.center;
+    MyEngine::Vector3 d = segment.diff; // 移動量ベクトル
 
     float tMin = 0.0f;
     float tMax = 1.0f;
 
     // OBBの3つのローカル軸に対してスラブ判定を実行
     for (int i = 0; i < 3; ++i) {
-        const Vector3& axis = obb.orientations[i];
+        const MyEngine::Vector3& axis = obb.orientations[i];
         float halfSize = (i == 0) ? obb.size.x : (i == 1) ? obb.size.y
                                                           : obb.size.z;
 
@@ -308,14 +308,14 @@ bool CollisionManager::CheckSegmentOBB(const Segment& segment, const OBB& obb)
 
 bool CollisionManager::CheckContinuousOBBCollision(const Collider* colA, const Collider* colB)
 {
-    AllOBB obbA = colA->GetAllOBB();
-    AllOBB obbB = colB->GetAllOBB();
+    MyEngine::AllOBB obbA = colA->GetAllOBB();
+    MyEngine::AllOBB obbB = colB->GetAllOBB();
 
     if (!CheckOBB(obbA.wholeBox, obbB.wholeBox)) {
         bool sweepHit = false;
 
         if (colA->IsPrevPositionInitialized()) {
-            Segment segA = colA->GetSweepSegment();
+            MyEngine::Segment segA = colA->GetSweepSegment();
             if (Dot(segA.diff, segA.diff) > 0.0f) {
                 for (const auto& boxB : obbB.dividBoxes) {
                     if (CheckSegmentOBB(segA, boxB)) {
@@ -326,7 +326,7 @@ bool CollisionManager::CheckContinuousOBBCollision(const Collider* colA, const C
             }
         }
         if (!sweepHit && colB->IsPrevPositionInitialized()) {
-            Segment segB = colB->GetSweepSegment();
+            MyEngine::Segment segB = colB->GetSweepSegment();
             if (Dot(segB.diff, segB.diff) > 0.0f) {
                 for (const auto& boxA : obbA.dividBoxes) {
                     if (CheckSegmentOBB(segB, boxA)) {
@@ -387,7 +387,7 @@ bool CollisionManager::CheckCollisionPair(Collider* colA, Collider* colB)
     return false;
 }
 
-bool CollisionManager::CheckAllOBBCollision(const AllOBB& a, const AllOBB& b) const
+bool CollisionManager::CheckAllOBBCollision(const MyEngine::AllOBB& a, const MyEngine::AllOBB& b) const
 {
     // 本体判定が非交差なら早期リターン
     if (!CheckOBB(a.wholeBox, b.wholeBox)) {

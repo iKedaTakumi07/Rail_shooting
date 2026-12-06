@@ -17,7 +17,7 @@
 #include "../../../Game/stage/StageManager.h"
 #include "../../../Game/stage/stageObjectManager.h"
 #include <memory>
-
+namespace MyEngine {
 // イントロ
 void IntroState::Update(GamePlayScene& scene, float deltaTime)
 {
@@ -255,4 +255,5 @@ void ClearState::Update(GamePlayScene& scene, float deltaTime)
     if (clearTimer_ >= 5.0f) {
         scene.FinishAndChangeScene("RESULT");
     }
+}
 }

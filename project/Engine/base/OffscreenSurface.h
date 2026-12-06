@@ -4,7 +4,7 @@
 #include <d3d12.h>
 #include <memory>
 #include <wrl.h>
-
+namespace MyEngine {
 class DirectXCommon;
 class SrvManager;
 
@@ -40,3 +40,4 @@ private:
     uint32_t depthSrvIndex;
     D3D12_GPU_DESCRIPTOR_HANDLE depthSrvHandleGPU;
 };
+}

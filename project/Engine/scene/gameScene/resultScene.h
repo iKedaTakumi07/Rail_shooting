@@ -3,7 +3,7 @@
 #include "../base/BaseScene.h"
 #include "../gameState/ResultSceneState.h"
 #include <memory>
-
+namespace MyEngine {
 class ResultObject;
 class skydome;
 class ResultUI;
@@ -42,9 +42,8 @@ private:
     std::unique_ptr<skydome> skydome_;
     std::unique_ptr<SceneTransition> Transition_;
 
-    
-
     bool isSceneFinished_ = false;
 
     bool isChange = false;
 };
+}

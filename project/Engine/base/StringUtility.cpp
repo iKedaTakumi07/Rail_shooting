@@ -2,7 +2,7 @@
 #include <chrono>
 #include <stringapiset.h>
 
-namespace StringUtility {
+namespace MyEngine::StringUtility {
 // string->wstring
 std::wstring ConvertString(const std::string& str)
 {

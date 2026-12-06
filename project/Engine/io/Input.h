@@ -12,7 +12,7 @@
 #include <dinput.h>
 #include <wrl.h>
 #include <wrl/client.h>
-
+namespace MyEngine {
 class Input {
 public:
     // namespace省略
@@ -44,8 +44,8 @@ public:
     bool TriggerButton(WORD button) const;
     bool ReleaseButton(WORD button) const;
 
-    Vector2 GetLeftStick() const;
-    Vector2 GetRightStick() const;
+    MyEngine::Vector2 GetLeftStick() const;
+    MyEngine::Vector2 GetRightStick() const;
 
     float GetLeftTrigger() const;
     float GetRightTrigger() const;
@@ -63,7 +63,7 @@ private:
     ~Input() = default;
 
     // スティック値を-1.0～1.0に正規化
-    Vector2 NormalizeStick(SHORT x, SHORT y, SHORT deadZone) const;
+    MyEngine::Vector2 NormalizeStick(SHORT x, SHORT y, SHORT deadZone) const;
 
 private:
     static constexpr float kThumbStickPositiveMax = 32767.0f;
@@ -88,3 +88,4 @@ private:
     // windowsAPI
     WinApp* winApp_ = nullptr;
 };
+}

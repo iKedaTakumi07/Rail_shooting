@@ -4,7 +4,7 @@
 #include <cassert>
 #include <filesystem>
 #include <format>
-
+namespace MyEngine {
 uint32_t TextureManager::kSRVIndexTop = 1;
 
 std::unique_ptr<TextureManager> TextureManager::instance = nullptr;
@@ -134,4 +134,5 @@ const DirectX::TexMetadata& TextureManager::GetMetadata(const std::string& fileP
 {
     TextureData& textureData = textureDatas[filePath];
     return textureData.metadata;
+}
 }

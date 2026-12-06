@@ -2,6 +2,7 @@
 #include "../base/DirectXCommon.h"
 #include "../base/TextureManager.h"
 #include <memory>
+namespace MyEngine {
 class Camera;
 
 class Object3dCommon {
@@ -100,3 +101,4 @@ private:
     Microsoft::WRL::ComPtr<ID3D12Resource> lineWvpResource_ = nullptr;
     Matrix4x4* lineWvpData_ = nullptr;
 };
+}

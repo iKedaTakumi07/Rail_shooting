@@ -6,7 +6,7 @@
 #include "../externals/imgui/imgui_impl_dx12.h"
 #include "../externals/imgui/imgui_impl_win32.h"
 #endif // USE_IMGUI
-
+namespace MyEngine {
 class WinApp;
 class DirectXCommon;
 class SrvManager;
@@ -14,7 +14,7 @@ class SrvManager;
 class ImGuiManager {
 public:
     // 初期化
-    void Initialize( DirectXCommon* dxCommon, SrvManager* srvManager);
+    void Initialize(DirectXCommon* dxCommon, SrvManager* srvManager);
 
     // IMGUI受付開始
     void Begin();
@@ -38,3 +38,4 @@ private:
 
     uint32_t SrvIndex;
 };
+}

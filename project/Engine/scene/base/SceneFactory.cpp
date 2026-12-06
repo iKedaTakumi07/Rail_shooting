@@ -7,6 +7,7 @@
 #include "../gameScene/TitleScene.h"
 #include "../gameScene/resultScene.h"
 
+namespace MyEngine {
 SceneFactory::SceneFactory(Camera* camera)
     : camera_(camera)
 {
@@ -35,4 +36,5 @@ std::unique_ptr<BaseScene> SceneFactory::CreateScene(const std::string& sceneNam
     }
 
     return newScene;
+}
 }

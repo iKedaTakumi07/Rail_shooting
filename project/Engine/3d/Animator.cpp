@@ -8,6 +8,7 @@
 #include <cassert>
 #include <cmath>
 
+namespace MyEngine {
 void Animator::Initialize(Object3dCommon* object3dCommon, const ModelData& modelData)
 {
     object3dCommon_ = object3dCommon;
@@ -78,7 +79,7 @@ void Animator::UpdateSkinCluster(SkinCluster& skinCluster, Skeleton& skeleton)
 
         skinCluster.mappedPalette[jointIndex].skeletonSpaceMatrix = currentPaletteMatrix;
         skinCluster.mappedPalette[jointIndex].skeletonSpaceInverseTransposeMatrix = Transpose(Inverse(currentPaletteMatrix));
-        
+
         // 過去座標更新
         skinCluster.lastPaletteMatrices[jointIndex] = currentPaletteMatrix;
     }
@@ -393,3 +394,4 @@ void Animator::DrawSkeleton(ID3D12GraphicsCommandList* cmdList, D3D12_GPU_VIRTUA
     cmdList->DrawInstanced(skeletonLineCount_ * 2, 1, 0, 0);
 }
 #endif // USE_IMGUI
+}

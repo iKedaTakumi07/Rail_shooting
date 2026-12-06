@@ -11,6 +11,7 @@
 #include "../IParticleMesh.h"
 #include <numbers>
 
+namespace MyEngine {
 class DirectXCommon;
 class SrvManager;
 class Camera;
@@ -146,3 +147,4 @@ private:
 
     std::mt19937 randomEngine;
 };
+}

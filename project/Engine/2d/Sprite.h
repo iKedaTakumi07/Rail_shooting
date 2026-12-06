@@ -1,10 +1,13 @@
 #pragma once
 #include "../base/Math.h"
 #include "../externals/DirectXTex/DirectXTex.h"
+#include <algorithm>
+#include <cstdint>
 #include <d3d12.h>
 #include <string>
 #include <wrl.h>
-#include <algorithm>
+
+namespace MyEngine {
 
 class SpriteCommon;
 class WinApp;
@@ -22,24 +25,24 @@ public:
     void Draw();
 
     // getter
-    const Vector2& GetPosition() const { return position; }
+    const MyEngine::Vector2& GetPosition() const { return position; }
     const float GetRotation() const { return rotation; }
-    const Vector4& GetColor() const { return materialData->color; }
-    const Vector2& GetSize() const { return size; }
+    const MyEngine::Vector4& GetColor() const { return materialData->color; }
+    const MyEngine::Vector2& GetSize() const { return size; }
     const uint32_t GettextureIndex() const { return textureIndex; }
-    const Vector2& GetAnchorPoint() const { return anchorPoint; }
+    const MyEngine::Vector2& GetAnchorPoint() const { return anchorPoint; }
     const bool GetisFlipX_() const { return isFlipX_; }
     const bool GetisFlipY_() const { return isFlipY_; }
-    const Vector2& GettextureLeftTop() const { return textureLeftTop; }
-    const Vector2& GetextureSize() const { return textureSize; }
+    const MyEngine::Vector2& GettextureLeftTop() const { return textureLeftTop; }
+    const MyEngine::Vector2& GetextureSize() const { return textureSize; }
 
     // setter
     void SetTexture(const std::string& texturefilePath, bool resetSize = true);
-    void SetPosition(const Vector2& position) { this->position = position; }
+    void SetPosition(const MyEngine::Vector2& position) { this->position = position; }
     void SetRotation(const float rotation) { this->rotation = rotation; }
-    void SetColor(const Vector4& color) { materialData->color = color; }
-    void SetSize(const Vector2& size) { this->size = size; }
-    void SetAnchorPoint(const Vector2& anchorPoint)
+    void SetColor(const MyEngine::Vector4& color) { materialData->color = color; }
+    void SetSize(const MyEngine::Vector2& size) { this->size = size; }
+    void SetAnchorPoint(const MyEngine::Vector2& anchorPoint)
     {
         this->anchorPoint = anchorPoint;
         TransferVertices();
@@ -54,12 +57,12 @@ public:
         this->isFlipY_ = isFlipY_;
         TransferVertices();
     }
-    void SettextureLeftTop(const Vector2& textureLeftTop)
+    void SettextureLeftTop(const MyEngine::Vector2& textureLeftTop)
     {
         this->textureLeftTop = textureLeftTop;
         TransferVertices();
     }
-    void SettextureSize(const Vector2& textureSize)
+    void SettextureSize(const MyEngine::Vector2& textureSize)
     {
         this->textureSize = textureSize;
         TransferVertices();
@@ -87,7 +90,7 @@ private:
     Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource;
     Microsoft::WRL::ComPtr<ID3D12Resource> indexResource;
 
-    VertexData* vertexData = nullptr;
+    MyEngine::VertexData* vertexData = nullptr;
     uint32_t* indexData = nullptr;
 
     // 頂点バッファビューを作る
@@ -98,35 +101,36 @@ private:
     Microsoft::WRL::ComPtr<ID3D12Resource> materialResource;
 
     // バッファリソース
-    Material* materialData;
+    MyEngine::Material* materialData;
 
     // バッファリソース
-    TransformationMatrix* transformationMatrixData;
+    MyEngine::TransformationMatrix* transformationMatrixData;
 
     // Sprite用のtransformMatrix用のリソースを作る
     Microsoft::WRL::ComPtr<ID3D12Resource> transformationMatrixResource;
 
     // 動かす用のtransform
-    Transform transform { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
+    MyEngine::Transform transform { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
 
-    Vector2 position = { 0.0f, 0.0f };
+    MyEngine::Vector2 position = { 0.0f, 0.0f };
     float rotation = 0.0f;
-    Vector2 size { 640.0f, 360.0f };
+    MyEngine::Vector2 size { 640.0f, 360.0f };
     float gaugeRateTop_ = 1.0f; // 上のフロップ
     float gaugeRateRiget_ = 1.0f; // 右側のクロップ
 
     uint32_t textureIndex = 0;
 
     // アンカーポイント
-    Vector2 anchorPoint = { 0.0f, 0.0f };
+    MyEngine::Vector2 anchorPoint = { 0.0f, 0.0f };
     // フリップ
     bool isFlipX_ = false;
     bool isFlipY_ = false;
     // テクスチャ左上座標
-    Vector2 textureLeftTop = { 0.0f, 0.0f };
+    MyEngine::Vector2 textureLeftTop = { 0.0f, 0.0f };
     // テクスチャ切り出しサイズ
-    Vector2 textureSize = { 100.0f, 100.0f };
+    MyEngine::Vector2 textureSize = { 100.0f, 100.0f };
 
     void AdjustTextureSize(const std::string& texturefilePath);
     std::string texturefilePath_;
 };
+}

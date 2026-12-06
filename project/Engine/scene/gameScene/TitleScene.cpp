@@ -32,7 +32,7 @@
 #include "../../../Game/stage/skydome.h"
 #include "../../3d/CameraManager.h"
 #include "../../base/Math.h"
-
+namespace MyEngine {
 TitleScene::TitleScene()
 {
 }
@@ -191,4 +191,5 @@ void TitleScene::Draw()
 
     SpriteCommon::GetInstance()->PrepareSpriteDraw();
     titleUI_->SpriteDraw();
+}
 }

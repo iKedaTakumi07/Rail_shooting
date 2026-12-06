@@ -40,7 +40,7 @@
 #include "../../3d/GPUParticleManager.h"
 
 #include "math.h"
-
+namespace MyEngine {
 void GamePlayScene::Finalize()
 {
     fanfare.Unload();
@@ -258,4 +258,5 @@ void GamePlayScene::UpdateCollisions(bool includeStageObjectRoot)
     }
 
     collisionManager_->CheckAllCollisions();
+}
 }

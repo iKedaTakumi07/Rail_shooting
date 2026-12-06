@@ -4,25 +4,25 @@
 
 void clearUI::Initialize()
 {
-    MissionCompletedSprite1 = std::make_unique<Sprite>();
+    MissionCompletedSprite1 = std::make_unique<MyEngine::Sprite>();
     MissionCompletedSprite1->Initialize("resources/UI/MissionCompleted1.png");
-    MissionCompletedSprite1->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 2.0f)); // 中心位置
-    MissionCompletedSprite1->SetAnchorPoint(Vector2(1.0f, 1.0f));
+    MissionCompletedSprite1->SetPosition(MyEngine::Vector2(MyEngine::WinApp::KClientWidth / 2.0f, MyEngine::WinApp::KClientHeight / 2.0f)); // 中心位置
+    MissionCompletedSprite1->SetAnchorPoint(MyEngine::Vector2(1.0f, 1.0f));
 
-    MissionCompletedSprite2 = std::make_unique<Sprite>();
+    MissionCompletedSprite2 = std::make_unique<MyEngine::Sprite>();
     MissionCompletedSprite2->Initialize("resources/UI/MissionCompleted2.png");
-    MissionCompletedSprite2->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 2.0f)); // 中心位置
-    MissionCompletedSprite2->SetAnchorPoint(Vector2(0.0f, 1.0f));
+    MissionCompletedSprite2->SetPosition(MyEngine::Vector2(MyEngine::WinApp::KClientWidth / 2.0f, MyEngine::WinApp::KClientHeight / 2.0f)); // 中心位置
+    MissionCompletedSprite2->SetAnchorPoint(MyEngine::Vector2(0.0f, 1.0f));
 
-    MissionCompletedSprite3 = std::make_unique<Sprite>();
+    MissionCompletedSprite3 = std::make_unique<MyEngine::Sprite>();
     MissionCompletedSprite3->Initialize("resources/UI/MissionCompleted3.png");
-    MissionCompletedSprite3->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 2.0f)); // 中心位置
-    MissionCompletedSprite3->SetAnchorPoint(Vector2(1.0f, 0.0f));
+    MissionCompletedSprite3->SetPosition(MyEngine::Vector2(MyEngine::WinApp::KClientWidth / 2.0f, MyEngine::WinApp::KClientHeight / 2.0f)); // 中心位置
+    MissionCompletedSprite3->SetAnchorPoint(MyEngine::Vector2(1.0f, 0.0f));
 
-    MissionCompletedSprite4 = std::make_unique<Sprite>();
+    MissionCompletedSprite4 = std::make_unique<MyEngine::Sprite>();
     MissionCompletedSprite4->Initialize("resources/UI/MissionCompleted4.png");
-    MissionCompletedSprite4->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 2.0f)); // 中心位置
-    MissionCompletedSprite4->SetAnchorPoint(Vector2(0.0f, 0.0f));
+    MissionCompletedSprite4->SetPosition(MyEngine::Vector2(MyEngine::WinApp::KClientWidth / 2.0f, MyEngine::WinApp::KClientHeight / 2.0f)); // 中心位置
+    MissionCompletedSprite4->SetAnchorPoint(MyEngine::Vector2(0.0f, 0.0f));
 
     clearTimer_ = 0.0f;
 }

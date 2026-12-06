@@ -7,6 +7,7 @@
 #include "../../audio/Sound.h"
 
 #include "../../../Game/UI/Game/GameOverUI.h"
+namespace MyEngine {
 class Model;
 class Object3d;
 class Skybox;
@@ -98,3 +99,4 @@ private:
     Sound fanfare;
     Sound clearSe;
 };
+}

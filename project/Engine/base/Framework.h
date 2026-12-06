@@ -12,6 +12,8 @@
 #include "OffscreenSurface.h"
 #include "PostProcess.h"
 #include "SrvManager.h"
+
+namespace MyEngine {
 class WinApp;
 class SpriteCommon;
 class Object3dCommon;
@@ -68,3 +70,4 @@ private:
     // postProcess
     std::unique_ptr<PostProcess> postProcess = nullptr;
 };
+}

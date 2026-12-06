@@ -3,6 +3,7 @@
 #include "Math.h"
 #include <algorithm>
 #include <memory>
+namespace MyEngine {
 class Camera;
 class OffscreenSurface;
 class SrvManager;
@@ -206,7 +207,7 @@ public:
     /// <param name="Edegcolor">閾値に近い部分の色</param>
     /// <param name="gthreshold">閾値の値</param>
     /// <param name="edgeWidth">閾値に近い範囲</param>
-    void SetDissolveParam(const Vector4& thresholdcolor,const Vector3& Edegcolor, float gthreshold, float edgeWidth)
+    void SetDissolveParam(const Vector4& thresholdcolor, const Vector3& Edegcolor, float gthreshold, float edgeWidth)
     {
         dissolveParam_.thresholdcolor = thresholdcolor;
         dissolveParam_.Edegcolor = Edegcolor;
@@ -393,3 +394,4 @@ private:
     // エフェクトの描画順を管理するためのリスト
     std::vector<EffectType> effectOrder_;
 };
+}

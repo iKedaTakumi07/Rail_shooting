@@ -8,6 +8,7 @@
 #include <vector>
 #include <wrl.h>
 
+namespace MyEngine {
 class Object3dCommon;
 
 class Animator {
@@ -98,3 +99,4 @@ private:
     LineVertex* lineVertices = nullptr;
 #endif
 };
+}

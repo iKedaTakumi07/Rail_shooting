@@ -17,7 +17,7 @@
 
 #include "../base/StringUtility.h"
 #include "Sound.h"
-
+namespace MyEngine {
 bool Sound::SoundLoadFile(const std::string& filename)
 {
     Unload();
@@ -92,4 +92,5 @@ void Sound::Unload()
 {
     soundData.buffer.clear();
     soundData.wfex = { };
+}
 }

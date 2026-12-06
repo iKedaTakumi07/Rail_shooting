@@ -2,7 +2,7 @@
 #include "../../base/Math.h"
 #include "CPUParticleManager.h"
 #include <string>
-
+namespace MyEngine {
 class ParticleEmitter {
 public:
     // コンストラクタ
@@ -36,3 +36,4 @@ private:
 
     EmitterParam param_;
 };
+}

@@ -2,7 +2,7 @@
 #include <Windows.h>
 #include <cstdint>
 #include <memory>
-
+namespace MyEngine {
 class WinApp {
 public:
     static LRESULT CALLBACK Windowproc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam);
@@ -54,5 +54,6 @@ private:
     // ウィンドウハンドル
     HWND hwnd = nullptr;
     // ウィンドウクラスの設定
-    WNDCLASS wc {};
+    WNDCLASS wc { };
 };
+}

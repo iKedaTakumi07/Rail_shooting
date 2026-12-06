@@ -2,7 +2,7 @@
 #include "../../2d/Sprite.h"
 #include "../base/BaseScene.h"
 #include <memory>
-
+namespace MyEngine {
 class SceneTransition;
 class skydome;
 class stageSelectUI;
@@ -48,3 +48,4 @@ private:
     float titleChangeTimer = 1.0f;
     float particleTimer_ = 0.0f;
 };
+}

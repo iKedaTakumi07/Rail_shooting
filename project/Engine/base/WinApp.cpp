@@ -8,7 +8,7 @@ extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hwnd, UINT msg
 #endif // USE_IMGUI
 
 #pragma comment(lib, "winmm.lib")
-
+namespace MyEngine {
 // ウィンドウプロ―ジャ
 LRESULT CALLBACK WinApp::Windowproc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 {
@@ -90,7 +90,7 @@ void WinApp::Finalize()
 
 bool WinApp::ProcessMessage()
 {
-    MSG msg {};
+    MSG msg { };
 
     if (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE)) {
         TranslateMessage(&msg);
@@ -102,4 +102,5 @@ bool WinApp::ProcessMessage()
     }
 
     return false;
+}
 }

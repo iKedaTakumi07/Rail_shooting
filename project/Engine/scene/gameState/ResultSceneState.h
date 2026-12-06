@@ -1,4 +1,5 @@
 #pragma once
+namespace MyEngine {
 class resultScene;
 
 class IResultSceneState {
@@ -52,3 +53,4 @@ public:
 private:
     float stateTimer_ = 1.0f;
 };
+}

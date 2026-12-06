@@ -3,6 +3,7 @@
 #include "wrl.h"
 #include <memory>
 
+namespace MyEngine {
 class SpriteCommon {
 public:
     // コンストラクタに渡すための鍵
@@ -46,3 +47,4 @@ private:
     Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature = nullptr;
     Microsoft::WRL::ComPtr<ID3D12PipelineState> graphicsPipelineState = nullptr;
 };
+}

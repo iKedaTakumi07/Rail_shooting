@@ -1,19 +1,20 @@
 #pragma once
 #include "../base/Math.h"
 #include "../externals/DirectXTex/DirectXTex.h"
+#include "Animator.h"
+#include "Model.h"
 #include <assimp/scene.h>
 #include <d3d12.h>
 #include <memory>
+#include <optional>
 #include <string>
 #include <unordered_map>
+#include <vector>
 #include <wrl.h>
 
+namespace MyEngine {
 class WinApp;
 class Object3dCommon;
-#include "Animator.h"
-#include "Model.h"
-#include <optional>
-#include <vector>
 class Camera;
 
 class Object3d {
@@ -112,3 +113,4 @@ private:
     Transform transform = { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
     Transform cameraTransform;
 };
+}

@@ -20,6 +20,7 @@
 #include <algorithm>
 #include <cmath>
 
+namespace MyEngine {
 ModelData Object3d::LoadObjFile(const std::string& directoryPath, const std::string& filename)
 {
     ModelData modelData; // 構築するmodelData
@@ -307,4 +308,5 @@ void Object3d::cameraDataResourceInitialize()
     CameraDataResourceModel->Map(0, nullptr, reinterpret_cast<void**>(&CameraForGPUData));
     // 今回は白を書き込んでみる
     CameraForGPUData->worldPosition = cameraTransform.translate;
+}
 }

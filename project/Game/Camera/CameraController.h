@@ -19,12 +19,12 @@ public:
     /// 毎フレームの更新処理
     /// </summary>
     /// <param name="RailPos">レール位置</param>
-    void Update(const Vector3& RailPos);
-    void UpdateIntro(const Vector3& railPos);
-    void UpdateDead(const Vector3& railPos);
+    void Update(const MyEngine::Vector3& RailPos);
+    void UpdateIntro(const MyEngine::Vector3& railPos);
+    void UpdateDead(const MyEngine::Vector3& railPos);
 
     // Set関数
-    void SetDefaultPosition(const Vector3& pos) { defaultCameraPos_ = pos; }
+    void SetDefaultPosition(const MyEngine::Vector3& pos) { defaultCameraPos_ = pos; }
     void SetDeadZone(float x, float y)
     {
         baseDeadZoneX_ = x;
@@ -38,11 +38,11 @@ public:
     void SetFollowSpeed(float speed) { followSpeed_ = speed; }
 
 private:
-    Camera* camera_ = nullptr;
+    MyEngine::Camera* camera_ = nullptr;
     const Player* player_ = nullptr;
 
     // カメラ座標設定
-    Vector3 defaultCameraPos_ = { 0.0f, 0.0f, -15.0f }; // カメラの基準位置
+    MyEngine::Vector3 defaultCameraPos_ = { 0.0f, 0.0f, -15.0f }; // カメラの基準位置
     float defaultOffsetZ_ = -15.0f; // プレイヤーから離す範囲
 
     // プレイヤーが移動してもカメラが動かない範囲

@@ -1,5 +1,6 @@
 #include "ModelCommon.h"
 
+namespace MyEngine {
 ModelCommon* ModelCommon::GetInstance()
 {
     static std::unique_ptr<ModelCommon> instance = std::make_unique<ModelCommon>(ConstructorKey());
@@ -10,4 +11,5 @@ ModelCommon* ModelCommon::GetInstance()
 void ModelCommon::Initialize(DirectXCommon* dxCommon)
 {
     dxCommon_ = dxCommon;
+}
 }

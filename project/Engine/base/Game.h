@@ -5,6 +5,7 @@
 #include "../scene/SceneManager.h"
 #include "Framework.h"
 
+namespace MyEngine {
 class Sprite;
 class Object3d;
 class Model;
@@ -31,3 +32,4 @@ private:
     ///
     /// その他
 };
+}

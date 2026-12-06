@@ -3,7 +3,7 @@
 #include "baseEnemyBullet.h"
 #include <vector>
 
-void baseEnemy::Initialize(const Vector3& pos)
+void baseEnemy::Initialize(const MyEngine::Vector3& pos)
 {
 }
 
@@ -29,7 +29,7 @@ void baseEnemy::RemoveBulletsIf(const std::function<bool(const baseEnemyBullet*)
     });
 }
 
-void baseEnemy::UpdateBullets(float deltaTime, const Vector3& playerPos)
+void baseEnemy::UpdateBullets(float deltaTime, const MyEngine::Vector3& playerPos)
 {
     for (auto& bullet : enemyBullet_) {
         bullet->SetPlayerPos(playerPos);

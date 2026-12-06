@@ -5,6 +5,7 @@
 #include <d3d12.h>
 #include <wrl.h>
 
+namespace MyEngine {
 Object3dCommon* Object3dCommon::GetInstance()
 {
     static std::unique_ptr<Object3dCommon> instance = std::make_unique<Object3dCommon>(ConstructorKey());
@@ -593,4 +594,5 @@ void Object3dCommon::LinePipelineInitialize(DirectXCommon* dxcommon)
     graphicsPipelineStateDesc.SampleMask = D3D12_DEFAULT_SAMPLE_MASK;
 
     dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&linePipelineState));
+}
 }

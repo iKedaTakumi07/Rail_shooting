@@ -1,6 +1,7 @@
 #include "Math.h"
 #include <assert.h>
 
+namespace MyEngine {
 bool AreMatricesEqual(const Matrix4x4& a, const Matrix4x4& b, float epsilon)
 {
     for (int i = 0; i < 4; ++i) {
@@ -512,4 +513,5 @@ Vector3 CatmullRom(const Vector3& p0, const Vector3& p1, const Vector3& p2, cons
     result.z = 0.5f * ((2.0f * p1.z) + (-p0.z + p2.z) * t + (2.0f * p0.z - 5.0f * p1.z + 4.0f * p2.z - p3.z) * t2 + (-p0.z + 3.0f * p1.z - 3.0f * p2.z + p3.z) * t3);
 
     return result;
+}
 }

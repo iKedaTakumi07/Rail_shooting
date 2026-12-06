@@ -3,6 +3,7 @@
 #include "ModelCommon.h"
 #include "Object3d.h"
 
+namespace MyEngine {
 void Model::Initialize(const std::string& directorypath, const std::string& filename)
 {
     modelCommon_ = ModelCommon::GetInstance();
@@ -139,4 +140,5 @@ void Model::SkinningInformationResourceInitialize()
     *mappedData = static_cast<uint32_t>(modelData.vertices.size());
 
     skinningInformationResource_->Unmap(0, nullptr);
+}
 }

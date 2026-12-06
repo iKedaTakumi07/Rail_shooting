@@ -5,6 +5,7 @@
 #include "../externals/imgui/imgui.h"
 #endif // USE_IMGUI
 
+namespace MyEngine {
 void Sprite::Initialize(const std::string& texturefilePath)
 {
     texturefilePath_ = texturefilePath;
@@ -21,13 +22,13 @@ void Sprite::Initialize(const std::string& texturefilePath)
 
 void Sprite::VertexResourceInitialize()
 {
-    vertexResource = SpriteCommon::GetInstance()->GetDxCommon()->CreateBufferResource(sizeof(VertexData) * 4);
+    vertexResource = SpriteCommon::GetInstance()->GetDxCommon()->CreateBufferResource(sizeof(MyEngine::VertexData) * 4);
     // リソースの先端のアドレスから使う
     vertexBufferView.BufferLocation = vertexResource->GetGPUVirtualAddress();
     // 使用するサイズ
-    vertexBufferView.SizeInBytes = sizeof(VertexData) * 4;
+    vertexBufferView.SizeInBytes = sizeof(MyEngine::VertexData) * 4;
     // 1ツ当たりのサイズ
-    vertexBufferView.StrideInBytes = sizeof(VertexData);
+    vertexBufferView.StrideInBytes = sizeof(MyEngine::VertexData);
 
     vertexResource->Map(0, nullptr, reinterpret_cast<void**>(&vertexData));
 }
@@ -35,27 +36,27 @@ void Sprite::VertexResourceInitialize()
 void Sprite::MaterialResourceInitialize()
 {
     // Sprite用のマテリアルリソースを作る
-    materialResource = SpriteCommon::GetInstance()->GetDxCommon()->CreateBufferResource(sizeof(Material));
+    materialResource = SpriteCommon::GetInstance()->GetDxCommon()->CreateBufferResource(sizeof(MyEngine::Material));
     // mapして書き込み
     materialResource->Map(0, nullptr, reinterpret_cast<void**>(&materialData));
 
     // 今回は白を書き込んでみる
-    materialData->color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+    materialData->color = MyEngine::Vector4(1.0f, 1.0f, 1.0f, 1.0f);
 
     materialData->enableEnvironmentMap = false;
-    materialData->uvTransform = MakeIdentity4x4();
+    materialData->uvTransform = MyEngine::MakeIdentity4x4();
 }
 
 void Sprite::TransMatrixResourceInitialize()
 {
 
-    transformationMatrixResource = SpriteCommon::GetInstance()->GetDxCommon()->CreateBufferResource(sizeof(TransformationMatrix));
+    transformationMatrixResource = SpriteCommon::GetInstance()->GetDxCommon()->CreateBufferResource(sizeof(MyEngine::TransformationMatrix));
 
     // 書き込むためのアドレス取得
     transformationMatrixResource->Map(0, nullptr, reinterpret_cast<void**>(&transformationMatrixData));
     // 単位行列を書き込む
-    transformationMatrixData->WVP = MakeIdentity4x4();
-    transformationMatrixData->world = MakeIdentity4x4();
+    transformationMatrixData->WVP = MyEngine::MakeIdentity4x4();
+    transformationMatrixData->world = MyEngine::MakeIdentity4x4();
 }
 
 void Sprite::IndexResourceInitialize()
@@ -138,10 +139,10 @@ void Sprite::Update()
     transform.rotate = { 0.0f, 0.0f, rotation };
     transform.scale = { size.x, size.y, 1.0f };
 
-    Matrix4x4 worldMatrix = MakeAffineMatrix(transform.scale, transform.rotate, transform.translate);
-    Matrix4x4 viewMatrixSprite = MakeIdentity4x4();
-    Matrix4x4 projectionMatrixSprite = MakeOrthographicMatrix(0.0f, 0.0f, float(WinApp::GetInstance()->KClientWidth), float(WinApp::GetInstance()->KClientHeight), 0.0f, 100.0f);
-    Matrix4x4 worldViewProjectionMatrixSprite = Multiply(worldMatrix, Multiply(viewMatrixSprite, projectionMatrixSprite));
+    MyEngine::Matrix4x4 worldMatrix = MakeAffineMatrix(transform.scale, transform.rotate, transform.translate);
+    MyEngine::Matrix4x4 viewMatrixSprite = MyEngine::MakeIdentity4x4();
+    MyEngine::Matrix4x4 projectionMatrixSprite = MyEngine::MakeOrthographicMatrix(0.0f, 0.0f, float(WinApp::GetInstance()->KClientWidth), float(WinApp::GetInstance()->KClientHeight), 0.0f, 100.0f);
+    MyEngine::Matrix4x4 worldViewProjectionMatrixSprite = Multiply(worldMatrix, Multiply(viewMatrixSprite, projectionMatrixSprite));
     transformationMatrixData->WVP = worldViewProjectionMatrixSprite;
     transformationMatrixData->world = worldMatrix;
 }
@@ -174,4 +175,5 @@ void Sprite::SetTexture(const std::string& texturefilePath, bool resetSize)
     }
 
     TransferVertices();
+}
 }

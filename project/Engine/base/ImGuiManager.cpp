@@ -4,6 +4,7 @@
 #include "DirectXCommon.h"
 #include "SrvManager.h"
 
+namespace MyEngine {
 void ImGuiManager::Initialize([[maybe_unused]] DirectXCommon* dxCommon, [[maybe_unused]] SrvManager* srvManager)
 {
 #ifdef USE_IMGUI
@@ -93,4 +94,5 @@ void ImGuiManager::Finalize()
     ImGui_ImplWin32_Shutdown();
     ImGui::DestroyContext();
 #endif // USE_IMGUI
+}
 }

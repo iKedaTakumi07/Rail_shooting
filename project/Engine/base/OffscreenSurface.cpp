@@ -2,7 +2,7 @@
 #include "DirectXCommon.h"
 #include "SrvManager.h"
 #include "WinApp.h"
-
+namespace MyEngine {
 void OffscreenSurface::Initialize(DirectXCommon* dxcommon, SrvManager* srvManager, uint32_t rtvIndex)
 {
     dxCommon_ = dxcommon;
@@ -16,7 +16,7 @@ void OffscreenSurface::Initialize(DirectXCommon* dxcommon, SrvManager* srvManage
     // RTVの作成
     rtvHandleCPU = dxcommon->GetRTVCPUDescriptorHandle(rtvIndex);
 
-    D3D12_RENDER_TARGET_VIEW_DESC rtvDesc {};
+    D3D12_RENDER_TARGET_VIEW_DESC rtvDesc { };
     rtvDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
     rtvDesc.ViewDimension = D3D12_RTV_DIMENSION_TEXTURE2D;
 
@@ -26,7 +26,7 @@ void OffscreenSurface::Initialize(DirectXCommon* dxcommon, SrvManager* srvManage
     srvIndex = srvManager_->Allocate();
     srvHandleGPU = srvManager_->GetGPUDescriptorHandle(srvIndex);
 
-    D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc {};
+    D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc { };
     srvDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
     srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
     srvDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;
@@ -41,7 +41,7 @@ void OffscreenSurface::Initialize(DirectXCommon* dxcommon, SrvManager* srvManage
     ID3D12Resource* depthResource = dxCommon_->GetDepthStencilResource();
 
     // depth用のSRVを作る
-    D3D12_SHADER_RESOURCE_VIEW_DESC depthTextureSrvDesc {};
+    D3D12_SHADER_RESOURCE_VIEW_DESC depthTextureSrvDesc { };
     depthTextureSrvDesc.Format = DXGI_FORMAT_R24_UNORM_X8_TYPELESS;
     depthTextureSrvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
     depthTextureSrvDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;
@@ -51,7 +51,7 @@ void OffscreenSurface::Initialize(DirectXCommon* dxcommon, SrvManager* srvManage
 
     ID3D12GraphicsCommandList* commandList = dxCommon_->GetCommandList();
 
-    D3D12_RESOURCE_BARRIER barrier {};
+    D3D12_RESOURCE_BARRIER barrier { };
     barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
     barrier.Flags = D3D12_RESOURCE_BARRIER_FLAG_NONE;
     barrier.Transition.pResource = resource.Get();
@@ -70,7 +70,7 @@ void OffscreenSurface::PreDraw(bool isSceneDraw)
     ID3D12GraphicsCommandList* commandList = dxCommon_->GetCommandList();
 
     // バリア
-    D3D12_RESOURCE_BARRIER barrier {};
+    D3D12_RESOURCE_BARRIER barrier { };
     barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
     barrier.Transition.pResource = resource.Get();
     barrier.Transition.StateBefore = D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE;
@@ -103,7 +103,7 @@ void OffscreenSurface::PostDraw()
     ID3D12GraphicsCommandList* commandList = dxCommon_->GetCommandList();
 
     // バリア
-    D3D12_RESOURCE_BARRIER barrier {};
+    D3D12_RESOURCE_BARRIER barrier { };
     barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
     barrier.Transition.pResource = resource.Get();
     barrier.Transition.StateBefore = D3D12_RESOURCE_STATE_RENDER_TARGET;
@@ -114,7 +114,7 @@ void OffscreenSurface::PostDraw()
 void OffscreenSurface::TransitionDepthToShaderResource()
 {
     ID3D12GraphicsCommandList* commandList = dxCommon_->GetCommandList();
-    D3D12_RESOURCE_BARRIER depthBarrier {};
+    D3D12_RESOURCE_BARRIER depthBarrier { };
     depthBarrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
     depthBarrier.Transition.pResource = dxCommon_->GetDepthStencilResource();
     depthBarrier.Transition.StateBefore = D3D12_RESOURCE_STATE_DEPTH_WRITE;
@@ -125,10 +125,11 @@ void OffscreenSurface::TransitionDepthToShaderResource()
 void OffscreenSurface::TransitionDepthToWritable()
 {
     ID3D12GraphicsCommandList* commandList = dxCommon_->GetCommandList();
-    D3D12_RESOURCE_BARRIER depthReturnBarrier {};
+    D3D12_RESOURCE_BARRIER depthReturnBarrier { };
     depthReturnBarrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
     depthReturnBarrier.Transition.pResource = dxCommon_->GetDepthStencilResource();
     depthReturnBarrier.Transition.StateBefore = D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE;
     depthReturnBarrier.Transition.StateAfter = D3D12_RESOURCE_STATE_DEPTH_WRITE;
     commandList->ResourceBarrier(1, &depthReturnBarrier);
+}
 }

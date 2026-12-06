@@ -8,7 +8,7 @@
 // 汎用+1シーンのみの分別に変更。
 // jsonでテクスチャパス"textureName"と読み込むシーン"LoadScene"で読み込むべきシーンを区別化するべきかどうか考えた方がよさそう
 // 無論json以外の使えそうな拡張子を探したほうが良いカモメ?
-
+namespace MyEngine {
 enum class SceneAssetGroup {
     kCommon, // 全シーン共通
     kTitle, // タイトルシーン固有
@@ -56,3 +56,4 @@ private:
     // 多重読み込み防止
     std::unordered_set<SceneAssetGroup> loadedGroups_;
 };
+}

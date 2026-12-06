@@ -4,6 +4,7 @@
 #include <string>
 #include <unordered_map>
 
+namespace MyEngine {
 class CameraManager {
 public:
     class ConstructorKey {
@@ -69,3 +70,4 @@ private:
     Camera* activeCamera_ = nullptr; // 現在使用されているカメラ
     std::string activeCameraName_ = ""; // 現在使用されているカメラ(名前)
 };
+}
