@@ -51,18 +51,29 @@ void Game::Update()
 void Game::Draw()
 {
     Framework::GetSrvManager()->PreDraw(); // srv表示
-    Framework::GetOffScreenSurface()->PreDraw(true);
-    SceneManager::GetInstance()->Draw(); // メインの描画
-    Framework::GetOffScreenSurface()->PostDraw();
 
-    Framework::GetOffScreenSurface()->TransitionDepthToShaderResource();
+    // offScreenSurfaceを先だし
+    OffscreenSurface* surfaceA = Framework::GetOffScreenSurface();
+    OffscreenSurface* surfaceB = Framework::GetOffScreenSurfaceB();
+
+    // 登録
+    PostProcess::GetInstance()->BeginFrameSurfaces(surfaceA, surfaceB);
+
+    surfaceA->PreDraw(true);
+    // メインの描画
+    SceneManager::GetInstance()->Draw();
+    // 早期描画後に割り込み状態のまま終わっていたら閉じる
+    PostProcess::GetInstance()->EndInterrupt();
+    surfaceA->PostDraw();
+
+    surfaceA->TransitionDepthToShaderResource();
 
     // =============================================
-    // ポストエフェクトのバケツリレー(Ping-Pong Buffer)
+    // 早期描画を除いたポストエフェクトのバケツリレー(Ping-Pong Buffer)
     // =============================================
-    PostProcess::GetInstance()->Execute(Framework::GetOffScreenSurface(), Framework::GetOffScreenSurfaceB());
+    PostProcess::GetInstance()->Execute(surfaceA, surfaceB);
 
-    Framework::GetOffScreenSurface()->TransitionDepthToWritable();
+    surfaceA->TransitionDepthToWritable();
 
     Framework::GetDirectXCommon()->PreDraw();
 

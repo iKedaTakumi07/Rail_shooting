@@ -156,17 +156,16 @@ void SpriteCommon::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     graphicsPipelineStateDesc.SampleMask = D3D12_DEFAULT_SAMPLE_MASK;
 
     // depthStencilStateの設定
+    // 2Dスプライト描画では深度テスト・深度書き込みを行わない
     D3D12_DEPTH_STENCIL_DESC depthStencilDesc { };
-    // depthを有効化
-    depthStencilDesc.DepthEnable = true;
-    // 書き込み
-    depthStencilDesc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ALL;
-    // 比較関数はLessEqual
-    depthStencilDesc.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
+    depthStencilDesc.DepthEnable = false;
+    depthStencilDesc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
+    depthStencilDesc.DepthFunc = D3D12_COMPARISON_FUNC_ALWAYS;
 
     // DepthStencilの設定
     graphicsPipelineStateDesc.DepthStencilState = depthStencilDesc;
-    graphicsPipelineStateDesc.DSVFormat = DXGI_FORMAT_D24_UNORM_S8_UINT;
+    graphicsPipelineStateDesc.DSVFormat = DXGI_FORMAT_UNKNOWN;
+
     // 実際に生成
     HRESULT hr;
     graphicsPipelineState = nullptr;

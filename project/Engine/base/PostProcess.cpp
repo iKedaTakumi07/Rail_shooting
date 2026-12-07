@@ -11,6 +11,7 @@
 #include <cassert>
 #include <cmath>
 #include <d3d12.h>
+#include <utility>
 #include <wrl.h>
 
 namespace MyEngine {
@@ -201,127 +202,87 @@ void PostProcess::Update()
     }
 }
 
+void PostProcess::BeginFrameSurfaces(OffscreenSurface* surfaceA, OffscreenSurface* surfaceB)
+{
+    currentSource_ = surfaceA;
+    currentDest_ = surfaceB;
+    isInterrupted_ = false;
+
+    // フレームごとの早期実行済みフラグをリセット
+    for (auto& config : passConfigs_) {
+        config.isEarlyExecuted = false;
+    }
+}
+
+void PostProcess::ExecuteEarlyAndBeginInterrupt(EffectType targetEffect, InterruptScene interruptScene)
+{
+    // 登録されていないのなら早期リターン
+    if (!currentSource_ || !currentDest_) {
+        return;
+    }
+
+    if (IsEffectEnabled(targetEffect)) {
+        currentSource_->PostDraw();
+
+        // 深度を読み込めるようにする
+        if (targetEffect == EffectType::DepthOutline) {
+            currentSource_->TransitionDepthToShaderResource();
+        }
+
+        // 描画及び早期描画記録
+        ExecuteSingleEffect(targetEffect);
+        passConfigs_[static_cast<size_t>(targetEffect)].isEarlyExecuted = true;
+
+        // 深度を書き込める状態に変更
+        if (targetEffect == EffectType::DepthOutline) {
+            currentSource_->TransitionDepthToWritable();
+        }
+    } else {
+        // 描画出来なくてもバリアの繊維を維持
+        currentSource_->PostDraw();
+    }
+
+    // object3d,particleは描画できるように変更
+    bool attachDepth = (interruptScene == InterruptScene::kObject3d || interruptScene == InterruptScene::kParticle);
+    currentSource_->BeginInterruptDraw(attachDepth);
+    isInterrupted_ = true;
+}
+
+void PostProcess::EndInterrupt()
+{
+    if (currentSource_ && isInterrupted_) {
+        currentSource_->EndInterruptDraw();
+        isInterrupted_ = false;
+    }
+}
+
 void PostProcess::Execute(OffscreenSurface* surfaceA, OffscreenSurface* surfaceB)
 {
-    OffscreenSurface* currentSource = surfaceA;
-    OffscreenSurface* currentDest = surfaceB;
+    // 登録できていない場合登録しておく
+    if (!currentSource_ || !currentDest_) {
+        currentSource_ = surfaceA;
+        currentDest_ = surfaceB;
+    }
 
     // リスト順にループ処理
     for (EffectType effect : effectOrder_) {
-        bool isEnabled = false;
-
-        switch (effect) {
-        case PostProcess::EffectType::Grayscale:
-            isEnabled = enableGrayscale_;
-            break;
-        case PostProcess::EffectType::Sepiascale:
-            isEnabled = enableSepiascale_;
-            break;
-        case PostProcess::EffectType::DepthOutline:
-            isEnabled = enableDepthOutLine_;
-            break;
-        case PostProcess::EffectType::LuminanceOutline:
-            isEnabled = enableLuminanceOutLine_;
-            break;
-        case PostProcess::EffectType::BoxFilter:
-            isEnabled = enableBoxFilter_;
-            break;
-        case PostProcess::EffectType::GaussianFilter:
-            isEnabled = enableGaussianFilter_;
-            break;
-        case PostProcess::EffectType::RadialBlur:
-            isEnabled = enableRadialBlur_;
-            break;
-        case PostProcess::EffectType::Vignette:
-            isEnabled = enableVignette_;
-            break;
-        case PostProcess::EffectType::Dissolve:
-            isEnabled = enableDissolve_;
-            break;
-        case PostProcess::EffectType::Random:
-            isEnabled = enableRandom_;
-            break;
-        case PostProcess::EffectType::Letterbox:
-            isEnabled = enableLetterbox_;
-            break;
-        case PostProcess::EffectType::Fade:
-            isEnabled = enableFade_;
-            break;
-        }
-
         // 実行しないものをスキップ
-        if (!isEnabled)
+        if (!IsEffectEnabled(effect)) {
             continue;
-
-        // バケツリレー
-        currentDest->PreDraw();
-
-        // 特定エフェクトの必要なもの
-        if (effect == EffectType::DepthOutline) {
-            SetDepthSrvHandle(currentSource->GetDepthSRVHandle());
         }
 
-        SetsrvHandle(currentSource->GetSRVHandle());
+        const auto& config = passConfigs_[static_cast<size_t>(effect)];
 
-        // 各エフの描画実行
-        switch (effect) {
-        case PostProcess::EffectType::Grayscale:
-            DrawGrayscale();
-            break;
-        case PostProcess::EffectType::Sepiascale:
-            DrawSepiascale();
-            break;
-        case PostProcess::EffectType::DepthOutline:
-            DrawDepthOutLine();
-            break;
-        case PostProcess::EffectType::LuminanceOutline:
-            DrawLuminanceOutLine();
-            break;
-        case PostProcess::EffectType::BoxFilter:
-            DrawBoxFilterHorizontal();
-            currentDest->PostDraw();
-            std::swap(currentSource, currentDest);
-
-            currentDest->PreDraw();
-            SetsrvHandle(currentSource->GetSRVHandle());
-            DrawBoxFilterVertical();
-            break;
-        case PostProcess::EffectType::GaussianFilter:
-            DrawGaussianFilterHorizontal();
-            currentDest->PostDraw();
-            std::swap(currentSource, currentDest);
-
-            currentDest->PreDraw();
-            SetsrvHandle(currentSource->GetSRVHandle());
-            DrawGaussianFilterVertical();
-            break;
-        case PostProcess::EffectType::RadialBlur:
-            DrawRadialBlur();
-            break;
-        case PostProcess::EffectType::Vignette:
-            DrawVignette();
-            break;
-
-        case PostProcess::EffectType::Dissolve:
-            DrawDissolve();
-            break;
-        case PostProcess::EffectType::Random:
-            DrawRandom();
-            break;
-        case PostProcess::EffectType::Letterbox:
-            DrawLetterBox();
-            break;
-        case PostProcess::EffectType::Fade:
-            DrawFade();
-            break;
+        // 早期描画で2重描画しない場合はスキップ(2重描画を禁止するカモメ)
+        if (config.isEarlyExecuted && !config.isDoubleDraw) {
+            continue;
         }
 
-        // バケツリレー/スワップ
-        currentDest->PostDraw();
-        std::swap(currentSource, currentDest);
+        // 各エフ描画
+        ExecuteSingleEffect(effect);
     }
     // 最終実行したSRVをセット
-    SetsrvHandle(currentSource->GetSRVHandle());
+    SetsrvHandle(currentSource_->GetSRVHandle());
 }
 
 void PostProcess::DrawNormal()
@@ -667,6 +628,105 @@ void PostProcess::AddMaskTexture(const std::string& filePath)
     } else {
         Logger::Log("Texture already exists: " + filePath + "\n");
     }
+}
+
+bool PostProcess::IsEffectEnabled(EffectType effect) const
+{
+    switch (effect) {
+    case EffectType::Grayscale:
+        return enableGrayscale_;
+    case EffectType::Sepiascale:
+        return enableSepiascale_;
+    case EffectType::DepthOutline:
+        return enableDepthOutLine_;
+    case EffectType::LuminanceOutline:
+        return enableLuminanceOutLine_;
+    case EffectType::BoxFilter:
+        return enableBoxFilter_;
+    case EffectType::GaussianFilter:
+        return enableGaussianFilter_;
+    case EffectType::RadialBlur:
+        return enableRadialBlur_;
+    case EffectType::Vignette:
+        return enableVignette_;
+    case EffectType::Dissolve:
+        return enableDissolve_;
+    case EffectType::Random:
+        return enableRandom_;
+    case EffectType::Letterbox:
+        return enableLetterbox_;
+    case EffectType::Fade:
+        return enableFade_;
+    default:
+        return false;
+    }
+}
+
+void PostProcess::ExecuteSingleEffect(EffectType effect)
+{
+    currentDest_->PreDraw();
+
+    if (effect == EffectType::DepthOutline) {
+        SetDepthSrvHandle(currentSource_->GetDepthSRVHandle());
+    }
+
+    SetsrvHandle(currentSource_->GetSRVHandle());
+
+    switch (effect) {
+    case EffectType::Grayscale:
+        DrawGrayscale();
+        break;
+    case EffectType::Sepiascale:
+        DrawSepiascale();
+        break;
+    case EffectType::DepthOutline:
+        DrawDepthOutLine();
+        break;
+    case EffectType::LuminanceOutline:
+        DrawLuminanceOutLine();
+        break;
+    case EffectType::BoxFilter:
+        DrawBoxFilterHorizontal();
+        currentDest_->PostDraw();
+        std::swap(currentSource_, currentDest_);
+
+        currentDest_->PreDraw();
+        SetsrvHandle(currentSource_->GetSRVHandle());
+        DrawBoxFilterVertical();
+        break;
+    case EffectType::GaussianFilter:
+        DrawGaussianFilterHorizontal();
+        currentDest_->PostDraw();
+        std::swap(currentSource_, currentDest_);
+
+        currentDest_->PreDraw();
+        SetsrvHandle(currentSource_->GetSRVHandle());
+        DrawGaussianFilterVertical();
+        break;
+    case EffectType::RadialBlur:
+        DrawRadialBlur();
+        break;
+    case EffectType::Vignette:
+        DrawVignette();
+        break;
+    case EffectType::Dissolve:
+        DrawDissolve();
+        break;
+    case EffectType::Random:
+        DrawRandom();
+        break;
+    case EffectType::Letterbox:
+        DrawLetterBox();
+        break;
+    case EffectType::Fade:
+        DrawFade();
+        break;
+    default:
+        break;
+    }
+
+    currentDest_->PostDraw();
+    std::swap(currentSource_, currentDest_);
 }
 
 void PostProcess::RootSignatureInitialize(DirectXCommon* dxcommon)

@@ -21,8 +21,16 @@ public:
     void PreDraw(bool isSceneDraw = false); // 描画先をこのテクスチャに切り替える
     void PostDraw(); // 描画を終了し、テクスチャとして使える状態にする
 
+    // 割り込み描画
+    void BeginInterruptDraw(bool attachDepth);
+    void EndInterruptDraw();
+
     void TransitionDepthToShaderResource();
     void TransitionDepthToWritable();
+
+private:
+    void TransitionTo(D3D12_RESOURCE_STATES nextState);
+    void TransitionDepthTo(D3D12_RESOURCE_STATES nextState);
 
 private:
     // メンバ変数として保持しておく必要があるもの
@@ -30,6 +38,8 @@ private:
     SrvManager* srvManager_ = nullptr;
 
     Microsoft::WRL::ComPtr<ID3D12Resource> resource;
+    D3D12_RESOURCE_STATES currentState_ = D3D12_RESOURCE_STATE_RENDER_TARGET; // ステートを追跡
+    D3D12_RESOURCE_STATES currentDepthState_ = D3D12_RESOURCE_STATE_DEPTH_WRITE; // 深度も追跡
 
     uint32_t rtvIndex;
     uint32_t srvIndex;
