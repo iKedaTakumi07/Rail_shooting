@@ -1,7 +1,7 @@
 #pragma once
 #include "../../Engine/base/Math.h"
 #include "../OnCollison/Collider.h"
-#include "stageObject.h"
+#include "GameObj/baseObject.h"
 #include <memory>
 #include <vector>
 class Player;
@@ -26,6 +26,7 @@ public:
     void ClearUpdate();
 
     void Draw();
+    void GrauondDraw();
 
 public:
     void LoadJsonPopData(const std::string& filePath);
@@ -39,7 +40,7 @@ public:
     int GetDamage() const override { return 0; }
 
     // get
-    const std::vector<std::unique_ptr<stageObject>>& GetstageObjects() const { return stageObjects_; };
+    const std::vector<std::unique_ptr<baseObject>>& GetstageObjects() const { return stageObjects_; };
 
     void ReloadJson(const std::string& filePath = "");
 
@@ -51,7 +52,7 @@ private:
 
 private:
     std::vector<stageObjectPopData> popDatas_; // 読み込んだデータ
-    std::vector<std::unique_ptr<stageObject>> stageObjects_; // 生きている地形のリスト
+    std::vector<std::unique_ptr<baseObject>> stageObjects_; // 生きている地形のリスト
 
     size_t currentSpawnIndex_ = 0; // 次に出現させる敵のインデックス
     std::string PopObjFilePath_; // 現在読み込んでいるファイル

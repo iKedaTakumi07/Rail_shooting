@@ -4,6 +4,7 @@
 #include "../../../Engine/2d/Sprite.h"
 #include "../../../Engine/3d/Camera.h"
 #include "../../../Engine/base/WinApp.h"
+#include "../../../Engine/io/Input.h"
 #include "../../../Engine/scene/SceneManager.h"
 #include "../../Loder/GameScoreManager.h"
 #include <algorithm>
@@ -70,6 +71,11 @@ void PlayerHUD::Initialize()
     playerHpWindowUI_->Initialize("resources/player/playerHpWindowUI.png");
     playerHpWindowUI_->SetPosition(Vector2(WinApp::KClientWidth / 1280.0f, WinApp::KClientHeight / 720.0f));
 
+    playerOperationInstructionsUI_ = std::make_unique<Sprite>();
+    playerOperationInstructionsUI_->Initialize("resources/UI/Game/guide_a.png");
+    playerOperationInstructionsUI_->SetPosition(Vector2(WinApp::KClientWidth / 1280.0f, WinApp::KClientHeight / 4.0f * 3.0f));
+    playerOperationInstructionsUI_->SetColor(Vector4(1.0f, 1.0f, 1.0f, 0.5f));
+
     for (size_t i = 0; i < ScoreNumber_.size(); ++i) {
         ScoreNumber_[i] = std::make_unique<Sprite>();
         ScoreNumber_[i]->Initialize(numberList_[0]);
@@ -83,6 +89,7 @@ void PlayerHUD::Update(const PlayerHudViewData& data, Camera* camera)
     UpdateHpAndBoost(data);
     UpdateReticles(data, camera);
     UpdateScoreUI();
+    UpdateGuide();
 }
 
 void PlayerHUD::Draw(bool shouldDrawHud)
@@ -100,6 +107,8 @@ void PlayerHUD::Draw(bool shouldDrawHud)
     if (isChargeLocked_) {
         chargeReticleSprite_->Draw();
     }
+
+    playerOperationInstructionsUI_->Draw();
 
     shortReticleSprite_->Draw();
     longReticleSprite_->Draw();
@@ -225,6 +234,20 @@ void PlayerHUD::UpdateScoreUI()
     }
 
     preScore_ = currentScore;
+}
+
+void PlayerHUD::UpdateGuide()
+{
+    InputDeviceType type = Input::GetInstance()->GetLastInputDevice();
+    InputDeviceType preType = Input::GetInstance()->GetPreLastInputDevice();
+
+    if (type == InputDeviceType::DirectInput) {
+        playerOperationInstructionsUI_->SetTexture("resources/UI/Game/guide_a.png");
+    } else if (type == InputDeviceType::XInput) {
+        playerOperationInstructionsUI_->SetTexture("resources/UI/Game/guide_b.png");
+    }
+
+    playerOperationInstructionsUI_->Update();
 }
 
 // 他のクラスで使う場合Mathに移動検討

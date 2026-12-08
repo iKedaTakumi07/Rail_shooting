@@ -153,18 +153,18 @@ void GamePlayScene::Draw()
     // モデルデータ
     //
     skydome_->Draw();
-
-    stageObject_->Draw();
+    stageObject_->GrauondDraw();
 
     playerManager_->Draw();
     enemyManager_->Draw();
+    stageObject_->Draw();
+
 #ifdef USE_IMGUI
     // リリース版使用不可
     Object3dCommon::GetInstance()->PreLineObjectDraw();
     if (currentState_) {
         currentState_->DrawDebug(*this);
     }
-
 #endif // DEBUG
 
     SkyBoxCommon::GetInstance()->PrepareObjectDraw();
