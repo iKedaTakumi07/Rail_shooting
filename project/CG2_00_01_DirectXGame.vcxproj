@@ -285,7 +285,6 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\scene\gameScene\resultScene.cpp" />
     <ClCompile Include="Game\stage\stageObjectManager.cpp" />
     <ClCompile Include="Game\stage\StageManager.cpp" />
-    <ClCompile Include="Game\stage\stageObject.cpp" />
     <ClCompile Include="Game\Loder\stageDataLoad.cpp" />
     <ClCompile Include="Game\Enemy\Normal\threeShotsEnemy.cpp" />
     <ClCompile Include="Game\UI\Game\pauseUI.cpp" />
@@ -724,7 +723,6 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\scene\gameScene\resultScene.h" />
     <ClInclude Include="Game\stage\stageObjectManager.h" />
     <ClInclude Include="Game\stage\StageManager.h" />
-    <ClInclude Include="Game\stage\stageObject.h" />
     <ClInclude Include="Game\Loder\stageDataLoad.h" />
     <ClInclude Include="Game\Enemy\Normal\threeShotsEnemy.h" />
     <ClInclude Include="Game\UI\Result\ResultUI.h" />
