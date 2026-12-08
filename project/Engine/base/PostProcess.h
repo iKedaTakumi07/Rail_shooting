@@ -10,6 +10,14 @@ class SrvManager;
 
 class PostProcess {
 public:
+    // 割り込みタイミング
+    enum class InterruptScene {
+        None, // 割り込みなし
+        kObject3d, // 3Dオブジェクト描画時
+        kParticle, // パーティクル描画時
+        kSprite, // スプライト(UI)描画時
+    };
+
     struct VignetteData {
         float scale;
         float exponent;
@@ -77,6 +85,12 @@ public:
         Random,
         Letterbox,
         Fade,
+        Count,
+    };
+
+    struct EffectPassConfig {
+        bool isDoubleDraw = false; // 2重描画するか(多分一生false)
+        bool isEarlyExecuted = false; // 現フレームで早期描画されたか
     };
 
     // コンストラクタに渡すための鍵
@@ -135,7 +149,6 @@ public:
     bool IsGrayscale() const { return enableGrayscale_; } // グレイスケール
     bool IsSepiascale() const { return enableSepiascale_; } // セピアスケール
     bool IsVignette() const { return enableVignette_; } // ヴィネッティング
-    VignetteData GetVignetteParam() const { return vignetteParam_; }
     bool IsBoxFilter() const { return enableBoxFilter_; } // ボックスフィルター
     bool IsGaussianFilter() const { return enableGaussianFilter_; } // ガウシアンフィルタ
     bool IsLuminanceOutLine() const { return enableLuminanceOutLine_; } // 輝度アウトライン
@@ -145,6 +158,8 @@ public:
     bool IsRandom() const { return enableRandom_; }
     bool IsLetterBox() const { return enableLetterbox_; }
     bool IsFade() const { return enableFade_; }
+
+    VignetteData GetVignetteParam() const { return vignetteParam_; }
 
     // set
     void SetDepthSrvHandle(const D3D12_GPU_DESCRIPTOR_HANDLE& handle) { this->depthSrvHandle = handle; }
@@ -260,6 +275,25 @@ public:
         enableFade_ = false;
     }
 
+    // 現フレームのoffscreen登録
+    void BeginFrameSurfaces(OffscreenSurface* surfaceA, OffscreenSurface* surfaceB);
+
+    /// <summary>
+    /// 早期PostProcess描画
+    /// </summary>
+    /// <param name="targetEffect">対象のエフェクト</param>
+    /// <param name="interruptScene">割り込みタイミング</param>
+    void ExecuteEarlyAndBeginInterrupt(EffectType targetEffect, InterruptScene interruptScene);
+
+    /// <summary>
+    /// 割り込み終わり処理
+    /// </summary>
+    void EndInterrupt();
+
+    // 2重描画フラグ
+    void SetDoubleDraw(EffectType type, bool enable) { passConfigs_[static_cast<size_t>(type)].isDoubleDraw = enable; }
+    bool IsDoubleDraw(EffectType type) const { return passConfigs_[static_cast<size_t>(type)].isDoubleDraw; }
+
 public:
     // コピー禁止
     PostProcess(const PostProcess&) = delete;
@@ -273,7 +307,8 @@ private:
     ~PostProcess() = default;
 
 private:
-    Camera* defaultCamera_ = nullptr;
+    bool IsEffectEnabled(EffectType effect) const;
+    void ExecuteSingleEffect(EffectType effect);
 
     // ルートシグネチャの作成
     void RootSignatureInitialize(DirectXCommon* dxcommon);
@@ -281,6 +316,8 @@ private:
     // グラフィックスパイプラインの生成
     void graphicsPipelineInitialize(DirectXCommon* dxcommon);
 
+private:
+    Camera* defaultCamera_ = nullptr;
     DirectXCommon* dxCommon_ = nullptr;
     SrvManager* srvManager_ = nullptr;
 
@@ -391,7 +428,13 @@ private:
     bool enableLetterbox_ = false;
     bool enableFade_ = false;
 
+    // コピーとコピーされるもの
+    OffscreenSurface* currentSource_ = nullptr;
+    OffscreenSurface* currentDest_ = nullptr;
+    bool isInterrupted_ = false;
+
     // エフェクトの描画順を管理するためのリスト
     std::vector<EffectType> effectOrder_;
+    std::array<EffectPassConfig, static_cast<size_t>(EffectType::Count)> passConfigs_ { };
 };
 }

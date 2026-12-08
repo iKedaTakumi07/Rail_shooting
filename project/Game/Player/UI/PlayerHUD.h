@@ -40,6 +40,8 @@ private:
     void UpdateHpAndBoost(const PlayerHudViewData& data);
     void UpdateReticles(const PlayerHudViewData& data, MyEngine::Camera* camera);
     void UpdateScoreUI(); // 画面右上のスコアUI更新用フック
+    void UpdateGuide();
+
     MyEngine::Vector2 WorldToScreen(const MyEngine::Vector3& worldPos, MyEngine::Camera* camera) const;
 
 private:
@@ -56,6 +58,9 @@ private:
     std::unique_ptr<MyEngine::Sprite> playerBoostGaugeUI_;
     std::unique_ptr<MyEngine::Sprite> playerBoostFrameUI_;
     std::unique_ptr<MyEngine::Sprite> playerHpWindowUI_;
+
+    // 操作説明UI
+    std::unique_ptr<MyEngine::Sprite> playerOperationInstructionsUI_;
 
     // スコアUI
     // 文字のスペース

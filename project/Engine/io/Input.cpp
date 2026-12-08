@@ -47,11 +47,11 @@ void Input::Update()
     // キーボード入力を取得
     HRESULT result = keyboard_->Acquire();
     if (FAILED(result)) {
-        return;
+        result = keyboard_->GetDeviceState(sizeof(key_), key_);
     }
     result = keyboard_->GetDeviceState(sizeof(key_), key_);
     if (FAILED(result)) {
-        return;
+        ZeroMemory(key_, sizeof(key_));
     }
 
     // コントローラー
@@ -64,6 +64,8 @@ void Input::Update()
     if (!isConnected_) {
         ZeroMemory(&padState_, sizeof(padState_));
     }
+
+    UpdateLastInputDevice();
 }
 
 bool Input::PushKey(BYTE keyNumber) const
@@ -148,6 +150,40 @@ Vector2 Input::NormalizeStick(SHORT x, SHORT y, SHORT deadZone) const
         normalizedY = (normalizedY + deadZone) / (kThumbStickNegativeMax - deadZone);
     }
     return { std::clamp(normalizedX, -1.0f, 1.0f), std::clamp(normalizedY, -1.0f, 1.0f) };
+}
+
+void Input::UpdateLastInputDevice()
+{
+    // 記録
+    m_preLastDevice = m_lastDevice;
+
+    // キーボードのいずれかが押されているのならば
+    bool hasKeyboardInput = false;
+    for (int i = 0; i < 256; ++i) {
+        if ((key_[i] & 0x80) != 0) {
+            hasKeyboardInput = true;
+            break;
+        }
+    }
+
+    // コントローラーのボタン、トリガー、スティックが押されたのなら
+    bool hasPadInput = false;
+    if (isConnected_) {
+        const auto& gp = padState_.Gamepad;
+        const bool hasButton = (gp.wButtons != 0);
+        const bool hasTrigger = (gp.bLeftTrigger >= XINPUT_GAMEPAD_TRIGGER_THRESHOLD) || (gp.bRightTrigger >= XINPUT_GAMEPAD_TRIGGER_THRESHOLD);
+        const bool hasLeftStick = (std::abs(static_cast<int>(gp.sThumbLX)) >= XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE) || (std::abs(static_cast<int>(gp.sThumbLY)) >= XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE);
+        const bool hasRightStick = (std::abs(static_cast<int>(gp.sThumbRX)) >= XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE) || (std::abs(static_cast<int>(gp.sThumbRY)) >= XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE);
+
+        hasPadInput = (hasButton || hasTrigger || hasLeftStick || hasRightStick);
+    }
+
+    // 最終入力更新
+    if (hasPadInput) {
+        m_lastDevice = InputDeviceType::XInput;
+    } else if (hasKeyboardInput) {
+        m_lastDevice = InputDeviceType::DirectInput;
+    }
 }
 
 float Input::GetLeftTrigger() const

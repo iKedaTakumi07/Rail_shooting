@@ -3,9 +3,10 @@
 #include "../../Engine/3d/ModelManager.h"
 #include "../../Engine/3d/Object3d.h"
 #include "../../Engine/base/Math.h"
-#include "../../Engine/base/TextureManager.h"
 #include "../../resources/nlohmann/json.hpp"
 #include "../Player/MainBody/Player.h"
+#include "GameObj/ObjectCube.h"
+#include "GameObj/ObjectRoof.h"
 #include <algorithm>
 #include <fstream>
 #include <iostream>
@@ -35,18 +36,13 @@ void stageObjectManager::Update()
         }
     }
 
-    stageObjects_.erase(std::remove_if(stageObjects_.begin(), stageObjects_.end(), [&](const std::unique_ptr<stageObject>& obj) {
-        if (player_) {
-            float zDiff = obj->GetAllAABB().wholeBox.max.z - player_->GetTranslate().z;
-            return zDiff < kDespawnDistance;
-        }
-        return false;
-    }),
-        stageObjects_.end());
-
     for (auto& obj : stageObjects_) {
         obj->Update();
     }
+
+    std::erase_if(stageObjects_, [](const std::unique_ptr<baseObject>& obj) {
+        return !obj->GetIsAvile_();
+    });
 
     GrauondUpdate();
 }
@@ -61,14 +57,20 @@ void stageObjectManager::ClearUpdate()
 
 void stageObjectManager::Draw()
 {
-    // 奥から描画
-    grauond3d3->Draw();
-    grauond3d2->Draw();
-    grauond3d->Draw();
 
     for (auto& obj : stageObjects_) {
         obj->Draw();
     }
+}
+
+void stageObjectManager::GrauondDraw()
+{
+    // 見やすさの都合で地形を先に描画ァ
+
+    // 奥から描画
+    grauond3d3->Draw();
+    grauond3d2->Draw();
+    grauond3d->Draw();
 }
 
 void stageObjectManager::LoadJsonPopData(const std::string& filePath)
@@ -180,8 +182,19 @@ void stageObjectManager::ReloadJson(const std::string& filePath)
 
 void stageObjectManager::PopEnemyCheck(const stageObjectPopData& data)
 {
-    auto newObj = std::make_unique<stageObject>();
-    newObj->Initialize(data.ObjectPatan, data.popPosition, data.sizeScale);
+    std::unique_ptr<baseObject> newObj;
+    if (data.ObjectPatan == "stageObjectCube") {
+        newObj = std::make_unique<ObjectCube>();
+        newObj->Initialize(data.popPosition, data.sizeScale);
+    } else if (data.ObjectPatan == "stageCube1") {
+        newObj = std::make_unique<ObjectRoof>();
+        newObj->Initialize(data.popPosition, data.sizeScale);
+    } else {
+        // 目視できるように0.0fにセット
+        newObj = std::make_unique<ObjectCube>();
+        newObj->Initialize(Vector3 { 0.0f, 0.0f, 0.0f }, Vector3 { 1.0f, 1.0f, 1.0f });
+    }
+
     stageObjects_.push_back(std::move(newObj));
 }
 

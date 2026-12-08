@@ -153,18 +153,18 @@ void GamePlayScene::Draw()
     // モデルデータ
     //
     skydome_->Draw();
-
-    stageObject_->Draw();
+    stageObject_->GrauondDraw();
 
     playerManager_->Draw();
     enemyManager_->Draw();
+    stageObject_->Draw();
+
 #ifdef USE_IMGUI
     // リリース版使用不可
     Object3dCommon::GetInstance()->PreLineObjectDraw();
     if (currentState_) {
         currentState_->DrawDebug(*this);
     }
-
 #endif // DEBUG
 
     SkyBoxCommon::GetInstance()->PrepareObjectDraw();
@@ -172,6 +172,14 @@ void GamePlayScene::Draw()
     CPUParticleManager::getInstance()->Draw();
 
     GPUParticleManager::getInstance()->Draw();
+
+    // 早期割り込み描画(そのうちインスタンス化したオーダー型実行関数作るカモメ)
+    bool isEarlyBlur = (playerManager_ && playerManager_->GetPlayer() && playerManager_->GetPlayer()->IsSpeedChange());
+    if (isEarlyBlur) {
+        PostProcess::GetInstance()->ExecuteEarlyAndBeginInterrupt(
+            PostProcess::EffectType::RadialBlur,
+            PostProcess::InterruptScene::kSprite);
+    }
 
     //
     // 2d/スプライト

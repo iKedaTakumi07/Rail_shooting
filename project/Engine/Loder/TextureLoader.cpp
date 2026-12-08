@@ -121,6 +121,8 @@ std::vector<std::string> TextureLoader::GetTexturePaths(SceneAssetGroup group) c
             "resources/UI/intro/IntroMission.png",
             "resources/UI/black1x1.png",
             "resources/UI/Game/GameOverUI.png",
+            "resources/UI/Game/guide_a.png",
+            "resources/UI/Game/guide_b.png",
             "resources/UI/Game/RetirementUI.png",
             "resources/UI/Game/RetryUI.png",
         };

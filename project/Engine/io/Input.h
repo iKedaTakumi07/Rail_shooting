@@ -12,7 +12,13 @@
 #include <dinput.h>
 #include <wrl.h>
 #include <wrl/client.h>
+
 namespace MyEngine {
+enum class InputDeviceType {
+    None,
+    XInput,
+    DirectInput,
+};
 class Input {
 public:
     // namespace省略
@@ -52,6 +58,9 @@ public:
 
     // コントローラー接続状態取得
     bool IsControllerConnected() const { return isConnected_; }
+    // 最終入力を確認
+    InputDeviceType GetLastInputDevice() const { return m_lastDevice; }
+    InputDeviceType GetPreLastInputDevice() const { return m_preLastDevice; }
 
     Input(Input&) = delete;
     Input& operator=(Input&) = delete;
@@ -64,6 +73,9 @@ private:
 
     // スティック値を-1.0～1.0に正規化
     MyEngine::Vector2 NormalizeStick(SHORT x, SHORT y, SHORT deadZone) const;
+
+    // 最終入力を確認
+    void UpdateLastInputDevice();
 
 private:
     static constexpr float kThumbStickPositiveMax = 32767.0f;
@@ -87,5 +99,9 @@ private:
 
     // windowsAPI
     WinApp* winApp_ = nullptr;
+
+    // 最終入力
+    InputDeviceType m_lastDevice = InputDeviceType::None;
+    InputDeviceType m_preLastDevice = InputDeviceType::None;
 };
 }
