@@ -162,6 +162,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Game\stage\GameObj\breakObject.cpp" />
     <ClCompile Include="Game\stage\GameObj\baseObject.cpp" />
     <ClCompile Include="Engine\scene\gameState\GamePlayState.cpp" />
     <ClCompile Include="Game\Particle\ExplosionParticle.cpp" />
@@ -311,6 +312,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Game\Player\UI\PlayerHUD.cpp" />
     <ClCompile Include="Game\stage\GameObj\ObjectRoof.cpp" />
     <ClCompile Include="Game\stage\GameObj\ObjectCube.cpp" />
+    <ClCompile Include="Game\stage\GameObj\MoveObject.cpp" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="resources\shaders\Particle.PS.hlsl">
@@ -585,6 +587,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     </FxCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Game\stage\GameObj\breakObject.h" />
     <ClInclude Include="Game\stage\GameObj\baseObject.h" />
     <ClInclude Include="Engine\scene\gameState\GamePlayState.h" />
     <ClInclude Include="Game\Particle\ExplosionParticle.h" />
@@ -712,6 +715,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Game\Player\UI\PlayerHUD.h" />
     <ClInclude Include="Game\stage\GameObj\ObjectRoof.h" />
     <ClInclude Include="Game\stage\GameObj\ObjectCube.h" />
+    <ClInclude Include="Game\stage\GameObj\MoveObject.h" />
     <ClInclude Include="resources\nlohmann\json.hpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>

@@ -26,6 +26,11 @@ public:
     virtual void Draw();
 
 public:
+    // Set
+    virtual void SetMoveDirection(MyEngine::Vector3 const speed) { };
+    virtual void SetHP(int hp) { };
+
+    // Get
     virtual bool GetIsAvile_() const = 0;
 
 private:
