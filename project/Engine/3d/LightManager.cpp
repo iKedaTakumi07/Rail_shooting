@@ -17,9 +17,9 @@ LightManager* LightManager::GetInstance()
 
 void LightManager::Initialize()
 {
-    directionalLightInitialize();
-    pointLightInitialize();
-    spotLightInitialize();
+    DirectionalLightInitialize();
+    PointLightInitialize();
+    SpotLightInitialize();
 }
 
 void LightManager::Update()
@@ -115,7 +115,7 @@ void LightManager::UnregisterPointLight(PointLigth* light)
     }
 }
 
-void LightManager::directionalLightInitialize()
+void LightManager::DirectionalLightInitialize()
 {
     auto dxCommon = Object3dCommon::GetInstance()->GetDxCommon();
 
@@ -129,7 +129,7 @@ void LightManager::directionalLightInitialize()
     directionalLightData_->active = 1;
 }
 
-void LightManager::pointLightInitialize()
+void LightManager::PointLightInitialize()
 {
     auto dxCommon = Object3dCommon::GetInstance()->GetDxCommon();
     pointLightResource_ = dxCommon->CreateBufferResource(sizeof(PointLightGroup));
@@ -141,7 +141,7 @@ void LightManager::pointLightInitialize()
     }
 }
 
-void LightManager::spotLightInitialize()
+void LightManager::SpotLightInitialize()
 {
     auto dxCommon = Object3dCommon::GetInstance()->GetDxCommon();
     spotLightResource_ = dxCommon->CreateBufferResource(sizeof(SpotLigth));

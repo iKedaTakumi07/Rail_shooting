@@ -29,7 +29,7 @@ void PostProcess::Initialize(DirectXCommon* dxcommon, SrvManager* srvManager)
     dxCommon_ = dxcommon;
     srvManager_ = srvManager;
 
-    graphicsPipelineInitialize(dxCommon_);
+    GraphicsPipelineInitialize(dxCommon_);
 
     maskTexturePaths_.clear();
 
@@ -55,10 +55,10 @@ void PostProcess::Initialize(DirectXCommon* dxcommon, SrvManager* srvManager)
     HRESULT hr = dxCommon_->GetDevice()->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&vignetteBuffer_));
     assert(SUCCEEDED(hr));
 
-    resDesc.Width = (sizeof(gIntensity));
-    hr = dxCommon_->GetDevice()->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&GrayscaleBuffer_));
+    resDesc.Width = (sizeof(GIntensity));
+    hr = dxCommon_->GetDevice()->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&grayScaleBuffer_));
     assert(SUCCEEDED(hr));
-    hr = dxCommon_->GetDevice()->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&SepiascaleBuffer_));
+    hr = dxCommon_->GetDevice()->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&sepiaScaleBuffer_));
     assert(SUCCEEDED(hr));
 
     resDesc.Width = (sizeof(FilterData));
@@ -67,7 +67,7 @@ void PostProcess::Initialize(DirectXCommon* dxcommon, SrvManager* srvManager)
     assert(SUCCEEDED(hr));
 
     resDesc.Width = sizeof(LuminanceOutlineData);
-    hr = dxCommon_->GetDevice()->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&LuminanceBuffer_));
+    hr = dxCommon_->GetDevice()->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&luminanceBuffer_));
     assert(SUCCEEDED(hr));
 
     resDesc.Width = sizeof(DepthOutlineData);
@@ -75,15 +75,15 @@ void PostProcess::Initialize(DirectXCommon* dxcommon, SrvManager* srvManager)
     assert(SUCCEEDED(hr));
 
     resDesc.Width = sizeof(BlurData);
-    hr = dxCommon_->GetDevice()->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&RadialBlurBuffer_));
+    hr = dxCommon_->GetDevice()->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&radialBlurBuffer_));
     assert(SUCCEEDED(hr));
 
-    resDesc.Width = sizeof(dissolveData);
-    hr = dxCommon_->GetDevice()->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&DissolveBuffer_));
+    resDesc.Width = sizeof(DissolveData);
+    hr = dxCommon_->GetDevice()->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&dissolveBuffer_));
     assert(SUCCEEDED(hr));
 
     resDesc.Width = sizeof(Material);
-    hr = dxCommon_->GetDevice()->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&RandomBuffer_));
+    hr = dxCommon_->GetDevice()->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&randomBuffer_));
 
     resDesc.Width = sizeof(LetterboxData);
     hr = dxCommon_->GetDevice()->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&letterboxBuffer_));
@@ -93,26 +93,26 @@ void PostProcess::Initialize(DirectXCommon* dxcommon, SrvManager* srvManager)
     assert(SUCCEEDED(hr));
 
     // マップしてC++から書き込める状態にしておく
-    GrayscaleBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&GrayscaleData_));
-    SepiascaleBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&SepiascaleData_));
+    grayScaleBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&GrayscaleData_));
+    sepiaScaleBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&SepiascaleData_));
     vignetteBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&vignetteMappedData_));
     boxFilterBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&boxFilterMappedData_));
     gaussianFilterBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&gaussianFilterMappedData_));
     outlineBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&outlineMappedData_));
-    LuminanceBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&LuminanceData_));
-    RadialBlurBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&RadialBlurData_));
-    DissolveBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&DissolveData_));
-    RandomBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&RandomMaterialData_));
+    luminanceBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&luminanceData_));
+    radialBlurBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&radialBlurData_));
+    dissolveBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&dissolveData_));
+    randomBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&randomMaterialData_));
     letterboxBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&letterboxMappedData_));
     fadeBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&fadeMappedData_));
 
     // 初期化がだるいっぴ。
-    RandomMaterialParam_.color = { 0.0f, 0.0f, 0.0f, 0.0f };
-    RandomMaterialParam_.enableEnvironmentMap = 0;
-    RandomMaterialParam_.evnironmentCoefficient = 0.0f;
-    RandomMaterialParam_.shininess = 0.0f;
-    RandomMaterialParam_.uvTransform = MakeIdentity4x4();
-    RandomMaterialParam_.time = 0.0f;
+    randomMaterialParam_.color = { 0.0f, 0.0f, 0.0f, 0.0f };
+    randomMaterialParam_.enableEnvironmentMap = 0;
+    randomMaterialParam_.evnironmentCoefficient = 0.0f;
+    randomMaterialParam_.shininess = 0.0f;
+    randomMaterialParam_.uvTransform = MakeIdentity4x4();
+    randomMaterialParam_.time = 0.0f;
 
     effectOrder_ = {
         EffectType::Grayscale,
@@ -166,31 +166,31 @@ void PostProcess::Update()
         }
     }
 
-    if (LuminanceData_) {
-        *LuminanceData_ = LuminanceParam;
+    if (luminanceData_) {
+        *luminanceData_ = luminanceParam_;
     }
     if (outlineMappedData_) {
         // カメラから最新のプロジェクション逆行列を取得して転送
         outlineMappedData_->projectionInverse = defaultCamera_->GetProjectionInverse();
-        outlineMappedData_->weightMultiplier = weightMultiplierParam;
+        outlineMappedData_->weightMultiplier = weightMultiplierParam_;
     }
 
-    if (RadialBlurData_) {
-        *RadialBlurData_ = RadialBlurParam;
+    if (radialBlurData_) {
+        *radialBlurData_ = radialBlurParam_;
     }
 
-    if (DissolveData_) {
-        *DissolveData_ = dissolveParam_;
+    if (dissolveData_) {
+        *dissolveData_ = dissolveParam_;
     }
 
-    if (RandomMaterialData_) {
+    if (randomMaterialData_) {
         auto now = std::chrono::steady_clock::now();
         std::chrono::duration<float> elapsed = now - lastTime_;
         lastTime_ = now;
-        RandomMaterialParam_.time += elapsed.count();
+        randomMaterialParam_.time += elapsed.count();
         // オーバーフロー対策
-        RandomMaterialParam_.time = std::fmod(RandomMaterialParam_.time, 100.0f);
-        *RandomMaterialData_ = RandomMaterialParam_;
+        randomMaterialParam_.time = std::fmod(randomMaterialParam_.time, 100.0f);
+        *randomMaterialData_ = randomMaterialParam_;
     }
 
     if (letterboxMappedData_) {
@@ -288,42 +288,42 @@ void PostProcess::Execute(OffscreenSurface* surfaceA, OffscreenSurface* surfaceB
 void PostProcess::DrawNormal()
 {
     auto cmd = dxCommon_->GetCommandList();
-    cmd->SetGraphicsRootSignature(rootSignature.Get());
-    cmd->SetPipelineState(graphicsPipelineState.Get());
+    cmd->SetGraphicsRootSignature(rootSignature_.Get());
+    cmd->SetPipelineState(graphicsPipelineState_.Get());
     cmd->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-    cmd->SetGraphicsRootDescriptorTable(0, srvHandle);
+    cmd->SetGraphicsRootDescriptorTable(0, srvHandle_);
     cmd->DrawInstanced(3, 1, 0, 0);
 }
 
 void PostProcess::DrawGrayscale()
 {
     auto cmd = dxCommon_->GetCommandList();
-    cmd->SetGraphicsRootSignature(rootSignature.Get());
+    cmd->SetGraphicsRootSignature(rootSignature_.Get());
     cmd->SetPipelineState(pipelineStateGrayscale_.Get());
     cmd->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-    cmd->SetGraphicsRootDescriptorTable(0, srvHandle);
-    cmd->SetGraphicsRootConstantBufferView(1, GrayscaleBuffer_->GetGPUVirtualAddress());
+    cmd->SetGraphicsRootDescriptorTable(0, srvHandle_);
+    cmd->SetGraphicsRootConstantBufferView(1, grayScaleBuffer_->GetGPUVirtualAddress());
     cmd->DrawInstanced(3, 1, 0, 0);
 }
 
 void PostProcess::DrawSepiascale()
 {
     auto cmd = dxCommon_->GetCommandList();
-    cmd->SetGraphicsRootSignature(rootSignature.Get());
+    cmd->SetGraphicsRootSignature(rootSignature_.Get());
     cmd->SetPipelineState(pipelineStateSepiascale_.Get());
     cmd->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-    cmd->SetGraphicsRootDescriptorTable(0, srvHandle);
-    cmd->SetGraphicsRootConstantBufferView(1, SepiascaleBuffer_->GetGPUVirtualAddress());
+    cmd->SetGraphicsRootDescriptorTable(0, srvHandle_);
+    cmd->SetGraphicsRootConstantBufferView(1, sepiaScaleBuffer_->GetGPUVirtualAddress());
     cmd->DrawInstanced(3, 1, 0, 0);
 }
 
 void PostProcess::DrawVignette()
 {
     auto cmd = dxCommon_->GetCommandList();
-    cmd->SetGraphicsRootSignature(rootSignature.Get());
-    cmd->SetPipelineState(pipelineStateVignette.Get());
+    cmd->SetGraphicsRootSignature(rootSignature_.Get());
+    cmd->SetPipelineState(pipelineStateVignette_.Get());
     cmd->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-    cmd->SetGraphicsRootDescriptorTable(0, srvHandle);
+    cmd->SetGraphicsRootDescriptorTable(0, srvHandle_);
     cmd->SetGraphicsRootConstantBufferView(1, vignetteBuffer_->GetGPUVirtualAddress());
     cmd->DrawInstanced(3, 1, 0, 0);
 }
@@ -331,11 +331,11 @@ void PostProcess::DrawVignette()
 void PostProcess::DrawBoxFilterHorizontal()
 {
     auto cmd = dxCommon_->GetCommandList();
-    cmd->SetGraphicsRootSignature(rootSignature.Get());
-    cmd->SetPipelineState(pipelineStateBoxFilterX.Get());
+    cmd->SetGraphicsRootSignature(rootSignature_.Get());
+    cmd->SetPipelineState(pipelineStateBoxFilterX_.Get());
     cmd->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-    cmd->SetGraphicsRootDescriptorTable(0, srvHandle);
+    cmd->SetGraphicsRootDescriptorTable(0, srvHandle_);
     cmd->SetGraphicsRootConstantBufferView(1, boxFilterBuffer_->GetGPUVirtualAddress());
     cmd->DrawInstanced(3, 1, 0, 0);
 }
@@ -343,11 +343,11 @@ void PostProcess::DrawBoxFilterHorizontal()
 void PostProcess::DrawBoxFilterVertical()
 {
     auto cmd = dxCommon_->GetCommandList();
-    cmd->SetGraphicsRootSignature(rootSignature.Get());
-    cmd->SetPipelineState(pipelineStateBoxFilterY.Get());
+    cmd->SetGraphicsRootSignature(rootSignature_.Get());
+    cmd->SetPipelineState(pipelineStateBoxFilterY_.Get());
     cmd->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-    cmd->SetGraphicsRootDescriptorTable(0, srvHandle);
+    cmd->SetGraphicsRootDescriptorTable(0, srvHandle_);
     cmd->SetGraphicsRootConstantBufferView(1, boxFilterBuffer_->GetGPUVirtualAddress());
     cmd->DrawInstanced(3, 1, 0, 0);
 }
@@ -355,11 +355,11 @@ void PostProcess::DrawBoxFilterVertical()
 void PostProcess::DrawGaussianFilterHorizontal()
 {
     auto cmd = dxCommon_->GetCommandList();
-    cmd->SetGraphicsRootSignature(rootSignature.Get());
-    cmd->SetPipelineState(pipelineStateGaussianFilterX.Get());
+    cmd->SetGraphicsRootSignature(rootSignature_.Get());
+    cmd->SetPipelineState(pipelineStateGaussianFilterX_.Get());
     cmd->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-    cmd->SetGraphicsRootDescriptorTable(0, srvHandle);
+    cmd->SetGraphicsRootDescriptorTable(0, srvHandle_);
     cmd->SetGraphicsRootConstantBufferView(1, gaussianFilterBuffer_->GetGPUVirtualAddress());
     cmd->DrawInstanced(3, 1, 0, 0);
 }
@@ -367,11 +367,11 @@ void PostProcess::DrawGaussianFilterHorizontal()
 void PostProcess::DrawGaussianFilterVertical()
 {
     auto cmd = dxCommon_->GetCommandList();
-    cmd->SetGraphicsRootSignature(rootSignature.Get());
-    cmd->SetPipelineState(pipelineStateGaussianFilterY.Get());
+    cmd->SetGraphicsRootSignature(rootSignature_.Get());
+    cmd->SetPipelineState(pipelineStateGaussianFilterY_.Get());
     cmd->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-    cmd->SetGraphicsRootDescriptorTable(0, srvHandle);
+    cmd->SetGraphicsRootDescriptorTable(0, srvHandle_);
     cmd->SetGraphicsRootConstantBufferView(1, gaussianFilterBuffer_->GetGPUVirtualAddress());
     cmd->DrawInstanced(3, 1, 0, 0);
 }
@@ -379,11 +379,11 @@ void PostProcess::DrawGaussianFilterVertical()
 void PostProcess::DrawLuminanceOutLine()
 {
     auto cmd = dxCommon_->GetCommandList();
-    cmd->SetGraphicsRootSignature(rootSignature.Get());
-    cmd->SetPipelineState(pipelineStateLuminanceOutLine.Get());
+    cmd->SetGraphicsRootSignature(rootSignature_.Get());
+    cmd->SetPipelineState(pipelineStateLuminanceOutLine_.Get());
     cmd->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-    cmd->SetGraphicsRootDescriptorTable(0, srvHandle);
-    cmd->SetGraphicsRootConstantBufferView(1, LuminanceBuffer_->GetGPUVirtualAddress());
+    cmd->SetGraphicsRootDescriptorTable(0, srvHandle_);
+    cmd->SetGraphicsRootConstantBufferView(1, luminanceBuffer_->GetGPUVirtualAddress());
     cmd->DrawInstanced(3, 1, 0, 0);
 }
 
@@ -392,14 +392,14 @@ void PostProcess::DrawDepthOutLine()
     assert(defaultCamera_ != nullptr && "PostProcessにカメラがセットされていません！");
 
     auto cmd = dxCommon_->GetCommandList();
-    cmd->SetGraphicsRootSignature(rootSignature.Get());
-    cmd->SetPipelineState(pipelineStateDepthOutLine.Get());
+    cmd->SetGraphicsRootSignature(rootSignature_.Get());
+    cmd->SetPipelineState(pipelineStateDepthOutLine_.Get());
     cmd->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
     // 各パラメータをスロットに合わせてバインド
-    cmd->SetGraphicsRootDescriptorTable(0, srvHandle); // [0] カラー (t0)
+    cmd->SetGraphicsRootDescriptorTable(0, srvHandle_); // [0] カラー (t0)
     cmd->SetGraphicsRootConstantBufferView(1, outlineBuffer_->GetGPUVirtualAddress()); // [1] 逆行列 (b0)
-    cmd->SetGraphicsRootDescriptorTable(2, depthSrvHandle); // [2] 深度 (t1)
+    cmd->SetGraphicsRootDescriptorTable(2, depthSrvHandle_); // [2] 深度 (t1)
 
     cmd->DrawInstanced(3, 1, 0, 0);
 }
@@ -407,24 +407,24 @@ void PostProcess::DrawDepthOutLine()
 void PostProcess::DrawRadialBlur()
 {
     auto cmd = dxCommon_->GetCommandList();
-    cmd->SetGraphicsRootSignature(rootSignature.Get());
-    cmd->SetPipelineState(pipelineStateRadialBlur.Get());
+    cmd->SetGraphicsRootSignature(rootSignature_.Get());
+    cmd->SetPipelineState(pipelineStateRadialBlur_.Get());
     cmd->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-    cmd->SetGraphicsRootDescriptorTable(0, srvHandle);
-    cmd->SetGraphicsRootConstantBufferView(1, RadialBlurBuffer_->GetGPUVirtualAddress());
+    cmd->SetGraphicsRootDescriptorTable(0, srvHandle_);
+    cmd->SetGraphicsRootConstantBufferView(1, radialBlurBuffer_->GetGPUVirtualAddress());
     cmd->DrawInstanced(3, 1, 0, 0);
 }
 
 void PostProcess::DrawDissolve()
 {
     auto cmd = dxCommon_->GetCommandList();
-    cmd->SetGraphicsRootSignature(rootSignature.Get());
-    cmd->SetPipelineState(pipelineStateDissolve.Get());
+    cmd->SetGraphicsRootSignature(rootSignature_.Get());
+    cmd->SetPipelineState(pipelineStateDissolve_.Get());
     cmd->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-    cmd->SetGraphicsRootDescriptorTable(0, srvHandle);
-    cmd->SetGraphicsRootConstantBufferView(1, DissolveBuffer_->GetGPUVirtualAddress());
+    cmd->SetGraphicsRootDescriptorTable(0, srvHandle_);
+    cmd->SetGraphicsRootConstantBufferView(1, dissolveBuffer_->GetGPUVirtualAddress());
     cmd->SetGraphicsRootDescriptorTable(2, TextureManager::getInstance()->GetSrvHandelGPU(maskTextureFilePath_));
 
     cmd->DrawInstanced(3, 1, 0, 0);
@@ -433,23 +433,23 @@ void PostProcess::DrawDissolve()
 void PostProcess::DrawRandom()
 {
     auto cmd = dxCommon_->GetCommandList();
-    cmd->SetGraphicsRootSignature(rootSignature.Get());
-    cmd->SetPipelineState(pipelineStateRandom.Get());
+    cmd->SetGraphicsRootSignature(rootSignature_.Get());
+    cmd->SetPipelineState(pipelineStateRandom_.Get());
     cmd->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-    cmd->SetGraphicsRootDescriptorTable(0, srvHandle);
-    cmd->SetGraphicsRootConstantBufferView(1, RandomBuffer_->GetGPUVirtualAddress());
+    cmd->SetGraphicsRootDescriptorTable(0, srvHandle_);
+    cmd->SetGraphicsRootConstantBufferView(1, randomBuffer_->GetGPUVirtualAddress());
     cmd->DrawInstanced(3, 1, 0, 0);
 }
 
 void PostProcess::DrawLetterBox()
 {
     auto cmd = dxCommon_->GetCommandList();
-    cmd->SetGraphicsRootSignature(rootSignature.Get());
+    cmd->SetGraphicsRootSignature(rootSignature_.Get());
     cmd->SetPipelineState(pipelineStateLetterbox_.Get());
     cmd->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-    cmd->SetGraphicsRootDescriptorTable(0, srvHandle);
+    cmd->SetGraphicsRootDescriptorTable(0, srvHandle_);
     cmd->SetGraphicsRootConstantBufferView(1, letterboxBuffer_->GetGPUVirtualAddress());
     cmd->DrawInstanced(3, 1, 0, 0);
 }
@@ -457,11 +457,11 @@ void PostProcess::DrawLetterBox()
 void PostProcess::DrawFade()
 {
     auto cmd = dxCommon_->GetCommandList();
-    cmd->SetGraphicsRootSignature(rootSignature.Get());
+    cmd->SetGraphicsRootSignature(rootSignature_.Get());
     cmd->SetPipelineState(pipelineStateFade_.Get());
     cmd->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-    cmd->SetGraphicsRootDescriptorTable(0, srvHandle);
+    cmd->SetGraphicsRootDescriptorTable(0, srvHandle_);
     cmd->SetGraphicsRootConstantBufferView(1, fadeBuffer_->GetGPUVirtualAddress());
     cmd->DrawInstanced(3, 1, 0, 0);
 }
@@ -515,22 +515,22 @@ void PostProcess::DrawImGui()
     ImGui::Checkbox("LuminanceOutline", &enableLuminanceOutLine_);
     if (enableLuminanceOutLine_) {
         ImGui::Indent();
-        ImGui::SliderFloat("weightMultiplier##LuminanceOutline", &LuminanceParam.weightMultiplier, 0.0f, 10.0f, "%.2f");
+        ImGui::SliderFloat("weightMultiplier##LuminanceOutline", &luminanceParam_.weightMultiplier, 0.0f, 10.0f, "%.2f");
         ImGui::Unindent();
     }
 
     ImGui::Checkbox("DepthOutline", &enableDepthOutLine_);
     if (enableDepthOutLine_) {
         ImGui::Indent();
-        ImGui::SliderFloat("weightMultiplier##DepthOutline", &weightMultiplierParam, 0.0f, 5.0f, "%.2f");
+        ImGui::SliderFloat("weightMultiplier##DepthOutline", &weightMultiplierParam_, 0.0f, 5.0f, "%.2f");
         ImGui::Unindent();
     }
 
     ImGui::Checkbox("RadialBlur", &enableRadialBlur_);
     if (enableRadialBlur_) {
         ImGui::Indent();
-        ImGui::SliderFloat2("kCenter##RadialBlur", &RadialBlurParam.kCenter.x, 0.0f, 1.0f, "%.2f");
-        ImGui::SliderFloat("kBlurwidth##RadialBlur", &RadialBlurParam.kBlurwidth, 0.0f, 1.0f, "%.2f");
+        ImGui::SliderFloat2("kCenter##RadialBlur", &radialBlurParam_.kCenter.x, 0.0f, 1.0f, "%.2f");
+        ImGui::SliderFloat("kBlurwidth##RadialBlur", &radialBlurParam_.kBlurwidth, 0.0f, 1.0f, "%.2f");
         ImGui::Unindent();
     }
 
@@ -797,12 +797,12 @@ void PostProcess::RootSignatureInitialize(DirectXCommon* dxcommon)
     }
 
     // バイナリを元に生成
-    rootSignature = nullptr;
-    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature));
+    rootSignature_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature_));
     assert(SUCCEEDED(hr));
 }
 
-void PostProcess::graphicsPipelineInitialize(DirectXCommon* dxcommon)
+void PostProcess::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
 {
     // ルートシグネチャ作成
     RootSignatureInitialize(dxcommon);
@@ -882,7 +882,7 @@ void PostProcess::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     assert(pixeShaderFade != nullptr);
 
     D3D12_GRAPHICS_PIPELINE_STATE_DESC graphicsPipelineStateDesc { };
-    graphicsPipelineStateDesc.pRootSignature = rootSignature.Get();
+    graphicsPipelineStateDesc.pRootSignature = rootSignature_.Get();
     graphicsPipelineStateDesc.InputLayout = inputLayoutDesc;
     graphicsPipelineStateDesc.VS = { vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize() };
     graphicsPipelineStateDesc.PS = { pixeShaderBlob->GetBufferPointer(), pixeShaderBlob->GetBufferSize() };
@@ -913,8 +913,8 @@ void PostProcess::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     HRESULT hr;
 
     // 通常版
-    graphicsPipelineState = nullptr;
-    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&graphicsPipelineState));
+    graphicsPipelineState_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&graphicsPipelineState_));
     assert(SUCCEEDED(hr));
 
     // グレースケール
@@ -931,60 +931,60 @@ void PostProcess::graphicsPipelineInitialize(DirectXCommon* dxcommon)
 
     // ヴィネッティング
     graphicsPipelineStateDesc.PS = { pixeShaderVignette->GetBufferPointer(), pixeShaderVignette->GetBufferSize() };
-    pipelineStateVignette = nullptr;
-    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateVignette));
+    pipelineStateVignette_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateVignette_));
     assert(SUCCEEDED(hr));
 
     // ボックスフィルター(分離可能)
     graphicsPipelineStateDesc.PS = { pixeShaderBoxFilterX->GetBufferPointer(), pixeShaderBoxFilterX->GetBufferSize() };
-    pipelineStateBoxFilterX = nullptr;
-    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateBoxFilterX));
+    pipelineStateBoxFilterX_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateBoxFilterX_));
     assert(SUCCEEDED(hr));
 
     graphicsPipelineStateDesc.PS = { pixeShaderBoxFilterY->GetBufferPointer(), pixeShaderBoxFilterY->GetBufferSize() };
-    pipelineStateBoxFilterY = nullptr;
-    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateBoxFilterY));
+    pipelineStateBoxFilterY_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateBoxFilterY_));
     assert(SUCCEEDED(hr));
 
     // ガウシアンフィルタ(分離可能フィルタ)
     graphicsPipelineStateDesc.PS = { pixeShaderGaussianFilterX->GetBufferPointer(), pixeShaderGaussianFilterX->GetBufferSize() };
-    pipelineStateGaussianFilterX = nullptr;
-    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateGaussianFilterX));
+    pipelineStateGaussianFilterX_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateGaussianFilterX_));
     assert(SUCCEEDED(hr));
 
     graphicsPipelineStateDesc.PS = { pixeShaderGaussianFilterY->GetBufferPointer(), pixeShaderGaussianFilterY->GetBufferSize() };
-    pipelineStateGaussianFilterY = nullptr;
-    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateGaussianFilterY));
+    pipelineStateGaussianFilterY_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateGaussianFilterY_));
     assert(SUCCEEDED(hr));
 
     // アウトライン(輝度)
     graphicsPipelineStateDesc.PS = { pixeShaderLuminanceBasedOutline->GetBufferPointer(), pixeShaderLuminanceBasedOutline->GetBufferSize() };
-    pipelineStateLuminanceOutLine = nullptr;
-    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateLuminanceOutLine));
+    pipelineStateLuminanceOutLine_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateLuminanceOutLine_));
     assert(SUCCEEDED(hr));
 
     // アウトライン(Depth)
     graphicsPipelineStateDesc.PS = { pixeShaderDepthBasedOutline->GetBufferPointer(), pixeShaderDepthBasedOutline->GetBufferSize() };
-    pipelineStateDepthOutLine = nullptr;
-    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateDepthOutLine));
+    pipelineStateDepthOutLine_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateDepthOutLine_));
     assert(SUCCEEDED(hr));
 
     // ラジアルブラー
     graphicsPipelineStateDesc.PS = { pixeShaderRadialBlur->GetBufferPointer(), pixeShaderRadialBlur->GetBufferSize() };
-    pipelineStateRadialBlur = nullptr;
-    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateRadialBlur));
+    pipelineStateRadialBlur_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateRadialBlur_));
     assert(SUCCEEDED(hr));
 
     // でぃそるぶ
     graphicsPipelineStateDesc.PS = { pixeShaderDissolve->GetBufferPointer(), pixeShaderDissolve->GetBufferSize() };
-    pipelineStateDissolve = nullptr;
-    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateDissolve));
+    pipelineStateDissolve_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateDissolve_));
     assert(SUCCEEDED(hr));
 
     // ランダム(ノイズ)
     graphicsPipelineStateDesc.PS = { pixeShaderRandom->GetBufferPointer(), pixeShaderRandom->GetBufferSize() };
-    pipelineStateRandom = nullptr;
-    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateRandom));
+    pipelineStateRandom_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&pipelineStateRandom_));
     assert(SUCCEEDED(hr));
 
     // レターボックス

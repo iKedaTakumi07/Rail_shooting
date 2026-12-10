@@ -24,5 +24,5 @@ private:
     float timer_ = 0.0f;
     bool isFinished_ = false;
 
-    MyEngine::PostProcess::dissolveData maskData_ { };
+    MyEngine::PostProcess::DissolveData maskData_ { };
 };

@@ -5,7 +5,7 @@ using namespace MyEngine;
 
 void ShockWaveParticle::Initialize()
 {
-    auto* gpuParticleMgr = GPUParticleManager::getInstance();
+    auto* gpuParticleMgr = GPUParticleManager::GetInstance();
     // 新規登録
     gpuParticleMgr->CreateParticleGroup(
         "testSnockWave", "resources/powerUnitLaser.png", ParticleMeshType::kSphere, kBlendModeAdd, Vector4(1.0f, 1.0f, 1.0f, 1.0f));
@@ -72,7 +72,7 @@ void ShockWaveParticle::Initialize()
 
 void ShockWaveParticle::Emit(const Vector3& pos) const
 {
-    auto* gpuParticleMgr = GPUParticleManager::getInstance();
+    auto* gpuParticleMgr = GPUParticleManager::GetInstance();
 
     gpuParticleMgr->SetEmitterPosition(testSphereEmit_, pos);
     gpuParticleMgr->SetEmitterPosition(testRingEmit_, pos);

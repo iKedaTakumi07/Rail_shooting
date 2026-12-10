@@ -92,7 +92,7 @@ public:
         BlendMode blendMode = BlendMode::kBlendModeNormal; // 通常
     };
 
-    static CPUParticleManager* getInstance();
+    static CPUParticleManager* GetInstance();
 
     void Finalize();
 
@@ -133,7 +133,7 @@ private:
     bool useBillboard = false;
 
     void RootSignatureInitialize(DirectXCommon* dxcommon);
-    void graphicsPipelineInitialize(DirectXCommon* dxcommon);
+    void GraphicsPipelineInitialize(DirectXCommon* dxcommon);
 
     Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource_;
     D3D12_VERTEX_BUFFER_VIEW vertexBufferView_ { };

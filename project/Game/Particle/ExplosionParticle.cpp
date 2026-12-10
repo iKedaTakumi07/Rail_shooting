@@ -5,7 +5,7 @@
 using namespace MyEngine;
 void ExplosionParticle::Initialize()
 { // 事前に読み込ませるため多分?
-    CPUParticleManager::getInstance()->CreateParticleGroup("ExplosionFire", "resources/Cloud_Mask.png", ParticleMeshType::kPlane, BlendMode::kBlendModeAdd);
+    CPUParticleManager::GetInstance()->CreateParticleGroup("ExplosionFire", "resources/Cloud_Mask.png", ParticleMeshType::kPlane, BlendMode::kBlendModeAdd);
 
     StartColor = Vector4(1.0f, 0.5f, 0.1f, 1.0f);
     EndColor = Vector4(0.8f, 0.1f, 0.0f, 0.0f);
@@ -60,7 +60,7 @@ void ExplosionParticle::NewParticle(const Transform& emitterTransform)
         fireParam.SetVelocity(velocity);
         fireParam.SetLifeTime(lifeTimer);
 
-        CPUParticleManager::getInstance()->Emit("ExplosionFire", coreTrans, 1, fireParam);
+        CPUParticleManager::GetInstance()->Emit("ExplosionFire", coreTrans, 1, fireParam);
     }
 
     const int kParticleCount = 14;
@@ -96,6 +96,6 @@ void ExplosionParticle::NewParticle(const Transform& emitterTransform)
         fireParam.SetVelocity(velocity);
         fireParam.SetLifeTime(lifeTimer);
 
-        CPUParticleManager::getInstance()->Emit("ExplosionFire", particleTrans, 1, fireParam);
+        CPUParticleManager::GetInstance()->Emit("ExplosionFire", particleTrans, 1, fireParam);
     }
 }

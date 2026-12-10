@@ -304,7 +304,7 @@ void DirectXCommon::Initialize()
     DescriptorInitialize(); // 各種デスクリプタヒープ
     RtvInitialize(); // レンダーターゲットビュー
     DepthStencilInitialize(); // 深度ステンシル
-    fenceInitialize(); // フェンス
+    FenceInitialize(); // フェンス
     ViewportInitialize(); // ビューポート
     ScissorRectInitialize(); // シザリング矩形
     DxcCompilerInitialize(); // DXCコンパイラ
@@ -666,7 +666,7 @@ void DirectXCommon::DepthStencilInitialize()
     device_->CreateDepthStencilView(depthStencilResource_.Get(), &dsvDesc, dsvDescriptorHeap_->GetCPUDescriptorHandleForHeapStart());
 }
 
-void DirectXCommon::fenceInitialize()
+void DirectXCommon::FenceInitialize()
 {
     HRESULT hr;
 

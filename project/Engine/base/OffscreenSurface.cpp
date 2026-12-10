@@ -7,24 +7,24 @@ void OffscreenSurface::Initialize(DirectXCommon* dxcommon, SrvManager* srvManage
 {
     dxCommon_ = dxcommon;
     srvManager_ = srvManager;
-    this->rtvIndex = rtvIndex;
+    this->rtvIndex_ = rtvIndex;
 
     // テクスチャリソース作成
     Vector4 clearColor = { 0.1f, 0.25f, 0.5f, 1.0f };
-    resource = dxcommon->CreateRenderTextureResource(WinApp::kClientWidth, WinApp::kClientHeight, DXGI_FORMAT_R8G8B8A8_UNORM_SRGB, clearColor);
+    resource_ = dxcommon->CreateRenderTextureResource(WinApp::kClientWidth, WinApp::kClientHeight, DXGI_FORMAT_R8G8B8A8_UNORM_SRGB, clearColor);
 
     // RTVの作成
-    rtvHandleCPU = dxcommon->GetRTVCPUDescriptorHandle(rtvIndex);
+    rtvHandleCPU_ = dxcommon->GetRTVCPUDescriptorHandle(rtvIndex);
 
     D3D12_RENDER_TARGET_VIEW_DESC rtvDesc { };
     rtvDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
     rtvDesc.ViewDimension = D3D12_RTV_DIMENSION_TEXTURE2D;
 
-    dxCommon_->GetDevice()->CreateRenderTargetView(resource.Get(), &rtvDesc, rtvHandleCPU);
+    dxCommon_->GetDevice()->CreateRenderTargetView(resource_.Get(), &rtvDesc, rtvHandleCPU_);
 
     // SRVの作成
-    srvIndex = srvManager_->Allocate();
-    srvHandleGPU = srvManager_->GetGPUDescriptorHandle(srvIndex);
+    srvIndex_ = srvManager_->Allocate();
+    srvHandleGPU_ = srvManager_->GetGPUDescriptorHandle(srvIndex_);
 
     D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc { };
     srvDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
@@ -32,11 +32,11 @@ void OffscreenSurface::Initialize(DirectXCommon* dxcommon, SrvManager* srvManage
     srvDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;
     srvDesc.Texture2D.MipLevels = 1;
 
-    dxCommon_->GetDevice()->CreateShaderResourceView(resource.Get(), &srvDesc, srvManager_->GetCPUDescriptorHandle(srvIndex));
+    dxCommon_->GetDevice()->CreateShaderResourceView(resource_.Get(), &srvDesc, srvManager_->GetCPUDescriptorHandle(srvIndex_));
 
     // 深度用のSRVインデックスをSrvManagerから新しく確保
-    depthSrvIndex = srvManager_->Allocate();
-    depthSrvHandleGPU = srvManager_->GetGPUDescriptorHandle(depthSrvIndex);
+    depthSrvIndex_ = srvManager_->Allocate();
+    depthSrvHandleGPU_ = srvManager_->GetGPUDescriptorHandle(depthSrvIndex_);
 
     ID3D12Resource* depthResource = dxCommon_->GetDepthStencilResource();
 
@@ -47,14 +47,14 @@ void OffscreenSurface::Initialize(DirectXCommon* dxcommon, SrvManager* srvManage
     depthTextureSrvDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;
     depthTextureSrvDesc.Texture2D.MipLevels = 1;
 
-    dxCommon_->GetDevice()->CreateShaderResourceView(depthResource, &depthTextureSrvDesc, srvManager_->GetCPUDescriptorHandle(depthSrvIndex));
+    dxCommon_->GetDevice()->CreateShaderResourceView(depthResource, &depthTextureSrvDesc, srvManager_->GetCPUDescriptorHandle(depthSrvIndex_));
 
     ID3D12GraphicsCommandList* commandList = dxCommon_->GetCommandList();
 
     D3D12_RESOURCE_BARRIER barrier { };
     barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
     barrier.Flags = D3D12_RESOURCE_BARRIER_FLAG_NONE;
-    barrier.Transition.pResource = resource.Get();
+    barrier.Transition.pResource = resource_.Get();
     // 作成直後は RENDER_TARGET なので、それを PIXEL_SHADER_RESOURCE に変えておく
     barrier.Transition.StateBefore = D3D12_RESOURCE_STATE_RENDER_TARGET;
     barrier.Transition.StateAfter = D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE;
@@ -77,15 +77,15 @@ void OffscreenSurface::PreDraw(bool isSceneDraw)
     // メインシーンの描画時のみ深度バッファを結合してクリアする
     if (isSceneDraw) {
         D3D12_CPU_DESCRIPTOR_HANDLE dsvHandle = dxCommon_->GetDSVCPUDescriptorHandle();
-        commandList->OMSetRenderTargets(1, &rtvHandleCPU, false, &dsvHandle);
+        commandList->OMSetRenderTargets(1, &rtvHandleCPU_, false, &dsvHandle);
         commandList->ClearDepthStencilView(dsvHandle, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, nullptr);
 
         // カラーのクリア
         float clearColor[] = { 0.1f, 0.25f, 0.5f, 1.0f };
-        commandList->ClearRenderTargetView(rtvHandleCPU, clearColor, 0, nullptr);
+        commandList->ClearRenderTargetView(rtvHandleCPU_, clearColor, 0, nullptr);
     } else {
         // ポストプロセス中は深度バッファを使わない(nullptr)
-        commandList->OMSetRenderTargets(1, &rtvHandleCPU, false, nullptr);
+        commandList->OMSetRenderTargets(1, &rtvHandleCPU_, false, nullptr);
     }
 
     // ビューポート・シザーの設定
@@ -110,9 +110,9 @@ void OffscreenSurface::BeginInterruptDraw(bool attachDepth)
     if (attachDepth) {
         TransitionDepthTo(D3D12_RESOURCE_STATE_DEPTH_WRITE);
         D3D12_CPU_DESCRIPTOR_HANDLE dsvHandle = dxCommon_->GetDSVCPUDescriptorHandle();
-        commandList->OMSetRenderTargets(1, &rtvHandleCPU, false, &dsvHandle);
+        commandList->OMSetRenderTargets(1, &rtvHandleCPU_, false, &dsvHandle);
     } else {
-        commandList->OMSetRenderTargets(1, &rtvHandleCPU, false, nullptr);
+        commandList->OMSetRenderTargets(1, &rtvHandleCPU_, false, nullptr);
     }
 
     // ビューポート・シザーの設定
@@ -150,7 +150,7 @@ void OffscreenSurface::TransitionTo(D3D12_RESOURCE_STATES nextState)
     D3D12_RESOURCE_BARRIER barrier { };
     barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
     barrier.Flags = D3D12_RESOURCE_BARRIER_FLAG_NONE;
-    barrier.Transition.pResource = resource.Get();
+    barrier.Transition.pResource = resource_.Get();
     barrier.Transition.StateBefore = currentState_;
     barrier.Transition.StateAfter = nextState;
     commandList->ResourceBarrier(1, &barrier);

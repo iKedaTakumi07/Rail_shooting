@@ -53,10 +53,10 @@ private:
 
 private:
     // モデルデータ
-    std::map<std::string, std::unique_ptr<Model>> models;
-    ModelCommon* modelCommon = nullptr;
+    std::map<std::string, std::unique_ptr<Model>> models_;
+    ModelCommon* modelCommon_ = nullptr;
 
-    static std::unique_ptr<ModelManager> instance;
-    static bool finalized;
+    static std::unique_ptr<ModelManager> instance_;
+    static bool finalized_;
 };
 }

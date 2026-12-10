@@ -4,8 +4,8 @@
 void BlackSmokeParticle::Initialize()
 {
     // 事前に読み込ませるため多分?
-    MyEngine::CPUParticleManager::getInstance()->CreateParticleGroup("blackSmoke", "resources/particle/blackSmoke.png", MyEngine::ParticleMeshType::kPlane);
-    MyEngine::CPUParticleManager::getInstance()->CreateParticleGroup("fireCircle", "resources/circle.png", MyEngine::ParticleMeshType::kPlane, MyEngine::BlendMode::kBlendModeAdd);
+    MyEngine::CPUParticleManager::GetInstance()->CreateParticleGroup("blackSmoke", "resources/particle/blackSmoke.png", MyEngine::ParticleMeshType::kPlane);
+    MyEngine::CPUParticleManager::GetInstance()->CreateParticleGroup("fireCircle", "resources/circle.png", MyEngine::ParticleMeshType::kPlane, MyEngine::BlendMode::kBlendModeAdd);
 
     StartColor = MyEngine::Vector4(0.1f, 0.1f, 0.1f, 0.8f);
     EndColor = MyEngine::Vector4(0.0f, 0.0f, 0.0f, 0.0f);
@@ -38,7 +38,7 @@ void BlackSmokeParticle::NewParticle(const MyEngine::Transform& emitterTransform
     laserfireParam.SetVelocity(Velocity); // その場に固定
     laserfireParam.SetLifeTime(LifeTimer);
 
-    MyEngine::CPUParticleManager::getInstance()->Emit("blackSmoke", emitterTransform, 1, laserfireParam);
+    MyEngine::CPUParticleManager::GetInstance()->Emit("blackSmoke", emitterTransform, 1, laserfireParam);
 
     Velocity.x = randomFloat(-1.0f, 1.0f);
     Velocity.y = randomFloat(1.0f, 2.5f);
@@ -54,5 +54,5 @@ void BlackSmokeParticle::NewParticle(const MyEngine::Transform& emitterTransform
     laserfireParam.SetEndColor({ fireColor });
     laserfireParam.SetVelocity(Velocity);
     laserfireParam.SetLifeTime(1.0f);
-    MyEngine::CPUParticleManager::getInstance()->Emit("fireCircle", emitterTransform, 1, laserfireParam);
+    MyEngine::CPUParticleManager::GetInstance()->Emit("fireCircle", emitterTransform, 1, laserfireParam);
 }

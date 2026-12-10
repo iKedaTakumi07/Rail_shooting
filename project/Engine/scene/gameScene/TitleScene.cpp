@@ -175,8 +175,8 @@ void TitleScene::Draw()
 
 #endif // USE_IMGUI
 
-    CPUParticleManager::getInstance()->Draw();
-    GPUParticleManager::getInstance()->Draw();
+    CPUParticleManager::GetInstance()->Draw();
+    GPUParticleManager::GetInstance()->Draw();
 
     SkyBoxCommon::GetInstance()->PrepareObjectDraw();
 

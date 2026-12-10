@@ -18,7 +18,7 @@
 namespace MyEngine {
 std::unique_ptr<GPUParticleManager> GPUParticleManager::instance_ = nullptr;
 
-GPUParticleManager* GPUParticleManager::getInstance()
+GPUParticleManager* GPUParticleManager::GetInstance()
 {
     if (instance_ == nullptr) {
         instance_ = std::make_unique<GPUParticleManager>(ConstructorKey());
@@ -33,7 +33,7 @@ void GPUParticleManager::Initialize(DirectXCommon* DirectXCollision, SrvManager*
     this->winApp_ = WinApp::GetInstance();
 
     // VS/PS初期化
-    graphicsPipelineInitialize(dxCommon_);
+    GraphicsPipelineInitialize(dxCommon_);
 
     // CS初期化
     CSPipelineInitialize(dxCommon_);
@@ -614,7 +614,7 @@ void GPUParticleManager::RootSignatureInitialize(DirectXCommon* dxcommon)
     assert(SUCCEEDED(hr));
 }
 
-void GPUParticleManager::graphicsPipelineInitialize(DirectXCommon* dxcommon)
+void GPUParticleManager::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
 {
     // ルートシグネチャ作成
     RootSignatureInitialize(dxcommon);

@@ -47,22 +47,22 @@ public:
 
     // Setter
     void SetModel(Model* model);
-    void SetScale(const Vector3& scale) { transform.scale = scale; }
-    void SetRotate(const Vector3& rotate) { transform.rotate = rotate; }
-    void SetTranslate(const Vector3& translate) { transform.translate = translate; }
+    void SetScale(const Vector3& scale) { transform_.scale = scale; }
+    void SetRotate(const Vector3& rotate) { transform_.rotate = rotate; }
+    void SetTranslate(const Vector3& translate) { transform_.translate = translate; }
     void SetModel(const std::string& filePath);
 
     void SetEnableLighting(bool enable)
     {
-        if (model && model->GetmaterialData()) {
-            model->GetmaterialData()->enableEnvironmentMap = enable ? 1 : 0;
+        if (model_ && model_->GetmaterialData()) {
+            model_->GetmaterialData()->enableEnvironmentMap = enable ? 1 : 0;
         }
     }
     void SetEnvironmentCoefficient(float coefficient)
     {
-        if (model && model->GetmaterialData()) {
-            model->GetmaterialData()->evnironmentCoefficient = coefficient;
-            model->SetMaterialDataEvnironmentCoefficient(coefficient);
+        if (model_ && model_->GetmaterialData()) {
+            model_->GetmaterialData()->evnironmentCoefficient = coefficient;
+            model_->SetMaterialDataEvnironmentCoefficient(coefficient);
         }
     }
 
@@ -87,30 +87,30 @@ public:
     Animator* GetAnimator() const { return animator_.get(); }
 
     // Getter
-    const Vector3& GetScale() const { return transform.scale; }
-    const Vector3& GetRotate() const { return transform.rotate; }
-    const Vector3& GetTranslate() const { return transform.translate; }
+    const Vector3& GetScale() const { return transform_.scale; }
+    const Vector3& GetRotate() const { return transform_.rotate; }
+    const Vector3& GetTranslate() const { return transform_.translate; }
 
 private:
     void TransMatrixResourceInitialize();
-    void cameraDataResourceInitialize();
+    void CameraDataResourceInitialize();
 
-    Object3dCommon* object3dCommon = nullptr;
+    Object3dCommon* object3dCommon_ = nullptr;
     WinApp* winApp_ = nullptr;
-    Model* model = nullptr;
+    Model* model_ = nullptr;
 
     // バッファリソース
-    TransformationMatrix* transformationMatrixData;
+    TransformationMatrix* transformationMatrixData_;
     // model用のtransformMatrix用のリソースを作る
-    Microsoft::WRL::ComPtr<ID3D12Resource> transformationMatrixResource;
+    Microsoft::WRL::ComPtr<ID3D12Resource> transformationMatrixResource_;
 
-    Microsoft::WRL::ComPtr<ID3D12Resource> CameraDataResourceModel;
-    CameraForGPU* CameraForGPUData = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12Resource> cameraDataResourceModel_;
+    CameraForGPU* cameraForGPUData_ = nullptr;
 
     // アニメーションこれ一本
     std::unique_ptr<Animator> animator_ = nullptr;
 
-    Transform transform = { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
-    Transform cameraTransform;
+    Transform transform_ = { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
+    Transform cameraTransform_;
 };
 }

@@ -51,7 +51,7 @@ private:
     void RootSignatureInitialize(DirectXCommon* dxcommon);
 
     // グラフィックスパイプラインの生成
-    void graphicsPipelineInitialize(DirectXCommon* dxcommon);
+    void GraphicsPipelineInitialize(DirectXCommon* dxcommon);
 
     DirectXCommon* dxCommon_ = nullptr;
     Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature_ = nullptr;

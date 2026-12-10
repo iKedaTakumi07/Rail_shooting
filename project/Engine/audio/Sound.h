@@ -33,9 +33,9 @@ public:
     bool SoundLoadFile(const std::string& filename);
     void Unload();
 
-    const SoundData& GetSoundData() const { return soundData; }
+    const SoundData& GetSoundData() const { return soundData_; }
 
 private:
-    SoundData soundData;
+    SoundData soundData_;
 };
 }

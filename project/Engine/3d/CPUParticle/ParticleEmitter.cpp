@@ -44,6 +44,6 @@ void ParticleEmitter::Update()
 
 void ParticleEmitter::Emit()
 {
-    CPUParticleManager::getInstance()->Emit(groupName_, transform_, emitCount_, param_);
+    CPUParticleManager::GetInstance()->Emit(groupName_, transform_, emitCount_, param_);
 }
 }

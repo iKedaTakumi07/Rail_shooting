@@ -45,7 +45,7 @@ public:
     // passkeyを受け取るコンストラクタ
     explicit GPUParticleManager(ConstructorKey) { }
 
-    static GPUParticleManager* getInstance();
+    static GPUParticleManager* GetInstance();
 
     // 初期化
     void Initialize(DirectXCommon* DirectXCollision, SrvManager* srvManager);
@@ -135,7 +135,7 @@ private:
 
 private:
     void RootSignatureInitialize(DirectXCommon* dxcommon);
-    void graphicsPipelineInitialize(DirectXCommon* dxcommon);
+    void GraphicsPipelineInitialize(DirectXCommon* dxcommon);
 
     // CS初期化用パイプライン
     void CSRootSignatureInitialize(DirectXCommon* dxcommon);

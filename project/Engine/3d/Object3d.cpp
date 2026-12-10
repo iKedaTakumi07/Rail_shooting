@@ -127,15 +127,15 @@ Node Object3d::ReadNode(aiNode* node)
 
 void Object3d::Initialize()
 {
-    this->object3dCommon = Object3dCommon::GetInstance();
+    this->object3dCommon_ = Object3dCommon::GetInstance();
 
     this->winApp_ = WinApp::GetInstance();
 
-    transform = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
-    cameraTransform = { { 1.0f, 1.0f, 1.0f }, { 0.3f, 0.0f, 0.0f }, { 0.0f, 4.0f, -10.0f } };
+    transform_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
+    cameraTransform_ = { { 1.0f, 1.0f, 1.0f }, { 0.3f, 0.0f, 0.0f }, { 0.0f, 4.0f, -10.0f } };
 
     TransMatrixResourceInitialize();
-    cameraDataResourceInitialize();
+    CameraDataResourceInitialize();
 }
 
 void Object3d::Update()
@@ -149,24 +149,24 @@ void Object3d::Update()
     }
 
     // 2. ワールド行列の計算
-    Matrix4x4 worldMatrix = MakeAffineMatrix(transform.scale, transform.rotate, transform.translate);
+    Matrix4x4 worldMatrix = MakeAffineMatrix(transform_.scale, transform_.rotate, transform_.translate);
 
-    if (model) {
+    if (model_) {
         Matrix4x4 localMatrix = MakeIdentity4x4();
         if (animator_) {
             // アニメーターからルートジョイントの行列をもらう
             localMatrix = animator_->GetSkeleton().joints[animator_->GetSkeleton().root].skeletonSpaceMatrix;
         } else {
-            localMatrix = model->GetModelData().rootNode.localMatrix;
+            localMatrix = model_->GetModelData().rootNode.localMatrix;
         }
         worldMatrix = Multiply(localMatrix, worldMatrix);
     }
 
     // 3. WVPなどの転送用行列計算
     Matrix4x4 worldViewProjectionMatrix = Multiply(worldMatrix, useCamera->GetViewProjectionMatrix());
-    transformationMatrixData->WVP = worldViewProjectionMatrix;
-    transformationMatrixData->world = worldMatrix;
-    transformationMatrixData->worldInverseTranspose = Transpose(Inverse(worldMatrix));
+    transformationMatrixData_->WVP = worldViewProjectionMatrix;
+    transformationMatrixData_->world = worldMatrix;
+    transformationMatrixData_->worldInverseTranspose = Transpose(Inverse(worldMatrix));
 }
 
 void Object3d::DrawImGui(const std::string& label)
@@ -179,21 +179,21 @@ void Object3d::DrawImGui(const std::string& label)
 
         ImGui::Indent();
 
-        ImGui::DragFloat3("Translate", &transform.translate.x, 0.01f);
-        ImGui::SliderAngle("RotateX", &transform.rotate.x);
-        ImGui::SliderAngle("RotateY", &transform.rotate.y);
-        ImGui::SliderAngle("RotateZ", &transform.rotate.z);
+        ImGui::DragFloat3("Translate", &transform_.translate.x, 0.01f);
+        ImGui::SliderAngle("RotateX", &transform_.rotate.x);
+        ImGui::SliderAngle("RotateY", &transform_.rotate.y);
+        ImGui::SliderAngle("RotateZ", &transform_.rotate.z);
         ImGui::Spacing();
 
         if (ImGui::CollapsingHeader("materialData")) {
             ImGui::Indent();
-            Material* materialData = model->GetmaterialData();
+            Material* materialData = model_->GetmaterialData();
             bool isLighting = (materialData->enableEnvironmentMap != 0);
             if (ImGui::Checkbox("Enable Lighting (Unlit Texture)", &isLighting)) {
                 materialData->enableEnvironmentMap = isLighting ? 1 : 0;
             }
             ImGui::DragFloat("evnironmentCoefficient", &materialData->evnironmentCoefficient, 0.01f);
-            model->SetMaterialDataEvnironmentCoefficient(materialData->evnironmentCoefficient);
+            model_->SetMaterialDataEvnironmentCoefficient(materialData->evnironmentCoefficient);
             ImGui::Unindent();
         }
 
@@ -214,8 +214,8 @@ void Object3d::DrawSkeleton()
         animator_->UpdateSkeletonLines();
 
         // 2. Animatorが必要とするDirectXの情報をObject3dから取得
-        auto cmdList = object3dCommon->GetDxCommon()->GetCommandList();
-        auto wvpAddress = transformationMatrixResource->GetGPUVirtualAddress();
+        auto cmdList = object3dCommon_->GetDxCommon()->GetCommandList();
+        auto wvpAddress = transformationMatrixResource_->GetGPUVirtualAddress();
 
         // 3. アニメーター側の描画関数を呼び出す
         animator_->DrawSkeleton(cmdList, wvpAddress);
@@ -225,16 +225,16 @@ void Object3d::DrawSkeleton()
 
 void Object3d::Draw()
 {
-    auto cmdList = object3dCommon->GetDxCommon()->GetCommandList();
+    auto cmdList = object3dCommon_->GetDxCommon()->GetCommandList();
     auto lightManager = LightManager::GetInstance();
 
     // cs
     if (animator_) {
         // CS用パイプラインのセット
-        object3dCommon->PrepareCSObjectDraw();
+        object3dCommon_->PrepareCSObjectDraw();
 
         // CSを実行（頂点バッファを書き換える）
-        model->CSDraw(animator_->GetSkinCluster());
+        model_->CSDraw(animator_->GetSkinCluster());
 
         // CSでの書き込み完了を待機するUAVバリアを発行
         D3D12_RESOURCE_BARRIER barrier = { };
@@ -246,11 +246,11 @@ void Object3d::Draw()
     }
 
     // CSで計算済みなので通常のオブジェクト用で可。
-    object3dCommon->PrepareObjectDraw();
+    object3dCommon_->PrepareObjectDraw();
 
     // 座標/カメラ(分離するかは不明)
-    cmdList->SetGraphicsRootConstantBufferView(1, transformationMatrixResource->GetGPUVirtualAddress());
-    cmdList->SetGraphicsRootConstantBufferView(4, CameraDataResourceModel->GetGPUVirtualAddress());
+    cmdList->SetGraphicsRootConstantBufferView(1, transformationMatrixResource_->GetGPUVirtualAddress());
+    cmdList->SetGraphicsRootConstantBufferView(4, cameraDataResourceModel_->GetGPUVirtualAddress());
 
     // ライト関連
     cmdList->SetGraphicsRootConstantBufferView(3, lightManager->GetDirectionalLightAddress());
@@ -259,21 +259,21 @@ void Object3d::Draw()
 
     // モデルを描画
     if (animator_) {
-        model->Draw(animator_->GetSkinCluster());
+        model_->Draw(animator_->GetSkinCluster());
     } else {
-        model->Draw();
+        model_->Draw();
     }
 }
 
 void Object3d::SetModel(Model* model)
 {
-    this->model = model;
+    this->model_ = model;
 
-    if (this->model) {
+    if (this->model_) {
         // モデルがスキンデータを持っていれば、アニメーターコンポーネントを生成
-        if (!this->model->GetModelData().skinClusterData.empty()) {
+        if (!this->model_->GetModelData().skinClusterData.empty()) {
             animator_ = std::make_unique<Animator>();
-            animator_->Initialize(object3dCommon, this->model->GetModelData());
+            animator_->Initialize(object3dCommon_, this->model_->GetModelData());
         } else {
             // 静的モデルならアニメーターは不要なので解放
             animator_ = nullptr;
@@ -284,29 +284,29 @@ void Object3d::SetModel(Model* model)
 void Object3d::SetModel(const std::string& filePath)
 {
     // モデル検索してセット
-    model = ModelManager::GetInstance()->FindModel(filePath);
+    model_ = ModelManager::GetInstance()->FindModel(filePath);
 }
 
 void Object3d::TransMatrixResourceInitialize()
 {
-    transformationMatrixResource = object3dCommon->GetDxCommon()->CreateBufferResource(sizeof(TransformationMatrix));
+    transformationMatrixResource_ = object3dCommon_->GetDxCommon()->CreateBufferResource(sizeof(TransformationMatrix));
 
     // 書き込むためのアドレス取得
-    transformationMatrixResource->Map(0, nullptr, reinterpret_cast<void**>(&transformationMatrixData));
+    transformationMatrixResource_->Map(0, nullptr, reinterpret_cast<void**>(&transformationMatrixData_));
     // 単位行列を書き込む
-    transformationMatrixData->WVP = MakeIdentity4x4();
-    transformationMatrixData->world = MakeIdentity4x4();
-    transformationMatrixData->worldInverseTranspose = MakeIdentity4x4();
+    transformationMatrixData_->WVP = MakeIdentity4x4();
+    transformationMatrixData_->world = MakeIdentity4x4();
+    transformationMatrixData_->worldInverseTranspose = MakeIdentity4x4();
 }
 
-void Object3d::cameraDataResourceInitialize()
+void Object3d::CameraDataResourceInitialize()
 {
     // sphere用のマテリアルリソースを作る
-    CameraDataResourceModel = object3dCommon->GetDxCommon()->CreateBufferResource(sizeof(CameraForGPU));
+    cameraDataResourceModel_ = object3dCommon_->GetDxCommon()->CreateBufferResource(sizeof(CameraForGPU));
 
     // mapして書き込み
-    CameraDataResourceModel->Map(0, nullptr, reinterpret_cast<void**>(&CameraForGPUData));
+    cameraDataResourceModel_->Map(0, nullptr, reinterpret_cast<void**>(&cameraForGPUData_));
     // 今回は白を書き込んでみる
-    CameraForGPUData->worldPosition = cameraTransform.translate;
+    cameraForGPUData_->worldPosition = cameraTransform_.translate;
 }
 }

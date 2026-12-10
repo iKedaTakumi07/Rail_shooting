@@ -43,7 +43,7 @@ GamePlayScene::~GamePlayScene() = default;
 void GamePlayScene::Initialize()
 {
     TextureLoader::getInstance()->Load(SceneAssetGroup::kGamePlay);
-    GPUParticleManager::getInstance()->ParticleGroupClrea();
+    GPUParticleManager::GetInstance()->ParticleGroupClrea();
 
     CameraManager::GetInstance()->Clear();
     GameScoreManager::GetInstance()->Reset();
@@ -170,9 +170,9 @@ void GamePlayScene::Draw()
 
     SkyBoxCommon::GetInstance()->PrepareObjectDraw();
 
-    CPUParticleManager::getInstance()->Draw();
+    CPUParticleManager::GetInstance()->Draw();
 
-    GPUParticleManager::getInstance()->Draw();
+    GPUParticleManager::GetInstance()->Draw();
 
     // 早期割り込み描画(そのうちインスタンス化したオーダー型実行関数作るカモメ)
     bool isEarlyBlur = (playerManager_ && playerManager_->GetPlayer() && playerManager_->GetPlayer()->IsSpeedChange());

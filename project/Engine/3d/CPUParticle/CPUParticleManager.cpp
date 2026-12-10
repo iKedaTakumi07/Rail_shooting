@@ -80,7 +80,7 @@ CPUParticle MakeNewParticle(std::mt19937& randomEngine, const Transform& transla
 
 std::unique_ptr<CPUParticleManager> CPUParticleManager::instance_ = nullptr;
 
-CPUParticleManager* CPUParticleManager::getInstance()
+CPUParticleManager* CPUParticleManager::GetInstance()
 {
     if (instance_ == nullptr) {
         instance_ = std::make_unique<CPUParticleManager>(ConstructorKey());
@@ -103,7 +103,7 @@ void CPUParticleManager::Initialize(DirectXCommon* DirectXCollision, SrvManager*
     randomEngine_ = std::mt19937(seedGenerator());
 
     // パイプライン生成
-    graphicsPipelineInitialize(dxCommon_);
+    GraphicsPipelineInitialize(dxCommon_);
 
     // 頂点データの初期化
 }
@@ -337,7 +337,7 @@ void CPUParticleManager::RootSignatureInitialize(DirectXCommon* dxcommon)
     assert(SUCCEEDED(hr));
 }
 
-void CPUParticleManager::graphicsPipelineInitialize(DirectXCommon* dxcommon)
+void CPUParticleManager::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
 {
     RootSignatureInitialize(dxcommon);
 

@@ -8,7 +8,7 @@ using namespace MyEngine;
 void SortieChargeParticle::Initialize()
 {
     // 事前に読み込ませるため多分?
-    CPUParticleManager::getInstance()->CreateParticleGroup("circle2", "resources/circle2.png", ParticleMeshType::kPlane, BlendMode::kBlendModeAdd);
+    CPUParticleManager::GetInstance()->CreateParticleGroup("circle2", "resources/circle2.png", ParticleMeshType::kPlane, BlendMode::kBlendModeAdd);
 
     std::random_device seedGenerator;
     randomEngine_ = std::mt19937(seedGenerator());
@@ -58,6 +58,6 @@ void SortieChargeParticle::NewParticle(const Vector3& targetPos)
         param.SetVelocity(velocity);
         param.SetLifeTime(lifeTime);
 
-        CPUParticleManager::getInstance()->Emit("circle2", spawnTransform, 1, param);
+        CPUParticleManager::GetInstance()->Emit("circle2", spawnTransform, 1, param);
     }
 }

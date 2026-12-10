@@ -64,9 +64,9 @@ void CameraManager::SetActiveCamera(const std::string& name)
 
         PostProcess::GetInstance()->SetDefaultCamera(activeCamera_);
 
-        GPUParticleManager::getInstance()->SetDefaultCamera(activeCamera_);
+        GPUParticleManager::GetInstance()->SetDefaultCamera(activeCamera_);
 
-        CPUParticleManager::getInstance()->SetDefaultCamera(activeCamera_);
+        CPUParticleManager::GetInstance()->SetDefaultCamera(activeCamera_);
     }
 }
 

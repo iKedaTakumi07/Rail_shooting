@@ -67,32 +67,32 @@ private:
     void RootSignatureInitialize(DirectXCommon* dxcommon);
 
     // グラフィックスパイプラインの生成
-    void graphicsPipelineInitialize(DirectXCommon* dxcommon);
+    void GraphicsPipelineInitialize(DirectXCommon* dxcommon);
 
     DirectXCommon* dxCommon_ = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> graphicsPipelineState = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature_ = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> graphicsPipelineState_ = nullptr;
 
     // スキンモデル
     void SkinRootSignatureInitialize(DirectXCommon* dxcommon);
     void SkinPipelineInitialize(DirectXCommon* dxcommon);
 
-    Microsoft::WRL::ComPtr<ID3D12RootSignature> skinRootSignature = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> skinPipelineState = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12RootSignature> skinRootSignature_ = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> skinPipelineState_ = nullptr;
 
     // Cs用パイプライン
     void CSRootSignatureInitialize(DirectXCommon* dxcommon);
     void CSPipelineInitialize(DirectXCommon* dxcommon);
 
-    Microsoft::WRL::ComPtr<ID3D12RootSignature> csRootSignature;
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> csPipelineState;
+    Microsoft::WRL::ComPtr<ID3D12RootSignature> csRootSignature_;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> csPipelineState_;
 
     // ラインパイプラインの生成
     void LinePipelineInitialize(DirectXCommon* dxcommon);
 
     // lineDraw用
-    Microsoft::WRL::ComPtr<ID3D12RootSignature> lineRootSignature = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> linePipelineState = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12RootSignature> lineRootSignature_ = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> linePipelineState_ = nullptr;
 
     Microsoft::WRL::ComPtr<ID3D12Resource> lineVertexBuffer_ = nullptr;
     D3D12_VERTEX_BUFFER_VIEW lineVertexBufferView_ { };

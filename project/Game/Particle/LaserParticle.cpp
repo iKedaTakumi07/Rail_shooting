@@ -6,9 +6,9 @@ using namespace MyEngine;
 void LaserParticle::Initialize()
 {
     // 事前に読み込ませるため多分?
-    CPUParticleManager::getInstance()->CreateParticleGroup("multiLaser", "resources/playerLaser.png", ParticleMeshType::kPlane, BlendMode::kBlendModeAdd);
-    CPUParticleManager::getInstance()->CreateParticleGroup("laser_halfcone", "resources/powerUnitLaser.png", ParticleMeshType::kHalfCone, BlendMode::kBlendModeAdd);
-    CPUParticleManager::getInstance()->CreateParticleGroup("laser_cone", "resources/powerUnitLaser.png", ParticleMeshType::kCone, BlendMode::kBlendModeAdd);
+    CPUParticleManager::GetInstance()->CreateParticleGroup("multiLaser", "resources/playerLaser.png", ParticleMeshType::kPlane, BlendMode::kBlendModeAdd);
+    CPUParticleManager::GetInstance()->CreateParticleGroup("laser_halfcone", "resources/powerUnitLaser.png", ParticleMeshType::kHalfCone, BlendMode::kBlendModeAdd);
+    CPUParticleManager::GetInstance()->CreateParticleGroup("laser_cone", "resources/powerUnitLaser.png", ParticleMeshType::kCone, BlendMode::kBlendModeAdd);
 }
 
 void LaserParticle::NewParticle(const Transform& emitterTransform) const
@@ -34,7 +34,7 @@ void LaserParticle::NewParticle(const Transform& emitterTransform) const
     laserfireParam.SetVelocity({ 0.0f, 0.0f, 0.0f });
     laserfireParam.SetLifeTime(0.1f);
 
-    CPUParticleManager::getInstance()->Emit("laser_halfcone", targetTransform, 1, laserfireParam);
+    CPUParticleManager::GetInstance()->Emit("laser_halfcone", targetTransform, 1, laserfireParam);
 
     // 2. 内コア (Cone)
     float innerRadius = 0.4f;
@@ -48,7 +48,7 @@ void LaserParticle::NewParticle(const Transform& emitterTransform) const
     laserfireParam.SetVelocity({ 0.0f, 0.0f, 0.0f });
     laserfireParam.SetLifeTime(0.1f);
 
-    CPUParticleManager::getInstance()->Emit("laser_cone", targetTransform, 1, laserfireParam);
+    CPUParticleManager::GetInstance()->Emit("laser_cone", targetTransform, 1, laserfireParam);
 
     for (int i = 0; i < 3; ++i) {
         float rotY = std::numbers::pi_v<float> / 2.0f;
@@ -69,7 +69,7 @@ void LaserParticle::NewParticle(const Transform& emitterTransform) const
         laserfireParam.SetLifeTime(0.10f);
 
         // えせトレイル
-        CPUParticleManager::getInstance()->Emit("multiLaser", emitterTransform, 1, laserfireParam);
+        CPUParticleManager::GetInstance()->Emit("multiLaser", emitterTransform, 1, laserfireParam);
     }
 }
 

@@ -35,7 +35,7 @@ ResultScene::~ResultScene() = default;
 
 void ResultScene::Initialize()
 {
-    GPUParticleManager::getInstance()->ParticleGroupClrea();
+    GPUParticleManager::GetInstance()->ParticleGroupClrea();
     TextureLoader::getInstance()->Load(SceneAssetGroup::kResult);
 
     Camera* mainCamera = CameraManager::GetInstance()->CreateCamera("PlayMain");
@@ -94,8 +94,8 @@ void ResultScene::Draw()
     SkyBoxCommon::GetInstance()->PrepareObjectDraw();
     // skydox->Draw();
 
-    CPUParticleManager::getInstance()->Draw();
-    GPUParticleManager::getInstance()->Draw();
+    CPUParticleManager::GetInstance()->Draw();
+    GPUParticleManager::GetInstance()->Draw();
 
     SpriteCommon::GetInstance()->PrepareSpriteDraw();
     ResultUI_->SpritDraw();

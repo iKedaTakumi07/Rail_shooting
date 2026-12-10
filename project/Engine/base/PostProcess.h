@@ -12,7 +12,7 @@ class PostProcess {
 public:
     // 割り込みタイミング
     enum class InterruptScene {
-        None, // 割り込みなし
+        kNone, // 割り込みなし
         kObject3d, // 3Dオブジェクト描画時
         kParticle, // パーティクル描画時
         kSprite, // スプライト(UI)描画時
@@ -23,7 +23,7 @@ public:
         float exponent;
         float padding[2]; // 4バイト×2 = 8バイトの余白を作り、全体で16バイトにする
     };
-    struct gIntensity {
+    struct GIntensity {
         float intensity;
         float padding[3];
     };
@@ -52,7 +52,7 @@ public:
     };
 
     // dissolve用
-    struct dissolveData {
+    struct DissolveData {
         Vector4 thresholdcolor;
         Vector3 Edegcolor;
         float gthreshold;
@@ -162,10 +162,10 @@ public:
     VignetteData GetVignetteParam() const { return vignetteParam_; }
 
     // set
-    void SetDepthSrvHandle(const D3D12_GPU_DESCRIPTOR_HANDLE& handle) { this->depthSrvHandle = handle; }
+    void SetDepthSrvHandle(const D3D12_GPU_DESCRIPTOR_HANDLE& handle) { this->depthSrvHandle_ = handle; }
 
     void SetDefaultCamera(Camera* camera) { this->defaultCamera_ = camera; }
-    void SetsrvHandle(const D3D12_GPU_DESCRIPTOR_HANDLE& srvHandle) { this->srvHandle = srvHandle; }
+    void SetsrvHandle(const D3D12_GPU_DESCRIPTOR_HANDLE& srvHandle) { this->srvHandle_ = srvHandle; }
 
     void SetEnableGrayscale(const bool enable) { enableGrayscale_ = enable; }
     void SetGrayscaleIntensity(const float intensity) { GrayScaleParam_.intensity = intensity; } // グレイスケールパラメーターセット
@@ -202,16 +202,16 @@ public:
     void SetSigmaGaussianFilter(float Sigma) { gaussianSigma_ = Sigma; } // ガウシアンフィルタぼかし強度
 
     void SetEnableLuminanceOutLine(bool enable) { enableLuminanceOutLine_ = enable; }
-    void SetLuminanceOutlineWeight(float weight) { LuminanceParam.weightMultiplier = weight; } // 輝度アウトラインパラメーターセット
+    void SetLuminanceOutlineWeight(float weight) { luminanceParam_.weightMultiplier = weight; } // 輝度アウトラインパラメーターセット
 
     void SetDepthOutLine(bool enable) { enableDepthOutLine_ = enable; }
-    void SetDepthOutlineWeight(float weight) { weightMultiplierParam = weight; } // Depthアウトラインパラメーターセット
+    void SetDepthOutlineWeight(float weight) { weightMultiplierParam_ = weight; } // Depthアウトラインパラメーターセット
 
     void SetRadialBlur(bool enabel) { enableRadialBlur_ = enabel; }
     void SetRadialBlurParam(Vector2 Center, float kBlurwidth) // ラジアルブラーパラメーターセット
     {
-        RadialBlurParam.kCenter = Center;
-        RadialBlurParam.kBlurwidth = kBlurwidth;
+        radialBlurParam_.kCenter = Center;
+        radialBlurParam_.kBlurwidth = kBlurwidth;
     }
 
     void SetDissolve(bool enabel) { enableDissolve_ = enabel; }
@@ -314,44 +314,44 @@ private:
     void RootSignatureInitialize(DirectXCommon* dxcommon);
 
     // グラフィックスパイプラインの生成
-    void graphicsPipelineInitialize(DirectXCommon* dxcommon);
+    void GraphicsPipelineInitialize(DirectXCommon* dxcommon);
 
 private:
     Camera* defaultCamera_ = nullptr;
     DirectXCommon* dxCommon_ = nullptr;
     SrvManager* srvManager_ = nullptr;
 
-    Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> graphicsPipelineState = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature_ = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> graphicsPipelineState_ = nullptr;
 
     /* Grayscale */
     Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateGrayscale_ = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12Resource> GrayscaleBuffer_ = nullptr;
-    gIntensity* GrayscaleData_ = nullptr;
-    gIntensity GrayScaleParam_ = { 1.0f, { 0.0f, 0.0f, 0.0f } };
+    Microsoft::WRL::ComPtr<ID3D12Resource> grayScaleBuffer_ = nullptr;
+    GIntensity* GrayscaleData_ = nullptr;
+    GIntensity GrayScaleParam_ = { 1.0f, { 0.0f, 0.0f, 0.0f } };
 
     /* SepiaScale */
     Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateSepiascale_ = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12Resource> SepiascaleBuffer_ = nullptr;
-    gIntensity* SepiascaleData_ = nullptr;
-    gIntensity SepiascaleParam_ = { 1.0f, { 0.0f, 0.0f, 0.0f } };
+    Microsoft::WRL::ComPtr<ID3D12Resource> sepiaScaleBuffer_ = nullptr;
+    GIntensity* SepiascaleData_ = nullptr;
+    GIntensity SepiascaleParam_ = { 1.0f, { 0.0f, 0.0f, 0.0f } };
 
     /* vignette */
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateVignette = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateVignette_ = nullptr;
     Microsoft::WRL::ComPtr<ID3D12Resource> vignetteBuffer_ = nullptr;
     VignetteData* vignetteMappedData_ = nullptr;
     VignetteData vignetteParam_ = { 16.0f, 0.8f, { 0.0f, 0.0f } }; // 初期値
 
     /* BoxFilter */
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateBoxFilterX = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateBoxFilterY = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateBoxFilterX_ = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateBoxFilterY_ = nullptr;
     Microsoft::WRL::ComPtr<ID3D12Resource> boxFilterBuffer_ = nullptr;
     FilterData* boxFilterMappedData_ = nullptr;
     FilterData boxFilterParam_;
 
     /* GaussianFilter */
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateGaussianFilterX = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateGaussianFilterY = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateGaussianFilterX_ = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateGaussianFilterY_ = nullptr;
     Microsoft::WRL::ComPtr<ID3D12Resource> gaussianFilterBuffer_ = nullptr;
     FilterData* gaussianFilterMappedData_ = nullptr;
     FilterData gaussianFilterParam_;
@@ -362,31 +362,31 @@ private:
     float gaussianSigma_ = 2.0f;
 
     /* OutLine(輝度) */
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateLuminanceOutLine = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12Resource> LuminanceBuffer_ = nullptr;
-    LuminanceOutlineData* LuminanceData_ = nullptr;
-    LuminanceOutlineData LuminanceParam = { 6.0f, { 0.0f, 0.0f, 0.0f } };
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateLuminanceOutLine_ = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12Resource> luminanceBuffer_ = nullptr;
+    LuminanceOutlineData* luminanceData_ = nullptr;
+    LuminanceOutlineData luminanceParam_ = { 6.0f, { 0.0f, 0.0f, 0.0f } };
 
     /* OutLine(Depth) */
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateDepthOutLine = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateDepthOutLine_ = nullptr;
     Microsoft::WRL::ComPtr<ID3D12Resource> outlineBuffer_ = nullptr;
     DepthOutlineData* outlineMappedData_ = nullptr;
-    float weightMultiplierParam = 1.0f;
+    float weightMultiplierParam_ = 1.0f;
 
-    D3D12_GPU_DESCRIPTOR_HANDLE srvHandle;
-    D3D12_GPU_DESCRIPTOR_HANDLE depthSrvHandle;
+    D3D12_GPU_DESCRIPTOR_HANDLE srvHandle_;
+    D3D12_GPU_DESCRIPTOR_HANDLE depthSrvHandle_;
 
     /* RadialBlur */
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateRadialBlur = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12Resource> RadialBlurBuffer_ = nullptr;
-    BlurData* RadialBlurData_ = nullptr;
-    BlurData RadialBlurParam = { { 0.5f, 0.5f }, 0.01f, { 0.0f } };
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateRadialBlur_ = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12Resource> radialBlurBuffer_ = nullptr;
+    BlurData* radialBlurData_ = nullptr;
+    BlurData radialBlurParam_ = { { 0.5f, 0.5f }, 0.01f, { 0.0f } };
 
     /* Dissolve */
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateDissolve = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12Resource> DissolveBuffer_ = nullptr;
-    dissolveData* DissolveData_ = nullptr;
-    dissolveData dissolveParam_ = { { 0.0, 0.0f, 0.0f, 1.0f }, { 1.0f, 0.4f, 0.3f }, 0.5, 0.03f, { 0.0f, 0.0f } };
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateDissolve_ = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12Resource> dissolveBuffer_ = nullptr;
+    DissolveData* dissolveData_ = nullptr;
+    DissolveData dissolveParam_ = { { 0.0, 0.0f, 0.0f, 1.0f }, { 1.0f, 0.4f, 0.3f }, 0.5, 0.03f, { 0.0f, 0.0f } };
     std::string maskTextureFilePath_;
 
     std::vector<std::string> maskTexturePaths_ = {
@@ -396,10 +396,10 @@ private:
     int selectedMaskIndex_ = 0;
 
     /* Random */
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateRandom = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12Resource> RandomBuffer_ = nullptr;
-    Material* RandomMaterialData_ = nullptr;
-    Material RandomMaterialParam_;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateRandom_ = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12Resource> randomBuffer_ = nullptr;
+    Material* randomMaterialData_ = nullptr;
+    Material randomMaterialParam_;
     std::chrono::steady_clock::time_point lastTime_; // 前フレームの時刻
 
     /* Letterbox */

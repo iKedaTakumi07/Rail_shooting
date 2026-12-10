@@ -14,7 +14,7 @@ void SkyBoxCommon::Initialize(DirectXCommon* dxcommon)
 {
     dxCommon_ = dxcommon;
 
-    graphicsPipelineInitialize(dxCommon_);
+    GraphicsPipelineInitialize(dxCommon_);
 }
 
 void SkyBoxCommon::PrepareObjectDraw()
@@ -88,7 +88,7 @@ void SkyBoxCommon::RootSignatureInitialize(DirectXCommon* dxcommon)
     assert(SUCCEEDED(hr));
 }
 
-void SkyBoxCommon::graphicsPipelineInitialize(DirectXCommon* dxcommon)
+void SkyBoxCommon::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
 {
     // ルートシグネチャ作成
     RootSignatureInitialize(dxcommon);

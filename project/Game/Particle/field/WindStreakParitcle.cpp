@@ -9,7 +9,7 @@ void WindStreakParitcle::Initialize()
 {
     Camera* camera_ = CameraManager::GetInstance()->GetActiveCamera();
 
-    auto* pm = GPUParticleManager::getInstance();
+    auto* pm = GPUParticleManager::GetInstance();
     pm->CreateParticleGroup("WindStreak", "resources/particle/gradationLine.png", ParticleMeshType::kBox, kBlendModeNormal, { 1.0f, 1.0f, 1.0f, 0.3f });
 
     Vector3 EmitPos = camera_->GetTranslate();
@@ -55,7 +55,7 @@ void WindStreakParitcle::Emit(Vector3 pos) const
 
 void WindStreakParitcle::Update(float speedMultiplier)
 {
-    auto* pm = GPUParticleManager::getInstance();
+    auto* pm = GPUParticleManager::GetInstance();
     Camera* camera_ = CameraManager::GetInstance()->GetActiveCamera();
 
     Vector3 EmitPos = camera_->GetTranslate();

@@ -18,7 +18,7 @@ void Object3dCommon::Initialize(DirectXCommon* dxcommon, SrvManager* srvManager)
     dxCommon_ = dxcommon;
     srvManager_ = srvManager;
 
-    graphicsPipelineInitialize(dxCommon_);
+    GraphicsPipelineInitialize(dxCommon_);
 
     SkinPipelineInitialize(dxCommon_);
 
@@ -32,30 +32,30 @@ void Object3dCommon::Initialize(DirectXCommon* dxcommon, SrvManager* srvManager)
 void Object3dCommon::PrepareObjectDraw()
 {
     // RootSignatureを設定。PSOに設定しているけど別途設定が必要
-    dxCommon_->GetCommandList()->SetGraphicsRootSignature(rootSignature.Get());
-    dxCommon_->GetCommandList()->SetPipelineState(graphicsPipelineState.Get());
+    dxCommon_->GetCommandList()->SetGraphicsRootSignature(rootSignature_.Get());
+    dxCommon_->GetCommandList()->SetPipelineState(graphicsPipelineState_.Get());
     dxCommon_->GetCommandList()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 }
 
 void Object3dCommon::PrepareSkinObjectDraw()
 {
-    dxCommon_->GetCommandList()->SetGraphicsRootSignature(skinRootSignature.Get());
-    dxCommon_->GetCommandList()->SetPipelineState(skinPipelineState.Get());
+    dxCommon_->GetCommandList()->SetGraphicsRootSignature(skinRootSignature_.Get());
+    dxCommon_->GetCommandList()->SetPipelineState(skinPipelineState_.Get());
     dxCommon_->GetCommandList()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 }
 
 void Object3dCommon::PrepareCSObjectDraw()
 {
-    dxCommon_->GetCommandList()->SetComputeRootSignature(csRootSignature.Get());
-    dxCommon_->GetCommandList()->SetPipelineState(csPipelineState.Get());
+    dxCommon_->GetCommandList()->SetComputeRootSignature(csRootSignature_.Get());
+    dxCommon_->GetCommandList()->SetPipelineState(csPipelineState_.Get());
 }
 
 #ifdef USE_IMGUI
 void Object3dCommon::PreLineObjectDraw()
 {
     // ライン用のパイプラインとシグネチャをセット
-    dxCommon_->GetCommandList()->SetPipelineState(linePipelineState.Get());
-    dxCommon_->GetCommandList()->SetGraphicsRootSignature(lineRootSignature.Get());
+    dxCommon_->GetCommandList()->SetPipelineState(linePipelineState_.Get());
+    dxCommon_->GetCommandList()->SetGraphicsRootSignature(lineRootSignature_.Get());
 
     // 描画トポロジを LINELIST に変更
     dxCommon_->GetCommandList()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_LINELIST);
@@ -188,12 +188,12 @@ void Object3dCommon::RootSignatureInitialize(DirectXCommon* dxcommon)
     }
 
     // バイナリを元に生成
-    rootSignature = nullptr;
-    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature));
+    rootSignature_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature_));
     assert(SUCCEEDED(hr));
 }
 
-void Object3dCommon::graphicsPipelineInitialize(DirectXCommon* dxcommon)
+void Object3dCommon::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
 {
     // ルートシグネチャ作成
     RootSignatureInitialize(dxcommon);
@@ -245,7 +245,7 @@ void Object3dCommon::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     assert(pixeShaderBlob != nullptr);
 
     D3D12_GRAPHICS_PIPELINE_STATE_DESC graphicsPipelineStateDesc { };
-    graphicsPipelineStateDesc.pRootSignature = rootSignature.Get();
+    graphicsPipelineStateDesc.pRootSignature = rootSignature_.Get();
     graphicsPipelineStateDesc.InputLayout = inputLayoutDesc;
     graphicsPipelineStateDesc.VS = { vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize() };
     graphicsPipelineStateDesc.PS = { pixeShaderBlob->GetBufferPointer(), pixeShaderBlob->GetBufferSize() };
@@ -274,8 +274,8 @@ void Object3dCommon::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     graphicsPipelineStateDesc.DSVFormat = DXGI_FORMAT_D24_UNORM_S8_UINT;
     // 実際に生成
     HRESULT hr;
-    graphicsPipelineState = nullptr;
-    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&graphicsPipelineState));
+    graphicsPipelineState_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&graphicsPipelineState_));
     assert(SUCCEEDED(hr));
 }
 
@@ -365,8 +365,8 @@ void Object3dCommon::SkinRootSignatureInitialize(DirectXCommon* dxcommon)
         assert(false);
     }
 
-    skinRootSignature = nullptr;
-    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&skinRootSignature));
+    skinRootSignature_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&skinRootSignature_));
     assert(SUCCEEDED(hr));
 }
 
@@ -432,7 +432,7 @@ void Object3dCommon::SkinPipelineInitialize(DirectXCommon* dxcommon)
 
     // PSOの設定
     D3D12_GRAPHICS_PIPELINE_STATE_DESC graphicsPipelineStateDesc { };
-    graphicsPipelineStateDesc.pRootSignature = skinRootSignature.Get();
+    graphicsPipelineStateDesc.pRootSignature = skinRootSignature_.Get();
     graphicsPipelineStateDesc.InputLayout = inputLayoutDesc;
     graphicsPipelineStateDesc.VS = { vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize() };
     graphicsPipelineStateDesc.PS = { pixeShaderBlob->GetBufferPointer(), pixeShaderBlob->GetBufferSize() };
@@ -453,7 +453,7 @@ void Object3dCommon::SkinPipelineInitialize(DirectXCommon* dxcommon)
     graphicsPipelineStateDesc.DepthStencilState = depthStencilDesc;
     graphicsPipelineStateDesc.DSVFormat = DXGI_FORMAT_D24_UNORM_S8_UINT;
 
-    HRESULT hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&skinPipelineState));
+    HRESULT hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&skinPipelineState_));
     assert(SUCCEEDED(hr));
 }
 
@@ -501,8 +501,8 @@ void Object3dCommon::CSRootSignatureInitialize(DirectXCommon* dxcommon)
         assert(false);
     }
 
-    csRootSignature = nullptr;
-    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&csRootSignature));
+    csRootSignature_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&csRootSignature_));
     assert(SUCCEEDED(hr));
 }
 
@@ -521,10 +521,10 @@ void Object3dCommon::CSPipelineInitialize(DirectXCommon* dxcommon)
         .pShaderBytecode = computeShaderBlob->GetBufferPointer(),
         .BytecodeLength = computeShaderBlob->GetBufferSize()
     };
-    computePipelineStateDesc.pRootSignature = csRootSignature.Get();
+    computePipelineStateDesc.pRootSignature = csRootSignature_.Get();
 
-    csPipelineState = nullptr;
-    hr = dxcommon->GetDevice()->CreateComputePipelineState(&computePipelineStateDesc, IID_PPV_ARGS(&csPipelineState));
+    csPipelineState_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateComputePipelineState(&computePipelineStateDesc, IID_PPV_ARGS(&csPipelineState_));
 }
 
 void Object3dCommon::LinePipelineInitialize(DirectXCommon* dxcommon)
@@ -551,8 +551,8 @@ void Object3dCommon::LinePipelineInitialize(DirectXCommon* dxcommon)
         Logger::Log(reinterpret_cast<char*>(errorBlob->GetBufferPointer()));
         assert(false);
     }
-    lineRootSignature = nullptr;
-    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&lineRootSignature));
+    lineRootSignature_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&lineRootSignature_));
     assert(SUCCEEDED(hr));
 
     // inoutLayout(インぷっぷれっさー)
@@ -575,7 +575,7 @@ void Object3dCommon::LinePipelineInitialize(DirectXCommon* dxcommon)
 
     // PSOの設定
     D3D12_GRAPHICS_PIPELINE_STATE_DESC graphicsPipelineStateDesc { };
-    graphicsPipelineStateDesc.pRootSignature = lineRootSignature.Get();
+    graphicsPipelineStateDesc.pRootSignature = lineRootSignature_.Get();
     graphicsPipelineStateDesc.InputLayout = inputLayoutDesc;
     graphicsPipelineStateDesc.VS = { vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize() };
     graphicsPipelineStateDesc.PS = { pixeShaderBlob->GetBufferPointer(), pixeShaderBlob->GetBufferSize() };
@@ -593,6 +593,6 @@ void Object3dCommon::LinePipelineInitialize(DirectXCommon* dxcommon)
     // 通常描画
     graphicsPipelineStateDesc.SampleMask = D3D12_DEFAULT_SAMPLE_MASK;
 
-    dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&linePipelineState));
+    dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&linePipelineState_));
 }
 }

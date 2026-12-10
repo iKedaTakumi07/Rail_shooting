@@ -102,6 +102,6 @@ void SelectScene::Draw()
 
     stageSelectUI_->SpriteDraw();
 
-    CPUParticleManager::getInstance()->Draw();
+    CPUParticleManager::GetInstance()->Draw();
 }
 }
