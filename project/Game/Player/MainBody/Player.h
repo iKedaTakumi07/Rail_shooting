@@ -110,6 +110,8 @@ private:
     void MoveUpdate();
     void RotateUpdate(bool LB, bool RB, bool isShift, float deltaTime, float length);
     void HoverUpdate(float length);
+    void SearchBreakObjectLockon(const MyEngine::Vector3& forwardDir, float& maxDot, uint32_t& outId, int& outIndex, LockonTargetType& outType) const;
+    void SearchEnemyLockon(const MyEngine::Vector3& forwardDir, float& maxDot, uint32_t& outId, int& outIndex, LockonTargetType& outType) const;
 
     // 弾の制御
     void BulletUpdate();
