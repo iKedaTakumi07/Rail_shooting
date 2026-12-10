@@ -35,8 +35,9 @@ public:
     bool GetIsFlipY() const { return isFlipY_; }
     const MyEngine::Vector2& GetTextureLeftTop() const { return textureLeftTop_; }
     const MyEngine::Vector2& GetTextureSize() const { return textureSize_; }
+
     // setter
-    void SetTexture(const std::string& textureFilePath, bool resetSize = true);
+   void SetTexture(const std::string& textureFilePath, bool resetSize = true);
     void SetPosition(const MyEngine::Vector2& position) { this->position_ = position; }
     void SetRotation(float rotation) { this->rotation_ = rotation; }
     void SetColor(const MyEngine::Vector4& color) { materialData_->color = color; }

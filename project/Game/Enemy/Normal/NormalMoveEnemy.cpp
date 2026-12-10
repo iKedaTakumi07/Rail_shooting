@@ -165,14 +165,14 @@ void NormalMoveEnemy::BulletUpdate()
             newBulletEnemy->SetTargetPosition(player_->GetTranslate());
 
             AddBullet(std::move(newBulletEnemy));
-            interval_ = maxInterval_;
+            interval_ = maxInterval;
         } else if (useBullet_ == 1) {
             std::unique_ptr<EnemyHomingBullet> newBulletEnemy = std::make_unique<EnemyHomingBullet>();
             newBulletEnemy->Initialize(transform_.translate, transform_.rotate);
             newBulletEnemy->SetTargetPosition(player_->GetTranslate());
 
             AddBullet(std::move(newBulletEnemy));
-            interval_ = maxInterval_;
+            interval_ = maxInterval;
         }
     }
 

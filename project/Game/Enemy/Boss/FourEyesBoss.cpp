@@ -327,8 +327,8 @@ void FourEyesBoss::StartAppearance()
     appearanceTimer_ = 0.0f;
 
     transform_.translate = centerPos_;
-    transform_.translate.y = centerPos_.y + kStartOffsetY_;
-    transform_.rotate.y = kStartRotateY_;
+    transform_.translate.y = centerPos_.y + kStartOffsetY;
+    transform_.rotate.y = kStartRotateY;
 
     mainBodyObject_->SetTranslate(transform_.translate);
     mainBodyObject_->SetRotate(transform_.rotate);
@@ -339,18 +339,18 @@ void FourEyesBoss::UpdateAppearance(float deltaTime)
 {
     appearanceTimer_ += deltaTime;
 
-    float t = appearanceTimer_ / kAppearanceDuration_;
+    float t = appearanceTimer_ / kAppearanceDuration;
     t = std::clamp(t, 0.0f, 1.0f);
 
     float easeT = 1 - (1 - t) * (1 - t);
 
-    float currentOffsetY = kStartOffsetY_ * (1.0f - easeT);
+    float currentOffsetY = kStartOffsetY * (1.0f - easeT);
     transform_.translate.y = centerPos_.y + currentOffsetY;
 
-    transform_.rotate.y = kStartRotateY_ * (1.0f - easeT);
+    transform_.rotate.y = kStartRotateY * (1.0f - easeT);
 
     Vector3 pos = CameraManager::GetInstance()->GetActiveCamera()->GetTranslate();
-    pos.z = pos.z + offsetPosZ_;
+    pos.z = pos.z + offsetPosZ;
     transform_.translate.z = pos.z;
 
     UIUpdate();
@@ -359,7 +359,7 @@ void FourEyesBoss::UpdateAppearance(float deltaTime)
     mainBodyObject_->Update();
     UpdateGunObjects();
 
-    if (appearanceTimer_ >= kAppearanceDuration_) {
+    if (appearanceTimer_ >= kAppearanceDuration) {
         isAppearing_ = false; // 演出終了
     }
 }
@@ -376,13 +376,13 @@ void FourEyesBoss::StartDeathProduction()
 void FourEyesBoss::UpdateDeathProduction(float deltaTime)
 {
     deathTimer_ += deltaTime;
-    if (deathTimer_ >= kdeathTimer_) {
+    if (deathTimer_ >= kdeathTimer) {
         isAvile_ = false;
         return;
     }
 
     if (!isDeadMoveCompletion_) {
-        float t = (deathTimer_ + 4.0f) / kdeathTimer_;
+        float t = (deathTimer_ + 4.0f) / kdeathTimer;
         t = std::clamp(t, 0.0f, 1.0f);
         if (t >= 1.0f) {
             isDeadMoveCompletion_ = true;
@@ -392,7 +392,7 @@ void FourEyesBoss::UpdateDeathProduction(float deltaTime)
 
     } else {
         // 死亡時間までパーティクルとscaleいじいじ
-        float scaleTimer = deathTimer_ - (kdeathTimer_ * 0.5f);
+        float scaleTimer = deathTimer_ - (kdeathTimer * 0.5f);
 
         const float kFrequency = 19.0f;
         const float kAmplitude = 0.3f;
@@ -403,7 +403,7 @@ void FourEyesBoss::UpdateDeathProduction(float deltaTime)
     }
 
     Vector3 pos = CameraManager::GetInstance()->GetActiveCamera()->GetTranslate();
-    pos.z = pos.z + offsetPosZ_;
+    pos.z = pos.z + offsetPosZ;
     transform_.translate.z = pos.z;
 
     UpdateGun();
@@ -431,15 +431,15 @@ void FourEyesBoss::OnSpecialAttackFinished()
         currentSpecialState_->Exit(*this);
         currentSpecialState_.reset();
     }
-    interval_ = maxInterval_; // タイマーリセット
+    interval_ = maxInterval; // タイマーリセット
     moveTimer_ = 0.0f;
     ResetPrevPosition(transform_.translate);
 }
 
 Vector3 FourEyesBoss::GetSpecialTargetCenter() const
 {
-    float camZ = camera_ ? camera_->GetTranslate().z : (transform_.translate.z - offsetPosZ_);
-    return { centerPos_.x, centerPos_.y, camZ + offsetPosZ_ };
+    float camZ = camera_ ? camera_->GetTranslate().z : (transform_.translate.z - offsetPosZ);
+    return { centerPos_.x, centerPos_.y, camZ + offsetPosZ };
 }
 
 void FourEyesBoss::SetSpecialPosition(const Vector3& pos)
@@ -541,7 +541,7 @@ void FourEyesBoss::FireFourWayBullets()
             ExecuteLaserFire();
         }
 
-        interval_ = maxInterval_;
+        interval_ = maxInterval;
     }
 
     if (player_) {
@@ -553,13 +553,13 @@ void FourEyesBoss::MoveUpdate()
 {
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
 
-    moveTimer_ += deltaTime * kMoveSpeed_;
+    moveTimer_ += deltaTime * kMoveSpeed;
 
-    transform_.translate.x = centerPos_.x + kAmplitudeX_ * std::sin(moveTimer_);
-    transform_.translate.y = centerPos_.y + kAmplitudeY_ * std::sin(moveTimer_ * 2.0f);
+    transform_.translate.x = centerPos_.x + kAmplitudeX * std::sin(moveTimer_);
+    transform_.translate.y = centerPos_.y + kAmplitudeY * std::sin(moveTimer_ * 2.0f);
 
     Vector3 pos = CameraManager::GetInstance()->GetActiveCamera()->GetTranslate();
-    pos.z = pos.z + offsetPosZ_;
+    pos.z = pos.z + offsetPosZ;
     transform_.translate.z = pos.z;
 
     mainBodyObject_->SetTranslate(transform_.translate);

@@ -52,10 +52,10 @@ private:
     MyEngine::Vector2 defeatsBaseSize_ { 1.0f, 1.0f };
 
     float animatonUITimer_ = 0.5f;
-    static constexpr float kAnimatonUIDuration_ = 0.5f;
+    static constexpr float kAnimatonUIDuration = 0.5f;
 
     float windowUITimer_ = 0.2f;
-    static constexpr float kwindowUIDuration_ = 0.2f;
+    static constexpr float kwindowUIDuration = 0.2f;
 
     bool isUIDraw_ = false;
     bool isUIAnimationEnd_ = false;

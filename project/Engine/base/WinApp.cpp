@@ -57,7 +57,7 @@ void WinApp::Initialize()
     RegisterClass(&wc_);
 
     // ウィンドウサイズを表す構造体にクライアント領域を入れる
-    RECT wrc = { 0, 0, kClientWidth_, kClientHeight_ };
+    RECT wrc = { 0, 0, kClientWidth, kClientHeight };
 
     // クライアント領域を元に実際のサイズをwrcを変更してもらう
     AdjustWindowRect(&wrc, WS_OVERLAPPEDWINDOW, false);

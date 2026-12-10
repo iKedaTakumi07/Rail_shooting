@@ -195,7 +195,7 @@ void CPUParticleManager::Update()
             if (useBillboard_) {
                 worldMatrix = Multiply(worldMatrix, billboardMatrix);
             }
-            Matrix4x4 projectionMatrix = MakePrespectiveFovMatrix(0.45f, float(winApp_->kClientWidth_) / float(winApp_->kClientHeight_), 0.1f, 100.0f);
+            Matrix4x4 projectionMatrix = MakePrespectiveFovMatrix(0.45f, float(winApp_->kClientWidth) / float(winApp_->kClientHeight), 0.1f, 100.0f);
             Matrix4x4 worldViewProjectionMatrix = Multiply(worldMatrix, Multiply(viewMatrix, projectionMatrix));
 
             // インスタンシングデータ書き込み
@@ -525,7 +525,7 @@ void CPUParticleManager::CreateParticleGroup(const std::string& name, const std:
     particleGroups_.emplace(name, std::move(group));
 }
 
-void CPUParticleManager::Emit(const std::string name, const Transform& transform, uint32_t count, const EmitterParam& param)
+void CPUParticleManager::Emit(const std::string& name, const Transform& transform, uint32_t count, const EmitterParam& param)
 {
     auto it = particleGroups_.find(name);
     assert(it != particleGroups_.end());

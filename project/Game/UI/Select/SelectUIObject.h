@@ -75,7 +75,7 @@ private:
     bool isMoving_ = false;
     float moveTimer_ = 0.0f;
     float moveDuration_ = 0.25f;
-    static constexpr float kmoveDuration_ = 0.25f;
+    static constexpr float kmoveDuration = 0.25f;
 
     // 出撃タイマー
     static constexpr float kRiseDuration = 0.3f;

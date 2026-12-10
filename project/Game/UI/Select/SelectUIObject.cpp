@@ -146,7 +146,7 @@ void SelectUIObject::ChangeStage(int stageIndex)
     targetPlanetPos_ = Vector3(stagePos_[idx].x, stagePos_[idx].y - 1.0f, -2.0f);
 
     moveTimer_ = 0.0f;
-    moveDuration_ = kmoveDuration_;
+    moveDuration_ = kmoveDuration;
     isMoving_ = true;
 }
 

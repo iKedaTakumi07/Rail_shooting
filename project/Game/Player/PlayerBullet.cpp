@@ -301,7 +301,7 @@ void PlayerBullet::ShockwaveUpdate(float deltaTime)
 
     // 衝撃波の半径を徐々に拡大する（広範攻撃判定）
 
-    radius_ += kExpandSpeed_ * deltaTime;
+    radius_ += kExpandSpeed * deltaTime;
 
     // 寿命到達で完全消滅
     if (shockwaveTimer_ <= 0.0f) {

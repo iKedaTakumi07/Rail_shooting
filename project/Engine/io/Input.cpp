@@ -136,18 +136,18 @@ Vector2 Input::NormalizeStick(SHORT x, SHORT y, SHORT deadZone) const
     if (std::abs(normalizedX) < deadZone) {
         normalizedX = 0.0f;
     } else if (normalizedX > 0.0f) {
-        normalizedX = (normalizedX - deadZone) / (kThumbStickPositiveMax_ - deadZone);
+        normalizedX = (normalizedX - deadZone) / (kThumbStickPositiveMax - deadZone);
     } else {
-        normalizedX = (normalizedX + deadZone) / (kThumbStickNegativeMax_ - deadZone);
+        normalizedX = (normalizedX + deadZone) / (kThumbStickNegativeMax - deadZone);
     }
 
     // Y軸
     if (std::abs(normalizedY) < deadZone) {
         normalizedY = 0.0f;
     } else if (normalizedY > 0.0f) {
-        normalizedY = (normalizedY - deadZone) / (kThumbStickPositiveMax_ - deadZone);
+        normalizedY = (normalizedY - deadZone) / (kThumbStickPositiveMax - deadZone);
     } else {
-        normalizedY = (normalizedY + deadZone) / (kThumbStickNegativeMax_ - deadZone);
+        normalizedY = (normalizedY + deadZone) / (kThumbStickNegativeMax - deadZone);
     }
     return { std::clamp(normalizedX, -1.0f, 1.0f), std::clamp(normalizedY, -1.0f, 1.0f) };
 }
@@ -195,7 +195,7 @@ float Input::GetLeftTrigger() const
     if (trigger < XINPUT_GAMEPAD_TRIGGER_THRESHOLD) {
         return 0.0f;
     }
-    return static_cast<float>(trigger - XINPUT_GAMEPAD_TRIGGER_THRESHOLD) / (kTriggerMax_ - XINPUT_GAMEPAD_TRIGGER_THRESHOLD);
+    return static_cast<float>(trigger - XINPUT_GAMEPAD_TRIGGER_THRESHOLD) / (kTriggerMax - XINPUT_GAMEPAD_TRIGGER_THRESHOLD);
 }
 
 float Input::GetRightTrigger() const
@@ -207,6 +207,6 @@ float Input::GetRightTrigger() const
     if (trigger < XINPUT_GAMEPAD_TRIGGER_THRESHOLD) {
         return 0.0f;
     }
-    return static_cast<float>(trigger - XINPUT_GAMEPAD_TRIGGER_THRESHOLD) / (kTriggerMax_ - XINPUT_GAMEPAD_TRIGGER_THRESHOLD);
+    return static_cast<float>(trigger - XINPUT_GAMEPAD_TRIGGER_THRESHOLD) / (kTriggerMax - XINPUT_GAMEPAD_TRIGGER_THRESHOLD);
 }
 }

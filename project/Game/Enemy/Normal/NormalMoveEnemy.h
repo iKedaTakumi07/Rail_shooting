@@ -63,7 +63,7 @@ private:
     int Score_ = 1;
 
     float interval_ = 3.0f; // 弾を発射する間隔
-    static inline const float maxInterval_ = 3.0f; // 間隔
+    static inline const float maxInterval = 3.0f; // 間隔
 
     MyEngine::Vector3 move_ = { 0.0f };
     MyEngine::Vector3 basePos_ = { 0.0f }; // 折り返し地点の中心位置

@@ -54,7 +54,7 @@ private:
     std::mt19937 randomEngine_;
 
     float attackTimer_ = 10.0f; // オート射撃間隔
-    const float kAttackTimer_ = 10.0f; // オート射撃間隔
+    const float kAttackTimer = 10.0f; // オート射撃間隔
     bool isAttack_ = false; // 発射フラグ
     bool isSortie_ = false; // シーンチェンジ演出
     bool isIntro_ = true;
@@ -63,16 +63,16 @@ private:
     float kIntroTimer_ = 1.0f;
     float sortieTimer_ = 2.0f;
     float sonicBoomTimer_ = 0.1f;
-    const float kSonicBoomTimer_ = 0.1f;
+    const float kSonicBoomTimer = 0.1f;
     float kSortieTimer_ = 2.0f;
     float patternInterval_ = 2.0f; // stat切り替え時間
-    const float kPatternInterval_ = 2.0f;
+    const float kPatternInterval = 2.0f;
 
     // 移動系パラメータ
-    const float kCharacterSpeed_ = 0.05f; // 最高速度
-    const float kAcceleration_ = 0.005f; // 加速度
-    const float shiftUpSpeed_ = 1.1f; // シフト(高速旋回)乗算倍率
-    const float kFriction_ = 0.87f; // 摩擦抵抗
+    const float kCharacterSpeed = 0.05f; // 最高速度
+    const float kAcceleration = 0.005f; // 加速度
+    const float shiftUpSpeed = 1.1f; // シフト(高速旋回)乗算倍率
+    const float kFriction = 0.87f; // 摩擦抵抗
 
     float upDownSwitchTimer_ = 2.0f; // 上昇下降切り替え時間
     float dirY_ = 1.0f;
@@ -80,11 +80,11 @@ private:
     float dirX_ = 1.0f;
 
     // 行動パターン系
-    const float kMaxRollShift_ = std::numbers::pi_v<float> * 0.5f; // AD+shift時90°Z軸回転
-    const float kMaxRollNormal_ = 0.35f; // 非shift時、横移動時の回転
-    const float kMaxPitchAngle_ = 0.45f; // 上下移動時の回転
-    const float kMaxYawAngle_ = 0.35f; // 横移動時の回転
-    const float kShiftYawFactor_ = 0.05f; // shift時にy回転を抑える減衰係数
+    const float kMaxRollShift = std::numbers::pi_v<float> * 0.5f; // AD+shift時90°Z軸回転
+    const float kMaxRollNormal = 0.35f; // 非shift時、横移動時の回転
+    const float kMaxPitchAngle = 0.45f; // 上下移動時の回転
+    const float kMaxYawAngle = 0.35f; // 横移動時の回転
+    const float kShiftYawFactor = 0.05f; // shift時にy回転を抑える減衰係数
 
     MyEngine::Transform transform_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // モデル座標
     MyEngine::Vector3 localPos_ = { 0.0f, 0.0f, 0.0f };
@@ -97,7 +97,7 @@ private:
     MyEngine::Vector3 endPos_ = { 0.0f, 0.0f, 0.0f }; // 終了座標
     MyEngine::Vector3 minPos_ = { 0.0f, -4.0f, -10.0f }; // 動ける範囲(x:進行方向 y:上下 z:左右)
     MyEngine::Vector3 maxPos_ = { 0.0f, 4.0f, 5.0f }; // 動ける範囲(x:進行方向 y:上下 z:左右)
-    static constexpr MyEngine::Vector3 kPowerUnitPos_ = { -0.5f, 0.05f, 0.0f };
+    static constexpr MyEngine::Vector3 kPowerUnitPos = { -0.5f, 0.05f, 0.0f };
 
     // 3dモデル
     std::unique_ptr<MyEngine::Model> playerModel_;

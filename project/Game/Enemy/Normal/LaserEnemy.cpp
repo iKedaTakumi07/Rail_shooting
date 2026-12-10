@@ -262,7 +262,7 @@ void LaserEnemy::BulletUpdate()
             newBulletEnemy->SetTargetPosition(player_->GetTranslate());
 
             AddBullet(std::move(newBulletEnemy));
-            interval_ = maxInterval_;
+            interval_ = maxInterval;
         }
     }
 
