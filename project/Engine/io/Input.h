@@ -78,9 +78,9 @@ private:
     void UpdateLastInputDevice();
 
 private:
-    static constexpr float kThumbStickPositiveMax_ = 32767.0f;
-    static constexpr float kThumbStickNegativeMax_ = 32768.0f;
-    static constexpr float kTriggerMax_ = 255.0f;
+    static constexpr float kThumbStickPositiveMax = 32767.0f;
+    static constexpr float kThumbStickNegativeMax = 32768.0f;
+    static constexpr float kTriggerMax = 255.0f;
 
 private:
     // 全キーの入力状態を取得する

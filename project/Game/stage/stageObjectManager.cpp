@@ -176,7 +176,7 @@ void StageObjectManager::ReloadJson(const std::string& filePath)
     if (player_) {
         float currentZ = player_->GetTranslate().z;
         while (currentSpawnIndex_ < popDatas_.size() && popDatas_[currentSpawnIndex_].spawn_Z <= currentZ) {
-            if (popDatas_[currentSpawnIndex_].popPosition.z - currentZ >= kDespawnDistance_) {
+            if (popDatas_[currentSpawnIndex_].popPosition.z - currentZ >= kDespawnDistance) {
                 PopEnemyCheck(popDatas_[currentSpawnIndex_]);
             }
             currentSpawnIndex_++;
@@ -266,8 +266,8 @@ void StageObjectManager::GrauondInitialize()
 
     section_ = 0;
     grauondtransform_.translate.z = 0.0f;
-    grauondtransform2_.translate.z = grauondSize_;
-    grauondtransform3_.translate.z = grauondSize_ * 2;
+    grauondtransform2_.translate.z = grauondSize;
+    grauondtransform3_.translate.z = grauondSize * 2;
 
     grauondtransform_.translate.y = center_.y;
     grauondtransform2_.translate.y = center_.y;
@@ -277,10 +277,10 @@ void StageObjectManager::GrauondInitialize()
 void StageObjectManager::GrauondUpdate()
 {
     Vector3 pos = player_->GetTranslate();
-    if (pos.z >= grauondtransform_.translate.z + grauondSize_) {
+    if (pos.z >= grauondtransform_.translate.z + grauondSize) {
         grauondtransform_.translate.z = grauondtransform2_.translate.z;
         grauondtransform2_.translate.z = grauondtransform3_.translate.z;
-        grauondtransform3_.translate.z = grauondtransform3_.translate.z + grauondSize_;
+        grauondtransform3_.translate.z = grauondtransform3_.translate.z + grauondSize;
     }
 
     grauond3d_->SetTranslate(grauondtransform_.translate);

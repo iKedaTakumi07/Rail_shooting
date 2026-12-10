@@ -113,7 +113,7 @@ void TitleFloating::SortieUpdate(float deltaTime)
 
         if (sonicBoomTimer_ <= 0.0f) {
             sonicBoomParticle_->NewParticle(prePos_, transform_.translate);
-            sonicBoomTimer_ = kSonicBoomTimer_;
+            sonicBoomTimer_ = kSonicBoomTimer;
         }
 
     } else {
@@ -132,7 +132,7 @@ void TitleFloating::SortieUpdate(float deltaTime)
         transform_.rotate = Lerp(startRotate_, endRotate_, easeT);
     }
 
-    playerPowerUnitLaser_->NewParticle(prePos_, transform_, kPowerUnitPos_);
+    playerPowerUnitLaser_->NewParticle(prePos_, transform_, kPowerUnitPos);
 }
 
 void TitleFloating::MoveUpdate(float deltaTime)
@@ -145,7 +145,7 @@ void TitleFloating::MoveUpdate(float deltaTime)
     patternInterval_ -= deltaTime;
     if (patternInterval_ <= 0.0f) {
         std::uniform_int_distribution<int> dist(0, 1);
-        patternInterval_ = kPatternInterval_;
+        patternInterval_ = kPatternInterval;
         movePattern_ = MoveState(dist(randomEngine_));
     }
 
@@ -190,8 +190,8 @@ void TitleFloating::MoveUpdate(float deltaTime)
         inputDir.y /= length;
     }
 
-    float currentAccel = isShift ? kAcceleration_ * shiftUpSpeed_ : kAcceleration_; // 加速度
-    float currentMaxSpeed = isShift ? kCharacterSpeed_ * shiftUpSpeed_ : kCharacterSpeed_; // 速度
+    float currentAccel = isShift ? kAcceleration * shiftUpSpeed : kAcceleration; // 加速度
+    float currentMaxSpeed = isShift ? kCharacterSpeed * shiftUpSpeed : kCharacterSpeed; // 速度
 
     // 指定方向に加速
     velocity_.z += inputDir.z * currentAccel;
@@ -199,9 +199,9 @@ void TitleFloating::MoveUpdate(float deltaTime)
     velocity_.x += inputDir.x * currentAccel;
 
     // 摩擦による減速
-    velocity_.z *= kFriction_;
-    velocity_.y *= kFriction_;
-    velocity_.x *= kFriction_;
+    velocity_.z *= kFriction;
+    velocity_.y *= kFriction;
+    velocity_.x *= kFriction;
 
     // 最高速の制限
     float speed = std::sqrt(velocity_.z * velocity_.z + velocity_.y * velocity_.y + velocity_.x * velocity_.x);
@@ -226,12 +226,12 @@ void TitleFloating::MoveUpdate(float deltaTime)
     RoateUpdate(deltaTime, currentAccel, isShift);
     BulletUpdate(deltaTime);
 
-    playerPowerUnitLaser_->NewParticle(prePos_, transform_, kPowerUnitPos_);
+    playerPowerUnitLaser_->NewParticle(prePos_, transform_, kPowerUnitPos);
 }
 
 void TitleFloating::RoateUpdate(float deltaTime, float currentAccel, bool isShift)
 {
-    float maxTheoreticalSpeed = currentAccel / (1.0f - kFriction_);
+    float maxTheoreticalSpeed = currentAccel / (1.0f - kFriction);
 
     float ratioX = std::clamp(velocity_.x / maxTheoreticalSpeed, -1.0f, 1.0f);
     float ratioY = std::clamp(velocity_.y / maxTheoreticalSpeed, -1.0f, 1.0f);
@@ -242,13 +242,13 @@ void TitleFloating::RoateUpdate(float deltaTime, float currentAccel, bool isShif
     float targetRotateZ = 0.0f;
 
     if (isShift) {
-        targetRotateX = -ratioY * kMaxPitchAngle_;
-        targetRotateY = (ratioX * kMaxYawAngle_) * kShiftYawFactor_;
-        targetRotateZ = -ratioX * kMaxRollShift_;
+        targetRotateX = -ratioY * kMaxPitchAngle;
+        targetRotateY = (ratioX * kMaxYawAngle) * kShiftYawFactor;
+        targetRotateZ = -ratioX * kMaxRollShift;
     } else {
-        targetRotateX = -ratioY * kMaxPitchAngle_;
-        targetRotateY = ratioX * kMaxYawAngle_;
-        targetRotateZ = -ratioX * kMaxRollNormal_;
+        targetRotateX = -ratioY * kMaxPitchAngle;
+        targetRotateY = ratioX * kMaxYawAngle;
+        targetRotateZ = -ratioX * kMaxRollNormal;
     }
 
     // 補間処理 (フレームレート非依存)

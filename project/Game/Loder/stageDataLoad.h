@@ -25,7 +25,7 @@ public:
     const std::string& GetStageData() const { return loadStageData_; };
     const std::string& GetEnemyPopData() const { return loadEnemyPopData_; };
     const int GetloadNumber() const { return loadNumber_; };
-    const int GetMaxStage() const { return maxStage_; }
+    const int GetMaxStage() const { return maxStage; }
 
 private:
     friend struct std::default_delete<StageDataLoad>;
@@ -35,7 +35,7 @@ private:
 private:
     static std::unique_ptr<StageDataLoad> instance_;
 
-    static constexpr int maxStage_ = 2;
+    static constexpr int maxStage = 2;
     int loadNumber_ = 1;
     std::string loadStageObjectData_;
     std::string loadStageData_;

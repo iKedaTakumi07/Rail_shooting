@@ -101,13 +101,13 @@ private:
     std::unique_ptr<MyEngine::Sprite> BossWarning_;
 
     float appearanceTimer_ = 0.0f;
-    const float kAppearanceDuration_ = 3.0f;
+    const float kAppearanceDuration = 3.0f;
     float deathTimer_ = 0.0f;
-    const float kdeathTimer_ = 5.0f;
+    const float kdeathTimer = 5.0f;
     MyEngine::Vector3 deadPos_ = { 0.0f, 0.0f, 0.0f };
 
-    const float kStartOffsetY_ = 40.0f;
-    const float kStartRotateY_ = std::numbers::pi_v<float>;
+    const float kStartOffsetY = 40.0f;
+    const float kStartRotateY = std::numbers::pi_v<float>;
 
     MyEngine::Transform transform_ = { 0.0f }; // 座標系
     MyEngine::Vector3 centerPos_ = { 0.0f }; // 中心位置
@@ -120,13 +120,13 @@ private:
     bool isDeadMoveCompletion_ = false;
 
     float interval_ = 3.0f; // 弾を発射する間隔
-    static inline const float maxInterval_ = 3.0f; // 間隔
-    const float offsetPosZ_ = 65.0f; // カメラと離す距離
+    static inline const float maxInterval = 3.0f; // 間隔
+    const float offsetPosZ = 65.0f; // カメラと離す距離
 
     float moveTimer_ = 0.0f; // 移動計算用タイマー
-    const float kMoveSpeed_ = 0.5f; // 8の字周回スピード
-    const float kAmplitudeX_ = 10.0f; // 横幅
-    const float kAmplitudeY_ = 5.0f; // 縦幅
+    const float kMoveSpeed = 0.5f; // 8の字周回スピード
+    const float kAmplitudeX = 10.0f; // 横幅
+    const float kAmplitudeY = 5.0f; // 縦幅
 
     // 発射位置,耐久力、当たり判定offset(各頂点の中心位置)
     std::array<BossPart, 4> parts_;

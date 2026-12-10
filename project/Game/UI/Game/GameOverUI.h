@@ -72,11 +72,11 @@ private:
     MyEngine::Vector2 endGameOverPos_ = { 0.0f, 0.0f };
 
     // 各演出の規定時間（秒）
-    static constexpr float kLetterInTime_ = 0.2f;
-    static constexpr float kGameOverShowTime_ = 1.0f;
-    static constexpr float kLetterOutTime_ = 1.0f;
-    static constexpr float kRetryUIShowTime_ = 1.0f;
+    static constexpr float kLetterInTime = 0.2f;
+    static constexpr float kGameOverShowTime = 1.0f;
+    static constexpr float kLetterOutTime = 1.0f;
+    static constexpr float kRetryUIShowTime = 1.0f;
 
     // レターボックスの目標高さ割合 (画面全体の約12%)
-    static constexpr float kTargetLetterboxHeight_ = 0.12f;
+    static constexpr float kTargetLetterboxHeight = 0.12f;
 };

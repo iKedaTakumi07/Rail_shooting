@@ -18,12 +18,12 @@ void IntroUI::Initialize()
 
     introStage_ = std::make_unique<Sprite>();
     introStage_->Initialize(textNumber_[safeIndex]);
-    introStage_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 1.0f));
+    introStage_->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 1.0f));
     introStage_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     introMission_ = std::make_unique<Sprite>();
     introMission_->Initialize("resources/UI/intro/IntroMission.png");
-    introMission_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 3.0f));
+    introMission_->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 3.0f));
     introMission_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 }
 

@@ -141,7 +141,7 @@ void Sprite::Update()
 
     MyEngine::Matrix4x4 worldMatrix = MakeAffineMatrix(transform_.scale, transform_.rotate, transform_.translate);
     MyEngine::Matrix4x4 viewMatrixSprite = MyEngine::MakeIdentity4x4();
-    MyEngine::Matrix4x4 projectionMatrixSprite = MyEngine::MakeOrthographicMatrix(0.0f, 0.0f, float(WinApp::GetInstance()->kClientWidth_), float(WinApp::GetInstance()->kClientHeight_), 0.0f, 100.0f);
+    MyEngine::Matrix4x4 projectionMatrixSprite = MyEngine::MakeOrthographicMatrix(0.0f, 0.0f, float(WinApp::GetInstance()->kClientWidth), float(WinApp::GetInstance()->kClientHeight), 0.0f, 100.0f);
     MyEngine::Matrix4x4 worldViewProjectionMatrixSprite = Multiply(worldMatrix, Multiply(viewMatrixSprite, projectionMatrixSprite));
     transformationMatrixData_->WVP = worldViewProjectionMatrixSprite;
     transformationMatrixData_->world = worldMatrix;

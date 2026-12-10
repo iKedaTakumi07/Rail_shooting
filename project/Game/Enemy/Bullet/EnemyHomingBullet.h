@@ -59,7 +59,7 @@ private:
     bool isDead_ = false;
 
     float particleTimer_ = 0.0f; // 経過時間タイマー
-    const float kParticleInterval_ = 0.025f; // パーティクル発生間隔
+    const float kParticleInterval = 0.025f; // パーティクル発生間隔
 
     int dameg_ = 2;
 

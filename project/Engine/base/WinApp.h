@@ -47,8 +47,8 @@ private:
 
 public:
     // クライアント領域のサイズ
-    static const int32_t kClientWidth_ = 1280;
-    static const int32_t kClientHeight_ = 720;
+    static const int32_t kClientWidth = 1280;
+    static const int32_t kClientHeight = 720;
 
 private:
     // ウィンドウハンドル

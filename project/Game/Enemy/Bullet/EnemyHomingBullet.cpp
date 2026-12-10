@@ -72,7 +72,7 @@ void EnemyHomingBullet::UpdatePause()
 void EnemyHomingBullet::Draw()
 {
 
-    if (particleTimer_ >= kParticleInterval_) {
+    if (particleTimer_ >= kParticleInterval) {
         // リセット
         particleTimer_ = 0.0f;
         laserParticle_->NewParticle(transform_);

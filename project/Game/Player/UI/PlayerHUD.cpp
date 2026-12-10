@@ -48,19 +48,19 @@ void PlayerHUD::Initialize()
 
     playerMaxHpUI_ = std::make_unique<Sprite>();
     playerMaxHpUI_->Initialize("resources/player/playerHpUI2.png");
-    playerMaxHpUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 1280.0f, WinApp::kClientHeight_ / 720.0f * 12.0f));
+    playerMaxHpUI_->SetPosition(Vector2(WinApp::kClientWidth / 1280.0f, WinApp::kClientHeight / 720.0f * 12.0f));
 
     playerHpUI_ = std::make_unique<Sprite>();
     playerHpUI_->Initialize("resources/player/playerHpUI3.png");
-    playerHpUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 1280.0f, WinApp::kClientHeight_ / 720.0f * 12.0f));
+    playerHpUI_->SetPosition(Vector2(WinApp::kClientWidth / 1280.0f, WinApp::kClientHeight / 720.0f * 12.0f));
 
     playerBoostFrameUI_ = std::make_unique<Sprite>();
     playerBoostFrameUI_->Initialize("resources/player/playerBoostFrame.png");
-    playerBoostFrameUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 1280.0f, WinApp::kClientHeight_ / 720.0f * 48.0f));
+    playerBoostFrameUI_->SetPosition(Vector2(WinApp::kClientWidth / 1280.0f, WinApp::kClientHeight / 720.0f * 48.0f));
 
     playerBoostGaugeUI_ = std::make_unique<Sprite>();
     playerBoostGaugeUI_->Initialize("resources/player/playerBoostGauge.png");
-    playerBoostGaugeUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 1280.0f, WinApp::kClientHeight_ / 720.0f * 48.0f));
+    playerBoostGaugeUI_->SetPosition(Vector2(WinApp::kClientWidth / 1280.0f, WinApp::kClientHeight / 720.0f * 48.0f));
 
     Vector2 ScorewindouPosOffset = { -48.0f, -36.0f };
     scoreWindowUI_ = std::make_unique<Sprite>();
@@ -69,11 +69,11 @@ void PlayerHUD::Initialize()
 
     playerHpWindowUI_ = std::make_unique<Sprite>();
     playerHpWindowUI_->Initialize("resources/player/playerHpWindowUI.png");
-    playerHpWindowUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 1280.0f, WinApp::kClientHeight_ / 720.0f));
+    playerHpWindowUI_->SetPosition(Vector2(WinApp::kClientWidth / 1280.0f, WinApp::kClientHeight / 720.0f));
 
     playerOperationInstructionsUI_ = std::make_unique<Sprite>();
     playerOperationInstructionsUI_->Initialize("resources/UI/Game/guide_a.png");
-    playerOperationInstructionsUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 1280.0f, WinApp::kClientHeight_ / 4.0f * 3.0f));
+    playerOperationInstructionsUI_->SetPosition(Vector2(WinApp::kClientWidth / 1280.0f, WinApp::kClientHeight / 4.0f * 3.0f));
     playerOperationInstructionsUI_->SetColor(Vector4(1.0f, 1.0f, 1.0f, 0.5f));
 
     for (size_t i = 0; i < scoreNumber_.size(); ++i) {
@@ -270,6 +270,6 @@ Vector2 PlayerHUD::WorldToScreen(const Vector3& worldPos, Camera* camera) const
     float ndcY = y / w;
 
     return Vector2(
-        (ndcX + 1.0f) * 0.5f * static_cast<float>(WinApp::kClientWidth_),
-        (1.0f - ndcY) * 0.5f * static_cast<float>(WinApp::kClientHeight_));
+        (ndcX + 1.0f) * 0.5f * static_cast<float>(WinApp::kClientWidth),
+        (1.0f - ndcY) * 0.5f * static_cast<float>(WinApp::kClientHeight));
 }

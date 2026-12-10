@@ -65,8 +65,8 @@ private:
     // スコアUI
     // 文字のスペース
     MyEngine::Vector2 size_ = { 32.0f, 40.0f };
-    float startX = MyEngine::WinApp::kClientWidth_ - (size_.x * 3.0f);
-    float startY = MyEngine::WinApp::kClientHeight_ / MyEngine::WinApp::kClientHeight_;
+    float startX = MyEngine::WinApp::kClientWidth - (size_.x * 3.0f);
+    float startY = MyEngine::WinApp::kClientHeight / MyEngine::WinApp::kClientHeight;
 
     int preScore_ = 0;
     std::array<std::string, 10> numberList_; // マクロもどき

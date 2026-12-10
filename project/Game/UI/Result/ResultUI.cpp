@@ -45,37 +45,37 @@ void ResultUI::Initialize()
     // ウインドウ
     resultWindowUI_ = std::make_unique<Sprite>();
     resultWindowUI_->Initialize("resources/UI/ResultWindow.png");
-    resultWindowUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 4.0f));
+    resultWindowUI_->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 4.0f));
     resultWindowUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     // リザルト
     resultUI_ = std::make_unique<Sprite>();
     resultUI_->Initialize("resources/UI/ResultUI1.png");
-    resultUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 1.0f));
+    resultUI_->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 1.0f));
     resultUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     // 撃破数
     defeats_ = std::make_unique<Sprite>();
     defeats_->Initialize("resources/UI/ResultUI2.png");
-    defeats_->SetPosition(Vector2(WinApp::kClientWidth_ / 3.0f, WinApp::kClientHeight_ / 8.0f * 3.0f)); // 中心位置
+    defeats_->SetPosition(Vector2(WinApp::kClientWidth / 3.0f, WinApp::kClientHeight / 8.0f * 3.0f)); // 中心位置
     defeats_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     // 最大hit数
     maxHITUI_ = std::make_unique<Sprite>();
     maxHITUI_->Initialize("resources/UI/ResultUI3.png");
-    maxHITUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 3.0f, WinApp::kClientHeight_ / 8.0f * 5.0f));
+    maxHITUI_->SetPosition(Vector2(WinApp::kClientWidth / 3.0f, WinApp::kClientHeight / 8.0f * 5.0f));
     maxHITUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     // 勲章
     medalUI_ = std::make_unique<Sprite>();
     medalUI_->Initialize("resources/UI/medal.png");
-    medalUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 4.0f * 3.0f, WinApp::kClientHeight_ / 8.0f * 3.0f));
+    medalUI_->SetPosition(Vector2(WinApp::kClientWidth / 4.0f * 3.0f, WinApp::kClientHeight / 8.0f * 3.0f));
     medalUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     // 案内
     selectUI_ = std::make_unique<Sprite>();
     selectUI_->Initialize("resources/UI/ResultUI4_a.png");
-    selectUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 7.0f)); // 中心位置
+    selectUI_->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 7.0f)); // 中心位置
     selectUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     resultUIBaseSize_ = resultUI_->GetSize();
@@ -182,8 +182,8 @@ void ResultUI::SpritDraw()
 void ResultUI::StartAnimation()
 {
     isUIDraw_ = true;
-    windowUITimer_ = kwindowUIDuration_;
-    animatonUITimer_ = kAnimatonUIDuration_;
+    windowUITimer_ = kwindowUIDuration;
+    animatonUITimer_ = kAnimatonUIDuration;
     numberAnimationTimer_ = 2.0f;
 
     isWindowAnimationEnd_ = false;
@@ -218,7 +218,7 @@ void ResultUI::WindowOpen(float deltaTime)
     }
 
     windowUITimer_ -= deltaTime;
-    float t = std::clamp(1.0f - (windowUITimer_ / kwindowUIDuration_), 0.0f, 1.0f);
+    float t = std::clamp(1.0f - (windowUITimer_ / kwindowUIDuration), 0.0f, 1.0f);
     if (t >= 1.0f) {
         isWindowAnimationEnd_ = true;
     }
@@ -241,9 +241,9 @@ void ResultUI::SetNumber()
     maxHitDigits_[2] = tempMaxHit % 10;
 
     // 文字のスペース
-    float startX = WinApp::kClientWidth_ / 2.0f;
-    float startY = WinApp::kClientHeight_ / 8.0f * 3.0f;
-    float maxHitStartY = WinApp::kClientHeight_ / 8.0f * 5.0f;
+    float startX = WinApp::kClientWidth / 2.0f;
+    float startY = WinApp::kClientHeight / 8.0f * 3.0f;
+    float maxHitStartY = WinApp::kClientHeight / 8.0f * 5.0f;
     float spriteSpacing = 64.0f;
 
     // 撃破点
@@ -312,7 +312,7 @@ void ResultUI::ResultUIUpdate(float deltaTime)
     }
 
     animatonUITimer_ -= deltaTime;
-    float t = std::clamp(1.0f - (animatonUITimer_ / kAnimatonUIDuration_), 0.0f, 1.0f);
+    float t = std::clamp(1.0f - (animatonUITimer_ / kAnimatonUIDuration), 0.0f, 1.0f);
     if (t >= 1.0f) {
         isUIAnimationEnd_ = true;
     }

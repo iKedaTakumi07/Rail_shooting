@@ -9,24 +9,24 @@ void GameOverUI::Initialize()
 
     gameOver_ = std::make_unique<Sprite>();
     gameOver_->Initialize("resources/UI/Game/GameOverUI.png");
-    gameOver_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 3.0f));
+    gameOver_->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 3.0f));
     gameOver_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     retirementUI_ = std::make_unique<Sprite>();
     retirementUI_->Initialize("resources/UI/Game/RetirementUI.png");
-    retirementUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 4.0f, WinApp::kClientHeight_ / 8.0f * 5.0f));
+    retirementUI_->SetPosition(Vector2(WinApp::kClientWidth / 4.0f, WinApp::kClientHeight / 8.0f * 5.0f));
     retirementUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     retryUI_ = std::make_unique<Sprite>();
     retryUI_->Initialize("resources/UI/Game/RetryUI.png");
-    retryUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 4.0f * 3.0f, WinApp::kClientHeight_ / 8.0f * 5.0f));
+    retryUI_->SetPosition(Vector2(WinApp::kClientWidth / 4.0f * 3.0f, WinApp::kClientHeight / 8.0f * 5.0f));
     retryUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     phase_ = Phase::kNone;
     timer_ = 0.0f;
 
-    baseGameOverPos_ = Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 3.0f);
-    endGameOverPos_ = Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 16.0f * 3.0f);
+    baseGameOverPos_ = Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 3.0f);
+    endGameOverPos_ = Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 16.0f * 3.0f);
 }
 
 void GameOverUI::Start(bool isInstantExplosion)
@@ -61,11 +61,11 @@ void GameOverUI::Update(float deltaTime)
 
     switch (phase_) {
     case Phase::kLetterIn: {
-        float progress = std::clamp(timer_ / kLetterInTime_, 0.0f, 1.0f);
+        float progress = std::clamp(timer_ / kLetterInTime, 0.0f, 1.0f);
         float eased = EaseOutCubic(progress);
 
         PostProcess::GetInstance()->SetLetterbox(true);
-        PostProcess::GetInstance()->SetLetterboxHeight(kTargetLetterboxHeight_ * eased);
+        PostProcess::GetInstance()->SetLetterboxHeight(kTargetLetterboxHeight * eased);
 
         if (progress >= 1.0f) {
             timer_ = 0.0f;
@@ -87,7 +87,7 @@ void GameOverUI::Update(float deltaTime)
         break;
     }
     case Phase::kGameOverShow: {
-        float progress = std::clamp(timer_ / kGameOverShowTime_, 0.0f, 1.0f);
+        float progress = std::clamp(timer_ / kGameOverShowTime, 0.0f, 1.0f);
         float eased = EaseOutCubic(progress);
 
         gameOver_->SetColor(Vector4(1.0f, 1.0f, 1.0f, eased));
@@ -100,10 +100,10 @@ void GameOverUI::Update(float deltaTime)
         break;
     }
     case Phase::kLetterOut: {
-        float progress = std::clamp(timer_ / kLetterOutTime_, 0.0f, 1.0f);
+        float progress = std::clamp(timer_ / kLetterOutTime, 0.0f, 1.0f);
         float eased = EaseOutCubic(progress);
 
-        PostProcess::GetInstance()->SetLetterboxHeight(kTargetLetterboxHeight_ * (1.0f - eased));
+        PostProcess::GetInstance()->SetLetterboxHeight(kTargetLetterboxHeight * (1.0f - eased));
 
         if (progress >= 1.0f) {
             PostProcess::GetInstance()->SetLetterbox(false);
@@ -113,7 +113,7 @@ void GameOverUI::Update(float deltaTime)
         break;
     }
     case Phase::kRetryUIShow: {
-        float progress = std::clamp(timer_ / kRetryUIShowTime_, 0.0f, 1.0f);
+        float progress = std::clamp(timer_ / kRetryUIShowTime, 0.0f, 1.0f);
         float eased = EaseOutCubic(progress);
 
         retirementUI_->SetColor(Vector4(1.0f, 1.0f, 1.0f, eased));
@@ -218,8 +218,8 @@ void GameOverUI::UIUpdaate(float deltaTime)
         return;
     }
 
-    float totalTime = kLetterOutTime_ + kRetryUIShowTime_;
-    float currentElapsedTime = (phase_ == Phase::kLetterOut) ? timer_ : (kLetterOutTime_ + timer_);
+    float totalTime = kLetterOutTime + kRetryUIShowTime;
+    float currentElapsedTime = (phase_ == Phase::kLetterOut) ? timer_ : (kLetterOutTime + timer_);
     float t = std::clamp(currentElapsedTime / totalTime, 0.0f, 1.0f);
 
     float easedT = EaseOutCubic(t);

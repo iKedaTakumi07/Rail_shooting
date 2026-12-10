@@ -463,7 +463,7 @@ void DirectXCommon::DeviceInitialize()
 
     // 出力ウィンドウへの文字出力
     Logger::Log("Hello,DirectX!\n");
-    Logger::Log(StringUtility::ConvertString(std::format(L"clientSize{},{}\n", WinApp::kClientWidth_, WinApp::kClientHeight_)));
+    Logger::Log(StringUtility::ConvertString(std::format(L"clientSize{},{}\n", WinApp::kClientWidth, WinApp::kClientHeight)));
 
     // 関数が成功したかマクロ判定
     hr = CreateDXGIFactory(IID_PPV_ARGS(&dxgiFactory_));
@@ -572,8 +572,8 @@ void DirectXCommon::SwapChainInitialize()
 {
     HRESULT hr;
 
-    swapChainDesc_.Width = winApp_->kClientWidth_; // 画面の幅
-    swapChainDesc_.Height = winApp_->kClientHeight_; // 画面の高さ
+    swapChainDesc_.Width = winApp_->kClientWidth; // 画面の幅
+    swapChainDesc_.Height = winApp_->kClientHeight; // 画面の高さ
     swapChainDesc_.Format = DXGI_FORMAT_R8G8B8A8_UNORM; // 色の形式
     swapChainDesc_.SampleDesc.Count = 1; // マルチサンプルしない
     swapChainDesc_.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT; // 画面のターゲットとして利用する
@@ -588,8 +588,8 @@ void DirectXCommon::DepthBufferInitialize()
 {
 
     D3D12_RESOURCE_DESC resourceDesc { };
-    resourceDesc.Width = winApp_->kClientWidth_;
-    resourceDesc.Height = winApp_->kClientHeight_;
+    resourceDesc.Width = winApp_->kClientWidth;
+    resourceDesc.Height = winApp_->kClientHeight;
     resourceDesc.MipLevels = 1;
     resourceDesc.DepthOrArraySize = 1;
     resourceDesc.Format = DXGI_FORMAT_D24_UNORM_S8_UINT;
@@ -682,8 +682,8 @@ void DirectXCommon::ViewportInitialize()
 {
 
     // クライアント領域のサイズと一緒にして画面全体に表示
-    viewport_.Width = winApp_->kClientWidth_;
-    viewport_.Height = winApp_->kClientHeight_;
+    viewport_.Width = winApp_->kClientWidth;
+    viewport_.Height = winApp_->kClientHeight;
     viewport_.TopLeftX = 0;
     viewport_.TopLeftY = 0;
     viewport_.MinDepth = 0.0f;
@@ -695,9 +695,9 @@ void DirectXCommon::ScissorRectInitialize()
 
     // 基本的にビューポートと同じ矩形が構成されるようにする
     scissorRect_.left = 0;
-    scissorRect_.right = winApp_->kClientWidth_;
+    scissorRect_.right = winApp_->kClientWidth;
     scissorRect_.top = 0;
-    scissorRect_.bottom = winApp_->kClientHeight_;
+    scissorRect_.bottom = winApp_->kClientHeight;
 }
 
 void DirectXCommon::DxcCompilerInitialize()
