@@ -12,7 +12,8 @@ public:
     // Set
     void SetMoveDirection(MyEngine::Vector3 const speed) override { moveSpeed = speed; };
     // Get
-    bool GetIsAvile_() const override { return isAvile_; }
+    bool GetIsAvile() const override { return isAvile_; }
+    MyEngine::Vector3 GetPosition() const override { return transform_.translate; }
 
 public:
     MyEngine::AllAABB GetAllAABB() const override;

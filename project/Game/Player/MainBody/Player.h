@@ -5,6 +5,7 @@
 #include "../../Particle/ExplosionParticle.h"
 #include "../../Particle/PlayerPowerUnitLaser.h"
 #include "../../Particle/blackSmokeParticle.h"
+#include "../../stage/stageObjectManager.h"
 #include "../PlayerBullet.h"
 #include "../PlayerState.h"
 #include "../UI/PlayerHUD.h"
@@ -24,6 +25,12 @@ class Object3d;
 
 class Player : public Collider {
 public:
+    enum class LockonTargetType {
+        None,
+        BreakObject,
+        Enemy,
+    };
+
     void Initialize();
 
     void Update();
@@ -58,6 +65,7 @@ public:
     // set
     void SetBasePosition(const MyEngine::Vector3& pos) { railBasePos_ = pos; }
     void SetEnemyManager(EnemyManager* enemyManager) { enemyManager_ = enemyManager; }
+    void SetsStageObjectManager(stageObjectManager* stageObjectManager) { stageObjectManager_ = stageObjectManager; }
     void SetisClear(bool num);
 
     // その他
@@ -106,6 +114,7 @@ private:
     // 弾の制御
     void BulletUpdate();
     void BulletCharge();
+    void BulletChargeUpdate();
 
     // 押し出し処理
     void ColliderUpdate(Collider* other);
@@ -157,6 +166,9 @@ private:
     float speedChangeCoolTimer = 0.0f;
 
     float chargeTimer_ = 0.0f; // チャージ時間
+
+    LockonTargetType lockonTargetType_ = LockonTargetType::None;
+    LockonTargetType keepLookOnType_ = LockonTargetType::None;
     uint32_t lockonTargetId_ = 0; // ロックオン対象
     int lockonTargetIndex_ = 0; // ロックオン対象のパーツ番号
     uint32_t keepLookOnId_ = 0; // ロックオン範囲内に敵がいない時の最後にロックオンした敵
@@ -176,7 +188,7 @@ private:
     // カメラ
     MyEngine::Camera* camera_;
     EnemyManager* enemyManager_ = nullptr;
-
+    stageObjectManager* stageObjectManager_ = nullptr;
     // 弾
     std::list<std::unique_ptr<PlayerBullet>> playerBullets_;
     std::unique_ptr<PlayerPowerUnitLaser> playerPowerUnitLaser_;

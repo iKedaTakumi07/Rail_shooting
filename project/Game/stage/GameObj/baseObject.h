@@ -29,9 +29,13 @@ public:
     // Set
     virtual void SetMoveDirection(MyEngine::Vector3 const speed) { };
     virtual void SetHP(int hp) { };
+    virtual void SetId(uint32_t id) { myId = id; }
 
     // Get
-    virtual bool GetIsAvile_() const = 0;
+    virtual bool GetIsAvile() const = 0;
+    virtual MyEngine::Vector3 GetPosition() const = 0;
+    virtual uint32_t GetId() const { return myId; }
 
 private:
+    uint32_t myId = 0;
 };

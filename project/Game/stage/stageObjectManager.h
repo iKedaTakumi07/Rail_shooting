@@ -44,11 +44,16 @@ public:
 
     void ReloadJson(const std::string& filePath = "");
 
+    std::optional<MyEngine::Vector3> GetPositionById(uint32_t id, const std::string& className) const;
+    baseObject* GetObjectById(uint32_t id, const std::string& className = "") const;
+
 private:
     void PopEnemyCheck(const stageObjectPopData& data);
 
     void GrauondInitialize();
     void GrauondUpdate();
+
+    bool IsMatchClassName(const baseObject* obj, const std::string& className) const;
 
 private:
     std::vector<stageObjectPopData> popDatas_; // 読み込んだデータ
@@ -56,6 +61,8 @@ private:
 
     size_t currentSpawnIndex_ = 0; // 次に出現させる敵のインデックス
     std::string PopObjFilePath_; // 現在読み込んでいるファイル
+
+    uint32_t nextObjectId_ = 1; // オブジェクトのIDカウンター
 
     MyEngine::Vector3 center_ { 0.0f, -7.5f, 0.0f }; // 地面高さ
     MyEngine::Vector3 size_ { 500.0f, 1.0f, 200.0f };

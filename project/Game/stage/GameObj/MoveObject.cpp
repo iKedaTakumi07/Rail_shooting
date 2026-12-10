@@ -50,6 +50,8 @@ void MoveObject::Draw()
     Object3d_->Draw();
 }
 
+
+
 MyEngine::AllAABB MoveObject::GetAllAABB() const
 {
     AABB aabb;

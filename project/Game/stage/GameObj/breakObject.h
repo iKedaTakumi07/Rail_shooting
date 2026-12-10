@@ -1,5 +1,6 @@
 #pragma once
 #include "baseObject.h"
+#include <memory>
 class breakObject : public baseObject {
 public:
     void Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector3& scale) override;
@@ -10,9 +11,10 @@ public:
 
 public:
     // Set
-    void SetHP(int hp) { hp_ = hp; };
+    void SetHP(int hp) override { hp_ = hp; };
     // Get
-    bool GetIsAvile_() const override { return isAvile_; }
+    bool GetIsAvile() const override { return isAvile_; }
+    MyEngine::Vector3 GetPosition() const override { return transform_.translate; }
 
 public:
     MyEngine::AllAABB GetAllAABB() const override;

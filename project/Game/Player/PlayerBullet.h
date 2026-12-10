@@ -15,6 +15,7 @@ namespace MyEngine {
 class Camera;
 }
 class EnemyManager;
+class stageObjectManager;
 class PlayerBullet : public Collider {
 public:
     PlayerBullet();
@@ -58,8 +59,13 @@ public:
         targetId_ = targetId;
         targetIndex_ = targetIndex;
         enemyManager_ = manager;
-
-    } // 対象をセット
+    }
+    void SetObjectTarget(uint32_t targetId, stageObjectManager* manager)
+    {
+        targetId_ = targetId;
+        stageObjectManager_ = manager;
+    }
+    // 対象をセット
     void SetisChargeBullet(bool num)
     {
         isChargeBullet = num;
@@ -119,6 +125,7 @@ private:
     int targetIndex_ = 0; // 追尾する部位の番号
 
     EnemyManager* enemyManager_ = nullptr;
+    stageObjectManager* stageObjectManager_ = nullptr;
     float homingStrength_ = 0.0f; // 追ビ性能(ほぼ必中で良い)
     bool isChargeBullet = false;
     int Dameg = 2; // 通常弾
@@ -126,7 +133,7 @@ private:
 
     int life = 2;
 
- MyEngine::PointLigth pointLight_ { };
+    MyEngine::PointLigth pointLight_ { };
 
     // 3dモデル
 

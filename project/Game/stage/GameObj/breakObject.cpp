@@ -120,5 +120,9 @@ void breakObject::OnCollision(Collider* other)
 {
     if (other->GetCollisionGroup() == CollisionGroup::kPlayerBullet) {
         hp_ -= dameg_;
+        if (hp_ <= 0) {
+            hp_ = 0;
+            isAvile_ = false;
+        }
     }
 }

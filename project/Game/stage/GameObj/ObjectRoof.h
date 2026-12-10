@@ -1,6 +1,7 @@
 #pragma once
 #include "baseObject.h"
 #include <array>
+
 class ObjectRoof : public baseObject {
 public:
     void Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector3& scale) override;
@@ -10,7 +11,8 @@ public:
     void Draw() override;
 
 public:
-    bool GetIsAvile_() const override { return isAvile_; }
+    bool GetIsAvile() const override { return isAvile_; }
+    MyEngine::Vector3 GetPosition() const override { return transform_.translate; }
 
 public:
     MyEngine::AllAABB GetAllAABB() const override;

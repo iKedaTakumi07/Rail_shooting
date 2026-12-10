@@ -82,6 +82,7 @@ void GamePlayScene::Initialize()
 
     stageObject_ = std::make_unique<stageObjectManager>();
     stageObject_->Initialize(stageDataLoad::GetInstance()->GetStageObjectData(), player);
+    player->SetsStageObjectManager(stageObject_.get());
 
     ClearUI_ = std::make_unique<clearUI>();
     ClearUI_->Initialize();
