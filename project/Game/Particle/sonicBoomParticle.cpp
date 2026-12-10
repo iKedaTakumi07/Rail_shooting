@@ -6,7 +6,7 @@ using namespace MyEngine;
 
 void SonicBoomParticle::Initialize()
 { // 事前に読み込ませるため多分?
-    CPUParticleManager::getInstance()->CreateParticleGroup("playerSonicBoom", "resources/sonicBoom.png", ParticleMeshType::kRing, BlendMode::kBlendModeAdd);
+    CPUParticleManager::GetInstance()->CreateParticleGroup("playerSonicBoom", "resources/sonicBoom.png", ParticleMeshType::kRing, BlendMode::kBlendModeAdd);
 
     StartColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
     EndColor = Vector4(1.0f, 1.0f, 1.0f, 0.0f);
@@ -49,5 +49,5 @@ void SonicBoomParticle::NewParticle(const Vector3& emitterTransformA, const Vect
     laserfireParam.SetVelocity({ 0.0f, 0.0f, 0.0f });
     laserfireParam.SetLifeTime(0.5f);
 
-    CPUParticleManager::getInstance()->Emit("playerSonicBoom", TargetTransform, 1, laserfireParam);
+    CPUParticleManager::GetInstance()->Emit("playerSonicBoom", TargetTransform, 1, laserfireParam);
 }

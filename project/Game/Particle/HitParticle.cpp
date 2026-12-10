@@ -7,8 +7,8 @@ using namespace MyEngine;
 void HitParticle::Initialize()
 {
     // 事前に読み込ませるため多分?
-    CPUParticleManager::getInstance()->CreateParticleGroup("circle2", "resources/circle2.png", ParticleMeshType::kPlane, BlendMode::kBlendModeAdd);
-    CPUParticleManager::getInstance()->CreateParticleGroup("circle3", "resources/circle3.png", ParticleMeshType::kPlane, BlendMode::kBlendModeAdd);
+    CPUParticleManager::GetInstance()->CreateParticleGroup("circle2", "resources/circle2.png", ParticleMeshType::kPlane, BlendMode::kBlendModeAdd);
+    CPUParticleManager::GetInstance()->CreateParticleGroup("circle3", "resources/circle3.png", ParticleMeshType::kPlane, BlendMode::kBlendModeAdd);
 }
 
 void HitParticle::NewTransform()
@@ -33,7 +33,7 @@ void HitParticle::NewParticle(const Transform& emitterTransform)
     HitParticleCircle2.SetEndColor({ 1.0f, 1.0f, 1.0f, 0.0f });
     HitParticleCircle2.SetVelocity({ 0.0f, 0.0f, 0.0f });
     HitParticleCircle2.SetLifeTime(0.5f);
-    CPUParticleManager::getInstance()->Emit("circle2", emitterTransform, 4, HitParticleCircle2);
+    CPUParticleManager::GetInstance()->Emit("circle2", emitterTransform, 4, HitParticleCircle2);
     EmitterParam HitParticleCircle3;
     HitParticleCircle3.maxRotate = { 0.0f, 0.0f, 0.0f };
     HitParticleCircle3.minRotate = { 0.0f, 0.0f, 0.0f };
@@ -43,7 +43,7 @@ void HitParticle::NewParticle(const Transform& emitterTransform)
     HitParticleCircle3.SetStartColor({ 1.0f, 1.0f, 0.0f, 1.0f });
     HitParticleCircle3.SetEndColor({ 1.0f, 1.0f, 0.0f, 0.0f });
     HitParticleCircle3.SetLifeTime(0.7f);
-    CPUParticleManager::getInstance()->Emit("circle3", emitterTransform, 16, HitParticleCircle3);
+    CPUParticleManager::GetInstance()->Emit("circle3", emitterTransform, 16, HitParticleCircle3);
 }
 
 void HitParticle::Update()

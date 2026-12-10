@@ -92,7 +92,7 @@ public:
         BlendMode blendMode = BlendMode::kBlendModeNormal; // 通常
     };
 
-    static CPUParticleManager* getInstance();
+    static CPUParticleManager* GetInstance();
 
     void Finalize();
 
@@ -119,32 +119,30 @@ private:
     ~CPUParticleManager() = default;
 
 private:
-    SrvManager* srvManager = nullptr;
-    DirectXCommon* dxCommon = nullptr;
+    SrvManager* srvManager_ = nullptr;
+    DirectXCommon* dxCommon_ = nullptr;
     WinApp* winApp_ = nullptr;
 
     Camera* Camera_ = nullptr;
 
-    ModelData model;
+    ModelData model_;
 
-    static std::unique_ptr<CPUParticleManager> instance;
-    const uint32_t kMaxInstanceCount = 10000;
+    static std::unique_ptr<CPUParticleManager> instance_;
+    const uint32_t kMaxInstanceCount_ = 10000;
 
     bool useBillboard = false;
 
     void RootSignatureInitialize(DirectXCommon* dxcommon);
-    void graphicsPipelineInitialize(DirectXCommon* dxcommon);
-    void VertexResourceInitialize();
-    void MaterialResourceInitialize();
+    void GraphicsPipelineInitialize(DirectXCommon* dxcommon);
 
-    Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource;
-    D3D12_VERTEX_BUFFER_VIEW vertexBufferView { };
-    VertexData* vertexData = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource_;
+    D3D12_VERTEX_BUFFER_VIEW vertexBufferView_ { };
+    VertexData* vertexData_ = nullptr;
 
-    std::unordered_map<std::string, ParticleGroup> particleGroups;
-    Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature;
+    std::unordered_map<std::string, ParticleGroup> particleGroups_;
+    Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature_;
     std::array<Microsoft::WRL::ComPtr<ID3D12PipelineState>, static_cast<size_t>(BlendMode::kCount)> graphicsPipelineStates_;
 
-    std::mt19937 randomEngine;
+    std::mt19937 randomEngine_;
 };
 }

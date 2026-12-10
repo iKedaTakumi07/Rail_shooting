@@ -3,27 +3,27 @@
 
 namespace MyEngine {
 Camera::Camera()
-    : transform({ { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } })
+    : transform_({ { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } })
     , horizontalFov_(0.45f)
-    , aspectRatio_(float(WinApp::kClientWidth) / float(WinApp::kClientHeight))
+    , aspectRatio_(float(WinApp::kClientWidth_) / float(WinApp::kClientHeight_))
     , nearClip_(0.1f)
     , farClip_(100.0f)
-    , worldMatrix(MakeAffineMatrix(transform.scale, transform.rotate, transform.translate))
-    , viewMatrix(Inverse(worldMatrix))
-    , projectionMatrix(MakePrespectiveFovMatrix(horizontalFov_, aspectRatio_, nearClip_, farClip_))
-    , projectionInverseMatrix(Inverse(projectionMatrix))
-    , viewProjectionMatrix(Multiply(viewMatrix, projectionMatrix))
+    , worldMatrix_(MakeAffineMatrix(transform_.scale, transform_.rotate, transform_.translate))
+    , viewMatrix_(Inverse(worldMatrix_))
+    , projectionMatrix_(MakePrespectiveFovMatrix(horizontalFov_, aspectRatio_, nearClip_, farClip_))
+    , projectionInverseMatrix_(Inverse(projectionMatrix_))
+    , viewProjectionMatrix_(Multiply(viewMatrix_, projectionMatrix_))
 {
 }
 
 void Camera::Update()
 {
-    worldMatrix = MakeAffineMatrix(transform.scale, transform.rotate, transform.translate);
-    viewMatrix = Inverse(worldMatrix);
+    worldMatrix_ = MakeAffineMatrix(transform_.scale, transform_.rotate, transform_.translate);
+    viewMatrix_ = Inverse(worldMatrix_);
 
-    projectionMatrix = MakePrespectiveFovMatrix(horizontalFov_, aspectRatio_, nearClip_, farClip_);
-    projectionInverseMatrix = Inverse(projectionMatrix);
+    projectionMatrix_ = MakePrespectiveFovMatrix(horizontalFov_, aspectRatio_, nearClip_, farClip_);
+    projectionInverseMatrix_ = Inverse(projectionMatrix_);
 
-    viewProjectionMatrix = Multiply(viewMatrix, projectionMatrix);
+    viewProjectionMatrix_ = Multiply(viewMatrix_, projectionMatrix_);
 }
 }

@@ -127,7 +127,7 @@ private:
 
     void DepthStencilInitialize();
 
-    void fenceInitialize();
+    void FenceInitialize();
     // 初期値0でfenceを作る
     Microsoft::WRL::ComPtr<ID3D12Fence> fence_;
     uint64_t fenceValue_ = 0;

@@ -30,8 +30,8 @@
 namespace MyEngine {
 void GamePlayScene::Finalize()
 {
-    fanfare.Unload();
-    clearSe.Unload();
+    fanfare_.Unload();
+    clearSE_.Unload();
 }
 
 GamePlayScene::GamePlayScene()
@@ -42,8 +42,8 @@ GamePlayScene::~GamePlayScene() = default;
 
 void GamePlayScene::Initialize()
 {
-    TextureLoader::getInstance()->Load(SceneAssetGroup::kGamePlay);
-    GPUParticleManager::getInstance()->ParticleGroupClrea();
+    TextureLoader::GetInstance()->Load(SceneAssetGroup::kGamePlay);
+    GPUParticleManager::GetInstance()->ParticleGroupClrea();
 
     CameraManager::GetInstance()->Clear();
     GameScoreManager::GetInstance()->Reset();
@@ -61,8 +61,8 @@ void GamePlayScene::Initialize()
     // fanfare.SoundLoadFile("resources/fanfare.wav");
     // clearSe.SoundLoadFile("resources/stage.mp3");
 
-    StageManager_ = std::make_unique<StageManager>();
-    StageManager_->Initialize(StageDataLoad::GetInstance()->GetStageData());
+    stageManager_ = std::make_unique<StageManager>();
+    stageManager_->Initialize(StageDataLoad::GetInstance()->GetStageData());
 
     playerManager_ = std::make_unique<PlayerManager>();
     playerManager_->Initialize();
@@ -77,18 +77,18 @@ void GamePlayScene::Initialize()
     cameraController_ = std::make_unique<CameraController>();
     cameraController_->Initialize(player);
 
-    Transition_ = std::make_unique<SceneTransition>();
-    Transition_->Initialize("resources/noise2.png");
+    transition_ = std::make_unique<SceneTransition>();
+    transition_->Initialize("resources/noise2.png");
 
     stageObject_ = std::make_unique<StageObjectManager>();
     stageObject_->Initialize(StageDataLoad::GetInstance()->GetStageObjectData(), player);
     player->SetsStageObjectManager(stageObject_.get());
 
-    ClearUI_ = std::make_unique<ClearUI>();
-    ClearUI_->Initialize();
+    clearUI_ = std::make_unique<ClearUI>();
+    clearUI_->Initialize();
 
-    PauseUI_ = std::make_unique<PauseUI>();
-    PauseUI_->Initialize();
+    pauseUI_ = std::make_unique<PauseUI>();
+    pauseUI_->Initialize();
 
     introUI_ = std::make_unique<IntroUI>();
     introUI_->Initialize();
@@ -100,7 +100,7 @@ void GamePlayScene::Initialize()
     skydome_->Initialize();
 
     stageDataEditor_ = std::make_unique<StageDataEditor>();
-    stageDataEditor_->Initialize(enemyManager_.get(), stageObject_.get(), StageManager_.get());
+    stageDataEditor_->Initialize(enemyManager_.get(), stageObject_.get(), stageManager_.get());
 
     pausedState_.reset();
     ChangeState(std::make_unique<IntroState>());
@@ -170,9 +170,9 @@ void GamePlayScene::Draw()
 
     SkyBoxCommon::GetInstance()->PrepareObjectDraw();
 
-    CPUParticleManager::getInstance()->Draw();
+    CPUParticleManager::GetInstance()->Draw();
 
-    GPUParticleManager::getInstance()->Draw();
+    GPUParticleManager::GetInstance()->Draw();
 
     // 早期割り込み描画(そのうちインスタンス化したオーダー型実行関数作るカモメ)
     bool isEarlyBlur = (playerManager_ && playerManager_->GetPlayer() && playerManager_->GetPlayer()->IsSpeedChange());
@@ -189,8 +189,8 @@ void GamePlayScene::Draw()
     introUI_->SpritDraw();
     playerManager_->SpritDraw();
     enemyManager_->SpriteDraw();
-    ClearUI_->SpritDraw();
-    PauseUI_->SpritDraw();
+    clearUI_->SpritDraw();
+    pauseUI_->SpritDraw();
 
     if (currentState_) {
         currentState_->DrawSprite(*this);

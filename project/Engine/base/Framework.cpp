@@ -62,49 +62,49 @@ void Framework::Initialize()
 
     WinApp::GetInstance()->Initialize();
 
-    dxCommon = std::make_unique<DirectXCommon>();
-    dxCommon->Initialize();
+    dxCommon_ = std::make_unique<DirectXCommon>();
+    dxCommon_->Initialize();
 
     Input::GetInstance()->Initialize();
 
-    srvManager = std::make_unique<SrvManager>();
-    srvManager->Initialize(dxCommon.get());
+    srvManager_ = std::make_unique<SrvManager>();
+    srvManager_->Initialize(dxCommon_.get());
 
-    uint32_t index = dxCommon->AllocateRTVIndex();
-    offscreenSurface = std::make_unique<OffscreenSurface>();
-    offscreenSurface->Initialize(dxCommon.get(), srvManager.get(), index);
+    uint32_t index = dxCommon_->AllocateRTVIndex();
+    offscreenSurface_ = std::make_unique<OffscreenSurface>();
+    offscreenSurface_->Initialize(dxCommon_.get(), srvManager_.get(), index);
 
-    uint32_t indexB = dxCommon->AllocateRTVIndex(); // 新しいRTVインデックスを取得
-    offscreenSurfaceB = std::make_unique<OffscreenSurface>();
-    offscreenSurfaceB->Initialize(dxCommon.get(), srvManager.get(), indexB);
+    uint32_t indexB = dxCommon_->AllocateRTVIndex(); // 新しいRTVインデックスを取得
+    offscreenSurfaceB_ = std::make_unique<OffscreenSurface>();
+    offscreenSurfaceB_->Initialize(dxCommon_.get(), srvManager_.get(), indexB);
 
-    imguiManager = std::make_unique<ImGuiManager>();
-    imguiManager->Initialize(dxCommon.get(), srvManager.get());
+    imguiManager_ = std::make_unique<ImGuiManager>();
+    imguiManager_->Initialize(dxCommon_.get(), srvManager_.get());
 
-    SpriteCommon::GetInstance()->Initialize(dxCommon.get());
+    SpriteCommon::GetInstance()->Initialize(dxCommon_.get());
 
-    Object3dCommon::GetInstance()->Initialize(dxCommon.get(), srvManager.get());
+    Object3dCommon::GetInstance()->Initialize(dxCommon_.get(), srvManager_.get());
 
     LightManager::GetInstance()->Initialize();
 
-    ModelCommon::GetInstance()->Initialize(dxCommon.get());
+    ModelCommon::GetInstance()->Initialize(dxCommon_.get());
 
-    SkyBoxCommon::GetInstance()->Initialize(dxCommon.get());
+    SkyBoxCommon::GetInstance()->Initialize(dxCommon_.get());
 
     CameraManager::GetInstance()->CreateCamera("Default");
 
-    TextureManager::getInstance()->Initialize(dxCommon.get(), srvManager.get());
-    ModelManager::GetInstance()->Initialize(dxCommon.get());
+    TextureManager::GetInstance()->Initialize(dxCommon_.get(), srvManager_.get());
+    ModelManager::GetInstance()->Initialize(dxCommon_.get());
 
-    CPUParticleManager::getInstance()->Initialize(dxCommon.get(), srvManager.get());
-    CPUParticleManager::getInstance()->SetDefaultCamera(CameraManager::GetInstance()->GetActiveCamera());
+    CPUParticleManager::GetInstance()->Initialize(dxCommon_.get(), srvManager_.get());
+    CPUParticleManager::GetInstance()->SetDefaultCamera(CameraManager::GetInstance()->GetActiveCamera());
 
-    GPUParticleManager::getInstance()->Initialize(dxCommon.get(), srvManager.get());
-    GPUParticleManager::getInstance()->SetDefaultCamera(CameraManager::GetInstance()->GetActiveCamera());
+    GPUParticleManager::GetInstance()->Initialize(dxCommon_.get(), srvManager_.get());
+    GPUParticleManager::GetInstance()->SetDefaultCamera(CameraManager::GetInstance()->GetActiveCamera());
 
-    PostProcess::GetInstance()->Initialize(dxCommon.get(), srvManager.get());
-    PostProcess::GetInstance()->SetsrvHandle(offscreenSurface->GetSRVHandle());
-    PostProcess::GetInstance()->SetDepthSrvHandle(offscreenSurface->GetDepthSRVHandle());
+    PostProcess::GetInstance()->Initialize(dxCommon_.get(), srvManager_.get());
+    PostProcess::GetInstance()->SetsrvHandle(offscreenSurface_->GetSRVHandle());
+    PostProcess::GetInstance()->SetDepthSrvHandle(offscreenSurface_->GetDepthSRVHandle());
     PostProcess::GetInstance()->SetDefaultCamera(CameraManager::GetInstance()->GetActiveCamera());
 
     Object3dCommon::GetInstance()->SetDefaultCamera(CameraManager::GetInstance()->GetActiveCamera());
@@ -163,21 +163,21 @@ void Framework::Update()
 
     LightManager::GetInstance()->Update();
 
-    CPUParticleManager::getInstance()->Update();
+    CPUParticleManager::GetInstance()->Update();
 
-    GPUParticleManager::getInstance()->Update();
+    GPUParticleManager::GetInstance()->Update();
 }
 
 void Framework::Finalize()
 {
 
-    CloseHandle(dxCommon->GetfenceEvent());
+    CloseHandle(dxCommon_->GetfenceEvent());
 
-    TextureManager::getInstance()->Finalize();
+    TextureManager::GetInstance()->Finalize();
     ModelManager::GetInstance()->Finalize();
-    CPUParticleManager::getInstance()->Finalize();
+    CPUParticleManager::GetInstance()->Finalize();
 
-    imguiManager->Finalize();
+    imguiManager_->Finalize();
 }
 
 bool Framework::IsEndRequst()

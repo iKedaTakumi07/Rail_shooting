@@ -19,8 +19,8 @@ TargetBullet::~TargetBullet()
 }
 void TargetBullet::Initialize(const Vector3& pos, const Vector3& rotation)
 {
-    TextureManager::getInstance()->LoadTexture("resources/test/uvChecker.png");
-    TextureManager::getInstance()->FlushUploads();
+    TextureManager::GetInstance()->LoadTexture("resources/test/uvChecker.png");
+    TextureManager::GetInstance()->FlushUploads();
     ModelManager::GetInstance()->LoadModel("test/test.obj");
 
     // 座標セット

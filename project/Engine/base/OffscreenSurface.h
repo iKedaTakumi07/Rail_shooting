@@ -14,8 +14,8 @@ public:
     void Initialize(DirectXCommon* dxcommon, SrvManager* srvManager, uint32_t rtvIndex);
 
     // ハンドル取得
-    D3D12_GPU_DESCRIPTOR_HANDLE GetSRVHandle() { return srvHandleGPU; }
-    D3D12_GPU_DESCRIPTOR_HANDLE GetDepthSRVHandle() const { return depthSrvHandleGPU; }
+    D3D12_GPU_DESCRIPTOR_HANDLE GetSRVHandle() { return srvHandleGPU_; }
+    D3D12_GPU_DESCRIPTOR_HANDLE GetDepthSRVHandle() const { return depthSrvHandleGPU_; }
 
     // 引数を追加して、シーン描画とポストプロセス描画を区別できるようにする
     void PreDraw(bool isSceneDraw = false); // 描画先をこのテクスチャに切り替える
@@ -37,17 +37,17 @@ private:
     DirectXCommon* dxCommon_ = nullptr;
     SrvManager* srvManager_ = nullptr;
 
-    Microsoft::WRL::ComPtr<ID3D12Resource> resource;
+    Microsoft::WRL::ComPtr<ID3D12Resource> resource_;
     D3D12_RESOURCE_STATES currentState_ = D3D12_RESOURCE_STATE_RENDER_TARGET; // ステートを追跡
     D3D12_RESOURCE_STATES currentDepthState_ = D3D12_RESOURCE_STATE_DEPTH_WRITE; // 深度も追跡
 
-    uint32_t rtvIndex;
-    uint32_t srvIndex;
+    uint32_t rtvIndex_;
+    uint32_t srvIndex_;
 
-    D3D12_CPU_DESCRIPTOR_HANDLE rtvHandleCPU;
-    D3D12_GPU_DESCRIPTOR_HANDLE srvHandleGPU;
+    D3D12_CPU_DESCRIPTOR_HANDLE rtvHandleCPU_;
+    D3D12_GPU_DESCRIPTOR_HANDLE srvHandleGPU_;
 
-    uint32_t depthSrvIndex;
-    D3D12_GPU_DESCRIPTOR_HANDLE depthSrvHandleGPU;
+    uint32_t depthSrvIndex_;
+    D3D12_GPU_DESCRIPTOR_HANDLE depthSrvHandleGPU_;
 };
 }

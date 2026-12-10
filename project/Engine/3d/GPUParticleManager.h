@@ -45,7 +45,7 @@ public:
     // passkeyを受け取るコンストラクタ
     explicit GPUParticleManager(ConstructorKey) { }
 
-    static GPUParticleManager* getInstance();
+    static GPUParticleManager* GetInstance();
 
     // 初期化
     void Initialize(DirectXCommon* DirectXCollision, SrvManager* srvManager);
@@ -55,7 +55,7 @@ public:
     void Draw();
 
     // set
-    void SetDefaultCamera(Camera* camera) { this->Camera_ = camera; }
+    void SetDefaultCamera(Camera* camera) { this->camera_ = camera; }
     void ParticleGroupClrea(); // 全削除
 
     // パーティクルグループの作成
@@ -135,7 +135,7 @@ private:
 
 private:
     void RootSignatureInitialize(DirectXCommon* dxcommon);
-    void graphicsPipelineInitialize(DirectXCommon* dxcommon);
+    void GraphicsPipelineInitialize(DirectXCommon* dxcommon);
 
     // CS初期化用パイプライン
     void CSRootSignatureInitialize(DirectXCommon* dxcommon);
@@ -152,22 +152,22 @@ private:
     void ResourceInitialize();
 
 private:
-    SrvManager* srvManager = nullptr;
-    DirectXCommon* dxCommon = nullptr;
+    SrvManager* srvManager_ = nullptr;
+    DirectXCommon* dxCommon_ = nullptr;
     WinApp* winApp_ = nullptr;
-    Camera* Camera_ = nullptr;
+    Camera* camera_ = nullptr;
 
     // 各リソース
-    Microsoft::WRL::ComPtr<ID3D12Resource> materialResource;
-    Microsoft::WRL::ComPtr<ID3D12Resource> perViewResource;
+    Microsoft::WRL::ComPtr<ID3D12Resource> materialResource_;
+    Microsoft::WRL::ComPtr<ID3D12Resource> perViewResource_;
 
     uint32_t instancingSrvIndex = 0;
     uint32_t textureSrvIndex = 0;
 
     // IA
-    Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource;
-    D3D12_VERTEX_BUFFER_VIEW vertexBufferView { };
-    VertexData* vertexData = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource_;
+    D3D12_VERTEX_BUFFER_VIEW vertexBufferView_ { };
+    VertexData* vertexData_ = nullptr;
 
     // コンテナ
     std::unordered_map<std::string, GPUParticleGroup> groups_;
@@ -178,24 +178,24 @@ private:
 
     // ブレンドモード
     std::array<Microsoft::WRL::ComPtr<ID3D12PipelineState>, static_cast<size_t>(BlendMode::kCount)> graphicsPipelineStates_;
-    Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature;
+    Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature_;
 
     // 初期化用CS
-    Microsoft::WRL::ComPtr<ID3D12RootSignature> csInitRootSignature;
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> csInitPipelineState;
+    Microsoft::WRL::ComPtr<ID3D12RootSignature> csInitRootSignature_;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> csInitPipelineState_;
 
     // 射出用CS
-    Microsoft::WRL::ComPtr<ID3D12RootSignature> csEmitRootSignature;
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> csEmitPipelineState;
+    Microsoft::WRL::ComPtr<ID3D12RootSignature> csEmitRootSignature_;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> csEmitPipelineState_;
 
     // 更新用CS
-    Microsoft::WRL::ComPtr<ID3D12RootSignature> csUpdateRootSignature;
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> csUpdatePipelineState;
+    Microsoft::WRL::ComPtr<ID3D12RootSignature> csUpdateRootSignature_;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> csUpdatePipelineState_;
 
     // random
-    Microsoft::WRL::ComPtr<ID3D12Resource> randomResource;
+    Microsoft::WRL::ComPtr<ID3D12Resource> randomResource_;
     PreFrame* PreFrameData_ = nullptr;
 
-    static std::unique_ptr<GPUParticleManager> instance;
+    static std::unique_ptr<GPUParticleManager> instance_;
 };
 }

@@ -100,7 +100,7 @@ void Sprite::TransferVertices()
         bottom = -bottom;
     }
 
-    const DirectX::TexMetadata& metadata = TextureManager::getInstance()->GetMetadata(texturefilePath_);
+    const DirectX::TexMetadata& metadata = TextureManager::GetInstance()->GetMetadata(texturefilePath_);
     float tex_left = textureLeftTop_.x / metadata.width;
     float tex_right = (textureLeftTop_.x + textureSize_.x * gaugeRateRiget_) / metadata.width;
     float tex_top = (textureLeftTop_.y + textureSize_.y * (1.0f - gaugeRateTop_)) / metadata.height;
@@ -124,7 +124,7 @@ void Sprite::TransferVertices()
 void Sprite::AdjustTextureSize(const std::string& texturefilePath)
 {
     // テクスチャメタデータを取得
-    const DirectX::TexMetadata& metadata = TextureManager::getInstance()->GetMetadata(texturefilePath);
+    const DirectX::TexMetadata& metadata = TextureManager::GetInstance()->GetMetadata(texturefilePath);
 
     textureSize_.x = static_cast<float>(metadata.width);
     textureSize_.y = static_cast<float>(metadata.height);
@@ -141,7 +141,7 @@ void Sprite::Update()
 
     MyEngine::Matrix4x4 worldMatrix = MakeAffineMatrix(transform_.scale, transform_.rotate, transform_.translate);
     MyEngine::Matrix4x4 viewMatrixSprite = MyEngine::MakeIdentity4x4();
-    MyEngine::Matrix4x4 projectionMatrixSprite = MyEngine::MakeOrthographicMatrix(0.0f, 0.0f, float(WinApp::GetInstance()->kClientWidth), float(WinApp::GetInstance()->kClientHeight), 0.0f, 100.0f);
+    MyEngine::Matrix4x4 projectionMatrixSprite = MyEngine::MakeOrthographicMatrix(0.0f, 0.0f, float(WinApp::GetInstance()->kClientWidth_), float(WinApp::GetInstance()->kClientHeight_), 0.0f, 100.0f);
     MyEngine::Matrix4x4 worldViewProjectionMatrixSprite = Multiply(worldMatrix, Multiply(viewMatrixSprite, projectionMatrixSprite));
     transformationMatrixData_->WVP = worldViewProjectionMatrixSprite;
     transformationMatrixData_->world = worldMatrix;
@@ -160,7 +160,7 @@ void Sprite::Draw()
     // wvp用のCBufferの場所を設定
     SpriteCommon::GetInstance()->GetDxCommon()->GetCommandList()->SetGraphicsRootConstantBufferView(1, transformationMatrixResource_->GetGPUVirtualAddress());
 
-    SpriteCommon::GetInstance()->GetDxCommon()->GetCommandList()->SetGraphicsRootDescriptorTable(2, TextureManager::getInstance()->GetSrvHandelGPU(texturefilePath_));
+    SpriteCommon::GetInstance()->GetDxCommon()->GetCommandList()->SetGraphicsRootDescriptorTable(2, TextureManager::GetInstance()->GetSrvHandelGPU(texturefilePath_));
 
     // 描画
     SpriteCommon::GetInstance()->GetDxCommon()->GetCommandList()->DrawIndexedInstanced(6, 1, 0, 0, 0);

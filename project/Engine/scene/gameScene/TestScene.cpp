@@ -54,15 +54,15 @@ void TestScene::Initialize()
 
     CameraManager::GetInstance()->SetActiveCamera("PlayMain");
 
-    TextureManager::getInstance()->LoadTexture("resources/rostock_laage_airport_4k.dds");
-    TextureManager::getInstance()->LoadTexture("resources/uvChecker.png");
-    TextureManager::getInstance()->LoadTexture("resources/grass.png");
-    TextureManager::getInstance()->LoadTexture("resources/AnimatedCube_BaseColor.png");
-    TextureManager::getInstance()->LoadTexture("resources/AnimatedCube_MetallicRoughness.png");
-    TextureManager::getInstance()->LoadTexture("resources/simpleSkin/uvChecker.png");
-    TextureManager::getInstance()->LoadTexture("resources/human/white.png");
-    TextureManager::getInstance()->LoadTexture("resources/circle2.png");
-    TextureManager::getInstance()->FlushUploads();
+    TextureManager::GetInstance()->LoadTexture("resources/rostock_laage_airport_4k.dds");
+    TextureManager::GetInstance()->LoadTexture("resources/uvChecker.png");
+    TextureManager::GetInstance()->LoadTexture("resources/grass.png");
+    TextureManager::GetInstance()->LoadTexture("resources/AnimatedCube_BaseColor.png");
+    TextureManager::GetInstance()->LoadTexture("resources/AnimatedCube_MetallicRoughness.png");
+    TextureManager::GetInstance()->LoadTexture("resources/simpleSkin/uvChecker.png");
+    TextureManager::GetInstance()->LoadTexture("resources/human/white.png");
+    TextureManager::GetInstance()->LoadTexture("resources/circle2.png");
+    TextureManager::GetInstance()->FlushUploads();
 
     ModelManager::GetInstance()->LoadModel("axis.obj");
     ModelManager::GetInstance()->LoadModel("terrain.obj");
@@ -96,11 +96,11 @@ void TestScene::Initialize()
     object3d_2->LoadAnimation("resources", "human/sneakWalk.gltf", "sneakWalk");
     object3d_2->PlayAnimation("sneakWalk", true);
 
-    CPUParticleManager::getInstance()->CreateParticleGroup("pori", "resources/circle2.png", ParticleMeshType::kPlane);
-    CPUParticleManager::getInstance()->CreateParticleGroup("circle3", "resources/circle3.png", ParticleMeshType::kPlane);
-    CPUParticleManager::getInstance()->CreateParticleGroup("Plane", "resources/uvChecker.png", ParticleMeshType::kPlane);
-    CPUParticleManager::getInstance()->CreateParticleGroup("gradationLine", "resources/gradationLine.png", ParticleMeshType::kRing);
-    CPUParticleManager::getInstance()->CreateParticleGroup("Cylinder", "resources/gradationLine.png", ParticleMeshType::kCylinder);
+    CPUParticleManager::GetInstance()->CreateParticleGroup("pori", "resources/circle2.png", ParticleMeshType::kPlane);
+    CPUParticleManager::GetInstance()->CreateParticleGroup("circle3", "resources/circle3.png", ParticleMeshType::kPlane);
+    CPUParticleManager::GetInstance()->CreateParticleGroup("Plane", "resources/uvChecker.png", ParticleMeshType::kPlane);
+    CPUParticleManager::GetInstance()->CreateParticleGroup("gradationLine", "resources/gradationLine.png", ParticleMeshType::kRing);
+    CPUParticleManager::GetInstance()->CreateParticleGroup("Cylinder", "resources/gradationLine.png", ParticleMeshType::kCylinder);
 
     // ポストエフェクトのON/OFFならこれ。
     PostProcess::GetInstance()->SetEnableBoxFilter(false);
@@ -140,7 +140,7 @@ void TestScene::Initialize()
     // hitParticle->Initialize();
     // hitParticle->NewTransform();
 
-    auto* gpuParticleMgr = GPUParticleManager::getInstance();
+    auto* gpuParticleMgr = GPUParticleManager::GetInstance();
 
     gpuParticleMgr->CreateParticleGroup(
         "TestRandomGroup", "resources/circle2.png", ParticleMeshType::kPlane, kBlendModeAdd, Vector4(1.0f, 1.0f, 1.0f, 1.0f));
@@ -201,7 +201,7 @@ void TestScene::Update()
     }
 
     if (ImGui::Begin("Particle Random & Gradient Test Inspector")) {
-        auto* gpuParticleMgr = GPUParticleManager::getInstance();
+        auto* gpuParticleMgr = GPUParticleManager::GetInstance();
         EmitterSphereData* emitterData = gpuParticleMgr->GetEmitterData(testGpuEmitterHandle_);
 
         if (emitterData) {
@@ -328,9 +328,9 @@ void TestScene::Draw()
     object3d_2->DrawSkeleton();
 #endif // USE_IMGUI
 
-    CPUParticleManager::getInstance()->Draw();
+    CPUParticleManager::GetInstance()->Draw();
 
-    GPUParticleManager::getInstance()->Draw();
+    GPUParticleManager::GetInstance()->Draw();
 
     SkyBoxCommon::GetInstance()->PrepareObjectDraw();
     // skydox->Draw();

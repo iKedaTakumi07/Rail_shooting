@@ -29,12 +29,12 @@ public:
     const float GetRotation() const { return rotation_; }
     const MyEngine::Vector4& GetColor() const { return materialData_->color; }
     const MyEngine::Vector2& GetSize() const { return size_; }
-    const uint32_t GettextureIndex() const { return textureIndex_; }
+    const uint32_t GetTextureIndex() const { return textureIndex_; }
     const MyEngine::Vector2& GetAnchorPoint() const { return anchorPoint_; }
-    const bool GetisFlipX_() const { return isFlipX_; }
-    const bool GetisFlipY_() const { return isFlipY_; }
-    const MyEngine::Vector2& GettextureLeftTop() const { return textureLeftTop_; }
-    const MyEngine::Vector2& GetextureSize() const { return textureSize_; }
+    const bool GetIsFlipX() const { return isFlipX_; }
+    const bool GetIsFlipY() const { return isFlipY_; }
+    const MyEngine::Vector2& GetTextureLeftTop() const { return textureLeftTop_; }
+    const MyEngine::Vector2& GetTextureSize() const { return textureSize_; }
 
     // setter
     void SetTexture(const std::string& texturefilePath, bool resetSize = true);
@@ -47,12 +47,12 @@ public:
         this->anchorPoint_ = anchorPoint;
         TransferVertices();
     }
-    void SetisFlipX_(const bool isFlipX_)
+    void SetisFlipX(const bool isFlipX_)
     {
         this->isFlipX_ = isFlipX_;
         TransferVertices();
     }
-    void SetisFlipY_(const bool isFlipY_)
+    void SetisFlipY(const bool isFlipY_)
     {
         this->isFlipY_ = isFlipY_;
         TransferVertices();

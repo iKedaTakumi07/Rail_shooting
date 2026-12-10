@@ -7,7 +7,7 @@ using namespace MyEngine;
 void ChargeParticle::Initialize()
 {
     // 事前に読み込ませるため多分?
-    MyEngine::CPUParticleManager::getInstance()->CreateParticleGroup("gradationLine", "resources/gradationLine.png", ParticleMeshType::kRing, BlendMode::kBlendModeAdd);
+    MyEngine::CPUParticleManager::GetInstance()->CreateParticleGroup("gradationLine", "resources/gradationLine.png", ParticleMeshType::kRing, BlendMode::kBlendModeAdd);
 
     // ランダムエンジン初期化
     std::random_device seedGenerator;
@@ -36,7 +36,7 @@ void ChargeParticle::NewParticle(const MyEngine::Transform& emitterTransform)
         laserfireParam.SetVelocity({ 0.0f, 0.0f, 0.0f }); // その場に固定
         laserfireParam.SetLifeTime(0.8f);
 
-        MyEngine::CPUParticleManager::getInstance()->Emit("gradationLine", emitterTransform, 1, laserfireParam);
+        MyEngine::CPUParticleManager::GetInstance()->Emit("gradationLine", emitterTransform, 1, laserfireParam);
     }
 }
 

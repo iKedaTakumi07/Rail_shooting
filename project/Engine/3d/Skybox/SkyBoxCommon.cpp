@@ -1,6 +1,7 @@
 #include "SkyBoxCommon.h"
 #include "../../base/Logger.h"
 #include <cassert>
+#include <wrl/client.h>
 
 namespace MyEngine {
 SkyBoxCommon* SkyBoxCommon::GetInstance()
@@ -14,14 +15,14 @@ void SkyBoxCommon::Initialize(DirectXCommon* dxcommon)
 {
     dxCommon_ = dxcommon;
 
-    graphicsPipelineInitialize(dxCommon_);
+    GraphicsPipelineInitialize(dxCommon_);
 }
 
 void SkyBoxCommon::PrepareObjectDraw()
 {
     // RootSignatureを設定。PSOに設定しているけど別途設定が必要
-    dxCommon_->GetCommandList()->SetGraphicsRootSignature(rootSignature.Get());
-    dxCommon_->GetCommandList()->SetPipelineState(graphicsPipelineState.Get());
+    dxCommon_->GetCommandList()->SetGraphicsRootSignature(rootSignature_.Get());
+    dxCommon_->GetCommandList()->SetPipelineState(graphicsPipelineState_.Get());
     dxCommon_->GetCommandList()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 }
 
@@ -83,12 +84,12 @@ void SkyBoxCommon::RootSignatureInitialize(DirectXCommon* dxcommon)
     }
 
     // バイナリを元に生成
-    rootSignature = nullptr;
-    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature));
+    rootSignature_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature_));
     assert(SUCCEEDED(hr));
 }
 
-void SkyBoxCommon::graphicsPipelineInitialize(DirectXCommon* dxcommon)
+void SkyBoxCommon::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
 {
     // ルートシグネチャ作成
     RootSignatureInitialize(dxcommon);
@@ -136,7 +137,7 @@ void SkyBoxCommon::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     assert(pixeShaderBlob != nullptr);
 
     D3D12_GRAPHICS_PIPELINE_STATE_DESC graphicsPipelineStateDesc { };
-    graphicsPipelineStateDesc.pRootSignature = rootSignature.Get();
+    graphicsPipelineStateDesc.pRootSignature = rootSignature_.Get();
     graphicsPipelineStateDesc.InputLayout = inputLayoutDesc;
     graphicsPipelineStateDesc.VS = { vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize() };
     graphicsPipelineStateDesc.PS = { pixeShaderBlob->GetBufferPointer(), pixeShaderBlob->GetBufferSize() };
@@ -165,8 +166,8 @@ void SkyBoxCommon::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     graphicsPipelineStateDesc.DSVFormat = DXGI_FORMAT_D24_UNORM_S8_UINT;
     // 実際に生成
     HRESULT hr;
-    graphicsPipelineState = nullptr;
-    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&graphicsPipelineState));
+    graphicsPipelineState_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&graphicsPipelineState_));
     assert(SUCCEEDED(hr));
 }
 }

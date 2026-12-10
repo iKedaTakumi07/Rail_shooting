@@ -28,14 +28,10 @@ public:
     void Draw() override;
 
 private:
-    int stageNumber = 0;
-    int MaxStageNumber = 2;
-    int MinStageNumber = 1;
-
-    bool selectStop = false;
-    bool GameChange = false;
-    float GameChangeTimer = 0.5f;
-    const float kGameChangeTimer = 0.5f;
+    bool selectStop_ = false;
+    bool gameChange_ = false;
+    float gameChangeTimer_ = 0.5f;
+    const float kGameChangeTimer_ = 0.5f;
 
     // UI(スプライト)
 
@@ -44,8 +40,8 @@ private:
     std::unique_ptr<SelectUIObject> selectUIObject_;
     std::unique_ptr<GalaxyParticle> galaxyParticle_;
 
-    bool isTitile = false; // タイトルバック
-    float titleChangeTimer = 1.0f;
+    bool isTitile_ = false; // タイトルバック
+    float titleChangeTimer_ = 1.0f;
     float particleTimer_ = 0.0f;
 };
 }

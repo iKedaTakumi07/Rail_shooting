@@ -47,7 +47,7 @@ void Skydome::Draw()
 
 void Skydome::SetTexture(const std::string& maskTexturePath) const
 {
-    TextureManager::getInstance()->LoadTexture(maskTexturePath);
+    TextureManager::GetInstance()->LoadTexture(maskTexturePath);
     ObjectModel->SetTextureFilePath(maskTexturePath);
     Object3d_->SetModel(ObjectModel.get());
 }

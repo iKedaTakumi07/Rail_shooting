@@ -59,8 +59,8 @@ public:
     // コントローラー接続状態取得
     bool IsControllerConnected() const { return isConnected_; }
     // 最終入力を確認
-    InputDeviceType GetLastInputDevice() const { return m_lastDevice; }
-    InputDeviceType GetPreLastInputDevice() const { return m_preLastDevice; }
+    InputDeviceType GetLastInputDevice() const { return lastDevice_; }
+    InputDeviceType GetPreLastInputDevice() const { return preLastDevice_; }
 
     Input(Input&) = delete;
     Input& operator=(Input&) = delete;
@@ -78,18 +78,18 @@ private:
     void UpdateLastInputDevice();
 
 private:
-    static constexpr float kThumbStickPositiveMax = 32767.0f;
-    static constexpr float kThumbStickNegativeMax = 32768.0f;
-    static constexpr float kTriggerMax = 255.0f;
+    static constexpr float kThumbStickPositiveMax_ = 32767.0f;
+    static constexpr float kThumbStickNegativeMax_ = 32768.0f;
+    static constexpr float kTriggerMax_ = 255.0f;
 
 private:
     // 全キーの入力状態を取得する
     BYTE key_[256] = { };
-    BYTE prevKey[256] = { };
+    BYTE prevKey_[256] = { };
 
     ComPtr<IDirectInputDevice8> keyboard_;
     // DirectInputの初期化
-    ComPtr<IDirectInput8> directInput;
+    ComPtr<IDirectInput8> directInput_;
 
     // コントローラーの状態
     XINPUT_STATE padState_ { };
@@ -101,7 +101,7 @@ private:
     WinApp* winApp_ = nullptr;
 
     // 最終入力
-    InputDeviceType m_lastDevice = InputDeviceType::None;
-    InputDeviceType m_preLastDevice = InputDeviceType::None;
+    InputDeviceType lastDevice_ = InputDeviceType::None;
+    InputDeviceType preLastDevice_ = InputDeviceType::None;
 };
 }

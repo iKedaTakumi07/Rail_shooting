@@ -52,9 +52,9 @@ private:
     ~LightManager() = default;
 
 private:
-    void directionalLightInitialize();
-    void pointLightInitialize();
-    void spotLightInitialize();
+    void DirectionalLightInitialize();
+    void PointLightInitialize();
+    void SpotLightInitialize();
 
     // Directional Light
     Microsoft::WRL::ComPtr<ID3D12Resource> directionalLightResource_;

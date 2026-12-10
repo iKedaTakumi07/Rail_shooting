@@ -35,8 +35,8 @@ ResultScene::~ResultScene() = default;
 
 void ResultScene::Initialize()
 {
-    GPUParticleManager::getInstance()->ParticleGroupClrea();
-    TextureLoader::getInstance()->Load(SceneAssetGroup::kResult);
+    GPUParticleManager::GetInstance()->ParticleGroupClrea();
+    TextureLoader::GetInstance()->Load(SceneAssetGroup::kResult);
 
     Camera* mainCamera = CameraManager::GetInstance()->CreateCamera("PlayMain");
     mainCamera->SetTranslate({ 0.0f, 2.0f, -15.0f });
@@ -46,11 +46,11 @@ void ResultScene::Initialize()
     resultObject_ = std::make_unique<ResultObject>();
     resultObject_->Initialize();
 
-    ResultUI_ = std::make_unique<ResultUI>();
-    ResultUI_->Initialize();
+    resultUI_ = std::make_unique<ResultUI>();
+    resultUI_->Initialize();
 
-    Transition_ = std::make_unique<SceneTransition>();
-    Transition_->Initialize("resources/noise3.png");
+    transition_ = std::make_unique<SceneTransition>();
+    transition_->Initialize("resources/noise3.png");
 
     skydome_ = std::make_unique<Skydome>();
     skydome_->Initialize();
@@ -70,9 +70,9 @@ void ResultScene::Update()
         return;
     }
 
-    Transition_->Update(deltaTime);
+    transition_->Update(deltaTime);
     resultObject_->Update();
-    ResultUI_->Update();
+    resultUI_->Update();
     skydome_->Update();
 
     if (currentState_) {
@@ -94,11 +94,11 @@ void ResultScene::Draw()
     SkyBoxCommon::GetInstance()->PrepareObjectDraw();
     // skydox->Draw();
 
-    CPUParticleManager::getInstance()->Draw();
-    GPUParticleManager::getInstance()->Draw();
+    CPUParticleManager::GetInstance()->Draw();
+    GPUParticleManager::GetInstance()->Draw();
 
     SpriteCommon::GetInstance()->PrepareSpriteDraw();
-    ResultUI_->SpritDraw();
+    resultUI_->SpritDraw();
 }
 
 void ResultScene::ChangeState(std::unique_ptr<IResultSceneState> nextState)

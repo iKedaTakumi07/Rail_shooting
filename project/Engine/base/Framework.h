@@ -42,32 +42,32 @@ public:
     void RequestEnd() { endRequst_ = true; }
 
     // get
-    BaseScene* GetBaseScene() { return baseScene.get(); }
-    DirectXCommon* GetDirectXCommon() { return dxCommon.get(); }
-    SrvManager* GetSrvManager() { return srvManager.get(); }
-    ImGuiManager* GetImGuiManager() { return imguiManager.get(); }
-    OffscreenSurface* GetOffScreenSurface() { return offscreenSurface.get(); } // そのほか
-    OffscreenSurface* GetOffScreenSurfaceB() { return offscreenSurfaceB.get(); } // 分離フィルターの中間バッフア
+    BaseScene* GetBaseScene() { return baseScene_.get(); }
+    DirectXCommon* GetDirectXCommon() { return dxCommon_.get(); }
+    SrvManager* GetSrvManager() { return srvManager_.get(); }
+    ImGuiManager* GetImGuiManager() { return imguiManager_.get(); }
+    OffscreenSurface* GetOffScreenSurface() { return offscreenSurface_.get(); } // そのほか
+    OffscreenSurface* GetOffScreenSurfaceB() { return offscreenSurfaceB_.get(); } // 分離フィルターの中間バッフア
 
 private:
     // ゲーム終了クラス
     bool endRequst_ = false;
 
     // dxCommon
-    std::unique_ptr<DirectXCommon> dxCommon = nullptr;
+    std::unique_ptr<DirectXCommon> dxCommon_ = nullptr;
     // srvマネージャー
-    std::unique_ptr<SrvManager> srvManager = nullptr;
+    std::unique_ptr<SrvManager> srvManager_ = nullptr;
     // IMGUIマネージャー
-    std::unique_ptr<ImGuiManager> imguiManager = nullptr;
+    std::unique_ptr<ImGuiManager> imguiManager_ = nullptr;
 
     // ベースシーン
-    std::unique_ptr<BaseScene> baseScene = nullptr;
+    std::unique_ptr<BaseScene> baseScene_ = nullptr;
     // シーンファクトリー
     std::unique_ptr<AbstractSceneFactory> sceneFactory_ = nullptr;
     // offscreen()
-    std::unique_ptr<OffscreenSurface> offscreenSurface = nullptr;
-    std::unique_ptr<OffscreenSurface> offscreenSurfaceB = nullptr; // 分離フィルターの中間バッフア
+    std::unique_ptr<OffscreenSurface> offscreenSurface_ = nullptr;
+    std::unique_ptr<OffscreenSurface> offscreenSurfaceB_ = nullptr; // 分離フィルターの中間バッフア
     // postProcess
-    std::unique_ptr<PostProcess> postProcess = nullptr;
+    std::unique_ptr<PostProcess> postProcess_ = nullptr;
 };
 }

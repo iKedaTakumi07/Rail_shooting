@@ -359,7 +359,7 @@ void Animator::UpdateSkeletonLines()
     if (skeleton_.joints.empty())
         return;
 
-    skeletonVertexBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&lineVertices));
+    skeletonVertexBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&lineVertices_));
 
     skeletonLineCount_ = 0;
     for (const Joint& joint : skeleton_.joints) {
@@ -373,8 +373,8 @@ void Animator::UpdateSkeletonLines()
             Vector3 childPos = { childMat.m[3][0], childMat.m[3][1], childMat.m[3][2] };
 
             // 頂点にセット（ワールド行列の適用はシェーダー側で行うため、ここではそのまま）
-            lineVertices[skeletonLineCount_ * 2 + 0].position = { parentPos.x, parentPos.y, parentPos.z, 1.0f };
-            lineVertices[skeletonLineCount_ * 2 + 1].position = { childPos.x, childPos.y, childPos.z, 1.0f };
+            lineVertices_[skeletonLineCount_ * 2 + 0].position = { parentPos.x, parentPos.y, parentPos.z, 1.0f };
+            lineVertices_[skeletonLineCount_ * 2 + 1].position = { childPos.x, childPos.y, childPos.z, 1.0f };
             skeletonLineCount_++;
         }
     }

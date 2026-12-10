@@ -27,14 +27,14 @@ void StageSelectUI::Initialize(SelectUIObject* selectObject)
     for (int i = 0; i < maxStage; i++) {
         stageSprite[i] = std::make_unique<Sprite>();
         stageSprite[i]->Initialize(stageTexturePaths[i]);
-        stageSprite[i]->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f));
+        stageSprite[i]->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f));
         stageSprite[i]->SetAnchorPoint(Vector2(0.5f, 0.5f));
         stageSpriteBaseSize_[i] = stageSprite[i]->GetSize();
     }
 
     UI = std::make_unique<Sprite>();
     UI->Initialize("resources/UI/SelectUI1.png");
-    UI->SetPosition(Vector2(0.0f, WinApp::kClientHeight / 8.0f * 6.0f));
+    UI->SetPosition(Vector2(0.0f, WinApp::kClientHeight_ / 8.0f * 6.0f));
     UI->SetAnchorPoint(Vector2(0.0f, 0.0f));
 
     stageNumber_ = 1;

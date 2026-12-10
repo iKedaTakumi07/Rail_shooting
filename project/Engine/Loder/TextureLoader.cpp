@@ -2,14 +2,14 @@
 #include "../base/TextureManager.h"
 #include <memory>
 namespace MyEngine {
-std::unique_ptr<TextureLoader> TextureLoader::instance = nullptr;
+std::unique_ptr<TextureLoader> TextureLoader::instance_ = nullptr;
 
-TextureLoader* TextureLoader::getInstance()
+TextureLoader* TextureLoader::GetInstance()
 {
-    if (instance == nullptr) {
-        instance = std::make_unique<TextureLoader>(ConstructorKey());
+    if (instance_ == nullptr) {
+        instance_ = std::make_unique<TextureLoader>(ConstructorKey());
     }
-    return instance.get();
+    return instance_.get();
 }
 
 void TextureLoader::Load(SceneAssetGroup group)
@@ -18,7 +18,7 @@ void TextureLoader::Load(SceneAssetGroup group)
         return;
     }
 
-    auto* texManager = TextureManager::getInstance();
+    auto* texManager = TextureManager::GetInstance();
     const std::vector<std::string> paths = GetTexturePaths(group);
 
     for (const auto& path : paths) {

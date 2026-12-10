@@ -52,7 +52,7 @@ bool Sound::SoundLoadFile(const std::string& filename)
     if (FAILED(result))
         return false;
 
-    soundData.wfex = *waveFormat;
+    soundData_.wfex = *waveFormat;
     CoTaskMemFree(waveFormat);
 
     while (true) {
@@ -79,7 +79,7 @@ bool Sound::SoundLoadFile(const std::string& filename)
             DWORD maxLength = 0, currentLength = 0;
             result = pBuffer->Lock(&pData, &maxLength, &currentLength);
             if (SUCCEEDED(result)) {
-                soundData.buffer.insert(soundData.buffer.end(), pData, pData + currentLength);
+                soundData_.buffer.insert(soundData_.buffer.end(), pData, pData + currentLength);
                 pBuffer->Unlock();
             }
         }
@@ -90,7 +90,7 @@ bool Sound::SoundLoadFile(const std::string& filename)
 
 void Sound::Unload()
 {
-    soundData.buffer.clear();
-    soundData.wfex = { };
+    soundData_.buffer.clear();
+    soundData_.wfex = { };
 }
 }
