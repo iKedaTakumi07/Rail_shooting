@@ -11,10 +11,10 @@ void PlayerPowerUnitLaser::Initialize()
 
     // ランダムエンジン初期化
     std::random_device seedGenerator;
-    randomEngine = std::mt19937(seedGenerator());
+    randomEngine_ = std::mt19937(seedGenerator());
 
-    StartColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-    EndColor = Vector4(1.0f, 1.0f, 1.0f, 0.0f);
+    startColor_ = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+    endColor_ = Vector4(1.0f, 1.0f, 1.0f, 0.0f);
 }
 
 void PlayerPowerUnitLaser::NewParticle(const Vector3& prePos, const Transform& emitterTransform, const Vector3& localPos)
@@ -23,7 +23,7 @@ void PlayerPowerUnitLaser::NewParticle(const Vector3& prePos, const Transform& e
 
     auto randomFloat = [&](float min, float max) {
         std::uniform_real_distribution<float> dist(min, max);
-        return dist(randomEngine);
+        return dist(randomEngine_);
     };
 
     Matrix4x4 rotX = MakeRotateXMatrix(emitterTransform.rotate.x);

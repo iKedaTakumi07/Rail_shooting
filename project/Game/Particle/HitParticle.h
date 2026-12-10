@@ -22,6 +22,6 @@ public:
 
 private:
     // 弾の座標を取得できない(エンジン作成がある程度完成するまでは)ため代理の座標
-    std::vector<MyEngine::Transform> Pos;
-    float time = 0.0f;
+    std::vector<MyEngine::Transform> pos_;
+    float time_ = 0.0f;
 };

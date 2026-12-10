@@ -234,7 +234,7 @@ void PauseState::Update(GamePlayScene& scene, float deltaTime)
 void ClearState::Enter(GamePlayScene& scene)
 {
     clearTimer_ = 0.0f;
-    scene.GetPlayerManager()->GetPlayer()->SetisClear(true);
+    scene.GetPlayerManager()->GetPlayer()->SetIsClear(true);
 }
 
 void ClearState::Update(GamePlayScene& scene, float deltaTime)

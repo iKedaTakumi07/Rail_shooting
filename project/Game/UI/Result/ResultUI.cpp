@@ -32,33 +32,33 @@ void ResultUI::Initialize()
 
     // ランダムエンジン初期化
     std::random_device seedGenerator;
-    randomEngine = std::mt19937(seedGenerator());
+    randomEngine_ = std::mt19937(seedGenerator());
 
     // ステージの敵の数を調べる
-    PopEnemyFilePath_ = StageDataLoad::GetInstance()->GetEnemyPopData();
+    popEnemyFilePath_ = StageDataLoad::GetInstance()->GetEnemyPopData();
     maxEnemies();
 
     // 撃破点/最大Hit数を読み込む
-    NumberOfDefeats = GameScoreManager::GetInstance()->GetTotalScore();
+    numberOfDefeats_ = GameScoreManager::GetInstance()->GetTotalScore();
     maxHitCount_ = GameScoreManager::GetInstance()->GetMaxHitCount();
 
     // ウインドウ
-    ResultWindowUI_ = std::make_unique<Sprite>();
-    ResultWindowUI_->Initialize("resources/UI/ResultWindow.png");
-    ResultWindowUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 4.0f));
-    ResultWindowUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
+    resultWindowUI_ = std::make_unique<Sprite>();
+    resultWindowUI_->Initialize("resources/UI/ResultWindow.png");
+    resultWindowUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 4.0f));
+    resultWindowUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     // リザルト
-    ResultUI_ = std::make_unique<Sprite>();
-    ResultUI_->Initialize("resources/UI/ResultUI1.png");
-    ResultUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 1.0f));
-    ResultUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
+    resultUI_ = std::make_unique<Sprite>();
+    resultUI_->Initialize("resources/UI/ResultUI1.png");
+    resultUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 1.0f));
+    resultUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     // 撃破数
-    Defeats_ = std::make_unique<Sprite>();
-    Defeats_->Initialize("resources/UI/ResultUI2.png");
-    Defeats_->SetPosition(Vector2(WinApp::kClientWidth_ / 3.0f, WinApp::kClientHeight_ / 8.0f * 3.0f)); // 中心位置
-    Defeats_->SetAnchorPoint(Vector2(0.5f, 0.5f));
+    defeats_ = std::make_unique<Sprite>();
+    defeats_->Initialize("resources/UI/ResultUI2.png");
+    defeats_->SetPosition(Vector2(WinApp::kClientWidth_ / 3.0f, WinApp::kClientHeight_ / 8.0f * 3.0f)); // 中心位置
+    defeats_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     // 最大hit数
     maxHITUI_ = std::make_unique<Sprite>();
@@ -73,15 +73,15 @@ void ResultUI::Initialize()
     medalUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     // 案内
-    SelectUI_ = std::make_unique<Sprite>();
-    SelectUI_->Initialize("resources/UI/ResultUI4_a.png");
-    SelectUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 7.0f)); // 中心位置
-    SelectUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
+    selectUI_ = std::make_unique<Sprite>();
+    selectUI_->Initialize("resources/UI/ResultUI4_a.png");
+    selectUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 7.0f)); // 中心位置
+    selectUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
-    ResultUIBaseSize_ = ResultUI_->GetSize();
-    DefeatsBaseSize_ = Defeats_->GetSize();
+    resultUIBaseSize_ = resultUI_->GetSize();
+    defeatsBaseSize_ = defeats_->GetSize();
     maxHITBaseSize_ = maxHITUI_->GetSize();
-    ResultWindowSize_ = ResultWindowUI_->GetSize();
+    resultWindowSize_ = resultWindowUI_->GetSize();
 
     isUIDraw_ = false;
     SetNumber();
@@ -93,9 +93,9 @@ void ResultUI::Update()
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
 
     if (input->IsControllerConnected()) {
-        SelectUI_->SetTexture("resources/UI/ResultUI4_b.png");
+        selectUI_->SetTexture("resources/UI/ResultUI4_b.png");
     } else {
-        SelectUI_->SetTexture("resources/UI/ResultUI4_a.png");
+        selectUI_->SetTexture("resources/UI/ResultUI4_a.png");
     }
 
     if (isUIDraw_ && !isAllAnimationEnd_) {
@@ -107,14 +107,14 @@ void ResultUI::Update()
         }
     }
 
-    ResultUI_->Update();
-    Defeats_->Update();
-    SelectUI_->Update();
+    resultUI_->Update();
+    defeats_->Update();
+    selectUI_->Update();
     maxHITUI_->Update();
     medalUI_->Update();
-    ResultWindowUI_->Update();
+    resultWindowUI_->Update();
 
-    for (auto& sprite : DefeatsNumber_) {
+    for (auto& sprite : defeatsNumber_) {
         if (sprite) {
             sprite->Update();
         }
@@ -142,7 +142,7 @@ void ResultUI::SpritDraw()
         return;
     }
 
-    ResultWindowUI_->Draw();
+    resultWindowUI_->Draw();
 
     if (!isWindowAnimationEnd_) {
         return;
@@ -150,11 +150,11 @@ void ResultUI::SpritDraw()
 
     maxHITUI_->Draw();
     medalUI_->Draw();
-    ResultUI_->Draw();
-    Defeats_->Draw();
+    resultUI_->Draw();
+    defeats_->Draw();
 
     if (isNumberAnimationEnd_) {
-        for (auto& sprite : DefeatsNumber_) {
+        for (auto& sprite : defeatsNumber_) {
             if (sprite) {
                 sprite->Draw();
             }
@@ -164,7 +164,7 @@ void ResultUI::SpritDraw()
                 sprite->Draw();
             }
         }
-        SelectUI_->Draw(); // ステージセレクト
+        selectUI_->Draw(); // ステージセレクト
     } else {
         for (auto& sprite : animationDefeatsNumber_) {
             if (sprite) {
@@ -191,9 +191,9 @@ void ResultUI::StartAnimation()
     isNumberAnimationEnd_ = false;
     isAllAnimationEnd_ = false;
 
-    ResultWindowUI_->SetSize({ ResultWindowSize_.x, 0.0f });
-    ResultUI_->SetSize({ ResultUIBaseSize_.x, 0.0f });
-    Defeats_->SetSize({ DefeatsBaseSize_.x, 0.0f });
+    resultWindowUI_->SetSize({ resultWindowSize_.x, 0.0f });
+    resultUI_->SetSize({ resultUIBaseSize_.x, 0.0f });
+    defeats_->SetSize({ defeatsBaseSize_.x, 0.0f });
     maxHITUI_->SetSize({ maxHITBaseSize_.x, 0.0f });
 }
 
@@ -204,10 +204,10 @@ void ResultUI::SkipAnimation()
     isNumberAnimationEnd_ = true;
     isUIAnimationEnd_ = true;
 
-    ResultWindowUI_->SetSize(ResultWindowSize_);
+    resultWindowUI_->SetSize(resultWindowSize_);
     maxHITUI_->SetSize(maxHITBaseSize_);
-    ResultUI_->SetSize(ResultUIBaseSize_);
-    Defeats_->SetSize(DefeatsBaseSize_);
+    resultUI_->SetSize(resultUIBaseSize_);
+    defeats_->SetSize(defeatsBaseSize_);
 }
 
 void ResultUI::WindowOpen(float deltaTime)
@@ -223,22 +223,22 @@ void ResultUI::WindowOpen(float deltaTime)
         isWindowAnimationEnd_ = true;
     }
 
-    ResultWindowUI_->SetSize({ ResultWindowSize_.x, ResultWindowSize_.y * t });
+    resultWindowUI_->SetSize({ resultWindowSize_.x, resultWindowSize_.y * t });
 }
 
 void ResultUI::SetNumber()
 {
     // 1000以上かどうか(カンスト999)
-    int tempDefeats = std::clamp(NumberOfDefeats, 0, 999);
-    digits[0] = tempDefeats / 100; // 百の位
-    digits[1] = (tempDefeats / 10) % 10; // 十の位
-    digits[2] = tempDefeats % 10; // 一の位
+    int tempDefeats = std::clamp(numberOfDefeats_, 0, 999);
+    digits_[0] = tempDefeats / 100; // 百の位
+    digits_[1] = (tempDefeats / 10) % 10; // 十の位
+    digits_[2] = tempDefeats % 10; // 一の位
 
     // 最大HIT数
     int tempMaxHit = std::clamp(maxHitCount_, 0, 999);
-    maxHitDigits[0] = tempMaxHit / 100;
-    maxHitDigits[1] = (tempMaxHit / 10) % 10;
-    maxHitDigits[2] = tempMaxHit % 10;
+    maxHitDigits_[0] = tempMaxHit / 100;
+    maxHitDigits_[1] = (tempMaxHit / 10) % 10;
+    maxHitDigits_[2] = tempMaxHit % 10;
 
     // 文字のスペース
     float startX = WinApp::kClientWidth_ / 2.0f;
@@ -247,19 +247,19 @@ void ResultUI::SetNumber()
     float spriteSpacing = 64.0f;
 
     // 撃破点
-    for (size_t i = 0; i < DefeatsNumber_.size(); ++i) {
-        DefeatsNumber_[i] = std::make_unique<Sprite>();
-        DefeatsNumber_[i]->Initialize(numberList_[digits[i]]);
+    for (size_t i = 0; i < defeatsNumber_.size(); ++i) {
+        defeatsNumber_[i] = std::make_unique<Sprite>();
+        defeatsNumber_[i]->Initialize(numberList_[digits_[i]]);
 
         // 横並びに配置（X軸にオフセットを加算）
         Vector2 pos(startX + (i * spriteSpacing), startY);
-        DefeatsNumber_[i]->SetPosition(pos);
-        DefeatsNumber_[i]->SetAnchorPoint(Vector2(0.5f, 0.5f));
+        defeatsNumber_[i]->SetPosition(pos);
+        defeatsNumber_[i]->SetAnchorPoint(Vector2(0.5f, 0.5f));
     }
 
     for (size_t i = 0; i < animationDefeatsNumber_.size(); ++i) {
         animationDefeatsNumber_[i] = std::make_unique<Sprite>();
-        animationDefeatsNumber_[i]->Initialize(numberList_[digits[i]]);
+        animationDefeatsNumber_[i]->Initialize(numberList_[digits_[i]]);
 
         // 横並びに配置（X軸にオフセットを加算）
         Vector2 pos(startX + (i * spriteSpacing), startY);
@@ -270,14 +270,14 @@ void ResultUI::SetNumber()
     // 最大HIT
     for (size_t i = 0; i < maxHitNumber_.size(); ++i) {
         maxHitNumber_[i] = std::make_unique<Sprite>();
-        maxHitNumber_[i]->Initialize(numberList_[maxHitDigits[i]]);
+        maxHitNumber_[i]->Initialize(numberList_[maxHitDigits_[i]]);
         maxHitNumber_[i]->SetPosition(Vector2(startX + (i * spriteSpacing), maxHitStartY));
         maxHitNumber_[i]->SetAnchorPoint(Vector2(0.5f, 0.5f));
     }
 
     for (size_t i = 0; i < animationMaxHitNumber_.size(); ++i) {
         animationMaxHitNumber_[i] = std::make_unique<Sprite>();
-        animationMaxHitNumber_[i]->Initialize(numberList_[maxHitDigits[i]]);
+        animationMaxHitNumber_[i]->Initialize(numberList_[maxHitDigits_[i]]);
         animationMaxHitNumber_[i]->SetPosition(Vector2(startX + (i * spriteSpacing), maxHitStartY));
         animationMaxHitNumber_[i]->SetAnchorPoint(Vector2(0.5f, 0.5f));
     }
@@ -285,7 +285,7 @@ void ResultUI::SetNumber()
 
 void ResultUI::maxEnemies()
 {
-    std::ifstream file(PopEnemyFilePath_);
+    std::ifstream file(popEnemyFilePath_);
     if (!file.is_open())
         return;
 
@@ -297,10 +297,10 @@ void ResultUI::maxEnemies()
         return;
     }
 
-    maxNumberOfEnemies = 0;
+    maxNumberOfEnemies_ = 0;
 
     if (data.contains("enemies") && data["enemies"].is_array()) {
-        maxNumberOfEnemies = static_cast<int>(data["enemies"].size());
+        maxNumberOfEnemies_ = static_cast<int>(data["enemies"].size());
     }
 }
 
@@ -317,8 +317,8 @@ void ResultUI::ResultUIUpdate(float deltaTime)
         isUIAnimationEnd_ = true;
     }
 
-    ResultUI_->SetSize({ ResultUIBaseSize_.x, ResultUIBaseSize_.y * t });
-    Defeats_->SetSize({ DefeatsBaseSize_.x, DefeatsBaseSize_.y * t });
+    resultUI_->SetSize({ resultUIBaseSize_.x, resultUIBaseSize_.y * t });
+    defeats_->SetSize({ defeatsBaseSize_.x, defeatsBaseSize_.y * t });
     maxHITUI_->SetSize({ maxHITBaseSize_.x, maxHITBaseSize_.y * t });
 }
 
@@ -344,28 +344,28 @@ void ResultUI::NumberUpdate(float deltaTime)
         std::uniform_int_distribution<int> dist(0, 9);
 
         if (numberAnimationTimer_ <= 1.5f) {
-            animationDefeatsNumber_[0]->SetTexture(numberList_[digits[0]], false);
+            animationDefeatsNumber_[0]->SetTexture(numberList_[digits_[0]], false);
         } else {
-            animationDefeatsNumber_[0]->SetTexture(numberList_[dist(randomEngine)], false);
+            animationDefeatsNumber_[0]->SetTexture(numberList_[dist(randomEngine_)], false);
         }
         if (numberAnimationTimer_ <= 1.0f) {
-            animationDefeatsNumber_[1]->SetTexture(numberList_[digits[1]], false);
+            animationDefeatsNumber_[1]->SetTexture(numberList_[digits_[1]], false);
         } else {
-            animationDefeatsNumber_[1]->SetTexture(numberList_[dist(randomEngine)], false);
+            animationDefeatsNumber_[1]->SetTexture(numberList_[dist(randomEngine_)], false);
         }
-        animationDefeatsNumber_[2]->SetTexture(numberList_[dist(randomEngine)], false); // 位置の位は終わるまでランダム
+        animationDefeatsNumber_[2]->SetTexture(numberList_[dist(randomEngine_)], false); // 位置の位は終わるまでランダム
 
         // 最大HIT
         if (numberAnimationTimer_ <= 1.5f) {
-            animationMaxHitNumber_[0]->SetTexture(numberList_[maxHitDigits[0]], false);
+            animationMaxHitNumber_[0]->SetTexture(numberList_[maxHitDigits_[0]], false);
         } else {
-            animationMaxHitNumber_[0]->SetTexture(numberList_[dist(randomEngine)], false);
+            animationMaxHitNumber_[0]->SetTexture(numberList_[dist(randomEngine_)], false);
         }
         if (numberAnimationTimer_ <= 1.0f) {
-            animationMaxHitNumber_[1]->SetTexture(numberList_[maxHitDigits[1]], false);
+            animationMaxHitNumber_[1]->SetTexture(numberList_[maxHitDigits_[1]], false);
         } else {
-            animationMaxHitNumber_[1]->SetTexture(numberList_[dist(randomEngine)], false);
+            animationMaxHitNumber_[1]->SetTexture(numberList_[dist(randomEngine_)], false);
         }
-        animationMaxHitNumber_[2]->SetTexture(numberList_[dist(randomEngine)], false);
+        animationMaxHitNumber_[2]->SetTexture(numberList_[dist(randomEngine_)], false);
     }
 }

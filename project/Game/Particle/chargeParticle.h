@@ -18,13 +18,13 @@ public:
     void Draw();
 
 public:
-    void SetStartColor(const MyEngine::Vector4& color) { StartColor = color; }
-    void SetEndColor(const MyEngine::Vector4& color) { EndColor = color; }
+    void SetStartColor(const MyEngine::Vector4& color) { startColor_ = color; }
+    void SetEndColor(const MyEngine::Vector4& color) { endColor_ = color; }
 
 private:
     // ステータス設定。
-    MyEngine::Vector4 StartColor;
-    MyEngine::Vector4 EndColor;
+    MyEngine::Vector4 startColor_;
+    MyEngine::Vector4 endColor_;
 
-    std::mt19937 randomEngine;
+    std::mt19937 randomEngine_;
 };

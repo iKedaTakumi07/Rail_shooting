@@ -17,8 +17,8 @@ private:
     float clearTimer_;
 
     // UI(スプライト)
-    std::unique_ptr<MyEngine::Sprite> MissionCompletedSprite1;
-    std::unique_ptr<MyEngine::Sprite> MissionCompletedSprite2;
-    std::unique_ptr<MyEngine::Sprite> MissionCompletedSprite3;
-    std::unique_ptr<MyEngine::Sprite> MissionCompletedSprite4;
+    std::unique_ptr<MyEngine::Sprite> missionCompletedSprite1_;
+    std::unique_ptr<MyEngine::Sprite> missionCompletedSprite2_;
+    std::unique_ptr<MyEngine::Sprite> missionCompletedSprite3_;
+    std::unique_ptr<MyEngine::Sprite> missionCompletedSprite4_;
 };

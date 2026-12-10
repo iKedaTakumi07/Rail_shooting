@@ -25,6 +25,6 @@ private:
 
     MyEngine::Transform transform_;
 
-    std::unique_ptr<MyEngine::Model> ObjectModel;
-    std::unique_ptr<MyEngine::Object3d> Object3d_;
+    std::unique_ptr<MyEngine::Model> objectModel_;
+    std::unique_ptr<MyEngine::Object3d> object3d_;
 };

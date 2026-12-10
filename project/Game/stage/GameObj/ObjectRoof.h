@@ -31,7 +31,7 @@ private:
     int dameg_ = 5; // 衝突ダメージ
     bool isAvile_ = true;
 
-    std::unique_ptr<MyEngine::Model> ObjectModel;
-    std::unique_ptr<MyEngine::Object3d> Object3d_;
+    std::unique_ptr<MyEngine::Model> objectModel_;
+    std::unique_ptr<MyEngine::Object3d> object3d_;
     std::array<stageObjectPart, 3> parts_ = { 0.0f };
 };

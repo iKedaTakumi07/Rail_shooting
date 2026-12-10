@@ -82,8 +82,8 @@ void EnemyHomingBullet::Draw()
 AllAABB EnemyHomingBullet::GetAllAABB() const
 {
     AABB aabb;
-    aabb.min = { transform_.translate.x - size, transform_.translate.y - size, transform_.translate.z - size };
-    aabb.max = { transform_.translate.x + size, transform_.translate.y + size, transform_.translate.z + size };
+    aabb.min = { transform_.translate.x - size_, transform_.translate.y - size_, transform_.translate.z - size_ };
+    aabb.max = { transform_.translate.x + size_, transform_.translate.y + size_, transform_.translate.z + size_ };
 
     AllAABB compound;
     compound.wholeBox = aabb;
@@ -118,9 +118,9 @@ AllOBB EnemyHomingBullet::GetAllOBB() const
     obb.orientations[2] = forward; // ローカル Z 軸
 
     obb.size = {
-        size * transform_.scale.x,
-        size * transform_.scale.y,
-        size * transform_.scale.z
+        size_ * transform_.scale.x,
+        size_ * transform_.scale.y,
+        size_ * transform_.scale.z
     };
 
     AllOBB compound;
@@ -161,7 +161,7 @@ void EnemyHomingBullet::SetTargetPosition(const Vector3& Pos)
     velocity_ = { 0.0f, 0.0f, 0.0f };
 
     // 加速度の「大きさ」を決め、それにターゲットの方向を掛け合わせる
-    acceleration_ = direction * accelerationScalar;
+    acceleration_ = direction * accelerationScalar_;
 }
 
 void EnemyHomingBullet::MoveUpdate()
@@ -179,7 +179,7 @@ void EnemyHomingBullet::MoveUpdate()
     if (direction.z > 0.0f) {
         direction.z = 0.0f; // 後ろの攻撃を除外
     }
-    acceleration_ = direction * homingPower * accelerationScalar;
+    acceleration_ = direction * homingPower * accelerationScalar_;
 
     velocity_ += acceleration_;
 

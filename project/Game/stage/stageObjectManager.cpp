@@ -72,9 +72,9 @@ void StageObjectManager::GrauondDraw()
     // 見やすさの都合で地形を先に描画ァ
 
     // 奥から描画
-    grauond3d3->Draw();
-    grauond3d2->Draw();
-    grauond3d->Draw();
+    grauond3d3_->Draw();
+    grauond3d2_->Draw();
+    grauond3d_->Draw();
 }
 
 void StageObjectManager::LoadJsonPopData(const std::string& filePath)
@@ -176,7 +176,7 @@ void StageObjectManager::ReloadJson(const std::string& filePath)
     if (player_) {
         float currentZ = player_->GetTranslate().z;
         while (currentSpawnIndex_ < popDatas_.size() && popDatas_[currentSpawnIndex_].spawn_Z <= currentZ) {
-            if (popDatas_[currentSpawnIndex_].popPosition.z - currentZ >= kDespawnDistance) {
+            if (popDatas_[currentSpawnIndex_].popPosition.z - currentZ >= kDespawnDistance_) {
                 PopEnemyCheck(popDatas_[currentSpawnIndex_]);
             }
             currentSpawnIndex_++;
@@ -248,26 +248,26 @@ void StageObjectManager::PopEnemyCheck(const stageObjectPopData& data)
 
 void StageObjectManager::GrauondInitialize()
 {
-    grauond3d = std::make_unique<Object3d>();
-    grauond3d2 = std::make_unique<Object3d>();
-    grauond3d3 = std::make_unique<Object3d>();
-    grauond3d->Initialize();
-    grauond3d2->Initialize();
-    grauond3d3->Initialize();
+    grauond3d_ = std::make_unique<Object3d>();
+    grauond3d2_ = std::make_unique<Object3d>();
+    grauond3d3_ = std::make_unique<Object3d>();
+    grauond3d_->Initialize();
+    grauond3d2_->Initialize();
+    grauond3d3_->Initialize();
 
-    grauondModel = std::make_unique<Model>();
-    grauondModel->Initialize("resources/stage", "stageGraunod.obj");
-    grauond3d->SetModel(grauondModel.get());
-    grauond3d2->SetModel(grauondModel.get());
-    grauond3d3->SetModel(grauondModel.get());
-    grauond3d->SetScale(grauondtransform_.scale);
-    grauond3d2->SetScale(grauondtransform_.scale);
-    grauond3d3->SetScale(grauondtransform_.scale);
+    grauondModel_ = std::make_unique<Model>();
+    grauondModel_->Initialize("resources/stage", "stageGraunod.obj");
+    grauond3d_->SetModel(grauondModel_.get());
+    grauond3d2_->SetModel(grauondModel_.get());
+    grauond3d3_->SetModel(grauondModel_.get());
+    grauond3d_->SetScale(grauondtransform_.scale);
+    grauond3d2_->SetScale(grauondtransform_.scale);
+    grauond3d3_->SetScale(grauondtransform_.scale);
 
-    section = 0;
+    section_ = 0;
     grauondtransform_.translate.z = 0.0f;
-    grauondtransform2_.translate.z = grauondSize;
-    grauondtransform3_.translate.z = grauondSize * 2;
+    grauondtransform2_.translate.z = grauondSize_;
+    grauondtransform3_.translate.z = grauondSize_ * 2;
 
     grauondtransform_.translate.y = center_.y;
     grauondtransform2_.translate.y = center_.y;
@@ -277,22 +277,22 @@ void StageObjectManager::GrauondInitialize()
 void StageObjectManager::GrauondUpdate()
 {
     Vector3 pos = player_->GetTranslate();
-    if (pos.z >= grauondtransform_.translate.z + grauondSize) {
+    if (pos.z >= grauondtransform_.translate.z + grauondSize_) {
         grauondtransform_.translate.z = grauondtransform2_.translate.z;
         grauondtransform2_.translate.z = grauondtransform3_.translate.z;
-        grauondtransform3_.translate.z = grauondtransform3_.translate.z + grauondSize;
+        grauondtransform3_.translate.z = grauondtransform3_.translate.z + grauondSize_;
     }
 
-    grauond3d->SetTranslate(grauondtransform_.translate);
-    grauond3d2->SetTranslate(grauondtransform2_.translate);
-    grauond3d3->SetTranslate(grauondtransform3_.translate);
-    grauond3d->SetRotate(grauondtransform_.rotate);
-    grauond3d2->SetRotate(grauondtransform_.rotate);
-    grauond3d3->SetRotate(grauondtransform_.rotate);
+    grauond3d_->SetTranslate(grauondtransform_.translate);
+    grauond3d2_->SetTranslate(grauondtransform2_.translate);
+    grauond3d3_->SetTranslate(grauondtransform3_.translate);
+    grauond3d_->SetRotate(grauondtransform_.rotate);
+    grauond3d2_->SetRotate(grauondtransform_.rotate);
+    grauond3d3_->SetRotate(grauondtransform_.rotate);
 
-    grauond3d->Update();
-    grauond3d2->Update();
-    grauond3d3->Update();
+    grauond3d_->Update();
+    grauond3d2_->Update();
+    grauond3d3_->Update();
 }
 
 bool StageObjectManager::IsMatchClassName(const BaseObject* obj, const std::string& className) const

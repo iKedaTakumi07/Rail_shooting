@@ -19,12 +19,12 @@ void StageSelectUI::Initialize(SelectUIObject* selectObject)
     transition_->Initialize("resources/noise5.png");
     transition_->Start(SceneTransition::State::kIn, 1.0f);
 
-    std::array<std::string, maxStage> stageTexturePaths = {
+    std::array<std::string, maxStage_> stageTexturePaths = {
         "resources/UI/SelectUIStage1.png",
         "resources/UI/SelectUIStage2.png"
     };
 
-    for (int i = 0; i < maxStage; i++) {
+    for (int i = 0; i < maxStage_; i++) {
         stageSprite[i] = std::make_unique<Sprite>();
         stageSprite[i]->Initialize(stageTexturePaths[i]);
         stageSprite[i]->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f));
@@ -60,7 +60,7 @@ void StageSelectUI::Update(float deltaTime)
     transition_->Update(deltaTime);
 
     UI->Update();
-    for (int i = 0; i < maxStage; i++) {
+    for (int i = 0; i < maxStage_; i++) {
         stageSprite[i]->Update();
     }
 }
@@ -70,7 +70,7 @@ void StageSelectUI::SpriteDraw()
     if (state_ != State::kSelect) {
         return;
     }
-    int idx = std::clamp(stageNumber_ - 1, 0, maxStage - 1);
+    int idx = std::clamp(stageNumber_ - 1, 0, maxStage_ - 1);
     stageSprite[idx]->Draw();
     UI->Draw();
 }
@@ -147,7 +147,7 @@ void StageSelectUI::SelectUpdate(float deltaTime)
         isLeftTriggered = true;
     }
 
-    if (isRightTriggered && stageNumber_ < maxStage) {
+    if (isRightTriggered && stageNumber_ < maxStage_) {
         stageNumber_++;
     }
     if (isLeftTriggered && stageNumber_ > minStageNumber_) {
@@ -215,7 +215,7 @@ void StageSelectUI::UIAnimationUpdate(float deltaTime)
         float t = std::clamp(uiAnimTimer_ / kUIAnimDuration_, 0.0f, 1.0f);
         float easedT = EaseOutCubic(t);
 
-        int activeIdx = std::clamp(stageNumber_ - 1, 0, maxStage - 1);
+        int activeIdx = std::clamp(stageNumber_ - 1, 0, maxStage_ - 1);
         Vector2 baseSize = stageSpriteBaseSize_[activeIdx];
         stageSprite[activeIdx]->SetSize({ baseSize.x, baseSize.y * easedT });
     }

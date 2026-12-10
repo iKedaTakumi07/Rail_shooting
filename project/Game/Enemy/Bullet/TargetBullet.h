@@ -26,7 +26,7 @@ public:
     // Get関数
     bool GetIsDead() const override { return isDead_; };
 
-   MyEngine::AllAABB GetAllAABB() const override;
+    MyEngine::AllAABB GetAllAABB() const override;
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemyBullet; }
     void OnCollision(Collider* other) override;
@@ -60,7 +60,7 @@ private:
 
     int dameg_ = 2;
 
-   MyEngine::Vector3 targetPos_ { }; // 追跡対象、または狙う場所
+    MyEngine::Vector3 targetPos_ { }; // 追跡対象、または狙う場所
 
     std::unique_ptr<LaserParticle> laserParticle_;
 };

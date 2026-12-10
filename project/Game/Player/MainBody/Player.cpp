@@ -27,13 +27,13 @@ void Player::Initialize()
 
     camera_ = CameraManager::GetInstance()->GetActiveCamera();
 
-    playerObject3d = std::make_unique<Object3d>();
-    playerObject3d->Initialize();
+    playerObject3d_ = std::make_unique<Object3d>();
+    playerObject3d_->Initialize();
 
-    playerModel = std::make_unique<Model>();
-    playerModel->Initialize("resources/player", "Player.obj");
-    playerObject3d->SetModel(playerModel.get());
-    playerObject3d->SetScale(basetransform_.scale);
+    playerModel_ = std::make_unique<Model>();
+    playerModel_->Initialize("resources/player", "Player.obj");
+    playerObject3d_->SetModel(playerModel_.get());
+    playerObject3d_->SetScale(basetransform_.scale);
 
     playerPowerUnitLaser_ = std::make_unique<PlayerPowerUnitLaser>();
     playerPowerUnitLaser_->Initialize();
@@ -65,7 +65,7 @@ void Player::ChangeState(std::unique_ptr<IPlayerState> nextState)
     }
 }
 
-void Player::SetisClear(bool num)
+void Player::SetIsClear(bool num)
 {
     if (num) {
         ChangeState(std::make_unique<PlayerClearState>());
@@ -108,14 +108,14 @@ void Player::UpdatePause()
     }
 
     if (playerPowerUnitLaser_) {
-        playerPowerUnitLaser_->NewParticle(PrePos_, transform_, status_.powerUnitPos);
+        playerPowerUnitLaser_->NewParticle(prePos_, transform_, status_.powerUnitPos);
     }
 }
 
 void Player::Draw()
 {
     if (!currentState_ || currentState_->ShouldDrawModel()) {
-        playerObject3d->Draw();
+        playerObject3d_->Draw();
     }
 
     for (auto& bullet_ : playerBullets_) {
@@ -162,22 +162,22 @@ void Player::UpdateInvincibleBlink(float remainingTime)
 {
     const float kBlinkInterval = 0.1f; // 点滅周期
     if (std::fmod(remainingTime, kBlinkInterval * 2.0f) > kBlinkInterval) {
-        playerModel->SetMaterialColor(Vector4(1.0f, 1.0f, 1.0f, 0.5f));
+        playerModel_->SetMaterialColor(Vector4(1.0f, 1.0f, 1.0f, 0.5f));
     } else {
-        playerModel->SetMaterialColor(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
+        playerModel_->SetMaterialColor(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
     }
 }
 
 void Player::ResetMaterialColor()
 {
-    if (playerModel) {
-        playerModel->SetMaterialColor(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
+    if (playerModel_) {
+        playerModel_->SetMaterialColor(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
     }
 }
 
 void Player::ExecuteIntroStep(float progress)
 {
-    PrePos_ = basetransform_.translate;
+    prePos_ = basetransform_.translate;
 
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
     idleTimer_ += deltaTime;
@@ -202,11 +202,11 @@ void Player::ExecuteIntroStep(float progress)
 
     HoverUpdate(0.0f);
 
-    playerPowerUnitLaser_->NewParticle(PrePos_, transform_, status_.powerUnitPos);
+    playerPowerUnitLaser_->NewParticle(prePos_, transform_, status_.powerUnitPos);
 
-    playerObject3d->SetTranslate(transform_.translate);
-    playerObject3d->SetRotate(transform_.rotate);
-    playerObject3d->Update();
+    playerObject3d_->SetTranslate(transform_.translate);
+    playerObject3d_->SetRotate(transform_.rotate);
+    playerObject3d_->Update();
 }
 
 void Player::ExecuteActiveControlStep(float deltaTime)
@@ -219,13 +219,13 @@ void Player::ExecuteActiveControlStep(float deltaTime)
 void Player::ExecuteCommonAliveStep(float deltaTime)
 {
     (void)deltaTime;
-    playerPowerUnitLaser_->NewParticle(PrePos_, transform_, status_.powerUnitPos);
+    playerPowerUnitLaser_->NewParticle(prePos_, transform_, status_.powerUnitPos);
 
-    playerObject3d->SetTranslate(transform_.translate);
-    playerObject3d->SetRotate(transform_.rotate);
+    playerObject3d_->SetTranslate(transform_.translate);
+    playerObject3d_->SetRotate(transform_.rotate);
 
-    playerObject3d->Update();
-    playerObject3d->DrawImGui("Player");
+    playerObject3d_->Update();
+    playerObject3d_->DrawImGui("Player");
 }
 
 void Player::ExecuteClearStep(float deltaTime)
@@ -247,9 +247,9 @@ void Player::ExecuteClearStep(float deltaTime)
 
     transform_.rotate = { 0.0f, 0.0f, 0.0f };
 
-    playerObject3d->SetTranslate(transform_.translate);
-    playerObject3d->SetRotate(transform_.rotate);
-    playerObject3d->Update();
+    playerObject3d_->SetTranslate(transform_.translate);
+    playerObject3d_->SetRotate(transform_.rotate);
+    playerObject3d_->Update();
 }
 
 void Player::HandleActiveCollision(Collider* other)
@@ -257,7 +257,7 @@ void Player::HandleActiveCollision(Collider* other)
     if (other->GetCollisionGroup() == CollisionGroup::kEnemyBullet || other->GetCollisionGroup() == CollisionGroup::kEnemy) {
 
         // ローリング中に被弾(無効化)した場合、即時チャージ権利を付与してダメージ無効
-        if (isRolling) {
+        if (isRolling_) {
             if (!hasInstantCharge_) {
                 hasInstantCharge_ = true;
                 // 残像代わりのパーティクル
@@ -278,7 +278,7 @@ void Player::HandleActiveCollision(Collider* other)
 
         if (hp_ <= 0) {
 
-            isSpeedChange = false;
+            isSpeedChange_ = false;
             speedChangeDir_ = 0;
             ChangeState(std::make_unique<PlayerExplosionState>());
             return;
@@ -291,8 +291,8 @@ void Player::HandleActiveCollision(Collider* other)
 
 void Player::DeadInitialize()
 {
-    ExplosionTimer = kExplosionTimer;
-    isSpeedChange = false;
+    explosionTimer_ = kExplosionTimer_;
+    isSpeedChange_ = false;
 
     deadAngularVelocity_.x = 3.0f;
     deadAngularVelocity_.y = 2.0f;
@@ -304,15 +304,15 @@ void Player::DeadInitialize()
 
 bool Player::UpdateDeadStep(float deltaTime)
 {
-    ExplosionTimer -= deltaTime;
-    if (ExplosionTimer <= 0.0f) {
+    explosionTimer_ -= deltaTime;
+    if (explosionTimer_ <= 0.0f) {
         return true; // 爆発ステートへ遷移する合図
     }
 
     constexpr float kGravity = 15.0f;
     velocity_.y -= kGravity * deltaTime;
 
-    localPos_.x += (lastDir.x * status_.acceleration + velocity_.x) * 0.5f;
+    localPos_.x += (lastDir_.x * status_.acceleration + velocity_.x) * 0.5f;
     localPos_.y += velocity_.y * deltaTime;
 
     basetransform_.translate.x = railBasePos_.x + localPos_.x;
@@ -340,8 +340,8 @@ bool Player::UpdateDeadStep(float deltaTime)
 
 void Player::SpeedChangeInitialize()
 {
-    isSpeedChange = true;
-    speedChangeTimer = status_.speedChangeTimer;
+    isSpeedChange_ = true;
+    speedChangeTimer_ = status_.speedChangeTimer;
 }
 
 void Player::SpeedChangeUpdate()
@@ -349,27 +349,27 @@ void Player::SpeedChangeUpdate()
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
 
     // ブースト入力中なら
-    if (isSpeedChange) {
-        speedChangeTimer -= deltaTime;
-        if (speedChangeTimer <= 0.0f) {
-            isSpeedChange = false;
+    if (isSpeedChange_) {
+        speedChangeTimer_ -= deltaTime;
+        if (speedChangeTimer_ <= 0.0f) {
+            isSpeedChange_ = false;
             // 最後まで使い切ったのならフルのクールタイム
-            speedChangeCoolTimer = status_.speedChangeCoolTimer;
+            speedChangeCoolTimer_ = status_.speedChangeCoolTimer;
         }
     } else {
         // ブースト未入力なら
-        if (speedChangeCoolTimer > 0.0f) {
-            speedChangeCoolTimer -= deltaTime;
-            if (speedChangeCoolTimer < 0.0f) {
-                speedChangeCoolTimer = 0.0f;
+        if (speedChangeCoolTimer_ > 0.0f) {
+            speedChangeCoolTimer_ -= deltaTime;
+            if (speedChangeCoolTimer_ < 0.0f) {
+                speedChangeCoolTimer_ = 0.0f;
             }
         }
 
         // 最後まで使用していない場合
         // 残り時間分短縮
-        if (speedChangeTimer > 0.0f) {
-            speedChangeCoolTimer = status_.speedChangeCoolTimer - speedChangeTimer;
-            speedChangeTimer = 0.0f;
+        if (speedChangeTimer_ > 0.0f) {
+            speedChangeCoolTimer_ = status_.speedChangeCoolTimer - speedChangeTimer_;
+            speedChangeTimer_ = 0.0f;
         }
     }
 }
@@ -384,27 +384,27 @@ void Player::SpeedChangeInput(Vector3& inputDir)
     bool hasInput = (pushBoost != pushBrake);
 
     if (hasInput) {
-        if (!isSpeedChange) {
+        if (!isSpeedChange_) {
             // クールタイム完了済みなら発動開始
-            if (speedChangeCoolTimer <= 0.0f) {
+            if (speedChangeCoolTimer_ <= 0.0f) {
                 SpeedChangeInitialize();
                 speedChangeDir_ = pushBoost ? 1 : -1;
             }
         }
 
         // 発動中（ゲージ残量あり）であればZ軸方向へ入力を反映し続ける
-        if (isSpeedChange) {
+        if (isSpeedChange_) {
             speedChangeDir_ = pushBoost ? 1 : -1;
             inputDir.z += pushBoost ? 1.0f : -1.0f;
         }
     } else {
         // 途中でボタンを離した場合は即座に解除し、使用した時間分のクールタイムのみ課す
-        if (isSpeedChange) {
-            isSpeedChange = false;
+        if (isSpeedChange_) {
+            isSpeedChange_ = false;
             speedChangeDir_ = 0;
-            float usedTime = status_.speedChangeTimer - speedChangeTimer;
-            speedChangeCoolTimer = std::clamp(usedTime, 0.0f, status_.speedChangeCoolTimer);
-            speedChangeTimer = 0.0f;
+            float usedTime = status_.speedChangeTimer - speedChangeTimer_;
+            speedChangeCoolTimer_ = std::clamp(usedTime, 0.0f, status_.speedChangeCoolTimer);
+            speedChangeTimer_ = 0.0f;
         }
     }
 
@@ -413,7 +413,7 @@ void Player::SpeedChangeInput(Vector3& inputDir)
 
 void Player::MoveUpdate()
 {
-    PrePos_ = transform_.translate;
+    prePos_ = transform_.translate;
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
     idleTimer_ += deltaTime;
 
@@ -458,7 +458,7 @@ void Player::MoveUpdate()
         length = 1.0f;
     }
 
-    lastDir = inputDir;
+    lastDir_ = inputDir;
 
     // J/L又はLB/RBで高速旋回
     bool isLB = Input::GetInstance()->PushKey(DIK_J) || Input::GetInstance()->PushButton(XINPUT_GAMEPAD_LEFT_SHOULDER);
@@ -504,7 +504,7 @@ void Player::MoveUpdate()
 void Player::RotateUpdate(bool isLB, bool isRB, bool isShift, float deltaTime, float length)
 {
     // ローリング時の挙動
-    if (isRolling) {
+    if (isRolling_) {
         float lerpSpeed = 12.0f;
         float t = 1.0f - std::exp(-lerpSpeed * deltaTime);
         basetransform_.rotate.x += (0.0f - basetransform_.rotate.x) * t;
@@ -593,7 +593,7 @@ void Player::BulletUpdate()
         forwardDir.z /= len;
     }
 
-    bool isChargePushed = Input::GetInstance()->PushKey(DIK_SPACE) || (Input::GetInstance()->GetRightTrigger() > kTriggerThreshold);
+    bool isChargePushed = Input::GetInstance()->PushKey(DIK_SPACE) || (Input::GetInstance()->GetRightTrigger() > kTriggerThreshold_);
 
     if (isChargePushed) {
         // チャージ
@@ -703,7 +703,7 @@ void Player::BulletUpdate()
         if (chargeTimer_ >= status_.chargeTime) {
             auto playerbullet = std::make_unique<PlayerBullet>();
             playerbullet->Initialize(camera_, basetransform_.translate, basetransform_.rotate);
-            playerbullet->SetisChargeBullet(true); // チャージショット扱い
+            playerbullet->SetIsChargeBullet(true); // チャージショット扱い
             // ロックオン対象がいればセット
             if (lockonTargetId_ != 0) {
                 if (lockonTargetType_ == LockonTargetType::kEnemy) {
@@ -713,14 +713,14 @@ void Player::BulletUpdate()
                 }
             }
             playerBullets_.push_back(std::move(playerbullet));
-            coolTime = status_.shotCoolTime;
+            coolTime_ = status_.shotCoolTime;
 
-        } else if (chargeTimer_ > 0.0f && coolTime <= 0.0f) {
+        } else if (chargeTimer_ > 0.0f && coolTime_ <= 0.0f) {
             // チャージ時間未達なら通常化
             auto playerbullet = std::make_unique<PlayerBullet>();
             playerbullet->Initialize(camera_, basetransform_.translate, basetransform_.rotate);
             playerBullets_.push_back(std::move(playerbullet));
-            coolTime = status_.shotCoolTime;
+            coolTime_ = status_.shotCoolTime;
         }
 
         // リセット
@@ -731,8 +731,8 @@ void Player::BulletUpdate()
     }
 
     // クールタイム
-    if (coolTime > 0.0f) {
-        coolTime -= deltaTime;
+    if (coolTime_ > 0.0f) {
+        coolTime_ -= deltaTime;
     }
 
     for (auto& bullet_ : playerBullets_) {
@@ -803,10 +803,10 @@ PlayerHudViewData Player::GetHudViewData() const
     data.hp = hp_;
     data.maxHp = status_.maxHp;
 
-    data.isSpeedChange = isSpeedChange;
-    data.speedChangeTimer = speedChangeTimer;
+    data.isSpeedChange = isSpeedChange_;
+    data.speedChangeTimer = speedChangeTimer_;
     data.speedChangeMaxTimer = status_.speedChangeTimer;
-    data.speedChangeCoolTimer = speedChangeCoolTimer;
+    data.speedChangeCoolTimer = speedChangeCoolTimer_;
     data.speedChangeMaxCoolTimer = status_.speedChangeCoolTimer;
 
     data.shortReticleWorldPos = basetransform_.translate + (forwardDir * status_.shortReticleDist);
@@ -829,7 +829,7 @@ AllOBB Player::GetAllOBB() const
 
     obb.center = basetransform_.translate;
 
-    const Vector3& collisionRotate = isRolling ? transform_.rotate : basetransform_.rotate;
+    const Vector3& collisionRotate = isRolling_ ? transform_.rotate : basetransform_.rotate;
 
     Matrix4x4 rotX = MakeRotateXMatrix(collisionRotate.x);
     Matrix4x4 rotY = MakeRotateYMatrix(collisionRotate.y);
@@ -891,7 +891,7 @@ void Player::ColliderUpdate(Collider* other)
     }
 }
 
-void Player::explosionInitialize()
+void Player::ExplosionInitialize()
 {
     explosionParticle_->NewParticle(basetransform_);
 }
@@ -911,13 +911,13 @@ void Player::UpdateExplosion()
 
 void Player::RollingInitialize(float direction)
 {
-    isRolling = true;
+    isRolling_ = true;
     rollingDirection_ = direction; // -1.0f: 左, +1.0f: 右
-    rollingTimer = status_.rollingTimer;
+    rollingTimer_ = status_.rollingTimer;
 
-    leftFirstInput = false;
-    rightFirstInput = false;
-    inputReceptionHours = 0.0f;
+    leftFirstInput_ = false;
+    rightFirstInput_ = false;
+    inputReceptionHours_ = 0.0f;
 }
 
 void Player::RollingUpdate()
@@ -926,26 +926,26 @@ void Player::RollingUpdate()
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
 
     // 同時発動しない
-    if (leftFirstInput || rightFirstInput) {
-        inputReceptionHours -= deltaTime;
+    if (leftFirstInput_ || rightFirstInput_) {
+        inputReceptionHours_ -= deltaTime;
 
-        if (inputReceptionHours <= 0.0f) {
-            leftFirstInput = false;
-            rightFirstInput = false;
+        if (inputReceptionHours_ <= 0.0f) {
+            leftFirstInput_ = false;
+            rightFirstInput_ = false;
         }
     }
 
     // クールタイム消費まで再度使えない
-    if (rollingCoolTimer > 0.0f) {
-        rollingCoolTimer -= deltaTime;
+    if (rollingCoolTimer_ > 0.0f) {
+        rollingCoolTimer_ -= deltaTime;
     }
-    if (!isRolling && rollingCoolTimer <= 0.0f) {
+    if (!isRolling_ && rollingCoolTimer_ <= 0.0f) {
         RollingInput();
     }
 
     // ローリング処理
-    if (isRolling) {
-        float progress = 1.0f - std::clamp(rollingTimer / status_.rollingTimer, 0.0f, 1.0f);
+    if (isRolling_) {
+        float progress = 1.0f - std::clamp(rollingTimer_ / status_.rollingTimer, 0.0f, 1.0f);
         float easeT = EaseOutCubic(progress);
 
         // 2回転する
@@ -958,11 +958,11 @@ void Player::RollingUpdate()
         transform_.rotate = basetransform_.rotate;
         transform_.rotate.z += currentRollZ;
 
-        rollingTimer -= deltaTime;
-        if (rollingTimer <= 0.0f) {
-            isRolling = false;
+        rollingTimer_ -= deltaTime;
+        if (rollingTimer_ <= 0.0f) {
+            isRolling_ = false;
             rollingDirection_ = 0.0f;
-            rollingCoolTimer = status_.rollingCoolTimer;
+            rollingCoolTimer_ = status_.rollingCoolTimer;
             transform_.rotate = basetransform_.rotate;
         }
     }
@@ -975,30 +975,30 @@ void Player::RollingInput()
 
     // 左右同時押しはダブルタップとして扱わない
     if (triggerLeft && triggerRight) {
-        leftFirstInput = false;
-        rightFirstInput = false;
+        leftFirstInput_ = false;
+        rightFirstInput_ = false;
         return;
     }
 
     // 左ローリング（J または LB を2回押し）
     if (triggerLeft) {
-        if (leftFirstInput && inputReceptionHours > 0.0f) {
+        if (leftFirstInput_ && inputReceptionHours_ > 0.0f) {
             RollingInitialize(-1.0f); // 左回転発動
         } else {
-            leftFirstInput = true;
-            rightFirstInput = false;
-            inputReceptionHours = status_.inputReceptionHours;
+            leftFirstInput_ = true;
+            rightFirstInput_ = false;
+            inputReceptionHours_ = status_.inputReceptionHours;
         }
     }
 
     // 右ローリング（L または RB を2回押し）
     if (triggerRight) {
-        if (rightFirstInput && inputReceptionHours > 0.0f) {
+        if (rightFirstInput_ && inputReceptionHours_ > 0.0f) {
             RollingInitialize(1.0f); // 右回転発動
         } else {
-            rightFirstInput = true;
-            leftFirstInput = false;
-            inputReceptionHours = status_.inputReceptionHours;
+            rightFirstInput_ = true;
+            leftFirstInput_ = false;
+            inputReceptionHours_ = status_.inputReceptionHours;
         }
     }
 }

@@ -68,7 +68,7 @@ private:
 
     // 加算ライン
 
-    static constexpr int kMaxComboGraceFrames = 10; // 同時撃破猶予フレーム数
+    static constexpr int kMaxComboGraceFrames_ = 10; // 同時撃破猶予フレーム数
     static constexpr int kBaseKillScore = 1; // 1体撃破あたりの基本スコア
     static constexpr int kMultiKillBonus = 1; // 同時撃破時の追加ボーナス係数
     int comboGraceFrames_ = 0; // 残り猶予フレーム

@@ -8,8 +8,8 @@ void SonicBoomParticle::Initialize()
 { // 事前に読み込ませるため多分?
     CPUParticleManager::GetInstance()->CreateParticleGroup("playerSonicBoom", "resources/sonicBoom.png", ParticleMeshType::kRing, BlendMode::kBlendModeAdd);
 
-    StartColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-    EndColor = Vector4(1.0f, 1.0f, 1.0f, 0.0f);
+    startColor_ = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+    endColor_ = Vector4(1.0f, 1.0f, 1.0f, 0.0f);
 }
 
 void SonicBoomParticle::NewParticle(const Vector3& emitterTransformA, const Vector3& emitterTransformB) const
@@ -43,9 +43,9 @@ void SonicBoomParticle::NewParticle(const Vector3& emitterTransformA, const Vect
 
     laserfireParam.SetRotate(TargetTransform.rotate);
     laserfireParam.SetScale({ 1.0f, 1.0f, 1.0f });
-    laserfireParam.SetEndScale(EndScale);
-    laserfireParam.SetStartColor(StartColor);
-    laserfireParam.SetEndColor(EndColor);
+    laserfireParam.SetEndScale(endScale_);
+    laserfireParam.SetStartColor(startColor_);
+    laserfireParam.SetEndColor(endColor_);
     laserfireParam.SetVelocity({ 0.0f, 0.0f, 0.0f });
     laserfireParam.SetLifeTime(0.5f);
 

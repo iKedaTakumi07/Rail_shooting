@@ -79,7 +79,7 @@ private:
     void ExecuteStaggeredFire();
     void ExecuteLaserFire();
 
-  MyEngine::Vector3 GetPartMuzzleWorldPos(size_t partIndex) const;
+    MyEngine::Vector3 GetPartMuzzleWorldPos(size_t partIndex) const;
     void UpdateGunObjects();
     void UpdateGun();
 
@@ -109,7 +109,7 @@ private:
     const float kStartOffsetY_ = 40.0f;
     const float kStartRotateY_ = std::numbers::pi_v<float>;
 
-   MyEngine::Transform transform_ = { 0.0f }; // 座標系
+    MyEngine::Transform transform_ = { 0.0f }; // 座標系
     MyEngine::Vector3 centerPos_ = { 0.0f }; // 中心位置
 
     int dameg_ = 5;

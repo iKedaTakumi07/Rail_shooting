@@ -7,34 +7,34 @@
 using namespace MyEngine;
 void PauseUI::Initialize()
 {
-    PauseUI1 = std::make_unique<Sprite>();
-    PauseUI1->Initialize("resources/UI/PauseUI1.png");
-    PauseUI1->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 1.0f));
-    PauseUI1->SetAnchorPoint(Vector2(0.5f, 0.5f));
+    pauseUI1_ = std::make_unique<Sprite>();
+    pauseUI1_->Initialize("resources/UI/PauseUI1.png");
+    pauseUI1_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 1.0f));
+    pauseUI1_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
-    GameReturn = std::make_unique<Sprite>();
-    GameReturn->Initialize("resources/UI/PauseUI2.png");
-    GameReturn->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 3.0f));
-    GameReturn->SetAnchorPoint(Vector2(0.5f, 0.5f));
+    gameReturn_ = std::make_unique<Sprite>();
+    gameReturn_->Initialize("resources/UI/PauseUI2.png");
+    gameReturn_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 3.0f));
+    gameReturn_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
-    Reset = std::make_unique<Sprite>();
-    Reset->Initialize("resources/UI/PauseUI3.png");
-    Reset->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 5.0f));
-    Reset->SetAnchorPoint(Vector2(0.5f, 0.5f));
+    reset_ = std::make_unique<Sprite>();
+    reset_->Initialize("resources/UI/PauseUI3.png");
+    reset_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 5.0f));
+    reset_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
-    ReturnSelect = std::make_unique<Sprite>();
-    ReturnSelect->Initialize("resources/UI/PauseUI4.png");
-    ReturnSelect->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 7.0f));
-    ReturnSelect->SetAnchorPoint(Vector2(0.5f, 0.5f));
+    returnSelect_ = std::make_unique<Sprite>();
+    returnSelect_->Initialize("resources/UI/PauseUI4.png");
+    returnSelect_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 7.0f));
+    returnSelect_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
-    gameReturnBaseSize_ = GameReturn->GetSize();
-    resetBaseSize_ = Reset->GetSize();
-    returnSelectBaseSize_ = ReturnSelect->GetSize();
+    gameReturnBaseSize_ = gameReturn_->GetSize();
+    resetBaseSize_ = reset_->GetSize();
+    returnSelectBaseSize_ = returnSelect_->GetSize();
 
-    Size = 1.0f;
-    MaxSize = 1.2f;
-    MinSize = 0.8f;
-    Speed = 0.5f;
+    size_ = 1.0f;
+    maxSize_ = 1.2f;
+    minSize_ = 0.8f;
+    speed_ = 0.5f;
 }
 
 void PauseUI::Update()
@@ -43,12 +43,12 @@ void PauseUI::Update()
 
     if (input->TriggerKey(DIK_ESCAPE) || input->TriggerButton(XINPUT_GAMEPAD_START)) {
         // ポーズ画面ON,OFF
-        isPause = !isPause;
-        nowChoice = isPause ? State::kGameReturn : State::kNull;
+        isPause_ = !isPause_;
+        nowChoice_ = isPause_ ? State::kGameReturn : State::kNull;
     }
 
     // ポーズなら
-    if (isPause) {
+    if (isPause_) {
         // ブラーを強制解除
         PostProcess::GetInstance()->SetRadialBlur(false);
         PostProcess::GetInstance()->SetBlackout(false);
@@ -57,10 +57,10 @@ void PauseUI::Update()
         PauseUpdate();
     }
 
-    PauseUI1->Update();
-    GameReturn->Update();
-    Reset->Update();
-    ReturnSelect->Update();
+    pauseUI1_->Update();
+    gameReturn_->Update();
+    reset_->Update();
+    returnSelect_->Update();
 }
 
 void PauseUI::Draw()
@@ -69,11 +69,11 @@ void PauseUI::Draw()
 
 void PauseUI::SpritDraw()
 {
-    if (isPause) {
-        PauseUI1->Draw();
-        GameReturn->Draw();
-        Reset->Draw();
-        ReturnSelect->Draw();
+    if (isPause_) {
+        pauseUI1_->Draw();
+        gameReturn_->Draw();
+        reset_->Draw();
+        returnSelect_->Draw();
     }
 }
 
@@ -82,18 +82,18 @@ void PauseUI::PauseUpdate()
     auto* input = Input::GetInstance();
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
 
-    Size += Speed * deltaTime;
+    size_ += speed_ * deltaTime;
 
-    if (Size >= MaxSize || Size < MinSize) {
-        Speed = Speed * -1.0f;
+    if (size_ >= maxSize_ || size_ < minSize_) {
+        speed_ = speed_ * -1.0f;
     }
 
-    switch (nowChoice) {
+    switch (nowChoice_) {
     case PauseUI::State::kGameReturn:
 
-        GameReturn->SetSize(Vector2(gameReturnBaseSize_.x * Size, gameReturnBaseSize_.y * Size));
-        Reset->SetSize(resetBaseSize_);
-        ReturnSelect->SetSize(returnSelectBaseSize_);
+        gameReturn_->SetSize(Vector2(gameReturnBaseSize_.x * size_, gameReturnBaseSize_.y * size_));
+        reset_->SetSize(resetBaseSize_);
+        returnSelect_->SetSize(returnSelectBaseSize_);
 
         // ポーズ解除又は移動キー
         if (input->IsControllerConnected()) {
@@ -102,21 +102,21 @@ void PauseUI::PauseUpdate()
             bool isStickDown = (leftStick.y < -0.5f) && (prevStickY_ >= -0.5f);
             prevStickY_ = leftStick.y;
             if (isStickDown) {
-                nowChoice = State::kReset;
+                nowChoice_ = State::kReset;
             }
         }
 
         if (input->TriggerKey(DIK_S) || input->TriggerButton(XINPUT_GAMEPAD_DPAD_DOWN)) {
-            nowChoice = State::kReset;
+            nowChoice_ = State::kReset;
         } else if (input->TriggerKey(DIK_RETURN) || input->TriggerButton(XINPUT_GAMEPAD_A)) {
-            isPause = false;
-            nowChoice = State::kNull;
+            isPause_ = false;
+            nowChoice_ = State::kNull;
         }
         break;
     case PauseUI::State::kReset:
-        GameReturn->SetSize(gameReturnBaseSize_);
-        Reset->SetSize(Vector2(resetBaseSize_.x * Size, resetBaseSize_.y * Size));
-        ReturnSelect->SetSize(returnSelectBaseSize_);
+        gameReturn_->SetSize(gameReturnBaseSize_);
+        reset_->SetSize(Vector2(resetBaseSize_.x * size_, resetBaseSize_.y * size_));
+        returnSelect_->SetSize(returnSelectBaseSize_);
 
         // 再トライ
         if (input->IsControllerConnected()) {
@@ -127,24 +127,24 @@ void PauseUI::PauseUpdate()
 
             prevStickY_ = leftStick.y;
             if (isStickDown) {
-                nowChoice = State::kReturnSelect;
+                nowChoice_ = State::kReturnSelect;
             } else if (isStickUp) {
-                nowChoice = State::kGameReturn;
+                nowChoice_ = State::kGameReturn;
             }
         }
 
         if (input->TriggerKey(DIK_W) || input->TriggerButton(XINPUT_GAMEPAD_DPAD_UP)) {
-            nowChoice = State::kGameReturn;
+            nowChoice_ = State::kGameReturn;
         } else if (input->TriggerKey(DIK_RETURN) || input->TriggerButton(XINPUT_GAMEPAD_A)) {
-            isResetOrder = true;
+            isResetOrder_ = true;
         } else if (input->TriggerKey(DIK_S) || input->TriggerButton(XINPUT_GAMEPAD_DPAD_DOWN)) {
-            nowChoice = State::kReturnSelect;
+            nowChoice_ = State::kReturnSelect;
         }
         break;
     case PauseUI::State::kReturnSelect:
-        GameReturn->SetSize(gameReturnBaseSize_);
-        Reset->SetSize(resetBaseSize_);
-        ReturnSelect->SetSize(Vector2(returnSelectBaseSize_.x * Size, returnSelectBaseSize_.y * Size));
+        gameReturn_->SetSize(gameReturnBaseSize_);
+        reset_->SetSize(resetBaseSize_);
+        returnSelect_->SetSize(Vector2(returnSelectBaseSize_.x * size_, returnSelectBaseSize_.y * size_));
 
         // ステージ選択
         if (input->IsControllerConnected()) {
@@ -154,14 +154,14 @@ void PauseUI::PauseUpdate()
 
             prevStickY_ = leftStick.y;
             if (isStickUp) {
-                nowChoice = State::kReset;
+                nowChoice_ = State::kReset;
             }
         }
 
         if (input->TriggerKey(DIK_W) || input->TriggerButton(XINPUT_GAMEPAD_DPAD_UP)) {
-            nowChoice = State::kReset;
+            nowChoice_ = State::kReset;
         } else if (input->TriggerKey(DIK_RETURN) || input->TriggerButton(XINPUT_GAMEPAD_A)) {
-            isSelectOrder = true;
+            isSelectOrder_ = true;
         }
         break;
     }

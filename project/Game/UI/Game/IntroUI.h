@@ -17,29 +17,29 @@ public:
     void SpritDraw();
 
 public:
-    void SetIntroEnd(bool num) { isIntroEnd = num; };
-    void SetiskPause(bool num) { iskPause = num; }
+    void SetIntroEnd(bool num) { isIntroEnd_ = num; };
+    void SetiskPause(bool num) { iskPause_ = num; }
 
 private:
     void IntroUpdate();
 
 private:
     // UI(スプライト)
-    std::unique_ptr<MyEngine::Sprite> IntroStage;
-    std::unique_ptr<MyEngine::Sprite> IntroMission;
+    std::unique_ptr<MyEngine::Sprite> introStage_;
+    std::unique_ptr<MyEngine::Sprite> introMission_;
 
-    std::vector<std::string> textNumber;
+    std::vector<std::string> textNumber_;
 
     MyEngine::Vector2 gameReturnBaseSize_ { 1.0f, 1.0f };
     MyEngine::Vector2 resetBaseSize_ { 1.0f, 1.0f };
     MyEngine::Vector2 returnSelectBaseSize_ { 1.0f, 1.0f };
 
-    bool isIntroEnd = false;
-    bool isSprite = false;
-    bool iskPause = false;
+    bool isIntroEnd_ = false;
+    bool isSprite_ = false;
+    bool iskPause_ = false;
 
-    float Size = 1.0f; // 可変式スケール倍率
-    float MaxSize = 1.2f;
-    float MinSize = 0.8f;
-    float Speed = 0.5f;
+    float size_ = 1.0f; // 可変式スケール倍率
+    float maxSize_ = 1.2f;
+    float minSize_ = 0.8f;
+    float speed_ = 0.5f;
 };

@@ -26,31 +26,31 @@ public:
     void PauseUpdate();
 
     // GeT関数
-    bool GetPause() const { return isPause; }
-    bool GetResetOrder() const { return isResetOrder; }
-    bool GetSelectOrder() const { return isSelectOrder; }
+    bool GetPause() const { return isPause_; }
+    bool GetResetOrder() const { return isResetOrder_; }
+    bool GetSelectOrder() const { return isSelectOrder_; }
 
 private:
-    bool isPause = false; // ポーズ中かどうか
-    bool isResetOrder = false; // リトライするか
-    bool isSelectOrder = false; // セレクトシーンに戻るか
+    bool isPause_ = false; // ポーズ中かどうか
+    bool isResetOrder_ = false; // リトライするか
+    bool isSelectOrder_ = false; // セレクトシーンに戻るか
 
     float prevStickY_ = 0.0f;
 
     // UI(スプライト)
-    std::unique_ptr<MyEngine::Sprite> PauseUI1;
-    std::unique_ptr<MyEngine::Sprite> GameReturn;
-    std::unique_ptr<MyEngine::Sprite> Reset;
-    std::unique_ptr<MyEngine::Sprite> ReturnSelect;
+    std::unique_ptr<MyEngine::Sprite> pauseUI1_;
+    std::unique_ptr<MyEngine::Sprite> gameReturn_;
+    std::unique_ptr<MyEngine::Sprite> reset_;
+    std::unique_ptr<MyEngine::Sprite> returnSelect_;
 
     MyEngine::Vector2 gameReturnBaseSize_ { 1.0f, 1.0f };
     MyEngine::Vector2 resetBaseSize_ { 1.0f, 1.0f };
     MyEngine::Vector2 returnSelectBaseSize_ { 1.0f, 1.0f };
 
-    float Size = 1.0f; // 可変式スケール倍率
-    float MaxSize = 1.2f;
-    float MinSize = 0.8f;
-    float Speed = 0.5f;
+    float size_ = 1.0f; // 可変式スケール倍率
+    float maxSize_ = 1.2f;
+    float minSize_ = 0.8f;
+    float speed_ = 0.5f;
 
-    State nowChoice = State::kNull; // 選択状態
+    State nowChoice_ = State::kNull; // 選択状態
 };

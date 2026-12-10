@@ -8,10 +8,10 @@ using namespace MyEngine;
 
 void TitleUI::Initialize()
 {
-    TitleScene_ = std::make_unique<Sprite>();
-    TitleScene_->Initialize("resources/UI/Title/Title.png");
-    TitleScene_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 1.0f));
-    TitleScene_->SetAnchorPoint(Vector2(0.5f, 0.5f));
+    titleScene_ = std::make_unique<Sprite>();
+    titleScene_->Initialize("resources/UI/Title/Title.png");
+    titleScene_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 1.0f));
+    titleScene_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     titleSelectStart_ = std::make_unique<Sprite>();
     titleSelectStart_->Initialize("resources/UI/Title/titleSelectStart.png");
@@ -47,7 +47,7 @@ void TitleUI::Update()
         break;
     }
 
-    TitleScene_->Update();
+    titleScene_->Update();
     titleSelectStart_->Update();
     titleSelectEnd_->Update();
     titleSelect_->Update();
@@ -60,11 +60,11 @@ void TitleUI::Draw()
 
 void TitleUI::SpriteDraw()
 {
-    if (isLock) {
+    if (isLock_) {
         return;
     }
 
-    TitleScene_->Draw();
+    titleScene_->Draw();
 
     titleSelect_->Draw();
     titleNotSelect_->Draw();
@@ -75,7 +75,7 @@ void TitleUI::SpriteDraw()
 
 void TitleUI::StartGameUpdate()
 {
-    if (isLock) {
+    if (isLock_) {
         return;
     }
 
@@ -88,7 +88,7 @@ void TitleUI::StartGameUpdate()
         prevStickY_ = leftStick.y;
 
         if (input->TriggerButton(XINPUT_GAMEPAD_A)) {
-            isLock = true;
+            isLock_ = true;
             isStartGame_ = true;
         }
         if (input->TriggerButton(XINPUT_GAMEPAD_DPAD_DOWN) || isStickDown) {
@@ -98,7 +98,7 @@ void TitleUI::StartGameUpdate()
 
     //// キーボード入力
     if (input->TriggerKey(DIK_RETURN)) {
-        isLock = true;
+        isLock_ = true;
         isStartGame_ = true;
     }
     if (input->TriggerKey(DIK_DOWNARROW) || input->TriggerKey(DIK_S)) {
@@ -111,7 +111,7 @@ void TitleUI::StartGameUpdate()
 
 void TitleUI::EndGameUpdate()
 {
-    if (isLock) {
+    if (isLock_) {
         return;
     }
 
@@ -124,7 +124,7 @@ void TitleUI::EndGameUpdate()
         prevStickY_ = leftStick.y;
 
         if (input->TriggerButton(XINPUT_GAMEPAD_A)) {
-            isLock = true;
+            isLock_ = true;
             isEndGame_ = true;
         }
 
@@ -135,7 +135,7 @@ void TitleUI::EndGameUpdate()
 
     //// キーボード入力
     if (input->TriggerKey(DIK_RETURN)) {
-        isLock = true;
+        isLock_ = true;
         isEndGame_ = true;
     }
     if (input->TriggerKey(DIK_UPARROW) || input->TriggerKey(DIK_W)) {

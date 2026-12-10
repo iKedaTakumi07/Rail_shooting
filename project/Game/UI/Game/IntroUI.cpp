@@ -8,23 +8,23 @@ void IntroUI::Initialize()
 {
     int i = StageDataLoad::GetInstance()->GetloadNumber();
 
-    textNumber = {
+    textNumber_ = {
         "resources/UI/intro/IntroStage1.png",
         "resources/UI/intro/IntroStage2.png"
     };
 
     int rawStageNum = StageDataLoad::GetInstance()->GetloadNumber();
-    size_t safeIndex = static_cast<size_t>(std::clamp(rawStageNum - 1, 0, static_cast<int>(textNumber.size()) - 1));
+    size_t safeIndex = static_cast<size_t>(std::clamp(rawStageNum - 1, 0, static_cast<int>(textNumber_.size()) - 1));
 
-    IntroStage = std::make_unique<Sprite>();
-    IntroStage->Initialize(textNumber[safeIndex]);
-    IntroStage->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 1.0f));
-    IntroStage->SetAnchorPoint(Vector2(0.5f, 0.5f));
+    introStage_ = std::make_unique<Sprite>();
+    introStage_->Initialize(textNumber_[safeIndex]);
+    introStage_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 1.0f));
+    introStage_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
-    IntroMission = std::make_unique<Sprite>();
-    IntroMission->Initialize("resources/UI/intro/IntroMission.png");
-    IntroMission->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 3.0f));
-    IntroMission->SetAnchorPoint(Vector2(0.5f, 0.5f));
+    introMission_ = std::make_unique<Sprite>();
+    introMission_->Initialize("resources/UI/intro/IntroMission.png");
+    introMission_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 3.0f));
+    introMission_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 }
 
 void IntroUI::Update(float progress)
@@ -53,26 +53,26 @@ void IntroUI::Update(float progress)
         PostProcess::GetInstance()->SetLetterbox(true);
         PostProcess::GetInstance()->SetLetterboxHeight(Height);
     } else {
-        isSprite = true;
+        isSprite_ = true;
         PostProcess::GetInstance()->SetLetterbox(false);
     }
 
     if (progress <= 0.5f) {
         float t = (progress - 0.4f) * 10.0f;
 
-        IntroStage->SetColor(Vector4(1.0f, 1.0f, 1.0f, t));
-        IntroMission->SetColor(Vector4(1.0f, 1.0f, 1.0f, t));
+        introStage_->SetColor(Vector4(1.0f, 1.0f, 1.0f, t));
+        introMission_->SetColor(Vector4(1.0f, 1.0f, 1.0f, t));
     }
 
     if (progress >= 0.95f) {
         float t = (1.0f - progress) * 20.0f;
 
-        IntroStage->SetColor(Vector4(1.0f, 1.0f, 1.0f, t));
-        IntroMission->SetColor(Vector4(1.0f, 1.0f, 1.0f, t));
+        introStage_->SetColor(Vector4(1.0f, 1.0f, 1.0f, t));
+        introMission_->SetColor(Vector4(1.0f, 1.0f, 1.0f, t));
     }
 
-    IntroStage->Update();
-    IntroMission->Update();
+    introStage_->Update();
+    introMission_->Update();
 }
 
 void IntroUI::Draw()
@@ -81,9 +81,9 @@ void IntroUI::Draw()
 
 void IntroUI::SpritDraw()
 {
-    if (!isIntroEnd && isSprite && !iskPause) {
-        IntroStage->Draw();
-        IntroMission->Draw();
+    if (!isIntroEnd_ && isSprite_ && !iskPause_) {
+        introStage_->Draw();
+        introMission_->Draw();
     }
 }
 

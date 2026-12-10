@@ -13,14 +13,14 @@ StageDataLoad* StageDataLoad::GetInstance()
 
 void StageDataLoad::SetStage(int loadstage)
 {
-    loadNumber = loadstage;
-    if (loadNumber == 1) {
-        loadStageObjectData = "resources/StageData/stageObjectData1.json";
-        loadStageData = "resources/StageData/stageData1.json";
-        loadEnemyPopDat = "resources/StageData/enemyPopData1.json";
-    } else if (loadNumber == 2) {
-        loadStageObjectData = "resources/StageData/stageObjectData2.json";
-        loadStageData = "resources/StageData/stageData2.json";
-        loadEnemyPopDat = "resources/StageData/enemyPopData2.json";
+    loadNumber_ = loadstage;
+    if (loadNumber_ == 1) {
+        loadStageObjectData_ = "resources/StageData/stageObjectData1.json";
+        loadStageData_ = "resources/StageData/stageData1.json";
+        loadEnemyPopData_ = "resources/StageData/enemyPopData1.json";
+    } else if (loadNumber_ == 2) {
+        loadStageObjectData_ = "resources/StageData/stageObjectData2.json";
+        loadStageData_ = "resources/StageData/stageData2.json";
+        loadEnemyPopData_ = "resources/StageData/enemyPopData2.json";
     }
 }

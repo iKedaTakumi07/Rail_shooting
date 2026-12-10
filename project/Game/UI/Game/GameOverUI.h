@@ -50,9 +50,9 @@ private:
 
 private:
     // UI(スプライト)
-    std::unique_ptr<MyEngine::Sprite> GameOver;
-    std::unique_ptr<MyEngine::Sprite> RetirementUI;
-    std::unique_ptr<MyEngine::Sprite> RetryUI;
+    std::unique_ptr<MyEngine::Sprite> gameOver_;
+    std::unique_ptr<MyEngine::Sprite> retirementUI_;
+    std::unique_ptr<MyEngine::Sprite> retryUI_;
 
     Phase phase_ = Phase::kNone;
     float timer_ = 0.0f;
@@ -68,15 +68,15 @@ private:
     float retireScale_ = 1.0f;
     MyEngine::Vector2 baseSpriteSize_ = { 200.0f, 100.0f };
 
-    MyEngine::Vector2 baseGameOverPos = { 0.0f, 0.0f };
-    MyEngine::Vector2 endGameOverPos = { 0.0f, 0.0f };
+    MyEngine::Vector2 baseGameOverPos_ = { 0.0f, 0.0f };
+    MyEngine::Vector2 endGameOverPos_ = { 0.0f, 0.0f };
 
     // 各演出の規定時間（秒）
-    static constexpr float kLetterInTime = 0.2f;
-    static constexpr float kGameOverShowTime = 1.0f;
-    static constexpr float kLetterOutTime = 1.0f;
-    static constexpr float kRetryUIShowTime = 1.0f;
+    static constexpr float kLetterInTime_ = 0.2f;
+    static constexpr float kGameOverShowTime_ = 1.0f;
+    static constexpr float kLetterOutTime_ = 1.0f;
+    static constexpr float kRetryUIShowTime_ = 1.0f;
 
     // レターボックスの目標高さ割合 (画面全体の約12%)
-    static constexpr float kTargetLetterboxHeight = 0.12f;
+    static constexpr float kTargetLetterboxHeight_ = 0.12f;
 };

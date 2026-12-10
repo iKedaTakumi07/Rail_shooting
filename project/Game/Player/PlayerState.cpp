@@ -84,7 +84,7 @@ void PlayerDeadState::OnCollision(Player& player, Collider* other)
 // PlayerExplosionState
 void PlayerExplosionState::Enter(Player& player)
 {
-    player.explosionInitialize();
+    player.ExplosionInitialize();
 }
 
 void PlayerExplosionState::Update(Player& player, float deltaTime)

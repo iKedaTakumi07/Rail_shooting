@@ -15,16 +15,16 @@ void ObjectCube::Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector
     transform_.scale = scale;
     transform_.rotate = { 0.0f, 0.0f, 0.0f };
 
-    Object3d_ = std::make_unique<Object3d>();
-    Object3d_->Initialize();
+    object3d_ = std::make_unique<Object3d>();
+    object3d_->Initialize();
 
-    ObjectModel = std::make_unique<Model>();
-    ObjectModel->Initialize("resources/stage", "stageObjectCube.obj"); // 指定したパターンに
-    Object3d_->SetModel(ObjectModel.get());
+    objectModel_ = std::make_unique<Model>();
+    objectModel_->Initialize("resources/stage", "stageObjectCube.obj"); // 指定したパターンに
+    object3d_->SetModel(objectModel_.get());
 
-    Object3d_->SetTranslate(transform_.translate);
-    Object3d_->SetScale(transform_.scale);
-    Object3d_->SetRotate(transform_.rotate);
+    object3d_->SetTranslate(transform_.translate);
+    object3d_->SetScale(transform_.scale);
+    object3d_->SetRotate(transform_.rotate);
 
     ResetPrevPosition(transform_.translate);
 }
@@ -39,15 +39,15 @@ void ObjectCube::Update()
         isAvile_ = false;
     }
 
-    Object3d_->SetTranslate(transform_.translate);
-    Object3d_->SetScale(transform_.scale);
-    Object3d_->SetRotate(transform_.rotate);
-    Object3d_->Update();
+    object3d_->SetTranslate(transform_.translate);
+    object3d_->SetScale(transform_.scale);
+    object3d_->SetRotate(transform_.rotate);
+    object3d_->Update();
 }
 
 void ObjectCube::Draw()
 {
-    Object3d_->Draw();
+    object3d_->Draw();
 }
 
 MyEngine::AllAABB ObjectCube::GetAllAABB() const

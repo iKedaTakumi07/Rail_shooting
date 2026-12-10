@@ -27,7 +27,7 @@ public:
     // 弾の追加
     void AddBullet(std::unique_ptr<BaseEnemyBullet> bullet);
 
-    bool isBulletEmpty() const { return enemyBullet_.empty(); } // レーザビーム用
+    bool IsBulletEmpty() const { return enemyBullet_.empty(); } // レーザビーム用
     void RemoveBulletsIf(const std::function<bool(const BaseEnemyBullet*)>& predicate); // 特定の要素を削除する
 
     // 弾の更新

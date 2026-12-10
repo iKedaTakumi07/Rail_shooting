@@ -19,7 +19,7 @@ void HitParticle::NewTransform()
     pos.rotate = { 0.0f, 0.0f, 0.0f };
     pos.translate = { -4.0f, 2.0f, 0.0f };
 
-    Pos.push_back(pos);
+    pos_.push_back(pos);
 }
 
 void HitParticle::NewParticle(const Transform& emitterTransform)
@@ -49,11 +49,11 @@ void HitParticle::NewParticle(const Transform& emitterTransform)
 void HitParticle::Update()
 {
     // 試験的テスト(後で消す)
-    time += 1.0f / 60.0f;
-    if (3.0f < time) {
-        for (auto& pos : Pos) {
+    time_ += 1.0f / 60.0f;
+    if (3.0f < time_) {
+        for (auto& pos : pos_) {
             NewParticle(pos);
-            time = 0.0f;
+            time_ = 0.0f;
         }
     }
 }

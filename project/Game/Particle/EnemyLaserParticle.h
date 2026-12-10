@@ -18,10 +18,10 @@ public:
     void Draw();
 
 public:
-    void SetStartColor(const MyEngine::Vector4& color) { StartColor = color; }
-    void SetEndColor(const MyEngine::Vector4& color) { EndColor = color; }
+    void SetStartColor(const MyEngine::Vector4& color) { startColor_ = color; }
+    void SetEndColor(const MyEngine::Vector4& color) { endColor_ = color; }
 
 private:
-    MyEngine::Vector4 StartColor = { 1.0f, 0.2f, 0.2f, 0.35f };
-    MyEngine::Vector4 EndColor = { 1.0f, 0.2f, 0.2f, 0.0f };
+    MyEngine::Vector4 startColor_ = { 1.0f, 0.2f, 0.2f, 0.35f };
+    MyEngine::Vector4 endColor_ = { 1.0f, 0.2f, 0.2f, 0.0f };
 };

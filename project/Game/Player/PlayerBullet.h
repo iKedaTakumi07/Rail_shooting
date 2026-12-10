@@ -31,7 +31,7 @@ public:
 public:
     // Get関数
     const bool IsDead() const { return isDead_; }
-    const bool IsChargBullet() const { return isChargeBullet; }
+    const bool IsChargBullet() const { return isChargeBullet_; }
     const bool IsAlive() const { return isAlive_; }
     const bool HasHit(const Collider* other) const
     {
@@ -42,11 +42,11 @@ public:
     MyEngine::AllOBB GetAllOBB() const override;
     ColliderShape GetColliderShape() const override
     {
-        return isShockWave ? ColliderShape::kSphere : ColliderShape::kOBB;
+        return isShockWave_ ? ColliderShape::kSphere : ColliderShape::kOBB;
     }
     MyEngine::Sphere GetSphere() const override
     {
-        return MyEngine::Sphere { transform_.translate, radius };
+        return MyEngine::Sphere { transform_.translate, radius_ };
     }
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kPlayerBullet; }
     void OnCollision(Collider* other) override;
@@ -66,15 +66,15 @@ public:
         stageObjectManager_ = manager;
     }
     // 対象をセット
-    void SetisChargeBullet(bool num)
+    void SetIsChargeBullet(bool num)
     {
-        isChargeBullet = num;
-        if (isChargeBullet) {
-            life = 5;
+        isChargeBullet_ = num;
+        if (isChargeBullet_) {
+            life_ = 5;
             speed_ = chageSpeed_;
             deathTimer_ = chageDeathTimer_;
         } else {
-            life = 2;
+            life_ = 2;
             speed_ = normalSpeed_;
             deathTimer_ = normalDeathTimer_;
         }
@@ -85,7 +85,7 @@ private:
     void UpdateVelocity();
 
     void SpawnImpact();
-    void shockwaveUpdate(float deltaTime);
+    void ShockwaveUpdate(float deltaTime);
 
 private:
     // 多重ヒット防止
@@ -94,10 +94,10 @@ private:
     bool pendingImpact_ = false;
 
     MyEngine::Transform transform_ = { 0.0f, 0.0f, 0.0f }; // 座標
-    MyEngine::Transform Pretransform_ = { 0.0f, 0.0f, 0.0f }; // 座標
+    MyEngine::Transform pretransform_ = { 0.0f, 0.0f, 0.0f }; // 座標
 
     // 当たり判定
-    float size = 0.5f; // OBBに移植後は知らん。
+    float size_ = 0.5f; // OBBに移植後は知らん。
 
     MyEngine::Vector3 velocity_ = { 0.0f, 0.0f, 0.0f }; // 移動ベクトル
 
@@ -115,10 +115,10 @@ private:
     bool isAlive_ = false; // 衝撃波含め消滅したか
 
     // チャージ弾衝撃波
-    float shockwaveTimer = 0.2f; // 衝撃波の寿命
-    float radius = 3.0f; // 衝撃波の半径
-    const float kExpandSpeed = 10.0f;
-    bool isShockWave = false; // 衝撃波があるか
+    float shockwaveTimer_ = 0.2f; // 衝撃波の寿命
+    float radius_ = 3.0f; // 衝撃波の半径
+    const float kExpandSpeed_ = 10.0f;
+    bool isShockWave_ = false; // 衝撃波があるか
     bool isShockWaveDead_ = false; //
 
     uint32_t targetId_ = 0; // 追尾する対象
@@ -127,11 +127,11 @@ private:
     EnemyManager* enemyManager_ = nullptr;
     StageObjectManager* stageObjectManager_ = nullptr;
     float homingStrength_ = 0.0f; // 追ビ性能(ほぼ必中で良い)
-    bool isChargeBullet = false;
-    int Dameg = 2; // 通常弾
-    int ChageDameg = 10; // チャージ弾(衝撃波含む)
+    bool isChargeBullet_ = false;
+    int dameg_ = 2; // 通常弾
+    int chageDameg_ = 10; // チャージ弾(衝撃波含む)
 
-    int life = 2;
+    int life_ = 2;
 
     MyEngine::PointLigth pointLight_ { };
 

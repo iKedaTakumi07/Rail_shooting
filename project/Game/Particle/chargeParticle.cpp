@@ -11,10 +11,10 @@ void ChargeParticle::Initialize()
 
     // ランダムエンジン初期化
     std::random_device seedGenerator;
-    randomEngine = std::mt19937(seedGenerator());
+    randomEngine_ = std::mt19937(seedGenerator());
 
-    StartColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-    EndColor = Vector4(1.0f, 1.0f, 1.0f, 0.0f);
+    startColor_ = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+    endColor_ = Vector4(1.0f, 1.0f, 1.0f, 0.0f);
 }
 
 void ChargeParticle::NewParticle(const MyEngine::Transform& emitterTransform)
@@ -23,7 +23,7 @@ void ChargeParticle::NewParticle(const MyEngine::Transform& emitterTransform)
 
     auto randomFloat = [&](float min, float max) {
         std::uniform_real_distribution<float> dist(min, max);
-        return dist(randomEngine);
+        return dist(randomEngine_);
     };
 
     for (int i = 0; i < 3; ++i) {
@@ -31,8 +31,8 @@ void ChargeParticle::NewParticle(const MyEngine::Transform& emitterTransform)
         laserfireParam.SetRotate({ randomFloat(-std::numbers::pi_v<float>, std::numbers::pi_v<float>), randomFloat(-std::numbers::pi_v<float>, std::numbers::pi_v<float>), 0.0f });
         laserfireParam.minScale = { 0.5f, 0.5f, 0.5f };
         laserfireParam.maxScale = { 5.0f, 5.0f, 5.0f };
-        laserfireParam.SetStartColor({ StartColor });
-        laserfireParam.SetEndColor({ EndColor });
+        laserfireParam.SetStartColor({ startColor_ });
+        laserfireParam.SetEndColor({ endColor_ });
         laserfireParam.SetVelocity({ 0.0f, 0.0f, 0.0f }); // その場に固定
         laserfireParam.SetLifeTime(0.8f);
 

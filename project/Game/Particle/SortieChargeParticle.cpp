@@ -21,7 +21,7 @@ void SortieChargeParticle::NewParticle(const Vector3& targetPos)
         return dist(randomEngine_);
     };
 
-    for (uint32_t i = 0; i < MaxCount; ++i) {
+    for (uint32_t i = 0; i < maxCount_; ++i) {
         EmitterParam param;
 
         // 1. 単位球面上にランダムな方向ベクトルを生成
@@ -53,8 +53,8 @@ void SortieChargeParticle::NewParticle(const Vector3& targetPos)
         param.SetScale({ startSize, startSize, 1.0f });
         param.SetEndScale({ 0.02f, 0.02f, 1.0f });
 
-        param.SetStartColor(StartColor);
-        param.SetEndColor(EndColor);
+        param.SetStartColor(startColor_);
+        param.SetEndColor(endColor_);
         param.SetVelocity(velocity);
         param.SetLifeTime(lifeTime);
 

@@ -70,15 +70,15 @@ private:
     MyEngine::Transform grauondtransform_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // 座標
     MyEngine::Transform grauondtransform2_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
     MyEngine::Transform grauondtransform3_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
-    const float grauondSize = 200.0f;
-    int section = 0;
+    const float grauondSize_ = 200.0f;
+    int section_ = 0;
 
-    const float kDespawnDistance = -50.0f; // 破棄する基準となるプレイヤーからの相対距離
+    const float kDespawnDistance_ = -50.0f; // 破棄する基準となるプレイヤーからの相対距離
 
     Player* player_ = nullptr; // ポインタ
 
-    std::unique_ptr<MyEngine::Model> grauondModel;
-    std::unique_ptr<MyEngine::Object3d> grauond3d;
-    std::unique_ptr<MyEngine::Object3d> grauond3d2;
-    std::unique_ptr<MyEngine::Object3d> grauond3d3;
+    std::unique_ptr<MyEngine::Model> grauondModel_;
+    std::unique_ptr<MyEngine::Object3d> grauond3d_;
+    std::unique_ptr<MyEngine::Object3d> grauond3d2_;
+    std::unique_ptr<MyEngine::Object3d> grauond3d3_;
 };

@@ -10,13 +10,13 @@ void GalaxyParticle::Initialize()
 
     // ランダムエンジン初期化
     std::random_device seedGenerator;
-    randomEngine = std::mt19937(seedGenerator());
+    randomEngine_ = std::mt19937(seedGenerator());
 
-    StartColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-    EndColor = Vector4(1.0f, 1.0f, 1.0f, 0.0f);
+    startColor_ = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+    endColor_ = Vector4(1.0f, 1.0f, 1.0f, 0.0f);
 
-    randomPos.max = { 10.0f, 10.0f, 200.0f };
-    randomPos.min = { -10.0f, -10.0f, 100.0f };
+    randomPos_.max = { 10.0f, 10.0f, 200.0f };
+    randomPos_.min = { -10.0f, -10.0f, 100.0f };
 }
 
 void GalaxyParticle::NewParticle()
@@ -29,11 +29,11 @@ void GalaxyParticle::NewParticle()
 
     auto randomFloat = [&](float min, float max) {
         std::uniform_real_distribution<float> dist(min, max);
-        return dist(randomEngine);
+        return dist(randomEngine_);
     };
 
-    laserfireParam.SetStartColor({ StartColor });
-    laserfireParam.SetEndColor({ EndColor });
+    laserfireParam.SetStartColor({ startColor_ });
+    laserfireParam.SetEndColor({ endColor_ });
     laserfireParam.SetScale({ 1.0f, 1.0f, 1.0f });
     laserfireParam.SetEndScale({ 0.1f, 0.1f, 0.1f });
 
@@ -41,9 +41,9 @@ void GalaxyParticle::NewParticle()
 
     for (int i = 0; i < 10; i++) {
         laserfireParam.SetLifeTime(randomFloat(1.0f, 3.0f));
-        ParticleTransform.translate.x = randomFloat(randomPos.min.x, randomPos.max.x);
-        ParticleTransform.translate.y = randomFloat(randomPos.min.y, randomPos.max.y);
-        ParticleTransform.translate.z = randomFloat(randomPos.min.z, randomPos.max.z);
+        ParticleTransform.translate.x = randomFloat(randomPos_.min.x, randomPos_.max.x);
+        ParticleTransform.translate.y = randomFloat(randomPos_.min.y, randomPos_.max.y);
+        ParticleTransform.translate.z = randomFloat(randomPos_.min.z, randomPos_.max.z);
 
         CPUParticleManager::GetInstance()->Emit("firstClassStar", ParticleTransform, 1, laserfireParam);
     }
