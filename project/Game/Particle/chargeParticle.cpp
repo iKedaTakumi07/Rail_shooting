@@ -4,7 +4,7 @@
 
 using namespace MyEngine;
 
-void chargeParticle::Initialize()
+void ChargeParticle::Initialize()
 {
     // 事前に読み込ませるため多分?
     MyEngine::CPUParticleManager::getInstance()->CreateParticleGroup("gradationLine", "resources/gradationLine.png", ParticleMeshType::kRing, BlendMode::kBlendModeAdd);
@@ -17,7 +17,7 @@ void chargeParticle::Initialize()
     EndColor = Vector4(1.0f, 1.0f, 1.0f, 0.0f);
 }
 
-void chargeParticle::NewParticle(const MyEngine::Transform& emitterTransform)
+void ChargeParticle::NewParticle(const MyEngine::Transform& emitterTransform)
 {
     MyEngine::EmitterParam laserfireParam;
 
@@ -40,11 +40,11 @@ void chargeParticle::NewParticle(const MyEngine::Transform& emitterTransform)
     }
 }
 
-void chargeParticle::Update()
+void ChargeParticle::Update()
 {
 }
 
-void chargeParticle::Draw()
+void ChargeParticle::Draw()
 {
     // パーティクルの全体描画実行あるため空。
 }

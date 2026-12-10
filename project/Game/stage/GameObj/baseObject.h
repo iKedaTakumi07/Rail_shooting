@@ -15,9 +15,9 @@ struct stageObjectPart {
     MyEngine::Vector3 aabbMaxOffset; // 当たり判定 (AABB max) オフセット
 };
 
-class baseObject : public Collider {
+class BaseObject : public Collider {
 public:
-    virtual ~baseObject() = default;
+    virtual ~BaseObject() = default;
 
     virtual void Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector3& scale);
 
@@ -26,7 +26,16 @@ public:
     virtual void Draw();
 
 public:
-    virtual bool GetIsAvile_() const = 0;
+    // Set
+    virtual void SetMoveDirection(MyEngine::Vector3 const speed) { };
+    virtual void SetHP(int hp) { };
+    virtual void SetId(uint32_t id) { myId = id; }
+
+    // Get
+    virtual bool GetIsAvile() const = 0;
+    virtual MyEngine::Vector3 GetPosition() const = 0;
+    virtual uint32_t GetId() const { return myId; }
 
 private:
+    uint32_t myId = 0;
 };

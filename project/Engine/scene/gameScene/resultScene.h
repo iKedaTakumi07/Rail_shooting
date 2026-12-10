@@ -8,10 +8,10 @@ class ResultUI;
 class skydome;
 
 namespace MyEngine {
-class resultScene : public BaseScene {
+class ResultScene : public BaseScene {
 public:
-    resultScene();
-    ~resultScene();
+    ResultScene();
+    ~ResultScene();
 
 public:
     // 初期化

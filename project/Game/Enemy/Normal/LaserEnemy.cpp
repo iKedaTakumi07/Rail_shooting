@@ -244,7 +244,7 @@ void LaserEnemy::BulletUpdate()
     } else {
         // 片方死んだらレーザビームを消してただの弾にする(1度きりの実行)
         if (!isLaserCleared_) {
-            RemoveBulletsIf([](const baseEnemyBullet* bullet) {
+            RemoveBulletsIf([](const BaseEnemyBullet* bullet) {
                 return dynamic_cast<const LaserBeamBullet*>(bullet) != nullptr;
             });
             isLaserCleared_ = true;

@@ -2,7 +2,7 @@
 #include "../../../Engine/base/Math.h"
 #include "../../OnCollison/Collider.h"
 #include "../../Player/MainBody/Player.h"
-#include "../base/baseEnemy.h"
+#include "../base/BaseEnemy.h"
 #include <memory>
 
 namespace MyEngine {
@@ -11,7 +11,7 @@ class Camera;
 class Object3d;
 }
 
-class threeShotsEnemy : public baseEnemy {
+class ThreeShotsEnemy : public BaseEnemy {
 public:
     void Initialize(const MyEngine::Vector3& pos) override;
 

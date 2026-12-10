@@ -3,7 +3,7 @@
 #include <random>
 #include <vector>
 
-class sonicBoomParticle {
+class SonicBoomParticle {
 public:
     // 初期化
     void Initialize();

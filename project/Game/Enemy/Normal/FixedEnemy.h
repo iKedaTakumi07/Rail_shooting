@@ -2,14 +2,14 @@
 #include "../../../Engine/base/Math.h"
 #include "../../OnCollison/Collider.h"
 #include "../../Player/MainBody/Player.h"
-#include "../base/baseEnemy.h"
+#include "../base/BaseEnemy.h"
 #include <memory>
 
 namespace MyEngine {
 class Model;
 class Object3d;
 }
-class FixedEnemy : public baseEnemy {
+class FixedEnemy : public BaseEnemy {
 public:
     void Initialize(const MyEngine::Vector3& pos) override;
 

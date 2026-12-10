@@ -2,7 +2,7 @@
 #include "../../../Engine/base/Math.h"
 #include "baseObject.h"
 
-class ObjectCube : public baseObject {
+class ObjectCube : public BaseObject {
 public:
     void Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector3& scale) override;
 
@@ -11,7 +11,8 @@ public:
     void Draw() override;
 
 public:
-    bool GetIsAvile_() const override { return isAvile_; }
+    bool GetIsAvile() const override { return isAvile_; }
+    MyEngine::Vector3 GetPosition() const override { return transform_.translate; }
 
 public:
     MyEngine::AllAABB GetAllAABB() const override;

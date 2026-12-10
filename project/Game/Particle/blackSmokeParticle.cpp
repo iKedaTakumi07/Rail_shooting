@@ -3,7 +3,7 @@
 
 #include "blackSmokeParticle.h"
 
-void blackSmokeParticle::Initialize()
+void BlackSmokeParticle::Initialize()
 {
     // 事前に読み込ませるため多分?
     MyEngine::CPUParticleManager::getInstance()->CreateParticleGroup("blackSmoke", "resources/particle/blackSmoke.png", MyEngine::ParticleMeshType::kPlane);
@@ -17,7 +17,7 @@ void blackSmokeParticle::Initialize()
     randomEngine = std::mt19937(seedGenerator());
 }
 
-void blackSmokeParticle::NewParticle(const MyEngine::Transform& emitterTransform)
+void BlackSmokeParticle::NewParticle(const MyEngine::Transform& emitterTransform)
 {
     MyEngine::EmitterParam laserfireParam;
 

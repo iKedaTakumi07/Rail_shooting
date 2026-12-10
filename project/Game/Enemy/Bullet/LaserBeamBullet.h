@@ -1,5 +1,5 @@
 #pragma once
-#include "../base/baseEnemyBullet.h"
+#include "../base/BaseEnemyBullet.h"
 
 #include "../../../Engine/3d/LightManager.h"
 #include "../../../Engine/3d/Model.h"
@@ -11,7 +11,7 @@
 
 class Player;
 
-class LaserBeamBullet : public baseEnemyBullet {
+class LaserBeamBullet : public BaseEnemyBullet {
 public:
     LaserBeamBullet();
     ~LaserBeamBullet() override; // デストラクタ宣言

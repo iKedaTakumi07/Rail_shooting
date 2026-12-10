@@ -1,8 +1,8 @@
 #include "StageDataEditor.h"
 #include "../Enemy/EnemyManager.h"
-#include "../Enemy/base/baseEnemy.h"
+#include "../Enemy/base/BaseEnemy.h"
 #include "../stage/StageManager.h"
-#include "../stage/stageObjectManager.h"
+#include "../stage/StageObjectManager.h"
 #include <fstream>
 #include <iostream>
 
@@ -12,7 +12,7 @@
 
 using json = nlohmann::ordered_json;
 
-void StageDataEditor::Initialize(EnemyManager* enemyManager, stageObjectManager* stageObjManager, StageManager* stageManager)
+void StageDataEditor::Initialize(EnemyManager* enemyManager, StageObjectManager* stageObjManager, StageManager* stageManager)
 {
     enemyManager_ = enemyManager;
     stageObjManager_ = stageObjManager;

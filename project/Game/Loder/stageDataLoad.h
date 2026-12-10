@@ -3,20 +3,20 @@
 #include <string>
 #include <unordered_map>
 
-class stageDataLoad {
+class StageDataLoad {
 public:
     class ConstructorKey {
     private:
         ConstructorKey() = default;
-        friend class stageDataLoad;
+        friend class StageDataLoad;
     };
 
-    explicit stageDataLoad(ConstructorKey) { }
+    explicit StageDataLoad(ConstructorKey) { }
 
-    static stageDataLoad* GetInstance();
+    static StageDataLoad* GetInstance();
 
-    stageDataLoad(const stageDataLoad&) = delete;
-    stageDataLoad& operator=(const stageDataLoad&) = delete;
+    StageDataLoad(const StageDataLoad&) = delete;
+    StageDataLoad& operator=(const StageDataLoad&) = delete;
 
 public:
     void SetStage(int loadstage);
@@ -28,12 +28,12 @@ public:
     const int GetMaxStage() const { return maxStage; }
 
 private:
-    friend struct std::default_delete<stageDataLoad>;
+    friend struct std::default_delete<StageDataLoad>;
 
-    ~stageDataLoad() = default;
+    ~StageDataLoad() = default;
 
 private:
-    static std::unique_ptr<stageDataLoad> instance_;
+    static std::unique_ptr<StageDataLoad> instance_;
 
     static constexpr int maxStage = 2;
     int loadNumber = 1;

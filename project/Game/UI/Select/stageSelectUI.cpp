@@ -3,7 +3,7 @@
 #include "../../../Engine/base/PostProcess.h"
 #include "../../../Engine/base/WinApp.h"
 #include "../../../Engine/io/Input.h"
-#include "../../../Game/Loder/stageDataLoad.h"
+#include "../../../Game/Loder/StageDataLoad.h"
 #include "../../../Game/SceneTransition.h"
 #include "SelectUIObject.h"
 #include <algorithm>
@@ -126,7 +126,7 @@ void stageSelectUI::SelectUpdate(float deltaTime)
             state_ = State::kSortie;
             gameChangeTimer_ = kGameChangeTimer_;
             StartSortie(stageNumber_);
-            stageDataLoad::GetInstance()->SetStage(stageNumber_);
+            StageDataLoad::GetInstance()->SetStage(stageNumber_);
             return;
         }
 
@@ -162,7 +162,7 @@ void stageSelectUI::SelectUpdate(float deltaTime)
         state_ = State::kSortie;
         gameChangeTimer_ = kGameChangeTimer_;
         StartSortie(stageNumber_);
-        stageDataLoad::GetInstance()->SetStage(stageNumber_);
+        StageDataLoad::GetInstance()->SetStage(stageNumber_);
         return;
     }
 

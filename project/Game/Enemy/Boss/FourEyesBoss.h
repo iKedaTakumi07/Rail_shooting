@@ -1,6 +1,6 @@
 #pragma once
 #include "../../OnCollison/Collider.h"
-#include "../base/baseBossEnemy.h"
+#include "../base/BaseBossEnemy.h"
 #include "FourEyesBossState.h"
 #include <memory>
 #include <numbers>
@@ -20,7 +20,7 @@ struct BossPart {
     bool isBroken = false;
 };
 
-class FourEyesBoss : public baseBossEnemy {
+class FourEyesBoss : public BaseBossEnemy {
 public:
     FourEyesBoss();
     ~FourEyesBoss() override;

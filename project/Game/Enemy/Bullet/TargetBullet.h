@@ -4,13 +4,13 @@
 #include "../../../Engine/3d/Object3d.h"
 #include "../../../Engine/base/Math.h"
 #include "../../Particle/LaserParticle.h"
-#include "../base/baseEnemyBullet.h"
+#include "../base/BaseEnemyBullet.h"
 #include <memory>
 
 #include "../../OnCollison/Collider.h"
 #include "../../Player/MainBody/Player.h"
 
-class TargetBullet : public baseEnemyBullet {
+class TargetBullet : public BaseEnemyBullet {
 public:
     TargetBullet();
     ~TargetBullet() override; // デストラクタ宣言

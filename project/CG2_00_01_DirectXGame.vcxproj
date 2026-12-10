@@ -162,26 +162,27 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Game\stage\GameObj\baseObject.cpp" />
+    <ClCompile Include="Game\stage\GameObj\BreakObject.cpp" />
+    <ClCompile Include="Game\stage\GameObj\BaseObject.cpp" />
     <ClCompile Include="Engine\scene\gameState\GamePlayState.cpp" />
     <ClCompile Include="Game\Particle\ExplosionParticle.cpp" />
     <ClCompile Include="Game\UI\Game\GameOverUI.cpp" />
-    <ClCompile Include="Game\Particle\blackSmokeParticle.cpp" />
+    <ClCompile Include="Game\Particle\BlackSmokeParticle.cpp" />
     <ClCompile Include="Game\Particle\GalaxyParticle.cpp" />
     <ClCompile Include="Game\Particle\EnemyLaserParticle.cpp" />
     <ClCompile Include="Game\Loder\GameScoreManager.cpp" />
     <ClCompile Include="Game\UI\Result\clearUI.cpp" />
-    <ClCompile Include="Game\Particle\chargeParticle.cpp" />
+    <ClCompile Include="Game\Particle\ChargeParticle.cpp" />
     <ClCompile Include="Game\Enemy\Boss\FourEyesBoss.cpp" />
-    <ClCompile Include="Game\Enemy\base\baseBossEnemy.cpp" />
+    <ClCompile Include="Game\Enemy\base\BaseBossEnemy.cpp" />
     <ClCompile Include="Game\Enemy\Normal\CircleMoveEnemy.cpp" />
     <ClCompile Include="Game\Enemy\Bullet\EnemyHomingBullet.cpp" />
     <ClCompile Include="Engine\3d\CameraManager.cpp" />
     <ClCompile Include="Game\Camera\CameraController.cpp" />
     <ClCompile Include="Game\OnCollison\CollisionManager.cpp" />
     <ClCompile Include="Game\Enemy\EnemyManager.cpp" />
-    <ClCompile Include="Game\Enemy\base\baseEnemyBullet.cpp" />
-    <ClCompile Include="Game\Enemy\base\baseEnemy.cpp" />
+    <ClCompile Include="Game\Enemy\base\BaseEnemyBullet.cpp" />
+    <ClCompile Include="Game\Enemy\base\BaseEnemy.cpp" />
     <ClCompile Include="Engine\3d\Animator.cpp" />
     <ClCompile Include="Engine\scene\base\AbstractSceneFactory.cpp" />
     <ClCompile Include="Engine\base\PostProcess.cpp" />
@@ -282,11 +283,11 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Game\Enemy\Bullet\TargetBullet.cpp" />
     <ClCompile Include="Game\OnCollison\Collider.cpp" />
     <ClCompile Include="Engine\scene\gameScene\SelectScene.cpp" />
-    <ClCompile Include="Engine\scene\gameScene\resultScene.cpp" />
-    <ClCompile Include="Game\stage\stageObjectManager.cpp" />
+    <ClCompile Include="Engine\scene\gameScene\ResultScene.cpp" />
+    <ClCompile Include="Game\stage\StageObjectManager.cpp" />
     <ClCompile Include="Game\stage\StageManager.cpp" />
-    <ClCompile Include="Game\Loder\stageDataLoad.cpp" />
-    <ClCompile Include="Game\Enemy\Normal\threeShotsEnemy.cpp" />
+    <ClCompile Include="Game\Loder\StageDataLoad.cpp" />
+    <ClCompile Include="Game\Enemy\Normal\ThreeShotsEnemy.cpp" />
     <ClCompile Include="Game\UI\Game\pauseUI.cpp" />
     <ClCompile Include="Game\UI\Result\ResultUI.cpp" />
     <ClCompile Include="Game\stage\skydome.cpp" />
@@ -297,11 +298,11 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Game\Particle\PlayerPowerUnitLaser.cpp" />
     <ClCompile Include="Game\UI\Title\TitleUI.cpp" />
     <ClCompile Include="Game\UI\Select\SelectUIObject.cpp" />
-    <ClCompile Include="Game\Particle\sonicBoomParticle.cpp" />
+    <ClCompile Include="Game\Particle\SonicBoomParticle.cpp" />
     <ClCompile Include="Game\Particle\SortieChargeParticle.cpp" />
     <ClCompile Include="Game\Loder\StageDataEditor.cpp" />
     <ClCompile Include="Game\Player\PlayerManager.cpp" />
-    <ClCompile Include="Game\Particle\player\shockWaveParticle.cpp" />
+    <ClCompile Include="Game\Particle\player\ShockWaveParticle.cpp" />
     <ClCompile Include="Game\UI\Result\ResultObject.cpp" />
     <ClCompile Include="Game\Player\PlayerState.cpp" />
     <ClCompile Include="Engine\scene\gameState\ResultSceneState.cpp" />
@@ -311,6 +312,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Game\Player\UI\PlayerHUD.cpp" />
     <ClCompile Include="Game\stage\GameObj\ObjectRoof.cpp" />
     <ClCompile Include="Game\stage\GameObj\ObjectCube.cpp" />
+    <ClCompile Include="Game\stage\GameObj\MoveObject.cpp" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="resources\shaders\Particle.PS.hlsl">
@@ -585,26 +587,27 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     </FxCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Game\stage\GameObj\baseObject.h" />
+    <ClInclude Include="Game\stage\GameObj\BreakObject.h" />
+    <ClInclude Include="Game\stage\GameObj\BaseObject.h" />
     <ClInclude Include="Engine\scene\gameState\GamePlayState.h" />
     <ClInclude Include="Game\Particle\ExplosionParticle.h" />
     <ClInclude Include="Game\UI\Game\GameOverUI.h" />
-    <ClInclude Include="Game\Particle\blackSmokeParticle.h" />
+    <ClInclude Include="Game\Particle\BlackSmokeParticle.h" />
     <ClInclude Include="Game\Particle\GalaxyParticle.h" />
     <ClInclude Include="Game\Particle\EnemyLaserParticle.h" />
     <ClInclude Include="Game\Loder\GameScoreManager.h" />
     <ClInclude Include="Game\UI\Result\clearUI.h" />
-    <ClInclude Include="Game\Particle\chargeParticle.h" />
+    <ClInclude Include="Game\Particle\ChargeParticle.h" />
     <ClInclude Include="Game\Enemy\Boss\FourEyesBoss.h" />
-    <ClInclude Include="Game\Enemy\base\baseBossEnemy.h" />
+    <ClInclude Include="Game\Enemy\base\BaseBossEnemy.h" />
     <ClInclude Include="Game\Enemy\Normal\CircleMoveEnemy.h" />
     <ClInclude Include="Game\Enemy\Bullet\EnemyHomingBullet.h" />
     <ClInclude Include="Engine\3d\CameraManager.h" />
     <ClInclude Include="Game\Camera\CameraController.h" />
     <ClInclude Include="Game\OnCollison\CollisionManager.h" />
     <ClInclude Include="Game\Enemy\EnemyManager.h" />
-    <ClInclude Include="Game\Enemy\base\baseEnemyBullet.h" />
-    <ClInclude Include="Game\Enemy\base\baseEnemy.h" />
+    <ClInclude Include="Game\Enemy\base\BaseEnemyBullet.h" />
+    <ClInclude Include="Game\Enemy\base\BaseEnemy.h" />
     <ClInclude Include="Engine\3d\Animator.h" />
     <ClInclude Include="Engine\scene\base\AbstractSceneFactory.h" />
     <ClInclude Include="Engine\base\PostProcess.h" />
@@ -712,6 +715,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Game\Player\UI\PlayerHUD.h" />
     <ClInclude Include="Game\stage\GameObj\ObjectRoof.h" />
     <ClInclude Include="Game\stage\GameObj\ObjectCube.h" />
+    <ClInclude Include="Game\stage\GameObj\MoveObject.h" />
     <ClInclude Include="resources\nlohmann\json.hpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
@@ -720,11 +724,11 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Game\Enemy\Normal\FixedEnemy.h" />
     <ClInclude Include="Game\Enemy\Bullet\TargetBullet.h" />
     <ClInclude Include="Engine\scene\gameScene\SelectScene.h" />
-    <ClInclude Include="Engine\scene\gameScene\resultScene.h" />
-    <ClInclude Include="Game\stage\stageObjectManager.h" />
+    <ClInclude Include="Engine\scene\gameScene\ResultScene.h" />
+    <ClInclude Include="Game\stage\StageObjectManager.h" />
     <ClInclude Include="Game\stage\StageManager.h" />
-    <ClInclude Include="Game\Loder\stageDataLoad.h" />
-    <ClInclude Include="Game\Enemy\Normal\threeShotsEnemy.h" />
+    <ClInclude Include="Game\Loder\StageDataLoad.h" />
+    <ClInclude Include="Game\Enemy\Normal\ThreeShotsEnemy.h" />
     <ClInclude Include="Game\UI\Result\ResultUI.h" />
     <ClInclude Include="Game\stage\skydome.h" />
     <ClInclude Include="Engine\scene\gameScene\TestScene.h" />
@@ -732,10 +736,10 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Game\Player\MainBody\TitleFloating.h" />
     <ClInclude Include="Game\UI\Title\TitleUI.h" />
     <ClInclude Include="Game\UI\Select\SelectUIObject.h" />
-    <ClInclude Include="Game\Particle\sonicBoomParticle.h" />
+    <ClInclude Include="Game\Particle\SonicBoomParticle.h" />
     <ClInclude Include="Game\Particle\SortieChargeParticle.h" />
     <ClInclude Include="Game\Loder\StageDataEditor.h" />
-    <ClInclude Include="Game\Particle\player\shockWaveParticle.h" />
+    <ClInclude Include="Game\Particle\player\ShockWaveParticle.h" />
     <ClInclude Include="Game\UI\Result\ResultObject.h" />
     <ClInclude Include="Engine\scene\gameState\ResultSceneState.h" />
     <ClInclude Include="Game\Particle\field\WindStreakParitcle.h" />

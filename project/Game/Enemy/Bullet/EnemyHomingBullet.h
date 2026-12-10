@@ -1,5 +1,5 @@
 #pragma once
-#include "../base/baseEnemyBullet.h"
+#include "../base/BaseEnemyBullet.h"
 
 #include "../../../Engine/3d/Model.h"
 #include "../../../Engine/3d/Object3d.h"
@@ -10,7 +10,7 @@
 
 class Player;
 
-class EnemyHomingBullet : public baseEnemyBullet {
+class EnemyHomingBullet : public BaseEnemyBullet {
 public:
     EnemyHomingBullet();
     ~EnemyHomingBullet() override;

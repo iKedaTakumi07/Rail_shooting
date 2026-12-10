@@ -1,5 +1,5 @@
 #pragma once
-#include "../base/baseEnemy.h"
+#include "../base/BaseEnemy.h"
 #include <memory>
 
 #include "../../../Engine/3d/Object3d.h"
@@ -11,7 +11,7 @@ class Player;
 namespace MyEngine {
 class Model;
 }
-class CircleMoveEnemy : public baseEnemy {
+class CircleMoveEnemy : public BaseEnemy {
 public:
     void Initialize(const MyEngine::Vector3& pos) override;
     void Update() override;

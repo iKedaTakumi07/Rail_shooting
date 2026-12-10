@@ -216,10 +216,10 @@
     <ClCompile Include="Game\Player\PlayerBullet.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Enemy\base\baseEnemy.cpp">
+    <ClCompile Include="Game\Enemy\base\BaseEnemy.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Enemy\base\baseEnemyBullet.cpp">
+    <ClCompile Include="Game\Enemy\base\BaseEnemyBullet.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\Enemy\EnemyManager.cpp">
@@ -240,7 +240,7 @@
     <ClCompile Include="Engine\scene\gameScene\SelectScene.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\scene\gameScene\resultScene.cpp">
+    <ClCompile Include="Engine\scene\gameScene\ResultScene.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\Camera\CameraController.cpp">
@@ -249,7 +249,7 @@
     <ClCompile Include="Engine\3d\CameraManager.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\stage\stageObjectManager.cpp">
+    <ClCompile Include="Game\stage\StageObjectManager.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\Enemy\Normal\NormalMoveEnemy.cpp">
@@ -264,19 +264,19 @@
     <ClCompile Include="Game\Enemy\Normal\CircleMoveEnemy.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Loder\stageDataLoad.cpp">
+    <ClCompile Include="Game\Loder\StageDataLoad.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Enemy\base\baseBossEnemy.cpp">
+    <ClCompile Include="Game\Enemy\base\BaseBossEnemy.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\Enemy\Boss\FourEyesBoss.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Enemy\Normal\threeShotsEnemy.cpp">
+    <ClCompile Include="Game\Enemy\Normal\ThreeShotsEnemy.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Particle\chargeParticle.cpp">
+    <ClCompile Include="Game\Particle\ChargeParticle.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\UI\Game\pauseUI.cpp">
@@ -330,7 +330,7 @@
     <ClCompile Include="Game\UI\Select\SelectUIObject.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Particle\sonicBoomParticle.cpp">
+    <ClCompile Include="Game\Particle\SonicBoomParticle.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\Particle\SortieChargeParticle.cpp">
@@ -339,7 +339,7 @@
     <ClCompile Include="Game\UI\Game\IntroUI.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Particle\blackSmokeParticle.cpp">
+    <ClCompile Include="Game\Particle\BlackSmokeParticle.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\UI\Game\GameOverUI.cpp">
@@ -354,7 +354,7 @@
     <ClCompile Include="Game\Player\PlayerManager.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Particle\player\shockWaveParticle.cpp">
+    <ClCompile Include="Game\Particle\player\ShockWaveParticle.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\UI\Result\ResultObject.cpp">
@@ -384,13 +384,19 @@
     <ClCompile Include="Game\Player\UI\PlayerHUD.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\stage\GameObj\baseObject.cpp">
+    <ClCompile Include="Game\stage\GameObj\BaseObject.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\stage\GameObj\ObjectRoof.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\stage\GameObj\ObjectCube.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\stage\GameObj\MoveObject.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\stage\GameObj\BreakObject.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
@@ -590,10 +596,10 @@
     <ClInclude Include="Game\Player\PlayerBullet.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Enemy\base\baseEnemy.h">
+    <ClInclude Include="Game\Enemy\base\BaseEnemy.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Enemy\base\baseEnemyBullet.h">
+    <ClInclude Include="Game\Enemy\base\BaseEnemyBullet.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\Enemy\EnemyManager.h">
@@ -614,7 +620,7 @@
     <ClInclude Include="Engine\scene\gameScene\SelectScene.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\scene\gameScene\resultScene.h">
+    <ClInclude Include="Engine\scene\gameScene\ResultScene.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\Camera\CameraController.h">
@@ -623,7 +629,7 @@
     <ClInclude Include="Engine\3d\CameraManager.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\stage\stageObjectManager.h">
+    <ClInclude Include="Game\stage\StageObjectManager.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\Enemy\Normal\NormalMoveEnemy.h">
@@ -638,19 +644,19 @@
     <ClInclude Include="Game\Enemy\Normal\CircleMoveEnemy.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Loder\stageDataLoad.h">
+    <ClInclude Include="Game\Loder\StageDataLoad.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Enemy\base\baseBossEnemy.h">
+    <ClInclude Include="Game\Enemy\base\BaseBossEnemy.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\Enemy\Boss\FourEyesBoss.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Enemy\Normal\threeShotsEnemy.h">
+    <ClInclude Include="Game\Enemy\Normal\ThreeShotsEnemy.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Particle\chargeParticle.h">
+    <ClInclude Include="Game\Particle\ChargeParticle.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\UI\Game\pauseUI.h">
@@ -704,7 +710,7 @@
     <ClInclude Include="Game\UI\Select\SelectUIObject.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Particle\sonicBoomParticle.h">
+    <ClInclude Include="Game\Particle\SonicBoomParticle.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\Particle\SortieChargeParticle.h">
@@ -713,7 +719,7 @@
     <ClInclude Include="Game\UI\Game\IntroUI.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Particle\blackSmokeParticle.h">
+    <ClInclude Include="Game\Particle\BlackSmokeParticle.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\UI\Game\GameOverUI.h">
@@ -728,7 +734,7 @@
     <ClInclude Include="Game\Player\PlayerManager.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Particle\player\shockWaveParticle.h">
+    <ClInclude Include="Game\Particle\player\ShockWaveParticle.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\UI\Result\ResultObject.h">
@@ -758,13 +764,19 @@
     <ClInclude Include="Game\Player\UI\PlayerHUD.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\stage\GameObj\baseObject.h">
+    <ClInclude Include="Game\stage\GameObj\BaseObject.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\stage\GameObj\ObjectRoof.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\stage\GameObj\ObjectCube.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\stage\GameObj\MoveObject.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\stage\GameObj\BreakObject.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>

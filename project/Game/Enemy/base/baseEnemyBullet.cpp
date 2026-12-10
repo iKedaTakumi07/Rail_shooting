@@ -1,13 +1,13 @@
-#include "baseEnemyBullet.h"
+#include "BaseEnemyBullet.h"
 using namespace MyEngine;
-void baseEnemyBullet::Initialize(const MyEngine::Vector3&, const MyEngine::Vector3& rotation)
+void BaseEnemyBullet::Initialize(const MyEngine::Vector3&, const MyEngine::Vector3& rotation)
 {
 }
 
-void baseEnemyBullet::Update(float deltaTime)
+void BaseEnemyBullet::Update(float deltaTime)
 {
 }
 
-void baseEnemyBullet::Draw()
+void BaseEnemyBullet::Draw()
 {
 }
