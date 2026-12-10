@@ -4,7 +4,7 @@
 #include "../Engine/base/WinApp.h"
 #include "../Engine/io/Input.h"
 #include "../Engine/scene/SceneManager.h"
-#include "../Game/Loder/stageDataLoad.h"
+#include "../Game/Loder/StageDataLoad.h"
 #include "../resources/nlohmann/json.hpp"
 #include <algorithm>
 #include <fstream>
@@ -35,7 +35,7 @@ void ResultUI::Initialize()
     randomEngine = std::mt19937(seedGenerator());
 
     // ステージの敵の数を調べる
-    PopEnemyFilePath_ = stageDataLoad::GetInstance()->GetEnemyPopData();
+    PopEnemyFilePath_ = StageDataLoad::GetInstance()->GetEnemyPopData();
     maxEnemies();
 
     // 撃破点/最大Hit数を読み込む

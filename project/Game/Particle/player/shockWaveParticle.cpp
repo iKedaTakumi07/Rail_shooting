@@ -3,7 +3,7 @@
 #include "../../../Engine/base/TextureManager.h"
 using namespace MyEngine;
 
-void shockWaveParticle::Initialize()
+void ShockWaveParticle::Initialize()
 {
     auto* gpuParticleMgr = GPUParticleManager::getInstance();
     // 新規登録
@@ -70,7 +70,7 @@ void shockWaveParticle::Initialize()
     }
 }
 
-void shockWaveParticle::Emit(const Vector3& pos) const
+void ShockWaveParticle::Emit(const Vector3& pos) const
 {
     auto* gpuParticleMgr = GPUParticleManager::getInstance();
 

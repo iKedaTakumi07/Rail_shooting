@@ -1,55 +1,55 @@
-#include "baseEnemy.h"
+#include "BaseEnemy.h"
 #include "../Bullet/LaserBeamBullet.h"
-#include "baseEnemyBullet.h"
+#include "BaseEnemyBullet.h"
 #include <vector>
 
 using namespace MyEngine;
 
-void baseEnemy::Initialize(const MyEngine::Vector3& pos)
+void BaseEnemy::Initialize(const MyEngine::Vector3& pos)
 {
 }
 
-void baseEnemy::Update()
+void BaseEnemy::Update()
 {
 }
 
-void baseEnemy::Draw()
+void BaseEnemy::Draw()
 {
 }
 
-void baseEnemy::AddBullet(std::unique_ptr<baseEnemyBullet> bullet)
+void BaseEnemy::AddBullet(std::unique_ptr<BaseEnemyBullet> bullet)
 {
     if (bullet) {
         enemyBullet_.push_back(std::move(bullet));
     }
 }
 
-void baseEnemy::RemoveBulletsIf(const std::function<bool(const baseEnemyBullet*)>& predicate)
+void BaseEnemy::RemoveBulletsIf(const std::function<bool(const BaseEnemyBullet*)>& predicate)
 {
-    std::erase_if(enemyBullet_, [&predicate](const std::unique_ptr<baseEnemyBullet>& bullet) {
+    std::erase_if(enemyBullet_, [&predicate](const std::unique_ptr<BaseEnemyBullet>& bullet) {
         return predicate(bullet.get());
     });
 }
 
-void baseEnemy::UpdateBullets(float deltaTime, const MyEngine::Vector3& playerPos)
+void BaseEnemy::UpdateBullets(float deltaTime, const MyEngine::Vector3& playerPos)
 {
     for (auto& bullet : enemyBullet_) {
         bullet->SetPlayerPos(playerPos);
         bullet->Update(deltaTime);
     }
-    std::erase_if(enemyBullet_, [](const std::unique_ptr<baseEnemyBullet>& bullet) {
+    std::erase_if(enemyBullet_, [](const std::unique_ptr<BaseEnemyBullet>& bullet) {
         return bullet->GetIsDead();
     });
 }
 
-void baseEnemy::UpdatePauseBullet()
+void BaseEnemy::UpdatePauseBullet()
 {
     for (auto& bullet : enemyBullet_) {
         bullet->UpdatePause();
     }
 }
 
-void baseEnemy::DrawBullets() const
+void BaseEnemy::DrawBullets() const
 {
     for (auto& bullet : enemyBullet_) {
         bullet->Draw();

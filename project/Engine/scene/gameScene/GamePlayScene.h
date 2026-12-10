@@ -15,7 +15,7 @@ class PlayerManager;
 class EnemyManager;
 class CameraController;
 class clearUI;
-class stageObjectManager;
+class StageObjectManager;
 class StageManager;
 class CollisionManager;
 
@@ -53,7 +53,7 @@ public:
     PlayerManager* GetPlayerManager() const { return playerManager_.get(); }
     EnemyManager* GetEnemyManager() const { return enemyManager_.get(); }
     CameraController* GetCameraController() const { return cameraController_.get(); }
-    stageObjectManager* GetStageObjectManager() const { return stageObject_.get(); }
+    StageObjectManager* GetStageObjectManager() const { return stageObject_.get(); }
     CollisionManager* GetCollisionManager() const { return collisionManager_.get(); }
     SceneTransition* GetTransition() const { return Transition_.get(); }
     IntroUI* GetIntroUI() const { return introUI_.get(); }
@@ -82,7 +82,7 @@ private:
     std::unique_ptr<GameOverUI> gameOverUI_;
 
     // ステージ置物
-    std::unique_ptr<stageObjectManager> stageObject_;
+    std::unique_ptr<StageObjectManager> stageObject_;
     std::unique_ptr<StageManager> StageManager_;
     std::unique_ptr<clearUI> ClearUI_;
     std::unique_ptr<pauseUI> PauseUI_;

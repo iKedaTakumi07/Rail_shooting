@@ -2,7 +2,7 @@
 #include "baseObject.h"
 #include <array>
 
-class ObjectRoof : public baseObject {
+class ObjectRoof : public BaseObject {
 public:
     void Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector3& scale) override;
 

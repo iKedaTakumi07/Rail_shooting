@@ -8,7 +8,7 @@
 
 #include "../../Engine/io/Input.h"
 #include "../Enemy/EnemyManager.h"
-#include "../Enemy/base/baseEnemy.h"
+#include "../Enemy/base/BaseEnemy.h"
 
 #include "../Particle/LaserParticle.h"
 #include "../Particle/chargeParticle.h"
@@ -63,10 +63,10 @@ void PlayerBullet::Initialize(MyEngine::Camera* camera, const MyEngine::Vector3&
     LightManager::GetInstance()->RegisterPointLight(&pointLight_);
 
     // チャージショット用のパーティクル
-    chargeParticle_ = std::make_unique<chargeParticle>();
+    chargeParticle_ = std::make_unique<ChargeParticle>();
     chargeParticle_->Initialize();
 
-    shockWaveParticle_ = std::make_unique<shockWaveParticle>();
+    shockWaveParticle_ = std::make_unique<ShockWaveParticle>();
     shockWaveParticle_->Initialize();
 
     ResetPrevPosition(transform_.translate);
@@ -82,7 +82,7 @@ void PlayerBullet::Update(float deltaTime)
         return;
     }
 
-    baseEnemy* target = nullptr;
+    BaseEnemy* target = nullptr;
     if (targetId_ != 0 && enemyManager_) {
         target = enemyManager_->GetEnemyById(targetId_);
 

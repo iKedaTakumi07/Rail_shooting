@@ -1,10 +1,10 @@
 #include "GamePlayScene.h"
 #include "../../../Game/Camera/CameraController.h"
 #include "../../../Game/Enemy/EnemyManager.h"
-#include "../../../Game/Enemy/base/baseEnemy.h"
+#include "../../../Game/Enemy/base/BaseEnemy.h"
 #include "../../../Game/Loder/GameScoreManager.h"
 #include "../../../Game/Loder/StageDataEditor.h"
-#include "../../../Game/Loder/stageDataLoad.h"
+#include "../../../Game/Loder/StageDataLoad.h"
 #include "../../../Game/OnCollison/CollisionManager.h"
 #include "../../../Game/Player/MainBody/Player.h"
 #include "../../../Game/Player/PlayerManager.h"
@@ -14,7 +14,7 @@
 #include "../../../Game/UI/Result/clearUI.h"
 #include "../../../Game/stage/StageManager.h"
 #include "../../../Game/stage/skydome.h"
-#include "../../../Game/stage/stageObjectManager.h"
+#include "../../../Game/stage/StageObjectManager.h"
 #include "../../2d/Sprite.h"
 #include "../../2d/SpriteCommon.h"
 #include "../../3d/CPUParticle/CPUParticleManager.h"
@@ -62,14 +62,14 @@ void GamePlayScene::Initialize()
     // clearSe.SoundLoadFile("resources/stage.mp3");
 
     StageManager_ = std::make_unique<StageManager>();
-    StageManager_->Initialize(stageDataLoad::GetInstance()->GetStageData());
+    StageManager_->Initialize(StageDataLoad::GetInstance()->GetStageData());
 
     playerManager_ = std::make_unique<PlayerManager>();
     playerManager_->Initialize();
     Player* player = playerManager_->GetPlayer();
 
     enemyManager_ = std::make_unique<EnemyManager>();
-    enemyManager_->Initialize(player, stageDataLoad::GetInstance()->GetEnemyPopData()); // 読み込むファイルを決めるクラス(インスタンス化)で作成する
+    enemyManager_->Initialize(player, StageDataLoad::GetInstance()->GetEnemyPopData()); // 読み込むファイルを決めるクラス(インスタンス化)で作成する
     player->SetEnemyManager(enemyManager_.get());
 
     collisionManager_ = std::make_unique<CollisionManager>();
@@ -80,8 +80,8 @@ void GamePlayScene::Initialize()
     Transition_ = std::make_unique<SceneTransition>();
     Transition_->Initialize("resources/noise2.png");
 
-    stageObject_ = std::make_unique<stageObjectManager>();
-    stageObject_->Initialize(stageDataLoad::GetInstance()->GetStageObjectData(), player);
+    stageObject_ = std::make_unique<StageObjectManager>();
+    stageObject_->Initialize(StageDataLoad::GetInstance()->GetStageObjectData(), player);
     player->SetsStageObjectManager(stageObject_.get());
 
     ClearUI_ = std::make_unique<clearUI>();

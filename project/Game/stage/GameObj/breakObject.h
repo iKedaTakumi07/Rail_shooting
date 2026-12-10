@@ -1,7 +1,7 @@
 #pragma once
 #include "baseObject.h"
 #include <memory>
-class breakObject : public baseObject {
+class BreakObject : public BaseObject {
 public:
     void Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector3& scale) override;
 

@@ -18,7 +18,7 @@ struct stageObjectPopData {
     MyEngine::Vector3 sizeScale; // 大きさ
 };
 
-class stageObjectManager : public Collider {
+class StageObjectManager : public Collider {
 public:
     void Initialize(const std::string& filePath, Player* player);
 
@@ -40,12 +40,12 @@ public:
     int GetDamage() const override { return 0; }
 
     // get
-    const std::vector<std::unique_ptr<baseObject>>& GetstageObjects() const { return stageObjects_; };
+    const std::vector<std::unique_ptr<BaseObject>>& GetstageObjects() const { return stageObjects_; };
 
     void ReloadJson(const std::string& filePath = "");
 
     std::optional<MyEngine::Vector3> GetPositionById(uint32_t id, const std::string& className) const;
-    baseObject* GetObjectById(uint32_t id, const std::string& className = "") const;
+    BaseObject* GetObjectById(uint32_t id, const std::string& className = "") const;
 
 private:
     void PopEnemyCheck(const stageObjectPopData& data);
@@ -53,11 +53,11 @@ private:
     void GrauondInitialize();
     void GrauondUpdate();
 
-    bool IsMatchClassName(const baseObject* obj, const std::string& className) const;
+    bool IsMatchClassName(const BaseObject* obj, const std::string& className) const;
 
 private:
     std::vector<stageObjectPopData> popDatas_; // 読み込んだデータ
-    std::vector<std::unique_ptr<baseObject>> stageObjects_; // 生きている地形のリスト
+    std::vector<std::unique_ptr<BaseObject>> stageObjects_; // 生きている地形のリスト
 
     size_t currentSpawnIndex_ = 0; // 次に出現させる敵のインデックス
     std::string PopObjFilePath_; // 現在読み込んでいるファイル

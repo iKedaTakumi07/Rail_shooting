@@ -1,4 +1,4 @@
-#include "resultScene.h"
+#include "ResultScene.h"
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI//Result/ResultObject.h"
 #include "../../../Game/UI//Result/ResultUI.h"
@@ -27,13 +27,13 @@
 #include <utility>
 
 namespace MyEngine {
-resultScene::resultScene()
+ResultScene::ResultScene()
 {
 }
 
-resultScene::~resultScene() = default;
+ResultScene::~ResultScene() = default;
 
-void resultScene::Initialize()
+void ResultScene::Initialize()
 {
     GPUParticleManager::getInstance()->ParticleGroupClrea();
     TextureLoader::getInstance()->Load(SceneAssetGroup::kResult);
@@ -58,11 +58,11 @@ void resultScene::Initialize()
     ChangeState(std::make_unique<SceneChange>());
 }
 
-void resultScene::Finalize()
+void ResultScene::Finalize()
 {
 }
 
-void resultScene::Update()
+void ResultScene::Update()
 {
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
 
@@ -80,7 +80,7 @@ void resultScene::Update()
     }
 }
 
-void resultScene::Draw()
+void ResultScene::Draw()
 {
     Object3dCommon::GetInstance()->PrepareObjectDraw();
 
@@ -101,7 +101,7 @@ void resultScene::Draw()
     ResultUI_->SpritDraw();
 }
 
-void resultScene::ChangeState(std::unique_ptr<IResultSceneState> nextState)
+void ResultScene::ChangeState(std::unique_ptr<IResultSceneState> nextState)
 {
     if (currentState_) {
         currentState_->Exit(*this);
@@ -112,7 +112,7 @@ void resultScene::ChangeState(std::unique_ptr<IResultSceneState> nextState)
     }
 }
 
-void resultScene::FinishAndChangeScene(const std::string& nextSceneName)
+void ResultScene::FinishAndChangeScene(const std::string& nextSceneName)
 {
     isSceneFinished_ = true;
     SceneManager::GetInstance()->ChangeScene(nextSceneName);

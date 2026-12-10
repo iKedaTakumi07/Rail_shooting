@@ -103,5 +103,5 @@ private:
     std::unique_ptr<MyEngine::Model> playerModel;
     std::unique_ptr<MyEngine::Object3d> playerObject3d;
     std::unique_ptr<PlayerPowerUnitLaser> playerPowerUnitLaser_;
-    std::unique_ptr<sonicBoomParticle> sonicBoomParticle_;
+    std::unique_ptr<SonicBoomParticle> sonicBoomParticle_;
 };

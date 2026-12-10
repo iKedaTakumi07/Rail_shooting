@@ -1,19 +1,19 @@
 #include "IntroUI.h"
-#include "../../../Game/Loder/stageDataLoad.h"
+#include "../../../Game/Loder/StageDataLoad.h"
 #include "../Engine/2d/Sprite.h"
 #include "../Engine/base/PostProcess.h"
 
 using namespace MyEngine;
 void IntroUI::Initialize()
 {
-    int i = stageDataLoad::GetInstance()->GetloadNumber();
+    int i = StageDataLoad::GetInstance()->GetloadNumber();
 
     textNumber = {
         "resources/UI/intro/IntroStage1.png",
         "resources/UI/intro/IntroStage2.png"
     };
 
-    int rawStageNum = stageDataLoad::GetInstance()->GetloadNumber();
+    int rawStageNum = StageDataLoad::GetInstance()->GetloadNumber();
     size_t safeIndex = static_cast<size_t>(std::clamp(rawStageNum - 1, 0, static_cast<int>(textNumber.size()) - 1));
 
     IntroStage = std::make_unique<Sprite>();

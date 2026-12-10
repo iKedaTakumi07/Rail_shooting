@@ -1,4 +1,4 @@
-#include "threeShotsEnemy.h"
+#include "ThreeShotsEnemy.h"
 #include "../../../Engine/3d/Camera.h"
 #include "../../../Engine/3d/CameraManager.h"
 #include "../../../Engine/3d/Model.h"
@@ -10,7 +10,7 @@
 #include "../Bullet/TargetBullet.h"
 
 using namespace MyEngine;
-void threeShotsEnemy::Initialize(const Vector3& pos)
+void ThreeShotsEnemy::Initialize(const Vector3& pos)
 {
     ModelManager::GetInstance()->LoadModel("baseEnemy/TestEnemy.obj");
 
@@ -32,7 +32,7 @@ void threeShotsEnemy::Initialize(const Vector3& pos)
     ResetPrevPosition(transform_.translate);
 }
 
-void threeShotsEnemy::Update()
+void ThreeShotsEnemy::Update()
 {
     camera_ = CameraManager::GetInstance()->GetActiveCamera();
     UpdatePrevPosition(transform_.translate);
@@ -53,19 +53,19 @@ void threeShotsEnemy::Update()
     object3d->Update();
 }
 
-void threeShotsEnemy::UpdatePause()
+void ThreeShotsEnemy::UpdatePause()
 {
     UpdatePauseBullet();
 }
 
-void threeShotsEnemy::Draw()
+void ThreeShotsEnemy::Draw()
 {
     object3d->Draw();
 
     DrawBullets();
 }
 
-AllAABB threeShotsEnemy::GetAllAABB() const
+AllAABB ThreeShotsEnemy::GetAllAABB() const
 {
     AABB aabb;
     aabb.min = { transform_.translate.x - size, transform_.translate.y - size, transform_.translate.z - size };
@@ -77,7 +77,7 @@ AllAABB threeShotsEnemy::GetAllAABB() const
     return compound;
 }
 
-AllOBB threeShotsEnemy::GetAllOBB() const
+AllOBB ThreeShotsEnemy::GetAllOBB() const
 {
     OBB obb;
     obb.center = transform_.translate;
@@ -104,7 +104,7 @@ AllOBB threeShotsEnemy::GetAllOBB() const
     return compound;
 }
 
-void threeShotsEnemy::OnCollision(Collider* other)
+void ThreeShotsEnemy::OnCollision(Collider* other)
 {
     // 当たったもの次第で分岐
     if (other->GetCollisionGroup() == CollisionGroup::kPlayerBullet) {
@@ -126,7 +126,7 @@ void threeShotsEnemy::OnCollision(Collider* other)
     }
 }
 
-void threeShotsEnemy::BulletUpdate()
+void ThreeShotsEnemy::BulletUpdate()
 {
     interval -= SceneManager::GetInstance()->GetDeltaTime();
 
@@ -164,7 +164,7 @@ void threeShotsEnemy::BulletUpdate()
     }
 }
 
-void threeShotsEnemy::WithdrawalUpdate()
+void ThreeShotsEnemy::WithdrawalUpdate()
 {
     float DeltaTime = SceneManager::GetInstance()->GetDeltaTime();
     // 逃げる

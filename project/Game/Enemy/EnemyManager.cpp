@@ -3,8 +3,8 @@
 #include "Normal/FixedEnemy.h"
 #include "Normal/LaserEnemy.h"
 #include "Normal/NormalMoveEnemy.h"
-#include "Normal/threeShotsEnemy.h"
-#include "base/baseEnemy.h"
+#include "Normal/ThreeShotsEnemy.h"
+#include "base/BaseEnemy.h"
 #include "boss/FourEyesBoss.h"
 
 #include "../../../Engine/3d/ModelManager.h"
@@ -56,7 +56,7 @@ void EnemyManager::Update()
     }
 
     // 死亡している奴ら削除
-    std::erase_if(enemies_, [](const std::unique_ptr<baseEnemy>& enemy) {
+    std::erase_if(enemies_, [](const std::unique_ptr<BaseEnemy>& enemy) {
         return !enemy->GetIsAvile_();
     });
 }
@@ -105,7 +105,7 @@ void EnemyManager::ReloadJson(const std::string& filePath)
     }
 }
 
-baseEnemy* EnemyManager::GetEnemyById(uint32_t id) const
+BaseEnemy* EnemyManager::GetEnemyById(uint32_t id) const
 {
     if (id == 0)
         return nullptr;
@@ -191,7 +191,7 @@ void EnemyManager::LoadJsonPopData()
 void EnemyManager::PopEnemyCheck(const EnemyPopData& data)
 {
     // 敵生成
-    std::unique_ptr<baseEnemy> newEnemy = nullptr;
+    std::unique_ptr<BaseEnemy> newEnemy = nullptr;
 
     // タイプごとの初期化
     if (data.enemyPopType == "FixedEnemy") {
@@ -201,7 +201,7 @@ void EnemyManager::PopEnemyCheck(const EnemyPopData& data)
     } else if (data.enemyPopType == "CircleMoveEnemy") {
         newEnemy = std::make_unique<CircleMoveEnemy>();
     } else if (data.enemyPopType == "threeShotsEnemy") {
-        newEnemy = std::make_unique<threeShotsEnemy>();
+        newEnemy = std::make_unique<ThreeShotsEnemy>();
     } else if (data.enemyPopType == "FourEyesBoss") {
         newEnemy = std::make_unique<FourEyesBoss>();
     } else if (data.enemyPopType == "LaserEnemy") {

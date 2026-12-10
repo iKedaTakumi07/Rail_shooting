@@ -5,15 +5,15 @@
 #include "../../../Game/stage/skydome.h"
 #include "../../3d/CameraManager.h"
 #include "../../io/Input.h"
-#include "../gameScene/resultScene.h"
+#include "../gameScene/ResultScene.h"
 #include <memory>
 namespace MyEngine {
-void SceneChange::Enter(resultScene& scene)
+void SceneChange::Enter(ResultScene& scene)
 {
     scene.GetTransition()->Start(SceneTransition::State::In, 1.0f);
 }
 
-void SceneChange::Update(resultScene& scene, float deltaTime)
+void SceneChange::Update(ResultScene& scene, float deltaTime)
 {
     stateTimer_ -= deltaTime;
     if (stateTimer_ <= 0.0f) {
@@ -22,7 +22,7 @@ void SceneChange::Update(resultScene& scene, float deltaTime)
     }
 }
 
-void PlayerView::Update(resultScene& scene, float deltaTime)
+void PlayerView::Update(ResultScene& scene, float deltaTime)
 {
     // ただ自機を映すだけ
     stateTimer_ -= deltaTime;
@@ -32,12 +32,12 @@ void PlayerView::Update(resultScene& scene, float deltaTime)
     }
 }
 
-void ResultUpdateNow::Enter(resultScene& scene)
+void ResultUpdateNow::Enter(ResultScene& scene)
 {
     scene.GetResultUI()->StartAnimation();
 }
 
-void ResultUpdateNow::Update(resultScene& scene, float deltaTime)
+void ResultUpdateNow::Update(ResultScene& scene, float deltaTime)
 {
     (void)deltaTime;
     auto* input = Input::GetInstance();
@@ -64,7 +64,7 @@ void ResultUpdateNow::Update(resultScene& scene, float deltaTime)
     }
 }
 
-void ResultWait::Update(resultScene& scene, float deltaTime)
+void ResultWait::Update(ResultScene& scene, float deltaTime)
 {
     (void)deltaTime;
     auto* input = Input::GetInstance();
@@ -83,13 +83,13 @@ void ResultWait::Update(resultScene& scene, float deltaTime)
     }
 }
 
-void PlanetEscape::Enter(resultScene& scene)
+void PlanetEscape::Enter(ResultScene& scene)
 {
     scene.GetResultUI()->SetVisible(false);
     scene.GetResultObject()->StartEscape();
 }
 
-void PlanetEscape::Update(resultScene& scene, float deltaTime)
+void PlanetEscape::Update(ResultScene& scene, float deltaTime)
 {
     (void)deltaTime;
     if (scene.GetResultObject()->IsEscapeFinished()) {
@@ -98,12 +98,12 @@ void PlanetEscape::Update(resultScene& scene, float deltaTime)
     }
 }
 
-void ReturnSelect::Enter(resultScene& scene)
+void ReturnSelect::Enter(ResultScene& scene)
 {
     scene.GetTransition()->Start(SceneTransition::State::Out, 1.0f);
 }
 
-void ReturnSelect::Update(resultScene& scene, float deltaTime)
+void ReturnSelect::Update(ResultScene& scene, float deltaTime)
 {
     stateTimer_ -= deltaTime;
     if (stateTimer_ <= 0.0f) {

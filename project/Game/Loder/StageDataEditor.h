@@ -5,7 +5,7 @@
 #include <vector>
 
 class EnemyManager;
-class stageObjectManager;
+class StageObjectManager;
 class StageManager;
 
 class StageDataEditor {
@@ -16,7 +16,7 @@ public:
     /// <summary>
     /// 初期化
     /// </summary>
-    void Initialize(EnemyManager* enemyManager, stageObjectManager* stageObjManager, StageManager* stageManager);
+    void Initialize(EnemyManager* enemyManager, StageObjectManager* stageObjManager, StageManager* stageManager);
 
     /// <summary>
     /// ImGui描画・編集ウィンドウ
@@ -41,7 +41,7 @@ private:
 
 private:
     EnemyManager* enemyManager_ = nullptr;
-    stageObjectManager* stageObjManager_ = nullptr;
+    StageObjectManager* stageObjManager_ = nullptr;
     StageManager* stageManager_ = nullptr;
 
     std::string currentEnemyFilePath_ = "resources/StageData/enemyPopData1.json";

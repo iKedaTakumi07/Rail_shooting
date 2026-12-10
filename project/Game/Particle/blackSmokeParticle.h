@@ -3,7 +3,7 @@
 #include <random>
 #include <vector>
 
-class blackSmokeParticle {
+class BlackSmokeParticle {
 public:
     // 初期化
     void Initialize();

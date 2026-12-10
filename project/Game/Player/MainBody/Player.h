@@ -5,7 +5,6 @@
 #include "../../Particle/ExplosionParticle.h"
 #include "../../Particle/PlayerPowerUnitLaser.h"
 #include "../../Particle/blackSmokeParticle.h"
-#include "../../stage/stageObjectManager.h"
 #include "../PlayerBullet.h"
 #include "../PlayerState.h"
 #include "../UI/PlayerHUD.h"
@@ -15,7 +14,8 @@
 #include <vector>
 
 class EnemyManager;
-class baseEnemy;
+class BaseEnemy;
+class StageObjectManager;
 
 namespace MyEngine {
 class Camera;
@@ -65,7 +65,7 @@ public:
     // set
     void SetBasePosition(const MyEngine::Vector3& pos) { railBasePos_ = pos; }
     void SetEnemyManager(EnemyManager* enemyManager) { enemyManager_ = enemyManager; }
-    void SetsStageObjectManager(stageObjectManager* stageObjectManager) { stageObjectManager_ = stageObjectManager; }
+    void SetsStageObjectManager(StageObjectManager* stageObjectManager) { stageObjectManager_ = stageObjectManager; }
     void SetisClear(bool num);
 
     // その他
@@ -188,10 +188,10 @@ private:
     // カメラ
     MyEngine::Camera* camera_;
     EnemyManager* enemyManager_ = nullptr;
-    stageObjectManager* stageObjectManager_ = nullptr;
+    StageObjectManager* stageObjectManager_ = nullptr;
     // 弾
     std::list<std::unique_ptr<PlayerBullet>> playerBullets_;
     std::unique_ptr<PlayerPowerUnitLaser> playerPowerUnitLaser_;
-    std::unique_ptr<blackSmokeParticle> blackSmokeParticle_;
+    std::unique_ptr<BlackSmokeParticle> blackSmokeParticle_;
     std::unique_ptr<ExplosionParticle> explosionParticle_;
 };

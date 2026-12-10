@@ -2,7 +2,7 @@
 #include "../../../Engine/base/Math.h"
 #include "baseObject.h"
 
-class ObjectCube : public baseObject {
+class ObjectCube : public BaseObject {
 public:
     void Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector3& scale) override;
 

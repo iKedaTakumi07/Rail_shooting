@@ -1,7 +1,7 @@
 #pragma once
-#include "baseEnemy.h"
+#include "BaseEnemy.h"
 
-class baseBossEnemy : public baseEnemy {
+class BaseBossEnemy : public BaseEnemy {
 public:
     virtual float GetHpRate() const = 0;
     virtual int GetCurrentPhase() const = 0;

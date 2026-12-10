@@ -3,7 +3,7 @@
 #include <random>
 #include <vector>
 
-class chargeParticle {
+class ChargeParticle {
 public:
     // 初期化
     void Initialize();

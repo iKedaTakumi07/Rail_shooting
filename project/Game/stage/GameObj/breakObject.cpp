@@ -5,7 +5,7 @@
 #include "../../../Engine/base/Math.h"
 
 using namespace MyEngine;
-void breakObject::Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector3& scale)
+void BreakObject::Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector3& scale)
 {
     ModelManager::GetInstance()->LoadModel("stage/stageObjectCube.obj");
     camera_ = CameraManager::GetInstance()->GetActiveCamera();
@@ -28,7 +28,7 @@ void breakObject::Initialize(const MyEngine::Vector3& pos, const MyEngine::Vecto
     ResetPrevPosition(transform_.translate);
 }
 
-void breakObject::Update()
+void BreakObject::Update()
 {
     camera_ = CameraManager::GetInstance()->GetActiveCamera();
     UpdatePrevPosition(transform_.translate);
@@ -44,12 +44,12 @@ void breakObject::Update()
     Object3d_->Update();
 }
 
-void breakObject::Draw()
+void BreakObject::Draw()
 {
     Object3d_->Draw();
 }
 
-MyEngine::AllAABB breakObject::GetAllAABB() const
+MyEngine::AllAABB BreakObject::GetAllAABB() const
 {
     AABB aabb;
     AllAABB compound;
@@ -70,7 +70,7 @@ MyEngine::AllAABB breakObject::GetAllAABB() const
     return compound;
 }
 
-MyEngine::AllOBB breakObject::GetAllOBB() const
+MyEngine::AllOBB BreakObject::GetAllOBB() const
 {
     AllOBB compound;
 
@@ -116,7 +116,7 @@ MyEngine::AllOBB breakObject::GetAllOBB() const
     return compound;
 }
 
-void breakObject::OnCollision(Collider* other)
+void BreakObject::OnCollision(Collider* other)
 {
     if (other->GetCollisionGroup() == CollisionGroup::kPlayerBullet) {
         hp_ -= dameg_;

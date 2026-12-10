@@ -15,7 +15,7 @@
 #include "../../../Game/UI/Game/pauseUI.h"
 #include "../../../Game/UI/Result/clearUI.h"
 #include "../../../Game/stage/StageManager.h"
-#include "../../../Game/stage/stageObjectManager.h"
+#include "../../../Game/stage/StageObjectManager.h"
 #include <memory>
 namespace MyEngine {
 // イントロ

@@ -1,7 +1,7 @@
 #pragma once
 #include "../../../Engine/base/Math.h"
 
-class shockWaveParticle {
+class ShockWaveParticle {
 public:
     void Initialize();
 

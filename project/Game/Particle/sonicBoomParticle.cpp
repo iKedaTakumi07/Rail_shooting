@@ -4,7 +4,7 @@
 #include <cmath>
 using namespace MyEngine;
 
-void sonicBoomParticle::Initialize()
+void SonicBoomParticle::Initialize()
 { // 事前に読み込ませるため多分?
     CPUParticleManager::getInstance()->CreateParticleGroup("playerSonicBoom", "resources/sonicBoom.png", ParticleMeshType::kRing, BlendMode::kBlendModeAdd);
 
@@ -12,7 +12,7 @@ void sonicBoomParticle::Initialize()
     EndColor = Vector4(1.0f, 1.0f, 1.0f, 0.0f);
 }
 
-void sonicBoomParticle::NewParticle(const Vector3& emitterTransformA, const Vector3& emitterTransformB) const
+void SonicBoomParticle::NewParticle(const Vector3& emitterTransformA, const Vector3& emitterTransformB) const
 {
     EmitterParam laserfireParam;
     Transform TargetTransform;

@@ -8,9 +8,10 @@
 #include "../../../Engine/io/Input.h"
 #include "../../../Engine/scene/SceneManager.h"
 #include "../../Enemy/EnemyManager.h"
-#include "../../Enemy/base/baseEnemy.h"
-#include "../../Enemy/base/baseEnemyBullet.h"
+#include "../../Enemy/base/BaseEnemy.h"
+#include "../../Enemy/base/BaseEnemyBullet.h"
 #include "../../Loder/PlayerStausLoader.h"
+#include "../../stage/StageObjectManager.h"
 #include "../PlayerBullet.h"
 
 #include <algorithm>
@@ -37,7 +38,7 @@ void Player::Initialize()
     playerPowerUnitLaser_ = std::make_unique<PlayerPowerUnitLaser>();
     playerPowerUnitLaser_->Initialize();
 
-    blackSmokeParticle_ = std::make_unique<blackSmokeParticle>();
+    blackSmokeParticle_ = std::make_unique<BlackSmokeParticle>();
     blackSmokeParticle_->Initialize();
 
     explosionParticle_ = std::make_unique<ExplosionParticle>();
@@ -762,7 +763,7 @@ void Player::BulletCharge()
 void Player::BulletChargeUpdate()
 {
     if (keepLookOnType_ == LockonTargetType::Enemy && enemyManager_ != nullptr) {
-        baseEnemy* target = enemyManager_->GetEnemyById(keepLookOnId_);
+        BaseEnemy* target = enemyManager_->GetEnemyById(keepLookOnId_);
         if (target != nullptr && target->GetIsAvile_()) {
             std::vector<Vector3> targetPositions = target->GetTargetPositions();
             lockonTargetWorldPos_ = target->GetTranslate();

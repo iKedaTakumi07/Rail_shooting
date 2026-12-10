@@ -1,17 +1,17 @@
-#include "stageDataLoad.h"
+#include "StageDataLoad.h"
 
-std::unique_ptr<stageDataLoad> stageDataLoad::instance_ = nullptr;
+std::unique_ptr<StageDataLoad> StageDataLoad::instance_ = nullptr;
 
-stageDataLoad* stageDataLoad::GetInstance()
+StageDataLoad* StageDataLoad::GetInstance()
 {
     if (!instance_) {
 
-        instance_ = std::make_unique<stageDataLoad>(ConstructorKey());
+        instance_ = std::make_unique<StageDataLoad>(ConstructorKey());
     }
     return instance_.get();
 }
 
-void stageDataLoad::SetStage(int loadstage)
+void StageDataLoad::SetStage(int loadstage)
 {
     loadNumber = loadstage;
     if (loadNumber == 1) {

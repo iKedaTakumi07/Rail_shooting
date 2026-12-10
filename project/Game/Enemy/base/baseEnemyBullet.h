@@ -4,7 +4,7 @@
 namespace MyEngine {
 class Camera;
 }
-class baseEnemyBullet : public Collider {
+class BaseEnemyBullet : public Collider {
 public:
     virtual void Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector3& rotation);
 

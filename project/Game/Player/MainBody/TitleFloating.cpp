@@ -33,7 +33,7 @@ void TitleFloating::Initialize()
     playerPowerUnitLaser_ = std::make_unique<PlayerPowerUnitLaser>();
     playerPowerUnitLaser_->Initialize();
 
-    sonicBoomParticle_ = std::make_unique<sonicBoomParticle>();
+    sonicBoomParticle_ = std::make_unique<SonicBoomParticle>();
     sonicBoomParticle_->Initialize();
 }
 

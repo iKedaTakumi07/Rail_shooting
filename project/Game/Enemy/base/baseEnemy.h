@@ -1,7 +1,7 @@
 #pragma once
 #include "../../../Engine/base/Math.h"
 #include "../../OnCollison/Collider.h"
-#include "baseEnemyBullet.h"
+#include "BaseEnemyBullet.h"
 #include <functional>
 #include <memory>
 
@@ -10,7 +10,7 @@ class Player;
 namespace MyEngine {
 class Camera;
 }
-class baseEnemy : public Collider {
+class BaseEnemy : public Collider {
 public:
     virtual void Initialize(const MyEngine::Vector3& pos) = 0;
 
@@ -25,10 +25,10 @@ public:
 
 public:
     // 弾の追加
-    void AddBullet(std::unique_ptr<baseEnemyBullet> bullet);
+    void AddBullet(std::unique_ptr<BaseEnemyBullet> bullet);
 
     bool isBulletEmpty() const { return enemyBullet_.empty(); } // レーザビーム用
-    void RemoveBulletsIf(const std::function<bool(const baseEnemyBullet*)>& predicate); // 特定の要素を削除する
+    void RemoveBulletsIf(const std::function<bool(const BaseEnemyBullet*)>& predicate); // 特定の要素を削除する
 
     // 弾の更新
     void UpdateBullets(float deltaTime, const MyEngine::Vector3& playerPos);
@@ -59,7 +59,7 @@ public:
     virtual void SetScore(int num) { };
 
     /* Get関数 */
-    const std::vector<std::unique_ptr<baseEnemyBullet>>& GetBullets() const { return enemyBullet_; }
+    const std::vector<std::unique_ptr<BaseEnemyBullet>>& GetBullets() const { return enemyBullet_; }
     virtual MyEngine::Vector3 GetTranslate() = 0;
     virtual bool GetIsAvile_() = 0;
     virtual bool GetIsDead() = 0;
@@ -69,7 +69,7 @@ public:
 
 private:
     // 弾
-    std::vector<std::unique_ptr<baseEnemyBullet>> enemyBullet_;
+    std::vector<std::unique_ptr<BaseEnemyBullet>> enemyBullet_;
     uint32_t id_ = 0;
     bool isDefeatCounted_ = false;
 };

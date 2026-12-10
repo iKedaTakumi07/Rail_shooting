@@ -1,4 +1,4 @@
-#include "stageObjectManager.h"
+#include "StageObjectManager.h"
 #include "../../Engine/3d/CameraManager.h"
 #include "../../Engine/3d/ModelManager.h"
 #include "../../Engine/3d/Object3d.h"
@@ -18,7 +18,7 @@
 using namespace MyEngine;
 using json = nlohmann::ordered_json;
 
-void stageObjectManager::Initialize(const std::string& filePath, Player* player)
+void StageObjectManager::Initialize(const std::string& filePath, Player* player)
 {
     ModelManager::GetInstance()->LoadModel("stage/stageGraunod.obj");
 
@@ -29,7 +29,7 @@ void stageObjectManager::Initialize(const std::string& filePath, Player* player)
     LoadJsonPopData(PopObjFilePath_);
 }
 
-void stageObjectManager::Update()
+void StageObjectManager::Update()
 {
 
     if (player_) {
@@ -44,14 +44,14 @@ void stageObjectManager::Update()
         obj->Update();
     }
 
-    std::erase_if(stageObjects_, [](const std::unique_ptr<baseObject>& obj) {
+    std::erase_if(stageObjects_, [](const std::unique_ptr<BaseObject>& obj) {
         return !obj->GetIsAvile();
     });
 
     GrauondUpdate();
 }
 
-void stageObjectManager::ClearUpdate()
+void StageObjectManager::ClearUpdate()
 {
     // クリア状態なので地面等更新しない
     for (auto& obj : stageObjects_) {
@@ -59,7 +59,7 @@ void stageObjectManager::ClearUpdate()
     }
 }
 
-void stageObjectManager::Draw()
+void StageObjectManager::Draw()
 {
 
     for (auto& obj : stageObjects_) {
@@ -67,7 +67,7 @@ void stageObjectManager::Draw()
     }
 }
 
-void stageObjectManager::GrauondDraw()
+void StageObjectManager::GrauondDraw()
 {
     // 見やすさの都合で地形を先に描画ァ
 
@@ -77,7 +77,7 @@ void stageObjectManager::GrauondDraw()
     grauond3d->Draw();
 }
 
-void stageObjectManager::LoadJsonPopData(const std::string& filePath)
+void StageObjectManager::LoadJsonPopData(const std::string& filePath)
 {
     const std::string& targetPath = filePath.empty() ? PopObjFilePath_ : filePath;
     std::ifstream file(targetPath);
@@ -129,7 +129,7 @@ void stageObjectManager::LoadJsonPopData(const std::string& filePath)
     });
 }
 
-AllAABB stageObjectManager::GetAllAABB() const
+AllAABB StageObjectManager::GetAllAABB() const
 {
     {
         AllAABB compound;
@@ -145,7 +145,7 @@ AllAABB stageObjectManager::GetAllAABB() const
     }
 }
 
-AllOBB stageObjectManager::GetAllOBB() const
+AllOBB StageObjectManager::GetAllOBB() const
 {
     AllOBB compound;
     OBB box;
@@ -162,7 +162,7 @@ AllOBB stageObjectManager::GetAllOBB() const
     return compound;
 }
 
-void stageObjectManager::ReloadJson(const std::string& filePath)
+void StageObjectManager::ReloadJson(const std::string& filePath)
 {
     if (!filePath.empty()) {
         PopObjFilePath_ = filePath;
@@ -184,7 +184,7 @@ void stageObjectManager::ReloadJson(const std::string& filePath)
     }
 }
 
-std::optional<MyEngine::Vector3> stageObjectManager::GetPositionById(uint32_t id, const std::string& className) const
+std::optional<MyEngine::Vector3> StageObjectManager::GetPositionById(uint32_t id, const std::string& className) const
 {
     if (id == 0) {
         return std::nullopt;
@@ -202,7 +202,7 @@ std::optional<MyEngine::Vector3> stageObjectManager::GetPositionById(uint32_t id
     return std::nullopt;
 }
 
-baseObject* stageObjectManager::GetObjectById(uint32_t id, const std::string& className) const
+BaseObject* StageObjectManager::GetObjectById(uint32_t id, const std::string& className) const
 {
     if (id == 0) {
         return nullptr;
@@ -216,9 +216,9 @@ baseObject* stageObjectManager::GetObjectById(uint32_t id, const std::string& cl
     return nullptr;
 }
 
-void stageObjectManager::PopEnemyCheck(const stageObjectPopData& data)
+void StageObjectManager::PopEnemyCheck(const stageObjectPopData& data)
 {
-    std::unique_ptr<baseObject> newObj;
+    std::unique_ptr<BaseObject> newObj;
     // TODO :ObjectPatanではなくtypeで判別するように変更
     if (data.ObjectPatan == "stageObjectCube") {
         newObj = std::make_unique<ObjectCube>();
@@ -230,7 +230,7 @@ void stageObjectManager::PopEnemyCheck(const stageObjectPopData& data)
         newObj = std::make_unique<MoveObject>();
         newObj->Initialize(data.popPosition, data.sizeScale);
     } else if (data.ObjectPatan == "stageCube1") {
-        newObj = std::make_unique<breakObject>();
+        newObj = std::make_unique<BreakObject>();
         newObj->Initialize(data.popPosition, data.sizeScale);
     } else {
         // 目視できるように0.0fにセット
@@ -246,7 +246,7 @@ void stageObjectManager::PopEnemyCheck(const stageObjectPopData& data)
     stageObjects_.push_back(std::move(newObj));
 }
 
-void stageObjectManager::GrauondInitialize()
+void StageObjectManager::GrauondInitialize()
 {
     grauond3d = std::make_unique<Object3d>();
     grauond3d2 = std::make_unique<Object3d>();
@@ -274,7 +274,7 @@ void stageObjectManager::GrauondInitialize()
     grauondtransform3_.translate.y = center_.y;
 }
 
-void stageObjectManager::GrauondUpdate()
+void StageObjectManager::GrauondUpdate()
 {
     Vector3 pos = player_->GetTranslate();
     if (pos.z >= grauondtransform_.translate.z + grauondSize) {
@@ -295,13 +295,13 @@ void stageObjectManager::GrauondUpdate()
     grauond3d3->Update();
 }
 
-bool stageObjectManager::IsMatchClassName(const baseObject* obj, const std::string& className) const
+bool StageObjectManager::IsMatchClassName(const BaseObject* obj, const std::string& className) const
 {
     if (className.empty()) {
         return true;
     }
     if (className == "breakObject") {
-        return dynamic_cast<const breakObject*>(obj) != nullptr;
+        return dynamic_cast<const BreakObject*>(obj) != nullptr;
     }
     if (className == "ObjectCube") {
         return dynamic_cast<const ObjectCube*>(obj) != nullptr;

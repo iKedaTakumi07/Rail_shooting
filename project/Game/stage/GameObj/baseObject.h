@@ -15,9 +15,9 @@ struct stageObjectPart {
     MyEngine::Vector3 aabbMaxOffset; // 当たり判定 (AABB max) オフセット
 };
 
-class baseObject : public Collider {
+class BaseObject : public Collider {
 public:
-    virtual ~baseObject() = default;
+    virtual ~BaseObject() = default;
 
     virtual void Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector3& scale);
 

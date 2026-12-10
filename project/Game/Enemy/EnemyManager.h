@@ -4,7 +4,7 @@
 #include <unordered_set>
 #include <vector>
 
-class baseEnemy;
+class BaseEnemy;
 class FixedEnemy;
 class Player;
 namespace MyEngine {
@@ -43,10 +43,10 @@ public:
 
 public:
     // Get関数
-    const std::vector<std::unique_ptr<baseEnemy>>& GetEnemyes() const { return enemies_; } // 弾の入手
+    const std::vector<std::unique_ptr<BaseEnemy>>& GetEnemyes() const { return enemies_; } // 弾の入手
     bool IsAllPopFinished() const { return currentSpawnIndex_ >= popDatas_.size(); } // 全てpopしたか
     bool IsAllEnemiesCleared() const { return IsAllPopFinished() && enemies_.empty(); } // なおかつ敵が全滅しているか。
-    baseEnemy* GetEnemyById(uint32_t id) const;
+    BaseEnemy* GetEnemyById(uint32_t id) const;
 
     void LoadJsonPopData();
 
@@ -56,7 +56,7 @@ private:
     MyEngine::Camera* camera_ = nullptr; // カメラポインタ
     Player* player_ = nullptr; // ターゲット用のプレイヤーポインタ
 
-    std::vector<std::unique_ptr<baseEnemy>> enemies_; // 生きている敵のリスト
+    std::vector<std::unique_ptr<BaseEnemy>> enemies_; // 生きている敵のリスト
 
     size_t currentSpawnIndex_ = 0; // 次に出現させる敵のインデックス
     std::string PopEnemyFilePath_; // 現在読み込んでいるファイル
