@@ -47,7 +47,7 @@ void CircleMoveEnemy::Update()
     camera_ = CameraManager::GetInstance()->GetActiveCamera();
     UpdatePrevPosition(transform_.translate);
 
-    if (transform_.translate.z - RanAwayOffset_ <= camera_->GetTranslate().z) {
+    if (transform_.translate.z - ranAwayOffset_ <= camera_->GetTranslate().z) {
         // カメラに近いので逃走を開始する
         isRanAway_ = true;
     }
@@ -88,8 +88,8 @@ void CircleMoveEnemy::Draw()
 AllAABB CircleMoveEnemy::GetAllAABB() const
 {
     AABB aabb;
-    aabb.min = { transform_.translate.x - size, transform_.translate.y - size, transform_.translate.z - size };
-    aabb.max = { transform_.translate.x + size, transform_.translate.y + size, transform_.translate.z + size };
+    aabb.min = { transform_.translate.x - size_, transform_.translate.y - size_, transform_.translate.z - size_ };
+    aabb.max = { transform_.translate.x + size_, transform_.translate.y + size_, transform_.translate.z + size_ };
 
     AllAABB compound;
     compound.wholeBox = aabb;
@@ -113,9 +113,9 @@ AllOBB CircleMoveEnemy::GetAllOBB() const
     obb.orientations[2] = Normalize({ rotMat.m[2][0], rotMat.m[2][1], rotMat.m[2][2] });
 
     obb.size = {
-        size * transform_.scale.x,
-        size * transform_.scale.y,
-        size * transform_.scale.z
+        size_ * transform_.scale.x,
+        size_ * transform_.scale.y,
+        size_ * transform_.scale.z
     };
 
     AllOBB compound;
@@ -154,9 +154,9 @@ void CircleMoveEnemy::OnCollision(Collider* other)
 
 void CircleMoveEnemy::BulletUpdate()
 {
-    interval -= SceneManager::GetInstance()->GetDeltaTime();
+    interval_ -= SceneManager::GetInstance()->GetDeltaTime();
 
-    if (interval <= 0.0f) {
+    if (interval_ <= 0.0f) {
         // 弾の生成
         if (useBullet == 0) {
             std::unique_ptr<TargetBullet> newBulletEnemy = std::make_unique<TargetBullet>();
@@ -164,14 +164,14 @@ void CircleMoveEnemy::BulletUpdate()
             newBulletEnemy->SetTargetPosition(player_->GetTranslate());
 
             AddBullet(std::move(newBulletEnemy));
-            interval = maxInterval;
+            interval_ = maxInterval_;
         } else if (useBullet == 1) {
             std::unique_ptr<EnemyHomingBullet> newBulletEnemy = std::make_unique<EnemyHomingBullet>();
             newBulletEnemy->Initialize(transform_.translate, transform_.rotate);
             newBulletEnemy->SetTargetPosition(player_->GetTranslate());
 
             AddBullet(std::move(newBulletEnemy));
-            interval = maxInterval;
+            interval_ = maxInterval_;
         }
     }
 

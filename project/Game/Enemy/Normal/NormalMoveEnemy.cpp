@@ -16,16 +16,16 @@ void NormalMoveEnemy::Initialize(const Vector3& pos)
 {
     ModelManager::GetInstance()->LoadModel("baseEnemy/TestEnemy.obj");
 
-    object3d = std::make_unique<Object3d>();
-    object3d->Initialize();
+    object3d_ = std::make_unique<Object3d>();
+    object3d_->Initialize();
 
     isAvile_ = true;
     isDead_ = false;
 
-    model = std::make_unique<Model>();
-    model->Initialize("resources/baseEnemy", "TestEnemy.obj");
+    model_ = std::make_unique<Model>();
+    model_->Initialize("resources/baseEnemy", "TestEnemy.obj");
     // model->SetEvnTexturefilePath(skydox->GetTextureFilePath()); // 反射が必要なら
-    object3d->SetModel(model.get());
+    object3d_->SetModel(model_.get());
 
     transform_.scale = { 1.0f, 1.0f, 1.0f };
     transform_.rotate = { 0.0f, 0.0f, 0.0f };
@@ -41,7 +41,7 @@ void NormalMoveEnemy::Update()
     camera_ = CameraManager::GetInstance()->GetActiveCamera();
     UpdatePrevPosition(transform_.translate);
 
-    Vector3 velocity = { move.x * deltaTime, move.y * deltaTime, move.z * deltaTime };
+    Vector3 velocity = { move_.x * deltaTime, move_.y * deltaTime, move_.z * deltaTime };
 
     if (transform_.translate.z - RanAwayOffset_ <= camera_->GetTranslate().z) {
         // カメラに近いので逃走を開始する
@@ -58,19 +58,19 @@ void NormalMoveEnemy::Update()
     transform_.translate.y += velocity.y;
     transform_.translate.z += velocity.z;
 
-    if (transform_.translate.x + velocity.x >= basePos.x + maxBaseMove || transform_.translate.x + velocity.x <= basePos.x - maxBaseMove) {
-        move.x = -move.x;
+    if (transform_.translate.x + velocity.x >= basePos_.x + maxBaseMove_ || transform_.translate.x + velocity.x <= basePos_.x - maxBaseMove_) {
+        move_.x = -move_.x;
     }
-    if (transform_.translate.y + velocity.y >= basePos.y + maxBaseMove || transform_.translate.y + velocity.y <= basePos.y - maxBaseMove) {
-        move.y = -move.y;
+    if (transform_.translate.y + velocity.y >= basePos_.y + maxBaseMove_ || transform_.translate.y + velocity.y <= basePos_.y - maxBaseMove_) {
+        move_.y = -move_.y;
     }
-    if (transform_.translate.z + velocity.z >= basePos.z + maxBaseMove || transform_.translate.z + velocity.z <= basePos.z - maxBaseMove) {
-        move.z = -move.z;
+    if (transform_.translate.z + velocity.z >= basePos_.z + maxBaseMove_ || transform_.translate.z + velocity.z <= basePos_.z - maxBaseMove_) {
+        move_.z = -move_.z;
     }
 
-    object3d->SetTranslate(transform_.translate);
-    object3d->SetRotate(transform_.rotate);
-    object3d->Update();
+    object3d_->SetTranslate(transform_.translate);
+    object3d_->SetRotate(transform_.rotate);
+    object3d_->Update();
 }
 
 void NormalMoveEnemy::UpdatePause()
@@ -80,7 +80,7 @@ void NormalMoveEnemy::UpdatePause()
 
 void NormalMoveEnemy::Draw()
 {
-    object3d->Draw();
+    object3d_->Draw();
 
     DrawBullets();
 }
@@ -88,8 +88,8 @@ void NormalMoveEnemy::Draw()
 AllAABB NormalMoveEnemy::GetAllAABB() const
 {
     AABB aabb;
-    aabb.min = { transform_.translate.x - size, transform_.translate.y - size, transform_.translate.z - size };
-    aabb.max = { transform_.translate.x + size, transform_.translate.y + size, transform_.translate.z + size };
+    aabb.min = { transform_.translate.x - size_, transform_.translate.y - size_, transform_.translate.z - size_ };
+    aabb.max = { transform_.translate.x + size_, transform_.translate.y + size_, transform_.translate.z + size_ };
 
     AllAABB compound;
     compound.wholeBox = aabb;
@@ -113,9 +113,9 @@ AllOBB NormalMoveEnemy::GetAllOBB() const
     obb.orientations[2] = Normalize({ rotMat.m[2][0], rotMat.m[2][1], rotMat.m[2][2] });
 
     obb.size = {
-        size * transform_.scale.x,
-        size * transform_.scale.y,
-        size * transform_.scale.z
+        size_ * transform_.scale.x,
+        size_ * transform_.scale.y,
+        size_ * transform_.scale.z
     };
 
     AllOBB compound;
@@ -155,24 +155,24 @@ void NormalMoveEnemy::OnCollision(Collider* other)
 
 void NormalMoveEnemy::BulletUpdate()
 {
-    interval -= SceneManager::GetInstance()->GetDeltaTime();
+    interval_ -= SceneManager::GetInstance()->GetDeltaTime();
 
-    if (interval <= 0.0f) {
+    if (interval_ <= 0.0f) {
         // 弾の生成
-        if (useBullet == 0) {
+        if (useBullet_ == 0) {
             std::unique_ptr<TargetBullet> newBulletEnemy = std::make_unique<TargetBullet>();
             newBulletEnemy->Initialize(transform_.translate, transform_.rotate);
             newBulletEnemy->SetTargetPosition(player_->GetTranslate());
 
             AddBullet(std::move(newBulletEnemy));
-            interval = maxInterval;
-        } else if (useBullet == 1) {
+            interval_ = maxInterval_;
+        } else if (useBullet_ == 1) {
             std::unique_ptr<EnemyHomingBullet> newBulletEnemy = std::make_unique<EnemyHomingBullet>();
             newBulletEnemy->Initialize(transform_.translate, transform_.rotate);
             newBulletEnemy->SetTargetPosition(player_->GetTranslate());
 
             AddBullet(std::move(newBulletEnemy));
-            interval = maxInterval;
+            interval_ = maxInterval_;
         }
     }
 
@@ -201,7 +201,7 @@ void NormalMoveEnemy::WithdrawalUpdate()
         isAvile_ = false;
     }
 
-    object3d->SetTranslate(transform_.translate);
-    object3d->SetRotate(transform_.rotate);
-    object3d->Update();
+    object3d_->SetTranslate(transform_.translate);
+    object3d_->SetRotate(transform_.rotate);
+    object3d_->Update();
 }

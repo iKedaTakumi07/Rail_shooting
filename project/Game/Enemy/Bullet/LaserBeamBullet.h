@@ -44,12 +44,12 @@ private:
     MyEngine::Transform transform_ { };
     MyEngine::PointLigth pointLight_ { }; // 敵弾固有の PointLight パラメータ
 
-    MyEngine::Vector3 FromPos_ { };
-    MyEngine::Vector3 ToPos_ { };
+    MyEngine::Vector3 fromPos_ { };
+    MyEngine::Vector3 toPos_ { };
     float laserRadius_ = 0.25f;
 
     // 当たり判定
-    float size = 0.5f; // OBBに移植後は知らん。
+    float size_ = 0.5f; // OBBに移植後は知らん。
 
     bool isDead_ = false;
 

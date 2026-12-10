@@ -26,7 +26,7 @@ void EnemyManager::Initialize(Player* player, const std::string& filePath)
     ModelManager::GetInstance()->LoadModel("baseEnemy/FixedEnemy.obj");
 
     player_ = player;
-    PopEnemyFilePath_ = filePath;
+    popEnemyFilePath_ = filePath;
     currentSpawnIndex_ = 0;
 
     LoadJsonPopData();
@@ -85,7 +85,7 @@ void EnemyManager::SpriteDraw()
 void EnemyManager::ReloadJson(const std::string& filePath)
 {
     if (!filePath.empty()) {
-        PopEnemyFilePath_ = filePath;
+        popEnemyFilePath_ = filePath;
     }
 
     enemies_.clear();
@@ -123,7 +123,7 @@ BaseEnemy* EnemyManager::GetEnemyById(uint32_t id) const
 
 void EnemyManager::LoadJsonPopData()
 {
-    std::ifstream file(PopEnemyFilePath_);
+    std::ifstream file(popEnemyFilePath_);
     if (!file.is_open())
         return;
 

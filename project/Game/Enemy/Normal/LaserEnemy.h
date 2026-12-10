@@ -29,7 +29,7 @@ public:
     bool GetIsAvile_() override { return allIsAvile_; }
     bool GetIsDead() override { return allIsDead_; }
     void SetScore(int num) override { Score_ = num; };
-    MyEngine::Vector3 GetTranslate() override { return FromPointTransform_.translate; }
+    MyEngine::Vector3 GetTranslate() override { return fromPointTransform_.translate; }
     int GetScore() override { return Score_; }
     std::vector<MyEngine::Vector3> GetTargetPositions() override; // ホーミング用の座標渡し
 
@@ -37,10 +37,10 @@ public:
 
     // set関数
     void SetTargetPlayer(Player* target) override { player_ = target; }
-    void SetLastStopPos(const MyEngine::Vector3& num) override { ToStopTransform_.translate = num; }
+    void SetLastStopPos(const MyEngine::Vector3& num) override { toStopTransform_.translate = num; }
     void SetIsDead(const bool num) { allIsAvile_ = num; }
-    void SetUseBullet(const int num) override { useBullet = num; }
-    void SetHomingPower(const float num) override { homingPower = num; }
+    void SetUseBullet(const int num) override { useBullet_ = num; }
+    void SetHomingPower(const float num) override { homingPower_ = num; }
     void SetHp(const int num) override
     {
         // 両方同じに
@@ -51,37 +51,36 @@ public:
 private:
     void BulletUpdate();
 
-    void partsDamage(Collider* other);
+    void PartsDamage(Collider* other);
 
 private:
     MyEngine::Camera* camera_ = nullptr; // カメラ(ポインタ)
     Player* player_ = nullptr;
 
     // 3dモデル
-    std::unique_ptr<MyEngine::Model> laserModel;
-    std::unique_ptr<MyEngine::Object3d> fromPointObject3d; // 始点側のオブジェ
-    std::unique_ptr<MyEngine::Object3d> toStopObject3d; // 終点側のオブジェ
+    std::unique_ptr<MyEngine::Model> laserModel_;
+    std::unique_ptr<MyEngine::Object3d> fromPointObject3d_; // 始点側のオブジェ
+    std::unique_ptr<MyEngine::Object3d> toStopObject3d_; // 終点側のオブジェ
 
     bool isLaserCleared_ = false;
 
     // 当たり判定
-    float size = 0.5f; // OBBに移植後は知らん。
-    int useBullet = 0; // 使う弾
-    float homingPower = 0.0f;
+    float size_ = 0.5f; // OBBに移植後は知らん。
+    int useBullet_ = 0; // 使う弾
+    float homingPower_ = 0.0f;
 
-    MyEngine::Transform FromPointTransform_ = { 0.0f }; // レーザビーム始点側座標系
-    MyEngine::Transform ToStopTransform_ = { 0.0f }; // レーザビーム終点がわ座標系
+    MyEngine::Transform fromPointTransform_ = { 0.0f }; // レーザビーム始点側座標系
+    MyEngine::Transform toStopTransform_ = { 0.0f }; // レーザビーム終点がわ座標系
 
     int32_t starthealth_ = 6; // 体力
     int32_t lasthealth_ = 6; // 体力
     int dameg_ = 5;
     int Score_ = 1;
 
-    // 削除予定 //
-    MyEngine::Vector3 move = { 0.0f };
+    MyEngine::Vector3 move_ = { 0.0f };
 
-    float interval = 5.0f; // 弾を発射する間隔
-    static inline const float maxInterval = 5.0f; // 間隔
+    float interval_ = 5.0f; // 弾を発射する間隔
+    static inline const float maxInterval_ = 5.0f; // 間隔
 
     bool fromIsAvile_ = true; // 存在しているか
     bool fromIsDead_ = false; // 死んでいるか

@@ -59,7 +59,7 @@ private:
     std::vector<std::unique_ptr<BaseEnemy>> enemies_; // 生きている敵のリスト
 
     size_t currentSpawnIndex_ = 0; // 次に出現させる敵のインデックス
-    std::string PopEnemyFilePath_; // 現在読み込んでいるファイル
+    std::string popEnemyFilePath_; // 現在読み込んでいるファイル
     std::vector<EnemyPopData> popDatas_; // 読み込んだデータ
 
     uint32_t nextEnemyId_ = 1; // 敵のIDカウンター

@@ -17,15 +17,15 @@ void FixedEnemy::Initialize(const Vector3& pos)
 {
     ModelManager::GetInstance()->LoadModel("baseEnemy/FixedEnemy.obj");
 
-    fixedEnemyObject3d = std::make_unique<Object3d>();
-    fixedEnemyObject3d->Initialize();
+    fixedEnemyObject3d_ = std::make_unique<Object3d>();
+    fixedEnemyObject3d_->Initialize();
 
     isAvile_ = true;
     isDead_ = false;
 
-    fixedEnemyModel = std::make_unique<Model>();
-    fixedEnemyModel->Initialize("resources/baseEnemy", "FixedEnemy.obj");
-    fixedEnemyObject3d->SetModel(fixedEnemyModel.get());
+    fixedEnemyModel_ = std::make_unique<Model>();
+    fixedEnemyModel_->Initialize("resources/baseEnemy", "FixedEnemy.obj");
+    fixedEnemyObject3d_->SetModel(fixedEnemyModel_.get());
 
     transform_.scale = { 1.0f, 1.0f, 1.0f };
     transform_.rotate = { 0.0f, 0.0f, 0.0f };
@@ -44,9 +44,9 @@ void FixedEnemy::Update()
 
     BulletUpdate();
 
-    fixedEnemyObject3d->SetTranslate(transform_.translate);
-    fixedEnemyObject3d->SetRotate(transform_.rotate);
-    fixedEnemyObject3d->Update();
+    fixedEnemyObject3d_->SetTranslate(transform_.translate);
+    fixedEnemyObject3d_->SetRotate(transform_.rotate);
+    fixedEnemyObject3d_->Update();
 }
 
 void FixedEnemy::UpdatePause()
@@ -56,7 +56,7 @@ void FixedEnemy::UpdatePause()
 
 void FixedEnemy::Draw()
 {
-    fixedEnemyObject3d->Draw();
+    fixedEnemyObject3d_->Draw();
 
     DrawBullets();
 }
@@ -64,8 +64,8 @@ void FixedEnemy::Draw()
 AllAABB FixedEnemy::GetAllAABB() const
 {
     AABB aabb;
-    aabb.min = { transform_.translate.x - size, transform_.translate.y - size, transform_.translate.z - size };
-    aabb.max = { transform_.translate.x + size, transform_.translate.y + size, transform_.translate.z + size };
+    aabb.min = { transform_.translate.x - size_, transform_.translate.y - size_, transform_.translate.z - size_ };
+    aabb.max = { transform_.translate.x + size_, transform_.translate.y + size_, transform_.translate.z + size_ };
 
     AllAABB compound;
     compound.wholeBox = aabb;
@@ -89,9 +89,9 @@ AllOBB FixedEnemy::GetAllOBB() const
     obb.orientations[2] = Normalize({ rotMat.m[2][0], rotMat.m[2][1], rotMat.m[2][2] });
 
     obb.size = {
-        size * transform_.scale.x,
-        size * transform_.scale.y,
-        size * transform_.scale.z
+        size_ * transform_.scale.x,
+        size_ * transform_.scale.y,
+        size_ * transform_.scale.z
     };
 
     AllOBB compound;
@@ -128,20 +128,20 @@ void FixedEnemy::BulletUpdate()
 
     if (interval <= 0.0f) {
         // 弾の生成
-        if (useBullet == 0) {
+        if (useBullet_ == 0) {
             std::unique_ptr<TargetBullet> newBulletEnemy = std::make_unique<TargetBullet>();
             newBulletEnemy->Initialize(transform_.translate, transform_.rotate);
             newBulletEnemy->SetTargetPosition(player_->GetTranslate());
 
             AddBullet(std::move(newBulletEnemy));
-            interval = maxInterval;
-        } else if (useBullet == 1) {
+            interval = maxInterval_;
+        } else if (useBullet_ == 1) {
             std::unique_ptr<EnemyHomingBullet> newBulletEnemy = std::make_unique<EnemyHomingBullet>();
             newBulletEnemy->Initialize(transform_.translate, transform_.rotate);
             newBulletEnemy->SetTargetPosition(player_->GetTranslate());
 
             AddBullet(std::move(newBulletEnemy));
-            interval = maxInterval;
+            interval = maxInterval_;
         }
     }
 

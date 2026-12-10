@@ -14,16 +14,16 @@ void ThreeShotsEnemy::Initialize(const Vector3& pos)
 {
     ModelManager::GetInstance()->LoadModel("baseEnemy/TestEnemy.obj");
 
-    object3d = std::make_unique<Object3d>();
-    object3d->Initialize();
+    object3d_ = std::make_unique<Object3d>();
+    object3d_->Initialize();
 
     isAvile_ = true;
     isDead_ = false;
 
-    model = std::make_unique<Model>();
-    model->Initialize("resources/baseEnemy", "TestEnemy.obj");
+    model_ = std::make_unique<Model>();
+    model_->Initialize("resources/baseEnemy", "TestEnemy.obj");
     // model->SetEvnTexturefilePath(skydox->GetTextureFilePath()); // 反射が必要なら
-    object3d->SetModel(model.get());
+    object3d_->SetModel(model_.get());
 
     transform_.translate = pos;
     transform_.scale = { 1.0f, 1.0f, 1.0f };
@@ -37,7 +37,7 @@ void ThreeShotsEnemy::Update()
     camera_ = CameraManager::GetInstance()->GetActiveCamera();
     UpdatePrevPosition(transform_.translate);
 
-    if (transform_.translate.z - RanAwayOffset_ <= camera_->GetTranslate().z) {
+    if (transform_.translate.z - ranAwayOffset_ <= camera_->GetTranslate().z) {
         // カメラに近いので逃走を開始する
         isRanAway_ = true;
     }
@@ -48,9 +48,9 @@ void ThreeShotsEnemy::Update()
         return;
     }
 
-    object3d->SetTranslate(transform_.translate);
-    object3d->SetRotate(transform_.rotate);
-    object3d->Update();
+    object3d_->SetTranslate(transform_.translate);
+    object3d_->SetRotate(transform_.rotate);
+    object3d_->Update();
 }
 
 void ThreeShotsEnemy::UpdatePause()
@@ -60,7 +60,7 @@ void ThreeShotsEnemy::UpdatePause()
 
 void ThreeShotsEnemy::Draw()
 {
-    object3d->Draw();
+    object3d_->Draw();
 
     DrawBullets();
 }
@@ -68,8 +68,8 @@ void ThreeShotsEnemy::Draw()
 AllAABB ThreeShotsEnemy::GetAllAABB() const
 {
     AABB aabb;
-    aabb.min = { transform_.translate.x - size, transform_.translate.y - size, transform_.translate.z - size };
-    aabb.max = { transform_.translate.x + size, transform_.translate.y + size, transform_.translate.z + size };
+    aabb.min = { transform_.translate.x - size_, transform_.translate.y - size_, transform_.translate.z - size_ };
+    aabb.max = { transform_.translate.x + size_, transform_.translate.y + size_, transform_.translate.z + size_ };
 
     AllAABB compound;
     compound.wholeBox = aabb;
@@ -93,9 +93,9 @@ AllOBB ThreeShotsEnemy::GetAllOBB() const
     obb.orientations[2] = Normalize({ rotMat.m[2][0], rotMat.m[2][1], rotMat.m[2][2] });
 
     obb.size = {
-        size * transform_.scale.x,
-        size * transform_.scale.y,
-        size * transform_.scale.z
+        size_ * transform_.scale.x,
+        size_ * transform_.scale.y,
+        size_ * transform_.scale.z
     };
 
     AllOBB compound;
@@ -138,14 +138,14 @@ void ThreeShotsEnemy::BulletUpdate()
                 transform_.translate.y + muzzleOffsets_[i].y,
                 transform_.translate.z + muzzleOffsets_[i].z
             };
-            if (useBullet == 1) {
+            if (useBullet_ == 1) {
                 std::unique_ptr<EnemyHomingBullet> newBulletEnemy = std::make_unique<EnemyHomingBullet>();
 
                 newBulletEnemy->Initialize(pos, transform_.rotate);
                 newBulletEnemy->SetTargetPosition(player_->GetTranslate());
 
                 AddBullet(std::move(newBulletEnemy));
-            } else if (useBullet == 0) {
+            } else if (useBullet_ == 0) {
                 std::unique_ptr<TargetBullet> newBulletEnemy = std::make_unique<TargetBullet>();
                 newBulletEnemy->Initialize(pos, transform_.rotate);
                 newBulletEnemy->SetTargetPosition(player_->GetTranslate());
@@ -182,7 +182,7 @@ void ThreeShotsEnemy::WithdrawalUpdate()
         isAvile_ = false;
     }
 
-    object3d->SetTranslate(transform_.translate);
-    object3d->SetRotate(transform_.rotate);
-    object3d->Update();
+    object3d_->SetTranslate(transform_.translate);
+    object3d_->SetRotate(transform_.rotate);
+    object3d_->Update();
 }

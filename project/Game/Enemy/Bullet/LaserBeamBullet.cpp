@@ -59,12 +59,12 @@ void LaserBeamBullet::Update(float deltaTime)
     }
 
     transform_.translate = {
-        (FromPos_.x + ToPos_.x) * 0.5f,
-        (FromPos_.y + ToPos_.y) * 0.5f,
-        (FromPos_.z + ToPos_.z) * 0.5f
+        (fromPos_.x + toPos_.x) * 0.5f,
+        (fromPos_.y + toPos_.y) * 0.5f,
+        (fromPos_.z + toPos_.z) * 0.5f
     };
 
-    Vector3 dir = { ToPos_.x - FromPos_.x, ToPos_.y - FromPos_.y, ToPos_.z - FromPos_.z };
+    Vector3 dir = { toPos_.x - fromPos_.x, toPos_.y - fromPos_.y, toPos_.z - fromPos_.z };
     float length = std::sqrt(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
 
     if (length != 0.0f) {
@@ -76,7 +76,7 @@ void LaserBeamBullet::Update(float deltaTime)
         transform_.rotate.x = std::atan2(-dir.y, std::sqrt(dir.x * dir.x + dir.z * dir.z));
     }
 
-    enemyLaserParticle_->NewParticle(FromPos_, ToPos_, transform_);
+    enemyLaserParticle_->NewParticle(fromPos_, toPos_, transform_);
 
     transform_.scale = {
         laserRadius_,
@@ -89,7 +89,7 @@ void LaserBeamBullet::Update(float deltaTime)
 
 void LaserBeamBullet::UpdatePause()
 {
-    enemyLaserParticle_->NewParticle(FromPos_, ToPos_, transform_);
+    enemyLaserParticle_->NewParticle(fromPos_, toPos_, transform_);
 }
 
 void LaserBeamBullet::Draw()
@@ -132,7 +132,7 @@ AllOBB LaserBeamBullet::GetAllOBB() const
     obb.orientations[1] = trueUp;
     obb.orientations[2] = dir;
 
-    float length = std::sqrtf(std::powf(ToPos_.x - FromPos_.x, 2) + std::powf(ToPos_.y - FromPos_.y, 2) + std::powf(ToPos_.z - FromPos_.z, 2));
+    float length = std::sqrtf(std::powf(toPos_.x - fromPos_.x, 2) + std::powf(toPos_.y - fromPos_.y, 2) + std::powf(toPos_.z - fromPos_.z, 2));
     obb.size = { laserRadius_, laserRadius_, length * 0.5f };
 
     allObb.wholeBox = obb;
@@ -152,6 +152,6 @@ void LaserBeamBullet::OnCollision(Collider* other)
 
 void LaserBeamBullet::SetPositions(const Vector3& start, const Vector3& end)
 {
-    FromPos_ = start;
-    ToPos_ = end;
+    fromPos_ = start;
+    toPos_ = end;
 }

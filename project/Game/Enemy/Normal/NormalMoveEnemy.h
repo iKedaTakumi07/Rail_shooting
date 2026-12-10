@@ -33,10 +33,10 @@ public:
     void SetTargetPlayer(Player* target) override { player_ = target; }
     void SetIsDead(bool num) { isDead_ = num; }
     void SetScore(int num) override { Score_ = num; };
-    void SetMove(const MyEngine::Vector3& num) override { move = num; }
-    void SetbasePos(const MyEngine::Vector3& num) override { basePos = num; } // 折り返し地点の中心位置
-    void SetUseBullet(int num) override { useBullet = num; }
-    void SetHomingPower(float num) override { homingPower = num; }
+    void SetMove(const MyEngine::Vector3& num) override { move_ = num; }
+    void SetbasePos(const MyEngine::Vector3& num) override { basePos_ = num; } // 折り返し地点の中心位置
+    void SetUseBullet(int num) override { useBullet_ = num; }
+    void SetHomingPower(float num) override { homingPower_ = num; }
     void SetHp(int num) override { health_ = num; }
 
 private:
@@ -48,13 +48,13 @@ private:
     Player* player_ = nullptr;
 
     // 3dモデル
-    std::unique_ptr<MyEngine::Model> model;
-    std::unique_ptr<MyEngine::Object3d> object3d;
+    std::unique_ptr<MyEngine::Model> model_;
+    std::unique_ptr<MyEngine::Object3d> object3d_;
 
     // 当たり判定
-    float size = 0.5f; // OBBに移植後は知らん。
-    int useBullet = 0; // 使う弾
-    float homingPower = 0.0f;
+    float size_ = 0.5f; // OBBに移植後は知らん。
+    int useBullet_ = 0; // 使う弾
+    float homingPower_ = 0.0f;
 
     MyEngine::Transform transform_ = { 0.0f }; // 座標系
 
@@ -62,12 +62,12 @@ private:
     int dameg_ = 3;
     int Score_ = 1;
 
-    float interval = 3.0f; // 弾を発射する間隔
-    static inline const float maxInterval = 3.0f; // 間隔
+    float interval_ = 3.0f; // 弾を発射する間隔
+    static inline const float maxInterval_ = 3.0f; // 間隔
 
-    MyEngine::Vector3 move = { 0.0f };
-    MyEngine::Vector3 basePos = { 0.0f }; // 折り返し地点の中心位置
-    float maxBaseMove = 5.0f; // どこまで進むか
+    MyEngine::Vector3 move_ = { 0.0f };
+    MyEngine::Vector3 basePos_ = { 0.0f }; // 折り返し地点の中心位置
+    float maxBaseMove_ = 5.0f; // どこまで進むか
 
     bool isAvile_ = true; // 存在しているか
     bool isDead_ = false; // 死んでいるか

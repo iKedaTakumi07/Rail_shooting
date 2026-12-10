@@ -34,11 +34,11 @@ public:
     void SetIsDead(const bool num) { isDead_ = num; }
     void SetMove(const MyEngine::Vector3& num) override { (void)num; }
     void SetbasePos(const MyEngine::Vector3& num) override { centerPos_ = num; } // 中心位置
-    void SetScore(const int num) override { Score_ = num; };
+    void SetScore(const int num) override { score_ = num; };
     void SetUseBullet(const int num) override { useBullet = num; }
     void SetHomingPower(const float num) override { homingPower = num; }
     void SetHp(const int num) override { health_ = num; }
-    int GetScore() override { return Score_; }
+    int GetScore() override { return score_; }
 
 private:
     void BulletUpdate();
@@ -53,7 +53,7 @@ private:
     std::unique_ptr<MyEngine::Object3d> object3d;
 
     // 当たり判定
-    float size = 0.5f; // OBBに移植後は知らん。
+    float size_ = 0.5f; // OBBに移植後は知らん。
     int useBullet = 0; // 使う弾
     float homingPower = 0.0f;
 
@@ -61,10 +61,10 @@ private:
 
     uint32_t health_ = 5; // 体力(jsonで設定予定)
     int dameg_ = 3;
-    int Score_ = 1;
+    int score_ = 1;
 
-    float interval = 3.0f; // 弾を発射する間隔
-    static inline const float maxInterval = 3.0f; // 間隔
+    float interval_ = 3.0f; // 弾を発射する間隔
+    static inline const float maxInterval_ = 3.0f; // 間隔
 
     MyEngine::Vector3 centerPos_ = { 0.0f }; // 中心位置
     float radius_ = 5.0f; // 回転半径
@@ -74,5 +74,5 @@ private:
     bool isAvile_ = true; // 存在しているか
     bool isDead_ = false; // 死んでいるか
     bool isRanAway_ = false;
-    float RanAwayOffset_ = 30.0f;
+    float ranAwayOffset_ = 30.0f;
 };
