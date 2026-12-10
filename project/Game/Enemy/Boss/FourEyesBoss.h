@@ -49,7 +49,7 @@ public:
     std::vector<MyEngine::Vector3> GetTargetPositions() override; // ホーミング用の座標渡し
     void OnCollision(Collider* other) override;
     int GetDamage() const override { return dameg_; }
-    bool GetIsAvile_() override { return isAvile_; }
+    bool GetIsAvile() override { return isAvile_; }
     bool GetIsDead() override { return isDead_; }
     MyEngine::Vector3 GetTranslate() override { return transform_.translate; }
     int GetScore() override { return Score_; }

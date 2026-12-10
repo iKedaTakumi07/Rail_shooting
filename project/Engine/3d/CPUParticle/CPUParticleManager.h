@@ -130,7 +130,7 @@ private:
     static std::unique_ptr<CPUParticleManager> instance_;
     const uint32_t kMaxInstanceCount_ = 10000;
 
-    bool useBillboard = false;
+    bool useBillboard_ = false;
 
     void RootSignatureInitialize(DirectXCommon* dxcommon);
     void GraphicsPipelineInitialize(DirectXCommon* dxcommon);

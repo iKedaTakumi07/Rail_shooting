@@ -92,7 +92,7 @@ void PlayerBullet::Update(float deltaTime)
         }
     }
 
-    if (target && target->GetIsAvile_()) { // ターゲットが存在し、生きている場合
+    if (target && target->GetIsAvile()) { // ターゲットが存在し、生きている場合
         std::vector<Vector3> targetPositions = target->GetTargetPositions();
 
         if (!targetPositions.empty()) {
