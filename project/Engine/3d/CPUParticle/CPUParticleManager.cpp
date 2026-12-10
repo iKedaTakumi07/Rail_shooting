@@ -78,14 +78,14 @@ CPUParticle MakeNewParticle(std::mt19937& randomEngine, const Transform& transla
     return particle;
 }
 
-std::unique_ptr<CPUParticleManager> CPUParticleManager::instance = nullptr;
+std::unique_ptr<CPUParticleManager> CPUParticleManager::instance_ = nullptr;
 
 CPUParticleManager* CPUParticleManager::getInstance()
 {
-    if (instance == nullptr) {
-        instance = std::make_unique<CPUParticleManager>(ConstructorKey());
+    if (instance_ == nullptr) {
+        instance_ = std::make_unique<CPUParticleManager>(ConstructorKey());
     }
-    return instance.get();
+    return instance_.get();
 }
 
 void CPUParticleManager::Finalize()
@@ -94,16 +94,16 @@ void CPUParticleManager::Finalize()
 
 void CPUParticleManager::Initialize(DirectXCommon* DirectXCollision, SrvManager* srvManager)
 {
-    dxCommon = DirectXCollision;
-    this->srvManager = srvManager;
+    dxCommon_ = DirectXCollision;
+    this->srvManager_ = srvManager;
     this->winApp_ = WinApp::GetInstance();
 
     // ランダムエンジン初期化
     std::random_device seedGenerator;
-    randomEngine = std::mt19937(seedGenerator());
+    randomEngine_ = std::mt19937(seedGenerator());
 
     // パイプライン生成
-    graphicsPipelineInitialize(dxCommon);
+    graphicsPipelineInitialize(dxCommon_);
 
     // 頂点データの初期化
 }
@@ -124,7 +124,7 @@ void CPUParticleManager::Update()
     billboardMatrix.m[3][2] = 0.0f;
 
     // 全パーティクルグループ
-    for (auto& [name, group] : particleGroups) {
+    for (auto& [name, group] : particleGroups_) {
 
         // スクロールの計算
         group.uvOffset.x += group.uvScrollSpeed.x * deltaTime;
@@ -214,10 +214,10 @@ void CPUParticleManager::Update()
 void CPUParticleManager::Draw()
 {
 
-    auto* commandList = dxCommon->GetCommandList();
+    auto* commandList = dxCommon_->GetCommandList();
 
     // ルートシグネチャ設定
-    commandList->SetGraphicsRootSignature(rootSignature.Get());
+    commandList->SetGraphicsRootSignature(rootSignature_.Get());
 
     // PSO設定
     BlendMode currentBoundBlendMode = static_cast<BlendMode>(-1);
@@ -228,7 +228,7 @@ void CPUParticleManager::Draw()
     // VBV設定（板ポリ）
 
     // 全パーティクルグループ
-    for (auto& [name, group] : particleGroups) {
+    for (auto& [name, group] : particleGroups_) {
 
         // 生存パーティクルがなければ描画しない
         if (group.instanceCount == 0) {
@@ -246,10 +246,10 @@ void CPUParticleManager::Draw()
         commandList->SetGraphicsRootConstantBufferView(0, group.materialResource->GetGPUVirtualAddress());
 
         // テクスチャSRV
-        srvManager->SetGraphicsRootDescriptorTable(1, group.instancingSrvIndex);
+        srvManager_->SetGraphicsRootDescriptorTable(1, group.instancingSrvIndex);
 
         // インスタンシングSRV
-        srvManager->SetGraphicsRootDescriptorTable(2, group.textureSrvIndex);
+        srvManager_->SetGraphicsRootDescriptorTable(2, group.textureSrvIndex);
 
         // DrawCall（1グループ = 1回）
         commandList->DrawInstanced(group.mesh->GetVertexCount(), group.instanceCount, 0, 0);
@@ -332,8 +332,8 @@ void CPUParticleManager::RootSignatureInitialize(DirectXCommon* dxcommon)
     }
 
     // バイナリを元に生成
-    rootSignature = nullptr;
-    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature));
+    rootSignature_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature_));
     assert(SUCCEEDED(hr));
 }
 
@@ -382,7 +382,7 @@ void CPUParticleManager::graphicsPipelineInitialize(DirectXCommon* dxcommon)
 
     // 共通のベース PSO 記述子を作成
     D3D12_GRAPHICS_PIPELINE_STATE_DESC basePsoDesc { };
-    basePsoDesc.pRootSignature = rootSignature.Get();
+    basePsoDesc.pRootSignature = rootSignature_.Get();
     basePsoDesc.InputLayout = inputLayoutDesc;
     basePsoDesc.VS = { vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize() };
     basePsoDesc.PS = { pixeShaderBlob->GetBufferPointer(), pixeShaderBlob->GetBufferSize() };
@@ -454,8 +454,8 @@ void CPUParticleManager::graphicsPipelineInitialize(DirectXCommon* dxcommon)
 void CPUParticleManager::CreateParticleGroup(const std::string& name, const std::string& textureFilePath, const ParticleMeshType& meshType, const BlendMode& blendMode)
 {
     // 登録済みチェック
-    auto it = particleGroups.find(name);
-    if (particleGroups.contains(name)) {
+    auto it = particleGroups_.find(name);
+    if (particleGroups_.contains(name)) {
         return;
     }
 
@@ -467,17 +467,17 @@ void CPUParticleManager::CreateParticleGroup(const std::string& name, const std:
 
     // 形状タイプに応じて個別クラスを生成
     if (meshType == ParticleMeshType::kPlane) {
-        group.mesh = std::make_unique<PlaneMesh>(dxCommon->GetDevice());
+        group.mesh = std::make_unique<PlaneMesh>(dxCommon_->GetDevice());
     } else if (meshType == ParticleMeshType::kRing) {
-        group.mesh = std::make_unique<RingMesh>(dxCommon->GetDevice());
+        group.mesh = std::make_unique<RingMesh>(dxCommon_->GetDevice());
     } else if (meshType == ParticleMeshType::kCylinder) {
-        group.mesh = std::make_unique<CylinderMesh>(dxCommon->GetDevice());
+        group.mesh = std::make_unique<CylinderMesh>(dxCommon_->GetDevice());
     } else if (meshType == ParticleMeshType::kTorus) {
-        group.mesh = std::make_unique<TorusMesh>(dxCommon->GetDevice());
+        group.mesh = std::make_unique<TorusMesh>(dxCommon_->GetDevice());
     } else if (meshType == ParticleMeshType::kCone) {
-        group.mesh = std::make_unique<ConeMesh>(dxCommon->GetDevice());
+        group.mesh = std::make_unique<ConeMesh>(dxCommon_->GetDevice());
     } else if (meshType == ParticleMeshType::kHalfCone) {
-        group.mesh = std::make_unique<HalfConeMesh>(dxCommon->GetDevice());
+        group.mesh = std::make_unique<HalfConeMesh>(dxCommon_->GetDevice());
     }
 
     // マテリアルにファイルパス設定
@@ -492,16 +492,16 @@ void CPUParticleManager::CreateParticleGroup(const std::string& name, const std:
     group.material.textureIndex = textureSrvIndex;
 
     // インスタンシング用リソース生成
-    group.instancingResource = dxCommon->CreateBufferResource(sizeof(ParticleForGPU) * kMaxInstanceCount);
+    group.instancingResource = dxCommon_->CreateBufferResource(sizeof(ParticleForGPU) * kMaxInstanceCount_);
 
     // インスタンシング用SRV確保
-    group.instancingSrvIndex = srvManager->Allocate();
+    group.instancingSrvIndex = srvManager_->Allocate();
 
     // StructuredBuffer用SRV作成
-    srvManager->CreateSRVforStructuredBuffer(group.instancingSrvIndex, group.instancingResource.Get(), kMaxInstanceCount, sizeof(ParticleForGPU));
+    srvManager_->CreateSRVforStructuredBuffer(group.instancingSrvIndex, group.instancingResource.Get(), kMaxInstanceCount_, sizeof(ParticleForGPU));
 
     // マテリアル用のリソースを作る
-    group.materialResource = dxCommon->CreateBufferResource(sizeof(ParticleMaterial));
+    group.materialResource = dxCommon_->CreateBufferResource(sizeof(ParticleMaterial));
     // マテリアルにデータを書き込む
     ParticleMaterial* materialData = nullptr;
     // 書き込むためのアドレスを取得
@@ -522,26 +522,26 @@ void CPUParticleManager::CreateParticleGroup(const std::string& name, const std:
     group.materialResource->Unmap(0, nullptr);
 
     // 登録
-    particleGroups.emplace(name, std::move(group));
+    particleGroups_.emplace(name, std::move(group));
 }
 
 void CPUParticleManager::Emit(const std::string name, const Transform& transform, uint32_t count, const EmitterParam& param)
 {
-    auto it = particleGroups.find(name);
-    assert(it != particleGroups.end());
+    auto it = particleGroups_.find(name);
+    assert(it != particleGroups_.end());
 
     ParticleGroup& group = it->second;
 
     for (uint32_t i = 0; i < count; ++i) {
-        CPUParticle particle = MakeNewParticle(randomEngine, transform, param);
+        CPUParticle particle = MakeNewParticle(randomEngine_, transform, param);
         group.particles.push_back(particle);
     }
 }
 
 void CPUParticleManager::SetGroupScrollSpeed(const std::string& name, const Vector2& speed)
 {
-    auto it = particleGroups.find(name);
-    if (it != particleGroups.end()) {
+    auto it = particleGroups_.find(name);
+    if (it != particleGroups_.end()) {
         it->second.uvScrollSpeed = speed;
     }
 }

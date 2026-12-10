@@ -16,29 +16,29 @@
 #include <string.h>
 
 namespace MyEngine {
-std::unique_ptr<GPUParticleManager> GPUParticleManager::instance = nullptr;
+std::unique_ptr<GPUParticleManager> GPUParticleManager::instance_ = nullptr;
 
 GPUParticleManager* GPUParticleManager::getInstance()
 {
-    if (instance == nullptr) {
-        instance = std::make_unique<GPUParticleManager>(ConstructorKey());
+    if (instance_ == nullptr) {
+        instance_ = std::make_unique<GPUParticleManager>(ConstructorKey());
     }
-    return instance.get();
+    return instance_.get();
 }
 
 void GPUParticleManager::Initialize(DirectXCommon* DirectXCollision, SrvManager* srvManager)
 {
-    dxCommon = DirectXCollision;
-    this->srvManager = srvManager;
+    dxCommon_ = DirectXCollision;
+    this->srvManager_ = srvManager;
     this->winApp_ = WinApp::GetInstance();
 
     // VS/PS初期化
-    graphicsPipelineInitialize(dxCommon);
+    graphicsPipelineInitialize(dxCommon_);
 
     // CS初期化
-    CSPipelineInitialize(dxCommon);
-    CSEmitPipelineInitialize(dxCommon);
-    CSUpdatePipelineInitialize(dxCommon);
+    CSPipelineInitialize(dxCommon_);
+    CSEmitPipelineInitialize(dxCommon_);
+    CSUpdatePipelineInitialize(dxCommon_);
 
     // リソース類初期化
     ResourceInitialize();
@@ -46,8 +46,8 @@ void GPUParticleManager::Initialize(DirectXCommon* DirectXCollision, SrvManager*
 
 void GPUParticleManager::Update()
 {
-    Camera_ = CameraManager::GetInstance()->GetActiveCamera();
-    if (!Camera_) {
+    camera_ = CameraManager::GetInstance()->GetActiveCamera();
+    if (!camera_) {
         return;
     }
 
@@ -99,21 +99,21 @@ void GPUParticleManager::Update()
         }
     }
 
-    const Matrix4x4& viewProjection = Camera_->GetViewProjectionMatrix();
+    const Matrix4x4& viewProjection = camera_->GetViewProjectionMatrix();
 
     // ビルボード行列の計算
     Matrix4x4 backToFrontMatrix = MakeRotateYMatrix(std::numbers::pi_v<float>);
-    Matrix4x4 billboardMatrix = Multiply(backToFrontMatrix, Camera_->GetWorldMatrix());
+    Matrix4x4 billboardMatrix = Multiply(backToFrontMatrix, camera_->GetWorldMatrix());
     billboardMatrix.m[3][0] = 0.0f;
     billboardMatrix.m[3][1] = 0.0f;
     billboardMatrix.m[3][2] = 0.0f;
 
     // ビルボード
     PerView* perViewData = nullptr;
-    perViewResource->Map(0, nullptr, reinterpret_cast<void**>(&perViewData));
+    perViewResource_->Map(0, nullptr, reinterpret_cast<void**>(&perViewData));
     perViewData->viewProjection = viewProjection;
     perViewData->billboardMatrix = billboardMatrix;
-    perViewResource->Unmap(0, nullptr);
+    perViewResource_->Unmap(0, nullptr);
 
     // 射出CS
     PrepareCSEmit();
@@ -126,11 +126,11 @@ void GPUParticleManager::Update()
 
 void GPUParticleManager::Draw()
 {
-    auto* commandList = dxCommon->GetCommandList();
+    auto* commandList = dxCommon_->GetCommandList();
 
-    commandList->SetGraphicsRootSignature(rootSignature.Get());
-    commandList->SetGraphicsRootConstantBufferView(1, perViewResource->GetGPUVirtualAddress());
-    srvManager->SetGraphicsRootDescriptorTable(3, 0);
+    commandList->SetGraphicsRootSignature(rootSignature_.Get());
+    commandList->SetGraphicsRootConstantBufferView(1, perViewResource_->GetGPUVirtualAddress());
+    srvManager_->SetGraphicsRootDescriptorTable(3, 0);
 
     for (const auto& [groupName, group] : groups_) {
         assert(group.textureIndex != 0 && "GPUParticleGroup textureIndex is 0! Texture loading failed or points to OffscreenSurface.");
@@ -143,7 +143,7 @@ void GPUParticleManager::Draw()
         commandList->SetGraphicsRootConstantBufferView(0, group.materialResource->GetGPUVirtualAddress());
 
         // 各グループ専用の Particle StructuredBuffer SRV を適用（t0）
-        srvManager->SetGraphicsRootDescriptorTable(2, group.instancingSrvIndex);
+        srvManager_->SetGraphicsRootDescriptorTable(2, group.instancingSrvIndex);
 
         // 各グループのメッシュ VBV をバインドして描画呼び出し
         auto meshIt = meshes_.find(group.meshType);
@@ -207,14 +207,14 @@ void GPUParticleManager::CreateParticleGroup(const std::string& name, const std:
     group.maxParticles = 1024;
 
     // グループごとのマテリアル定数バッファ生成
-    group.materialResource = dxCommon->CreateBufferResource(sizeof(ParticleMaterial));
+    group.materialResource = dxCommon_->CreateBufferResource(sizeof(ParticleMaterial));
     group.materialResource->Map(0, nullptr, reinterpret_cast<void**>(&group.mappedMaterialData));
     group.mappedMaterialData->color = color;
     group.mappedMaterialData->enableLighting = false;
     group.mappedMaterialData->uvTransform = MakeIdentity4x4();
     group.mappedMaterialData->useClampSampler = group.useClampSampler;
 
-    auto* device = dxCommon->GetDevice();
+    auto* device = dxCommon_->GetDevice();
 
     size_t particleBufferSize = sizeof(Particle) * group.maxParticles;
     D3D12_HEAP_PROPERTIES heapProps { D3D12_HEAP_TYPE_DEFAULT };
@@ -231,8 +231,8 @@ void GPUParticleManager::CreateParticleGroup(const std::string& name, const std:
 
     device->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_COMMON, nullptr, IID_PPV_ARGS(&group.particleResource));
 
-    group.instancingSrvIndex = srvManager->Allocate();
-    srvManager->CreateSRVforStructuredBuffer(group.instancingSrvIndex, group.particleResource.Get(), group.maxParticles, sizeof(Particle));
+    group.instancingSrvIndex = srvManager_->Allocate();
+    srvManager_->CreateSRVforStructuredBuffer(group.instancingSrvIndex, group.particleResource.Get(), group.maxParticles, sizeof(Particle));
 
     D3D12_RESOURCE_DESC counterResDesc = resDesc;
     counterResDesc.Width = sizeof(int32_t);
@@ -264,7 +264,7 @@ size_t GPUParticleManager::AddEmitter(const std::string& groupName,
     GPUEmitterInstance newEmitter;
     newEmitter.groupName = groupName;
     newEmitter.autoEmit = true;
-    newEmitter.bufferResource = dxCommon->CreateBufferResource(sizeof(EmitterSphereData));
+    newEmitter.bufferResource = dxCommon_->CreateBufferResource(sizeof(EmitterSphereData));
     newEmitter.bufferResource->Map(0, nullptr, reinterpret_cast<void**>(&newEmitter.mappedData));
 
     // メモリのクリア
@@ -427,13 +427,13 @@ void GPUParticleManager::SetEmitterEmitBox(size_t emitterIndex, const Vector3& m
 
 void GPUParticleManager::PrepareCSInitialize()
 {
-    dxCommon->GetCommandList()->SetComputeRootSignature(csInitRootSignature.Get());
-    dxCommon->GetCommandList()->SetPipelineState(csInitPipelineState.Get());
+    dxCommon_->GetCommandList()->SetComputeRootSignature(csInitRootSignature_.Get());
+    dxCommon_->GetCommandList()->SetPipelineState(csInitPipelineState_.Get());
 }
 
 void GPUParticleManager::CSInitialize(GPUParticleGroup& group)
 {
-    auto* cmdList = dxCommon->GetCommandList();
+    auto* cmdList = dxCommon_->GetCommandList();
 
     // u0
     cmdList->SetComputeRootUnorderedAccessView(0, group.particleResource->GetGPUVirtualAddress());
@@ -453,13 +453,13 @@ void GPUParticleManager::CSInitialize(GPUParticleGroup& group)
 
 void GPUParticleManager::PrepareCSEmit()
 {
-    dxCommon->GetCommandList()->SetComputeRootSignature(csEmitRootSignature.Get());
-    dxCommon->GetCommandList()->SetPipelineState(csEmitPipelineState.Get());
+    dxCommon_->GetCommandList()->SetComputeRootSignature(csEmitRootSignature_.Get());
+    dxCommon_->GetCommandList()->SetPipelineState(csEmitPipelineState_.Get());
 }
 
 void GPUParticleManager::CSEmit()
 {
-    auto* cmdList = dxCommon->GetCommandList();
+    auto* cmdList = dxCommon_->GetCommandList();
 
     for (const auto& emitter : emitters_) {
         if (!emitter.active || emitter.mappedData->emit == 0)
@@ -484,7 +484,7 @@ void GPUParticleManager::CSEmit()
         cmdList->SetComputeRootUnorderedAccessView(2, group.freeListResource->GetGPUVirtualAddress());
 
         cmdList->SetComputeRootConstantBufferView(3, emitter.bufferResource->GetGPUVirtualAddress());
-        cmdList->SetComputeRootConstantBufferView(4, randomResource->GetGPUVirtualAddress());
+        cmdList->SetComputeRootConstantBufferView(4, randomResource_->GetGPUVirtualAddress());
 
         UINT totalThreadsNeeded = (emitter.mappedData->count + 3) / 4;
         UINT threadGroupCountX = (totalThreadsNeeded + 63) / 64;
@@ -500,13 +500,13 @@ void GPUParticleManager::CSEmit()
 
 void GPUParticleManager::PrepareCSUpdate()
 {
-    dxCommon->GetCommandList()->SetComputeRootSignature(csUpdateRootSignature.Get());
-    dxCommon->GetCommandList()->SetPipelineState(csUpdatePipelineState.Get());
+    dxCommon_->GetCommandList()->SetComputeRootSignature(csUpdateRootSignature_.Get());
+    dxCommon_->GetCommandList()->SetPipelineState(csUpdatePipelineState_.Get());
 }
 
 void GPUParticleManager::CSUpdate()
 {
-    auto* cmdList = dxCommon->GetCommandList();
+    auto* cmdList = dxCommon_->GetCommandList();
 
     for (auto& [groupName, group] : groups_) {
         // u0
@@ -517,7 +517,7 @@ void GPUParticleManager::CSUpdate()
         cmdList->SetComputeRootUnorderedAccessView(2, group.freeListResource->GetGPUVirtualAddress());
 
         // b0
-        cmdList->SetComputeRootConstantBufferView(3, randomResource->GetGPUVirtualAddress());
+        cmdList->SetComputeRootConstantBufferView(3, randomResource_->GetGPUVirtualAddress());
 
         UINT totalThreadsNeeded = (group.maxParticles + 3) / 4;
         UINT threadGroupCountX = (totalThreadsNeeded + 63) / 64;
@@ -609,8 +609,8 @@ void GPUParticleManager::RootSignatureInitialize(DirectXCommon* dxcommon)
     }
 
     // バイナリを元に生成
-    rootSignature = nullptr;
-    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature));
+    rootSignature_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature_));
     assert(SUCCEEDED(hr));
 }
 
@@ -655,7 +655,7 @@ void GPUParticleManager::graphicsPipelineInitialize(DirectXCommon* dxcommon)
     assert(pixeShaderBlob != nullptr);
 
     D3D12_GRAPHICS_PIPELINE_STATE_DESC graphicsPipelineStateDesc { };
-    graphicsPipelineStateDesc.pRootSignature = rootSignature.Get();
+    graphicsPipelineStateDesc.pRootSignature = rootSignature_.Get();
     graphicsPipelineStateDesc.InputLayout = inputLayoutDesc;
     graphicsPipelineStateDesc.VS = { vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize() };
     graphicsPipelineStateDesc.PS = { pixeShaderBlob->GetBufferPointer(), pixeShaderBlob->GetBufferSize() };
@@ -777,8 +777,8 @@ void GPUParticleManager::CSRootSignatureInitialize(DirectXCommon* dxcommon)
         assert(false);
     }
 
-    csInitRootSignature = nullptr;
-    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&csInitRootSignature));
+    csInitRootSignature_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&csInitRootSignature_));
 }
 
 void GPUParticleManager::CSPipelineInitialize(DirectXCommon* dxcommon)
@@ -796,10 +796,10 @@ void GPUParticleManager::CSPipelineInitialize(DirectXCommon* dxcommon)
         .pShaderBytecode = computeShaderBlob->GetBufferPointer(),
         .BytecodeLength = computeShaderBlob->GetBufferSize()
     };
-    computePipelineStateDesc.pRootSignature = csInitRootSignature.Get();
+    computePipelineStateDesc.pRootSignature = csInitRootSignature_.Get();
 
-    csInitPipelineState = nullptr;
-    hr = dxcommon->GetDevice()->CreateComputePipelineState(&computePipelineStateDesc, IID_PPV_ARGS(&csInitPipelineState));
+    csInitPipelineState_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateComputePipelineState(&computePipelineStateDesc, IID_PPV_ARGS(&csInitPipelineState_));
 }
 
 void GPUParticleManager::CSEmitRootSignatureInitialize(DirectXCommon* dxcommon)
@@ -846,8 +846,8 @@ void GPUParticleManager::CSEmitRootSignatureInitialize(DirectXCommon* dxcommon)
         assert(false);
     }
 
-    csEmitRootSignature = nullptr;
-    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&csEmitRootSignature));
+    csEmitRootSignature_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&csEmitRootSignature_));
 }
 
 void GPUParticleManager::CSEmitPipelineInitialize(DirectXCommon* dxcommon)
@@ -865,10 +865,10 @@ void GPUParticleManager::CSEmitPipelineInitialize(DirectXCommon* dxcommon)
         .pShaderBytecode = computeShaderBlob->GetBufferPointer(),
         .BytecodeLength = computeShaderBlob->GetBufferSize()
     };
-    computePipelineStateDesc.pRootSignature = csEmitRootSignature.Get();
+    computePipelineStateDesc.pRootSignature = csEmitRootSignature_.Get();
 
-    csEmitPipelineState = nullptr;
-    hr = dxcommon->GetDevice()->CreateComputePipelineState(&computePipelineStateDesc, IID_PPV_ARGS(&csEmitPipelineState));
+    csEmitPipelineState_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateComputePipelineState(&computePipelineStateDesc, IID_PPV_ARGS(&csEmitPipelineState_));
 }
 
 void GPUParticleManager::CSUpdateRootSignatureInitialize(DirectXCommon* dxcommon)
@@ -910,8 +910,8 @@ void GPUParticleManager::CSUpdateRootSignatureInitialize(DirectXCommon* dxcommon
         assert(false);
     }
 
-    csUpdateRootSignature = nullptr;
-    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&csUpdateRootSignature));
+    csUpdateRootSignature_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&csUpdateRootSignature_));
 }
 
 void GPUParticleManager::CSUpdatePipelineInitialize(DirectXCommon* dxcommon)
@@ -929,15 +929,15 @@ void GPUParticleManager::CSUpdatePipelineInitialize(DirectXCommon* dxcommon)
         .pShaderBytecode = computeShaderBlob->GetBufferPointer(),
         .BytecodeLength = computeShaderBlob->GetBufferSize()
     };
-    computePipelineStateDesc.pRootSignature = csUpdateRootSignature.Get();
+    computePipelineStateDesc.pRootSignature = csUpdateRootSignature_.Get();
 
-    csUpdatePipelineState = nullptr;
-    hr = dxcommon->GetDevice()->CreateComputePipelineState(&computePipelineStateDesc, IID_PPV_ARGS(&csUpdatePipelineState));
+    csUpdatePipelineState_ = nullptr;
+    hr = dxcommon->GetDevice()->CreateComputePipelineState(&computePipelineStateDesc, IID_PPV_ARGS(&csUpdatePipelineState_));
 }
 
 void GPUParticleManager::ResourceInitialize()
 {
-    auto* device = dxCommon->GetDevice();
+    auto* device = dxCommon_->GetDevice();
 
     meshes_[ParticleMeshType::kPlane] = std::make_unique<PlaneMesh>(device);
     meshes_[ParticleMeshType::kRing] = std::make_unique<RingMesh>(device, 32, 1.0f, 0.2f);
@@ -950,11 +950,11 @@ void GPUParticleManager::ResourceInitialize()
     meshes_[ParticleMeshType::kBox] = std::make_unique<BoxMesh>(device, 1.0f, 1.0f, 1.0f);
 
     // カメラ
-    perViewResource = dxCommon->CreateBufferResource(sizeof(PerView));
+    perViewResource_ = dxCommon_->CreateBufferResource(sizeof(PerView));
 
     // random
-    randomResource = dxCommon->CreateBufferResource(sizeof(PreFrame));
-    randomResource->Map(0, nullptr, reinterpret_cast<void**>(&PreFrameData_));
+    randomResource_ = dxCommon_->CreateBufferResource(sizeof(PreFrame));
+    randomResource_->Map(0, nullptr, reinterpret_cast<void**>(&PreFrameData_));
     PreFrameData_->time = 0;
     PreFrameData_->deltaTime = 0;
 }

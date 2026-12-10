@@ -23,7 +23,7 @@ public:
     void Draw();
 
     // Set
-    void SetCamera(Camera* camera) { this->camera = camera; }
+    void SetCamera(Camera* camera) { this->camera_ = camera; }
 
     // Get
     const std::string& GetTextureFilePath() const { return texturefilePath_; }
@@ -34,28 +34,28 @@ private:
     void TransMatrixResourceInitialize();
 
 private:
-    SkyBoxCommon* SkyBoxCommon_ = nullptr;
-    Camera* camera = nullptr;
+    SkyBoxCommon* skyBoxCommon_ = nullptr;
+    Camera* camera_ = nullptr;
 
-    SkyboxVertexData* vertexData = nullptr;
+    SkyboxVertexData* vertexData_ = nullptr;
 
     // Skybox用のマテリアルリソースを作る
-    Microsoft::WRL::ComPtr<ID3D12Resource> materialResource;
+    Microsoft::WRL::ComPtr<ID3D12Resource> materialResource_;
     // バッファリソース
-    Material* materialData;
+    Material* materialData_;
 
     // 頂点バッファビューを作る
-    D3D12_VERTEX_BUFFER_VIEW vertexBufferView { };
-    D3D12_INDEX_BUFFER_VIEW indexBufferView { };
+    D3D12_VERTEX_BUFFER_VIEW vertexBufferView_ { };
+    D3D12_INDEX_BUFFER_VIEW indexBufferView_ { };
     // Skybox用の頂点リソースを作る
-    Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource;
-    Microsoft::WRL::ComPtr<ID3D12Resource> indexResource;
+    Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource_;
+    Microsoft::WRL::ComPtr<ID3D12Resource> indexResource_;
 
     // バッファリソース
-    TransformationMatrix* transformationMatrixData;
+    TransformationMatrix* transformationMatrixData_;
 
     // Skybox用のtransformMatrix用のリソースを作る
-    Microsoft::WRL::ComPtr<ID3D12Resource> transformationMatrixResource;
+    Microsoft::WRL::ComPtr<ID3D12Resource> transformationMatrixResource_;
 
     uint32_t textureIndex_ = 0;
     uint32_t* indexData = nullptr;

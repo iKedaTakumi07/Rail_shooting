@@ -54,7 +54,7 @@ private:
     void graphicsPipelineInitialize(DirectXCommon* dxcommon);
 
     DirectXCommon* dxCommon_ = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12PipelineState> graphicsPipelineState = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature_ = nullptr;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> graphicsPipelineState_ = nullptr;
 };
 }

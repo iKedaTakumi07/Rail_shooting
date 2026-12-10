@@ -96,7 +96,7 @@ private:
     Microsoft::WRL::ComPtr<ID3D12Resource> skeletonVertexBuffer_;
     D3D12_VERTEX_BUFFER_VIEW skeletonVertexBufferView_ { };
     uint32_t skeletonLineCount_ = 0;
-    LineVertex* lineVertices = nullptr;
+    LineVertex* lineVertices_ = nullptr;
 #endif
 };
 }
