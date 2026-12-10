@@ -35,7 +35,7 @@ public:
 public:
     void SetTargetPlayer(Player* target) override { player_ = target; }
     void SetIsDead(const bool num) { isDead_ = num; }
-    void SetMove(const MyEngine::Vector3& num) override { num; }
+    void SetMove(const MyEngine::Vector3& num) override { (void)num; }
     void SetbasePos(const MyEngine::Vector3& num) override { centerPos_ = num; } // 中心位置
     void SetHp(const int num) override;
     void SetScore(const int num) override { Score_ = num; };

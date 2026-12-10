@@ -35,7 +35,7 @@ public:
 
     // Set関数
     void SetIsDead(const bool num) { isDead_ = num; }
-    void SetPlayerPos(const MyEngine::Vector3& pos) override { pos; }
+    void SetPlayerPos(const MyEngine::Vector3& pos) override { (void)pos; }
     void SetPositions(const MyEngine::Vector3& start, const MyEngine::Vector3& end);
 
 private:
