@@ -13,22 +13,22 @@ void TitleFloating::Initialize()
     ModelManager::GetInstance()->LoadModel("player/testPlayer.obj");
 
     pattern_ = State::kIntro;
-    MovePattern_ = MoveState::knull;
+    movePattern_ = MoveState::knull;
 
     std::random_device seedGenerator;
-    randomEngine = std::mt19937(seedGenerator());
+    randomEngine_ = std::mt19937(seedGenerator());
 
-    playerObject3d = std::make_unique<Object3d>();
-    playerObject3d->Initialize();
+    playerObject3d_ = std::make_unique<Object3d>();
+    playerObject3d_->Initialize();
 
-    playerModel = std::make_unique<Model>();
-    playerModel->Initialize("resources/player", "testPlayer.obj");
-    playerObject3d->SetModel(playerModel.get());
+    playerModel_ = std::make_unique<Model>();
+    playerModel_->Initialize("resources/player", "testPlayer.obj");
+    playerObject3d_->SetModel(playerModel_.get());
 
-    playerObject3d->SetScale(transform_.scale);
-    playerObject3d->SetRotate(transform_.rotate);
+    playerObject3d_->SetScale(transform_.scale);
+    playerObject3d_->SetRotate(transform_.rotate);
 
-    IntroTimer = kIntroTimer;
+    introTimer_ = kIntroTimer_;
 
     playerPowerUnitLaser_ = std::make_unique<PlayerPowerUnitLaser>();
     playerPowerUnitLaser_->Initialize();
@@ -44,22 +44,22 @@ void TitleFloating::Update()
     case TitleFloating::State::kStay:
         MoveUpdate(deltaTime);
         BulletUpdate(deltaTime);
-        if (isSortie) {
+        if (isSortie_) {
             pattern_ = State::kSortie;
-            StartPos = transform_.translate;
-            startRotate = transform_.rotate;
-            PrePos_ = transform_.translate;
+            startPos_ = transform_.translate;
+            startRotate_ = transform_.rotate;
+            prePos_ = transform_.translate;
         }
         break;
     case TitleFloating::State::kIntro:
         IntroUpdate(deltaTime);
-        if (isSortie) {
+        if (isSortie_) {
             pattern_ = State::kSortie;
-            isIntro = false;
+            isIntro_ = false;
             transform_.translate = Vector3(0.0f, 0.0f, 0.0f);
-            StartPos = transform_.translate;
-            startRotate = transform_.rotate;
-            PrePos_ = transform_.translate;
+            startPos_ = transform_.translate;
+            startRotate_ = transform_.rotate;
+            prePos_ = transform_.translate;
         }
         break;
     case TitleFloating::State::kSortie:
@@ -67,92 +67,92 @@ void TitleFloating::Update()
         break;
     }
 
-    playerObject3d->SetTranslate(transform_.translate);
-    playerObject3d->SetRotate(transform_.rotate);
-    playerObject3d->Update();
-    playerObject3d->DrawImGui("player");
+    playerObject3d_->SetTranslate(transform_.translate);
+    playerObject3d_->SetRotate(transform_.rotate);
+    playerObject3d_->Update();
+    playerObject3d_->DrawImGui("player");
 }
 
 void TitleFloating::Draw()
 {
-    playerObject3d->Draw();
+    playerObject3d_->Draw();
 }
 
 void TitleFloating::IntroUpdate(float deltaTime)
 {
-    IntroTimer -= deltaTime;
-    if (IntroTimer <= 0.0f) {
+    introTimer_ -= deltaTime;
+    if (introTimer_ <= 0.0f) {
         pattern_ = State::kStay;
-        isIntro = false;
+        isIntro_ = false;
         localPos_ = transform_.translate;
     }
 
-    float progress = 1.0f - (IntroTimer / kIntroTimer);
+    float progress = 1.0f - (introTimer_ / kIntroTimer_);
     progress = std::clamp(progress, 0.0f, 1.0f);
 
     float easeT = EaseOutCubic(progress);
 
-    transform_.translate = Lerp(StartPos, EndPos, easeT);
+    transform_.translate = Lerp(startPos_, endPos_, easeT);
 }
 
 void TitleFloating::SortieUpdate(float deltaTime)
 {
-    SortieTimer -= deltaTime;
+    sortieTimer_ -= deltaTime;
 
     // 発進
-    if (SortieTimer <= 1.0f) {
-        sonicBoomTimer -= deltaTime;
-        PrePos_ = transform_.translate;
+    if (sortieTimer_ <= 1.0f) {
+        sonicBoomTimer_ -= deltaTime;
+        prePos_ = transform_.translate;
 
-        float progress = 1.0f - (SortieTimer / (kSortieTimer / 2.0f));
+        float progress = 1.0f - (sortieTimer_ / (kSortieTimer_ / 2.0f));
         progress = std::clamp(progress, 0.0f, 1.0f);
 
         float easeT = EaseOutCubic(progress);
 
-        transform_.translate = Lerp(StartPos, EndPos, easeT);
+        transform_.translate = Lerp(startPos_, endPos_, easeT);
 
-        if (sonicBoomTimer <= 0.0f) {
-            sonicBoomParticle_->NewParticle(PrePos_, transform_.translate);
-            sonicBoomTimer = ksonicBoomTimer;
+        if (sonicBoomTimer_ <= 0.0f) {
+            sonicBoomParticle_->NewParticle(prePos_, transform_.translate);
+            sonicBoomTimer_ = kSonicBoomTimer_;
         }
 
     } else {
-        transform_.translate = PrePos_;
+        transform_.translate = prePos_;
 
         // 溜2.0f~1.5f
         std::uniform_real_distribution<float> Posdist(-0.05f, 0.05f);
-        transform_.translate += { Posdist(randomEngine), Posdist(randomEngine), Posdist(randomEngine) };
+        transform_.translate += { Posdist(randomEngine_), Posdist(randomEngine_), Posdist(randomEngine_) };
 
         // 回転を戻す
-        float progress = 1.0f - ((SortieTimer - 1.5f) / (kSortieTimer - 1.5f));
+        float progress = 1.0f - ((sortieTimer_ - 1.5f) / (kSortieTimer_ - 1.5f));
         progress = std::clamp(progress, 0.0f, 1.0f);
 
         float easeT = EaseOutCubic(progress);
 
-        transform_.rotate = Lerp(startRotate, endRotate, easeT);
+        transform_.rotate = Lerp(startRotate_, endRotate_, easeT);
     }
 
-    playerPowerUnitLaser_->NewParticle(PrePos_, transform_, kPowerUnitPos);
+    playerPowerUnitLaser_->NewParticle(prePos_, transform_, kPowerUnitPos_);
 }
 
 void TitleFloating::MoveUpdate(float deltaTime)
 {
-    if (PrePos_.x != transform_.translate.x) {
-        PrePos_ = transform_.translate;
+    if (prePos_.x != transform_.translate.x) {
+        prePos_ = transform_.translate;
     }
 
     // 行動変更
-    patternInterval -= deltaTime;
-    if (patternInterval <= 0.0f) {
+    patternInterval_ -= deltaTime;
+    if (patternInterval_ <= 0.0f) {
         std::uniform_int_distribution<int> dist(0, 1);
-        patternInterval = kpatternInterval;
-        MovePattern_ = MoveState(dist(randomEngine));
+        patternInterval_ = kPatternInterval_;
+        movePattern_ = MoveState(dist(randomEngine_));
     }
 
     Vector3 inputDir = { 0, 0, 0 };
     int isShift = false;
 
-    switch (MovePattern_) {
+    switch (movePattern_) {
     case TitleFloating::MoveState::knull:
         // なんもしない
         break;
@@ -165,24 +165,24 @@ void TitleFloating::MoveUpdate(float deltaTime)
     }
 
     // 上昇下降の処理
-    UpDownSwitchTimer -= deltaTime;
-    if (UpDownSwitchTimer <= 0.0f) {
-        dirY = -1.0f * dirY;
+    upDownSwitchTimer_ -= deltaTime;
+    if (upDownSwitchTimer_ <= 0.0f) {
+        dirY_ = -1.0f * dirY_;
         std::uniform_real_distribution<float> dist(2.0f, 3.0f);
-        UpDownSwitchTimer = dist(randomEngine);
+        upDownSwitchTimer_ = dist(randomEngine_);
     }
 
     // x軸の更新
-    MoveSwitchTimer -= deltaTime;
-    if (MoveSwitchTimer <= 0.0f) {
+    moveSwitchTimer_ -= deltaTime;
+    if (moveSwitchTimer_ <= 0.0f) {
         std::uniform_real_distribution<float> dist(2.0f, 3.0f);
         std::uniform_real_distribution<float> Dirdist(-1.0f, 0.5f);
-        MoveSwitchTimer = dist(randomEngine);
-        dirX = Dirdist(randomEngine);
+        moveSwitchTimer_ = dist(randomEngine_);
+        dirX_ = Dirdist(randomEngine_);
     }
 
-    inputDir.y = dirY;
-    inputDir.x = dirX;
+    inputDir.y = dirY_;
+    inputDir.x = dirX_;
 
     float length = std::sqrt(inputDir.z * inputDir.z + inputDir.y * inputDir.y);
     if (length > 0.0f) {
@@ -190,8 +190,8 @@ void TitleFloating::MoveUpdate(float deltaTime)
         inputDir.y /= length;
     }
 
-    float currentAccel = isShift ? kAcceleration * shiftUpSpeed : kAcceleration; // 加速度
-    float currentMaxSpeed = isShift ? kCharacterSpeed * shiftUpSpeed : kCharacterSpeed; // 速度
+    float currentAccel = isShift ? kAcceleration_ * shiftUpSpeed_ : kAcceleration_; // 加速度
+    float currentMaxSpeed = isShift ? kCharacterSpeed_ * shiftUpSpeed_ : kCharacterSpeed_; // 速度
 
     // 指定方向に加速
     velocity_.z += inputDir.z * currentAccel;
@@ -199,9 +199,9 @@ void TitleFloating::MoveUpdate(float deltaTime)
     velocity_.x += inputDir.x * currentAccel;
 
     // 摩擦による減速
-    velocity_.z *= kFriction;
-    velocity_.y *= kFriction;
-    velocity_.x *= kFriction;
+    velocity_.z *= kFriction_;
+    velocity_.y *= kFriction_;
+    velocity_.x *= kFriction_;
 
     // 最高速の制限
     float speed = std::sqrt(velocity_.z * velocity_.z + velocity_.y * velocity_.y + velocity_.x * velocity_.x);
@@ -216,8 +216,8 @@ void TitleFloating::MoveUpdate(float deltaTime)
     localPos_.z += velocity_.z;
 
     // オーバーしていたら戻す
-    localPos_.y = std::clamp(localPos_.y, minPos.y, maxPos.y);
-    localPos_.z = std::clamp(localPos_.z, minPos.z, maxPos.z);
+    localPos_.y = std::clamp(localPos_.y, minPos_.y, maxPos_.y);
+    localPos_.z = std::clamp(localPos_.z, minPos_.z, maxPos_.z);
 
     transform_.translate.x = localPos_.x;
     transform_.translate.y = localPos_.y;
@@ -226,12 +226,12 @@ void TitleFloating::MoveUpdate(float deltaTime)
     RoateUpdate(deltaTime, currentAccel, isShift);
     BulletUpdate(deltaTime);
 
-    playerPowerUnitLaser_->NewParticle(PrePos_, transform_, kPowerUnitPos);
+    playerPowerUnitLaser_->NewParticle(prePos_, transform_, kPowerUnitPos_);
 }
 
 void TitleFloating::RoateUpdate(float deltaTime, float currentAccel, bool isShift)
 {
-    float maxTheoreticalSpeed = currentAccel / (1.0f - kFriction);
+    float maxTheoreticalSpeed = currentAccel / (1.0f - kFriction_);
 
     float ratioX = std::clamp(velocity_.x / maxTheoreticalSpeed, -1.0f, 1.0f);
     float ratioY = std::clamp(velocity_.y / maxTheoreticalSpeed, -1.0f, 1.0f);
@@ -242,13 +242,13 @@ void TitleFloating::RoateUpdate(float deltaTime, float currentAccel, bool isShif
     float targetRotateZ = 0.0f;
 
     if (isShift) {
-        targetRotateX = -ratioY * kMaxPitchAngle;
-        targetRotateY = (ratioX * kMaxYawAngle) * kShiftYawFactor;
-        targetRotateZ = -ratioX * kMaxRollShift;
+        targetRotateX = -ratioY * kMaxPitchAngle_;
+        targetRotateY = (ratioX * kMaxYawAngle_) * kShiftYawFactor_;
+        targetRotateZ = -ratioX * kMaxRollShift_;
     } else {
-        targetRotateX = -ratioY * kMaxPitchAngle;
-        targetRotateY = ratioX * kMaxYawAngle;
-        targetRotateZ = -ratioX * kMaxRollNormal;
+        targetRotateX = -ratioY * kMaxPitchAngle_;
+        targetRotateY = ratioX * kMaxYawAngle_;
+        targetRotateZ = -ratioX * kMaxRollNormal_;
     }
 
     // 補間処理 (フレームレート非依存)

@@ -46,7 +46,7 @@ private:
 
 private:
     // レティクルUI
-    float TotalDeltaTime_ = 0.0f;
+    float totalDeltaTime_ = 0.0f;
     std::unique_ptr<MyEngine::Sprite> shortReticleSprite_;
     std::unique_ptr<MyEngine::Sprite> longReticleSprite_;
     std::unique_ptr<MyEngine::Sprite> chargeReticleSprite_;
@@ -64,14 +64,14 @@ private:
 
     // スコアUI
     // 文字のスペース
-    MyEngine::Vector2 size = { 32.0f, 40.0f };
-    float startX = MyEngine::WinApp::kClientWidth_ - (size.x * 3.0f);
+    MyEngine::Vector2 size_ = { 32.0f, 40.0f };
+    float startX = MyEngine::WinApp::kClientWidth_ - (size_.x * 3.0f);
     float startY = MyEngine::WinApp::kClientHeight_ / MyEngine::WinApp::kClientHeight_;
 
     int preScore_ = 0;
     std::array<std::string, 10> numberList_; // マクロもどき
-    std::array<std::unique_ptr<MyEngine::Sprite>, 3> ScoreNumber_;
-    std::unique_ptr<MyEngine::Sprite> ScoreWindowUI_;
+    std::array<std::unique_ptr<MyEngine::Sprite>, 3> scoreNumber_;
+    std::unique_ptr<MyEngine::Sprite> scoreWindowUI_;
 
     // 操作UI(基本半透明)
 };

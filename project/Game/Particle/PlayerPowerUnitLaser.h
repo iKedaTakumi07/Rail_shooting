@@ -12,14 +12,14 @@ public:
     void NewParticle(const MyEngine::Vector3& prePos, const MyEngine::Transform& emitterTransform, const MyEngine::Vector3& localPos);
 
 public:
-    void SetStartColor(MyEngine::Vector4 color) { StartColor = color; }
-    void SetEndColor(MyEngine::Vector4 color) { EndColor = color; }
+    void SetStartColor(MyEngine::Vector4 color) { startColor_ = color; }
+    void SetEndColor(MyEngine::Vector4 color) { endColor_ = color; }
 
 private:
     // ステータス設定。
-    MyEngine::Vector4 StartColor;
-    MyEngine::Vector4 EndColor;
-    MyEngine::Vector3 EndScale = { 1.0f, 0.1f, 0.1f };
+    MyEngine::Vector4 startColor_;
+    MyEngine::Vector4 endColor_;
+    MyEngine::Vector3 endScale_ = { 1.0f, 0.1f, 0.1f };
 
-    std::mt19937 randomEngine;
+    std::mt19937 randomEngine_;
 };

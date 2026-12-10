@@ -46,7 +46,7 @@ void GameScoreManager::OnEnemyDefeated(int baseScore)
     } else {
         // 新規撃破開始
         simultaneousKillCount_ = 1;
-        comboGraceFrames_ = kMaxComboGraceFrames;
+        comboGraceFrames_ = kMaxComboGraceFrames_;
     }
 
     // 最大hit数を更新

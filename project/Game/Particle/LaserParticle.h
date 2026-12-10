@@ -48,5 +48,5 @@ private:
     MyEngine::Vector4 coreStartColor_ = { 0.8f, 1.0f, 0.8f, 0.9f };
     MyEngine::Vector4 coreEndColor_ = { 0.2f, 1.0f, 0.2f, 0.0f };
 
-    MyEngine::Vector3 EndScale = { 0.1f, 0.1f, 1.0f };
+    MyEngine::Vector3 endScale_ = { 0.1f, 0.1f, 1.0f };
 };

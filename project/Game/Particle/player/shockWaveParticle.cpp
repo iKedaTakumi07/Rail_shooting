@@ -12,7 +12,7 @@ void ShockWaveParticle::Initialize()
 
     // 生成
     testSphereEmit_ = gpuParticleMgr->AddEmitter(
-        "testSnockWave", ParticlePos, 0.5f, emitCount_, 0.05f, emitTimer_, gravity_, acceleration_, airResistance_);
+        "testSnockWave", particlePos_, 0.5f, emitCount_, 0.05f, emitTimer_, gravity_, acceleration_, airResistance_);
     gpuParticleMgr->SetEmitterAutoEmit(testSphereEmit_, autoEmit_);
 
     // 超細かい設定
@@ -47,7 +47,7 @@ void ShockWaveParticle::Initialize()
         "shockWaveRingGroup", "resources/gradationLine.png", ParticleMeshType::kRing, kBlendModeAdd, Vector4(1.0f, 1.0f, 1.0f, 1.0f));
 
     testRingEmit_ = gpuParticleMgr->AddEmitter(
-        "shockWaveRingGroup", ParticlePos, 0.4f, emitCount_, 0.05f, emitTimer_, gravity_, acceleration_, airResistance_);
+        "shockWaveRingGroup", particlePos_, 0.4f, emitCount_, 0.05f, emitTimer_, gravity_, acceleration_, airResistance_);
     gpuParticleMgr->SetEmitterAutoEmit(testRingEmit_, autoEmit_);
 
     if (EmitterSphereData* ringData = gpuParticleMgr->GetEmitterData(testRingEmit_)) {

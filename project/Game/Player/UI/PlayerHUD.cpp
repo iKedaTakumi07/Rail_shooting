@@ -63,9 +63,9 @@ void PlayerHUD::Initialize()
     playerBoostGaugeUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 1280.0f, WinApp::kClientHeight_ / 720.0f * 48.0f));
 
     Vector2 ScorewindouPosOffset = { -48.0f, -36.0f };
-    ScoreWindowUI_ = std::make_unique<Sprite>();
-    ScoreWindowUI_->Initialize("resources/player/playerScoreWindowUI.png");
-    ScoreWindowUI_->SetPosition(Vector2(startX + ScorewindouPosOffset.x, startY + ScorewindouPosOffset.y));
+    scoreWindowUI_ = std::make_unique<Sprite>();
+    scoreWindowUI_->Initialize("resources/player/playerScoreWindowUI.png");
+    scoreWindowUI_->SetPosition(Vector2(startX + ScorewindouPosOffset.x, startY + ScorewindouPosOffset.y));
 
     playerHpWindowUI_ = std::make_unique<Sprite>();
     playerHpWindowUI_->Initialize("resources/player/playerHpWindowUI.png");
@@ -76,11 +76,11 @@ void PlayerHUD::Initialize()
     playerOperationInstructionsUI_->SetPosition(Vector2(WinApp::kClientWidth_ / 1280.0f, WinApp::kClientHeight_ / 4.0f * 3.0f));
     playerOperationInstructionsUI_->SetColor(Vector4(1.0f, 1.0f, 1.0f, 0.5f));
 
-    for (size_t i = 0; i < ScoreNumber_.size(); ++i) {
-        ScoreNumber_[i] = std::make_unique<Sprite>();
-        ScoreNumber_[i]->Initialize(numberList_[0]);
-        ScoreNumber_[i]->SetPosition(Vector2(startX + (i * size.x), startY));
-        ScoreNumber_[i]->SetSize(size);
+    for (size_t i = 0; i < scoreNumber_.size(); ++i) {
+        scoreNumber_[i] = std::make_unique<Sprite>();
+        scoreNumber_[i]->Initialize(numberList_[0]);
+        scoreNumber_[i]->SetPosition(Vector2(startX + (i * size_.x), startY));
+        scoreNumber_[i]->SetSize(size_);
     }
 }
 
@@ -113,17 +113,17 @@ void PlayerHUD::Draw(bool shouldDrawHud)
     shortReticleSprite_->Draw();
     longReticleSprite_->Draw();
 
-    ScoreWindowUI_->Draw();
-    for (size_t i = 0; i < ScoreNumber_.size(); ++i) {
-        ScoreNumber_[i]->Draw();
+    scoreWindowUI_->Draw();
+    for (size_t i = 0; i < scoreNumber_.size(); ++i) {
+        scoreNumber_[i]->Draw();
     }
 }
 
 void PlayerHUD::UpdateHpAndBoost(const PlayerHudViewData& data)
 {
-    TotalDeltaTime_ += SceneManager::GetInstance()->GetDeltaTime();
-    if (TotalDeltaTime_ >= 60.0f) {
-        TotalDeltaTime_ = 0.0f;
+    totalDeltaTime_ += SceneManager::GetInstance()->GetDeltaTime();
+    if (totalDeltaTime_ >= 60.0f) {
+        totalDeltaTime_ = 0.0f;
     }
 
     // 体力ゲージ
@@ -131,7 +131,7 @@ void PlayerHUD::UpdateHpAndBoost(const PlayerHudViewData& data)
     constexpr float kMaxAlpha = 1.0f;
     constexpr float kMinAlpha = 0.5f;
     float HpInterval = 50.0f - (static_cast<float>(data.hp) / static_cast<float>(data.maxHp) * 48.0f);
-    float hpt = (std::sin(TotalDeltaTime_ * HpInterval) + 1.0f) * 0.5f;
+    float hpt = (std::sin(totalDeltaTime_ * HpInterval) + 1.0f) * 0.5f;
     float hpRate = (data.maxHp > 0) ? (static_cast<float>(data.hp) / static_cast<float>(data.maxHp)) : 0.0f;
     playerHpUI_->SetGaugeRateRight(std::clamp(hpRate, 0.0f, 1.0f));
     playerHpUI_->SetColor(Vector4(1.0f, 1.0f, 1.0f, kMinHpAlpha + (kMaxAlpha - kMinHpAlpha) * hpt));
@@ -162,7 +162,7 @@ void PlayerHUD::UpdateHpAndBoost(const PlayerHudViewData& data)
         boostRate = 1.0f;
         playerBoostGaugeUI_->SetTexture("resources/player/playerBoostGauge.png");
         float BoostInterval = 2.0f;
-        float BoostT = (std::sin(TotalDeltaTime_ * BoostInterval) + 1.0f) * 0.5f;
+        float BoostT = (std::sin(totalDeltaTime_ * BoostInterval) + 1.0f) * 0.5f;
         playerBoostGaugeUI_->SetColor(Vector4(1.0f, 1.0f, 1.0f, kMinAlpha + (kMaxAlpha - kMinAlpha) * BoostT));
     }
 
@@ -212,11 +212,11 @@ void PlayerHUD::UpdateReticles(const PlayerHudViewData& data, Camera* camera)
 void PlayerHUD::UpdateScoreUI()
 {
     int currentScore = GameScoreManager::GetInstance()->GetTotalScore();
-    ScoreWindowUI_->Update();
+    scoreWindowUI_->Update();
 
     if (preScore_ == currentScore) {
-        for (size_t i = 0; i < ScoreNumber_.size(); ++i) {
-            ScoreNumber_[i]->Update();
+        for (size_t i = 0; i < scoreNumber_.size(); ++i) {
+            scoreNumber_[i]->Update();
         }
         return;
     }
@@ -226,11 +226,11 @@ void PlayerHUD::UpdateScoreUI()
     digits[0] = currentScore / 100; // 百の位
     digits[1] = (currentScore / 10) % 10; // 十の位
     digits[2] = currentScore % 10; // 一の位
-    for (size_t i = 0; i < ScoreNumber_.size(); ++i) {
-        ScoreNumber_[i]->SetTexture(numberList_[digits[i]]);
-        ScoreNumber_[i]->SetSize(size);
-        ScoreNumber_[i]->SetPosition(Vector2(startX + (i * size.x), startY));
-        ScoreNumber_[i]->Update();
+    for (size_t i = 0; i < scoreNumber_.size(); ++i) {
+        scoreNumber_[i]->SetTexture(numberList_[digits[i]]);
+        scoreNumber_[i]->SetSize(size_);
+        scoreNumber_[i]->SetPosition(Vector2(startX + (i * size_.x), startY));
+        scoreNumber_[i]->Update();
     }
 
     preScore_ = currentScore;

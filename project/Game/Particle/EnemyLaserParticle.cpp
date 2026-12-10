@@ -10,8 +10,8 @@ void EnemyLaserParticle::Initialize()
     // 事前に読み込ませるため多分?
     CPUParticleManager::GetInstance()->CreateParticleGroup("enemyLaser", "resources/playerLaser.png", ParticleMeshType::kPlane, BlendMode::kBlendModeAdd);
 
-    StartColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-    EndColor = Vector4(1.0f, 1.0f, 1.0f, 0.0f);
+    startColor_ = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+    endColor_ = Vector4(1.0f, 1.0f, 1.0f, 0.0f);
 }
 
 void EnemyLaserParticle::NewParticle(const Vector3& emitterTransformA, const Vector3& emitterTransformB, const Transform& BulletTransform) const
@@ -79,8 +79,8 @@ void EnemyLaserParticle::NewParticle(const Vector3& emitterTransformA, const Vec
 
         laserfireParam.SetRotate(TagetTransfrom.rotate);
         laserfireParam.SetScale({ TagetTransfrom.scale });
-        laserfireParam.SetStartColor({ StartColor });
-        laserfireParam.SetEndColor({ EndColor });
+        laserfireParam.SetStartColor({ startColor_ });
+        laserfireParam.SetEndColor({ endColor_ });
         laserfireParam.SetVelocity({ 0.0f, 0.0f, 0.0f }); // 一応レーザ痕扱いになるはず?
         laserfireParam.SetLifeTime(0.1f);
 

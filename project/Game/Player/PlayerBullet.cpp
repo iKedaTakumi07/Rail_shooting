@@ -74,11 +74,11 @@ void PlayerBullet::Initialize(MyEngine::Camera* camera, const MyEngine::Vector3&
 
 void PlayerBullet::Update(float deltaTime)
 {
-    Pretransform_ = transform_;
+    pretransform_ = transform_;
     UpdatePrevPosition(transform_.translate);
 
-    if (isShockWave) {
-        shockwaveUpdate(deltaTime);
+    if (isShockWave_) {
+        ShockwaveUpdate(deltaTime);
         return;
     }
 
@@ -164,17 +164,17 @@ void PlayerBullet::Update(float deltaTime)
     pointLight_.position = transform_.translate;
 
     laserParticle_->NewParticle(transform_);
-    laserParticle_->NewParticle(Pretransform_);
+    laserParticle_->NewParticle(pretransform_);
 }
 
 void PlayerBullet::UpdatePause()
 {
-    if (isShockWave || isDead_) {
+    if (isShockWave_ || isDead_) {
         return;
     }
     if (laserParticle_) {
         laserParticle_->NewParticle(transform_);
-        laserParticle_->NewParticle(Pretransform_);
+        laserParticle_->NewParticle(pretransform_);
     }
 }
 
@@ -182,15 +182,15 @@ void PlayerBullet::Draw()
 {
     if (laserParticle_) {
         laserParticle_->NewParticle(transform_);
-        laserParticle_->NewParticle(Pretransform_);
+        laserParticle_->NewParticle(pretransform_);
     }
 }
 
 AllAABB PlayerBullet::GetAllAABB() const
 {
     AABB aabb;
-    aabb.min = { transform_.translate.x - size, transform_.translate.y - size, transform_.translate.z - size };
-    aabb.max = { transform_.translate.x + size, transform_.translate.y + size, transform_.translate.z + size };
+    aabb.min = { transform_.translate.x - size_, transform_.translate.y - size_, transform_.translate.z - size_ };
+    aabb.max = { transform_.translate.x + size_, transform_.translate.y + size_, transform_.translate.z + size_ };
 
     AllAABB compound;
     compound.wholeBox = aabb;
@@ -225,9 +225,9 @@ AllOBB PlayerBullet::GetAllOBB() const
     obb.orientations[2] = forward; // ローカル Z 軸
 
     obb.size = {
-        size * transform_.scale.x,
-        size * transform_.scale.y,
-        size * transform_.scale.z
+        size_ * transform_.scale.x,
+        size_ * transform_.scale.y,
+        size_ * transform_.scale.z
     };
 
     AllOBB compound;
@@ -248,10 +248,10 @@ void PlayerBullet::OnCollision(Collider* other)
         // ヒットした対象を記録
         pendingHitColliders_.insert(other);
 
-        if (isChargeBullet && !isShockWave) {
+        if (isChargeBullet_ && !isShockWave_) {
             // チャージショットなら巻き込みを発生
             pendingImpact_ = true;
-        } else if (!isShockWave) {
+        } else if (!isShockWave_) {
             // 通常はそのまま消滅
             isDead_ = true;
         }
@@ -277,11 +277,11 @@ void PlayerBullet::PostCollisionUpdate()
 
 int PlayerBullet::GetDamage() const
 {
-    if (isChargeBullet) {
-        return ChageDameg;
+    if (isChargeBullet_) {
+        return chageDameg_;
     }
 
-    return Dameg;
+    return dameg_;
 }
 
 void PlayerBullet::SpawnImpact()
@@ -290,21 +290,21 @@ void PlayerBullet::SpawnImpact()
         shockWaveParticle_->Emit(transform_.translate);
     }
 
-    isShockWave = true;
+    isShockWave_ = true;
     velocity_ = { 0.0f, 0.0f, 0.0f };
-    radius = 1.0f;
+    radius_ = 1.0f;
 }
 
-void PlayerBullet::shockwaveUpdate(float deltaTime)
+void PlayerBullet::ShockwaveUpdate(float deltaTime)
 {
-    shockwaveTimer -= deltaTime;
+    shockwaveTimer_ -= deltaTime;
 
     // 衝撃波の半径を徐々に拡大する（広範攻撃判定）
 
-    radius += kExpandSpeed * deltaTime;
+    radius_ += kExpandSpeed_ * deltaTime;
 
     // 寿命到達で完全消滅
-    if (shockwaveTimer <= 0.0f) {
+    if (shockwaveTimer_ <= 0.0f) {
         isShockWaveDead_ = true;
         isDead_ = true;
     }

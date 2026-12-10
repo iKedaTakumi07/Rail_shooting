@@ -2,9 +2,9 @@
 #include "../../../Engine/base/Math.h"
 #include "../../Loder/PlayerStausLoader.h"
 #include "../../OnCollison/Collider.h"
+#include "../../Particle/BlackSmokeParticle.h"
 #include "../../Particle/ExplosionParticle.h"
 #include "../../Particle/PlayerPowerUnitLaser.h"
-#include "../../Particle/BlackSmokeParticle.h"
 #include "../PlayerBullet.h"
 #include "../PlayerState.h"
 #include "../UI/PlayerHUD.h"
@@ -66,7 +66,7 @@ public:
     void SetBasePosition(const MyEngine::Vector3& pos) { railBasePos_ = pos; }
     void SetEnemyManager(EnemyManager* enemyManager) { enemyManager_ = enemyManager; }
     void SetsStageObjectManager(StageObjectManager* stageObjectManager) { stageObjectManager_ = stageObjectManager; }
-    void SetisClear(bool num);
+    void SetIsClear(bool num);
 
     // その他
     void OnCollision(Collider* other) override;
@@ -89,21 +89,21 @@ public:
     // 死亡演出
     void DeadInitialize();
     bool UpdateDeadStep(float deltaTime);
-    void explosionInitialize();
+    void ExplosionInitialize();
     void UpdateExplosion();
 
     // ローリング関連
     void RollingInitialize(float direction);
     void RollingUpdate();
     void RollingInput();
-    bool IsRolling() const { return isRolling; }
+    bool IsRolling() const { return isRolling_; }
 
     // ブースト/ブレーキ関連
     void SpeedChangeInitialize();
     void SpeedChangeUpdate();
     void SpeedChangeInput(MyEngine::Vector3& inputDir);
-    bool IsSpeedChange() const { return isSpeedChange; }
-    int GetSpeedChangeDir() const { return isSpeedChange ? speedChangeDir_ : 0; }
+    bool IsSpeedChange() const { return isSpeedChange_; }
+    int GetSpeedChangeDir() const { return isSpeedChange_ ? speedChangeDir_ : 0; }
 
 private:
     // 更新系列
@@ -125,7 +125,7 @@ private:
     MyEngine::Transform basetransform_ = { { 0.5f, 0.5f, 0.5f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // 揺れ成分を含まない座標他
     MyEngine::Vector3 localPos_ = { 0.0f, 0.0f, 0.0f }; // レール中心位置からの座標
     MyEngine::Vector3 railBasePos_ = { 0.0f, 0.0f, 0.0f }; // レール座標
-    MyEngine::Vector3 PrePos_ = { 0.0f, 0.0f, 0.0f };
+    MyEngine::Vector3 prePos_ = { 0.0f, 0.0f, 0.0f };
 
     // ローダー及びステータス
     std::unique_ptr<PlayerStatusLoader> statusLoader_;
@@ -135,35 +135,35 @@ private:
     // ステートパターン
     std::unique_ptr<IPlayerState> currentState_ = nullptr;
 
-    float ExplosionTimer = 2.0f;
-    const float kExplosionTimer = 2.0f;
-    MyEngine::Vector3 lastDir { 0.0f, 0.0f };
+    float explosionTimer_ = 2.0f;
+    const float kExplosionTimer_ = 2.0f;
+    MyEngine::Vector3 lastDir_ { 0.0f, 0.0f };
     MyEngine::Vector3 deadAngularVelocity_ { 0.0f, 0.0f, 0.0f };
-    float fallingSpeed = 2.0f;
+    float fallingSpeed_ = 2.0f;
 
     // 移動系パラメータ,移動速度
     MyEngine::Vector3 velocity_ = { 0.0f, 0.0f, 0.0f };
     float idleTimer_ = 0.0f; // 揺れタイマー
 
     // 弾の詳細設定
-    float coolTime = 0.0f;
+    float coolTime_ = 0.0f;
     // チャージショット
-    static constexpr float kTriggerThreshold = 0.1f; // 閾値
+    static constexpr float kTriggerThreshold_ = 0.1f; // 閾値
 
     // ローリング設定
-    bool isRolling = false; // ローリング状態[敵の攻撃一時無敵]かどうか
+    bool isRolling_ = false; // ローリング状態[敵の攻撃一時無敵]かどうか
     float rollingDirection_ = 0.0f; // -1.0f: 左ロール, 1.0f: 右ロール
-    float rollingTimer = 0.0f; // ローリング時間
-    float rollingCoolTimer = 0.0f; // 再度ローリングできるまでの時間
-    float inputReceptionHours = 0.0f;
-    bool leftFirstInput = false;
-    bool rightFirstInput = false;
+    float rollingTimer_ = 0.0f; // ローリング時間
+    float rollingCoolTimer_ = 0.0f; // 再度ローリングできるまでの時間
+    float inputReceptionHours_ = 0.0f;
+    bool leftFirstInput_ = false;
+    bool rightFirstInput_ = false;
 
     // ブースト/ブレーキ設定
-    bool isSpeedChange = false;
+    bool isSpeedChange_ = false;
     int speedChangeDir_ = 0;
-    float speedChangeTimer = 0.0f; // カウント用
-    float speedChangeCoolTimer = 0.0f;
+    float speedChangeTimer_ = 0.0f; // カウント用
+    float speedChangeCoolTimer_ = 0.0f;
 
     float chargeTimer_ = 0.0f; // チャージ時間
 
@@ -182,8 +182,8 @@ private:
     bool hasInstantCharge_ = false;
 
     // 3dモデル
-    std::unique_ptr<MyEngine::Model> playerModel;
-    std::unique_ptr<MyEngine::Object3d> playerObject3d;
+    std::unique_ptr<MyEngine::Model> playerModel_;
+    std::unique_ptr<MyEngine::Object3d> playerObject3d_;
 
     // カメラ
     MyEngine::Camera* camera_;

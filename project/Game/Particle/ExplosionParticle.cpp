@@ -7,14 +7,14 @@ void ExplosionParticle::Initialize()
 { // 事前に読み込ませるため多分?
     CPUParticleManager::GetInstance()->CreateParticleGroup("ExplosionFire", "resources/Cloud_Mask.png", ParticleMeshType::kPlane, BlendMode::kBlendModeAdd);
 
-    StartColor = Vector4(1.0f, 0.5f, 0.1f, 1.0f);
-    EndColor = Vector4(0.8f, 0.1f, 0.0f, 0.0f);
+    startColor_ = Vector4(1.0f, 0.5f, 0.1f, 1.0f);
+    endColor_ = Vector4(0.8f, 0.1f, 0.0f, 0.0f);
 
-    CoreStartColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-    CoreEndColor = Vector4(1.0f, 0.4f, 0.0f, 0.0f);
+    coreStartColor_ = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+    coreEndColor_ = Vector4(1.0f, 0.4f, 0.0f, 0.0f);
 
     std::random_device seedGenerator;
-    randomEngine = std::mt19937(seedGenerator());
+    randomEngine_ = std::mt19937(seedGenerator());
 }
 
 void ExplosionParticle::NewParticle(const Transform& emitterTransform)
@@ -23,7 +23,7 @@ void ExplosionParticle::NewParticle(const Transform& emitterTransform)
 
     auto randomFloat = [&](float min, float max) {
         std::uniform_real_distribution<float> dist(min, max);
-        return dist(randomEngine);
+        return dist(randomEngine_);
     };
 
     const int kCoreParticleCount = 6;
@@ -55,8 +55,8 @@ void ExplosionParticle::NewParticle(const Transform& emitterTransform)
         fireParam.maxEndScale = { endScale, endScale, endScale };
 
         // 純白 (1.0, 1.0, 1.0) を設定
-        fireParam.SetStartColor(CoreStartColor);
-        fireParam.SetEndColor(CoreEndColor);
+        fireParam.SetStartColor(coreStartColor_);
+        fireParam.SetEndColor(coreEndColor_);
         fireParam.SetVelocity(velocity);
         fireParam.SetLifeTime(lifeTimer);
 
@@ -91,8 +91,8 @@ void ExplosionParticle::NewParticle(const Transform& emitterTransform)
         fireParam.maxEndScale = { endScale, endScale, endScale };
 
         // オレンジカラーを設定
-        fireParam.SetStartColor(StartColor);
-        fireParam.SetEndColor(EndColor);
+        fireParam.SetStartColor(startColor_);
+        fireParam.SetEndColor(endColor_);
         fireParam.SetVelocity(velocity);
         fireParam.SetLifeTime(lifeTimer);
 
