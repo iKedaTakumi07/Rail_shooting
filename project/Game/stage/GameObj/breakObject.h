@@ -28,13 +28,12 @@ private:
     std::string objPatan_; // オブジェクトバターン
 
     MyEngine::Transform transform_;
-    MyEngine::Vector3 moveSpeed;
+    MyEngine::Vector3 moveSpeed_;
 
     float baseSize_ = 1.0f; // scaleが1.0fなら2mなのでscaleと同じにする
     int dameg_ = 5; // 衝突ダメージ
     int hp_ = 5;
     bool isAvile_ = true;
-    MyEngine::Vector3 moveSpeed_;
 
     std::unique_ptr<MyEngine::Model> ObjectModel;
     std::unique_ptr<MyEngine::Object3d> Object3d_;

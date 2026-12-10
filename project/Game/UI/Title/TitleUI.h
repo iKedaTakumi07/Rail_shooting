@@ -19,7 +19,7 @@ public:
 public:
     bool GetIsEndGame() const { return isEndGame_; }
     bool GetIsStartGame() const { return isStartGame_; }
-    bool GetIsLock() const { return isLock; }
+    bool GetIsLock() const { return isLock_; }
 
 private:
     void StartGameUpdate();
@@ -34,7 +34,7 @@ private:
 
     // 選択したもの
     State SelectState_ = State::kNull;
-    bool isLock = false;
+    bool isLock_ = false;
     bool isEndGame_ = false;
     bool isStartGame_ = false;
 
@@ -46,6 +46,6 @@ private:
     std::unique_ptr<MyEngine::Sprite> titleSelectEnd_;
     std::unique_ptr<MyEngine::Sprite> titleSelectStart_;
 
-    std::unique_ptr<MyEngine::Sprite> TitleScene_;
-    std::unique_ptr<MyEngine::Sprite> TitleScenestateUI_;
+    std::unique_ptr<MyEngine::Sprite> titleScene_;
+    std::unique_ptr<MyEngine::Sprite> titleScenestateUI_;
 };

@@ -83,7 +83,7 @@ void StageManager::BulrUpdate()
 
     float denom = std::max(kBoostMultiplier - 1.0f, 0.0001f);
     float t = std::clamp((scrollSpeedMultiplier_ - 1.0f) / denom, 0.0f, 1.0f);
-    float kBlurWidth = BlurMultiplier_ * t;
+    float kBlurWidth = blurMultiplier_ * t;
 
     PostProcess::GetInstance()->SetRadialBlurParam(Vector2(0.5f, 0.5f), kBlurWidth);
 }

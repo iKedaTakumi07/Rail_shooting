@@ -18,17 +18,17 @@ void Skydome::Initialize()
     transform_.scale = { 1.0f, 1.0f, 1.0f };
     transform_.rotate = { 0.0f, 0.0f, 0.0f };
 
-    Object3d_ = std::make_unique<Object3d>();
-    Object3d_->Initialize();
+    object3d_ = std::make_unique<Object3d>();
+    object3d_->Initialize();
 
-    ObjectModel = std::make_unique<Model>();
-    ObjectModel->Initialize("resources/skydone", "skydome.obj"); // 指定したパターンに
+    objectModel_ = std::make_unique<Model>();
+    objectModel_->Initialize("resources/skydone", "skydome.obj"); // 指定したパターンに
 
-    Object3d_->SetModel(ObjectModel.get());
+    object3d_->SetModel(objectModel_.get());
 
-    Object3d_->SetTranslate(transform_.translate);
-    Object3d_->SetScale(transform_.scale);
-    Object3d_->SetRotate(transform_.rotate);
+    object3d_->SetTranslate(transform_.translate);
+    object3d_->SetScale(transform_.scale);
+    object3d_->SetRotate(transform_.rotate);
 }
 
 void Skydome::Update()
@@ -36,18 +36,18 @@ void Skydome::Update()
     // 天球の外に出ないように調整
     Vector3 pos = camera_->GetTranslate();
 
-    Object3d_->SetTranslate(pos);
-    Object3d_->Update();
+    object3d_->SetTranslate(pos);
+    object3d_->Update();
 }
 
 void Skydome::Draw()
 {
-    Object3d_->Draw();
+    object3d_->Draw();
 }
 
 void Skydome::SetTexture(const std::string& maskTexturePath) const
 {
     TextureManager::GetInstance()->LoadTexture(maskTexturePath);
-    ObjectModel->SetTextureFilePath(maskTexturePath);
-    Object3d_->SetModel(ObjectModel.get());
+    objectModel_->SetTextureFilePath(maskTexturePath);
+    object3d_->SetModel(objectModel_.get());
 }

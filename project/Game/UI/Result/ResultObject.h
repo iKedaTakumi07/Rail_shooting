@@ -29,10 +29,10 @@ private:
     bool isEscapeFinished_ = false;
     float escapeTimer_ = 0.0f;
 
-   MyEngine::Transform transform_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // モデル座標
+    MyEngine::Transform transform_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // モデル座標
     static constexpr MyEngine::Vector3 kPowerUnitPos_ = { 0.0f, 0.05f, -0.75f }; // 動力射出位置
 
-  MyEngine::Vector3 speed_ = { 1.0f, 1.0f, 5.0f };
+    MyEngine::Vector3 speed_ = { 1.0f, 1.0f, 5.0f };
     float angleSpeed_ = 0.2f;
     float angle_ = 0.0f;
     float cameraOffsetY_ = 7.5f; // 高さ

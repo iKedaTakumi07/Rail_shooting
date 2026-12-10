@@ -10,20 +10,20 @@ void ObjectRoof::Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector
 {
     ModelManager::GetInstance()->LoadModel("stage/stageCube1.obj");
     camera_ = CameraManager::GetInstance()->GetActiveCamera();
-    Object3d_ = std::make_unique<Object3d>();
-    Object3d_->Initialize();
+    object3d_ = std::make_unique<Object3d>();
+    object3d_->Initialize();
 
-    ObjectModel = std::make_unique<Model>();
-    ObjectModel->Initialize("resources/stage", "stageCube1.obj");
-    Object3d_->SetModel(ObjectModel.get());
+    objectModel_ = std::make_unique<Model>();
+    objectModel_->Initialize("resources/stage", "stageCube1.obj");
+    object3d_->SetModel(objectModel_.get());
 
     transform_.translate = pos;
     transform_.scale = scale;
     transform_.rotate = { 0.0f, 0.0f, 0.0f };
 
-    Object3d_->SetTranslate(transform_.translate);
-    Object3d_->SetScale(transform_.scale);
-    Object3d_->SetRotate(transform_.rotate);
+    object3d_->SetTranslate(transform_.translate);
+    object3d_->SetScale(transform_.scale);
+    object3d_->SetRotate(transform_.rotate);
 
     parts_[0] = { { -1.0f, -1.0f, -1.0f }, { -0.5f, 0.5f, 1.0f } }; // 右
     parts_[1] = { { 0.5f, -1.0f, -1.0f }, { 1.0f, 0.5f, 1.0f } }; // 左
@@ -42,15 +42,15 @@ void ObjectRoof::Update()
         isAvile_ = false;
     }
 
-    Object3d_->SetTranslate(transform_.translate);
-    Object3d_->SetScale(transform_.scale);
-    Object3d_->SetRotate(transform_.rotate);
-    Object3d_->Update();
+    object3d_->SetTranslate(transform_.translate);
+    object3d_->SetScale(transform_.scale);
+    object3d_->SetRotate(transform_.rotate);
+    object3d_->Update();
 }
 
 void ObjectRoof::Draw()
 {
-    Object3d_->Draw();
+    object3d_->Draw();
 }
 
 MyEngine::AllAABB ObjectRoof::GetAllAABB() const

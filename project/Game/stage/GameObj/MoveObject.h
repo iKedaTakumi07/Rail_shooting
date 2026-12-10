@@ -10,7 +10,7 @@ public:
 
 public:
     // Set
-    void SetMoveDirection(MyEngine::Vector3 const speed) override { moveSpeed = speed; };
+    void SetMoveDirection(MyEngine::Vector3 const speed) override { moveSpeed_ = speed; };
     // Get
     bool GetIsAvile() const override { return isAvile_; }
     MyEngine::Vector3 GetPosition() const override { return transform_.translate; }
@@ -30,13 +30,12 @@ private:
     std::string objPatan_; // オブジェクトバターン
 
     MyEngine::Transform transform_;
-    MyEngine::Vector3 moveSpeed;
 
     float baseSize_ = 1.0f; // scaleが1.0fなら2mなのでscaleと同じにする
     int dameg_ = 5; // 衝突ダメージ
     bool isAvile_ = true;
     MyEngine::Vector3 moveSpeed_;
 
-    std::unique_ptr<MyEngine::Model> ObjectModel;
-    std::unique_ptr<MyEngine::Object3d> Object3d_;
+    std::unique_ptr<MyEngine::Model> objectModel_;
+    std::unique_ptr<MyEngine::Object3d> object3d_;
 };

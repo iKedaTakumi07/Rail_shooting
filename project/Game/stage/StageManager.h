@@ -68,7 +68,7 @@ private:
     float scrollSpeedMultiplier_ = 1.0f;
     float targetSpeedMultiplier_ = 1.0f; // 目標進行速度倍率
     const float kSpeedLerpRate = 4.0f; // 加減速の追従スピード
-    float BlurMultiplier_ = 0.005f; // ブラー倍率
+    float blurMultiplier_ = 0.005f; // ブラー倍率
 
     bool isPaused_ = false; // 特殊停止
     bool isBossCutscene_ = false; // 演出
