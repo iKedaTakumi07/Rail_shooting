@@ -1,4 +1,4 @@
-#include "breakObject.h"
+#include "BreakObject.h"
 #include "../../../Engine/3d/CameraManager.h"
 #include "../../../Engine/3d/ModelManager.h"
 #include "../../../Engine/3d/Object3d.h"

@@ -1,4 +1,4 @@
-#include "stageSelectUI.h"
+#include "StageSelectUI.h"
 #include "../../../Engine/2d/Sprite.h"
 #include "../../../Engine/base/PostProcess.h"
 #include "../../../Engine/base/WinApp.h"
@@ -10,7 +10,7 @@
 
 using namespace MyEngine;
 
-void stageSelectUI::Initialize(SelectUIObject* selectObject)
+void StageSelectUI::Initialize(SelectUIObject* selectObject)
 {
     // ポインター保持
     selectUIObject_ = selectObject;
@@ -42,7 +42,7 @@ void stageSelectUI::Initialize(SelectUIObject* selectObject)
     state_ = State::kSelect;
 }
 
-void stageSelectUI::Update(float deltaTime)
+void StageSelectUI::Update(float deltaTime)
 {
     switch (state_) {
     case State::kSelect:
@@ -65,7 +65,7 @@ void stageSelectUI::Update(float deltaTime)
     }
 }
 
-void stageSelectUI::SpriteDraw()
+void StageSelectUI::SpriteDraw()
 {
     if (state_ != State::kSelect) {
         return;
@@ -75,7 +75,7 @@ void stageSelectUI::SpriteDraw()
     UI->Draw();
 }
 
-void stageSelectUI::ChangeStage(int stageIndex)
+void StageSelectUI::ChangeStage(int stageIndex)
 {
     stageNumber_ = stageIndex;
     if (selectUIObject_) {
@@ -84,7 +84,7 @@ void stageSelectUI::ChangeStage(int stageIndex)
     uiAnimTimer_ = 0.0f;
 }
 
-void stageSelectUI::StartSortie(int stageIndex)
+void StageSelectUI::StartSortie(int stageIndex)
 {
     stageNumber_ = stageIndex;
     if (selectUIObject_) {
@@ -92,7 +92,7 @@ void stageSelectUI::StartSortie(int stageIndex)
     }
 }
 
-void stageSelectUI::SelectUpdate(float deltaTime)
+void StageSelectUI::SelectUpdate(float deltaTime)
 {
     if (selectUIObject_ && selectUIObject_->IsMoving()) {
         return;
@@ -176,7 +176,7 @@ void stageSelectUI::SelectUpdate(float deltaTime)
     }
 }
 
-void stageSelectUI::SortieUpdate(float deltaTime)
+void StageSelectUI::SortieUpdate(float deltaTime)
 {
     // 4 : 出撃状態
     if (static_cast<int>(selectUIObject_->GetSequenceState()) == 4) {
@@ -200,7 +200,7 @@ void stageSelectUI::SortieUpdate(float deltaTime)
     PostProcess::GetInstance()->SetBlackout(blur);
 }
 
-void stageSelectUI::TitleBackUpdate(float deltaTime)
+void StageSelectUI::TitleBackUpdate(float deltaTime)
 {
     titleChangeTimer_ -= deltaTime;
     if (titleChangeTimer_ <= 0.0f) {
@@ -208,7 +208,7 @@ void stageSelectUI::TitleBackUpdate(float deltaTime)
     }
 }
 
-void stageSelectUI::UIAnimationUpdate(float deltaTime)
+void StageSelectUI::UIAnimationUpdate(float deltaTime)
 {
     if (uiAnimTimer_ < kUIAnimDuration_) {
         uiAnimTimer_ += deltaTime;

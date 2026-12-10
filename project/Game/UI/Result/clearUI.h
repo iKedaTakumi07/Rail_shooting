@@ -3,7 +3,7 @@
 namespace MyEngine {
 class Sprite;
 }
-class clearUI {
+class ClearUI {
 public:
     void Initialize();
 

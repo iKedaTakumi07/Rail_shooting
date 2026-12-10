@@ -10,7 +10,7 @@ namespace MyEngine {
 class Sprite;
 }
 
-class stageSelectUI {
+class StageSelectUI {
 public:
     enum class State {
         kSelect,

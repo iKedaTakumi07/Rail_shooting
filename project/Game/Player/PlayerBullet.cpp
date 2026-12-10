@@ -11,7 +11,7 @@
 #include "../Enemy/base/BaseEnemy.h"
 
 #include "../Particle/LaserParticle.h"
-#include "../Particle/chargeParticle.h"
+#include "../Particle/ChargeParticle.h"
 
 using namespace MyEngine;
 

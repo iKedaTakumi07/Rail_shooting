@@ -8,7 +8,7 @@ class Model;
 class Camera;
 class Object3d;
 }
-class skydome {
+class Skydome {
 public:
     void Initialize();
 

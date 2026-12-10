@@ -4,7 +4,7 @@
 #include "../../OnCollison/Collider.h"
 #include "../../Particle/ExplosionParticle.h"
 #include "../../Particle/PlayerPowerUnitLaser.h"
-#include "../../Particle/blackSmokeParticle.h"
+#include "../../Particle/BlackSmokeParticle.h"
 #include "../PlayerBullet.h"
 #include "../PlayerState.h"
 #include "../UI/PlayerHUD.h"

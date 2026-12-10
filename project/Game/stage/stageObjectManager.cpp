@@ -5,11 +5,11 @@
 #include "../../Engine/base/Math.h"
 #include "../../resources/nlohmann/json.hpp"
 #include "../Player/MainBody/Player.h"
-#include "../stage/GameObj/baseObject.h"
+#include "../stage/GameObj/BaseObject.h"
 #include "GameObj/MoveObject.h"
 #include "GameObj/ObjectCube.h"
 #include "GameObj/ObjectRoof.h"
-#include "GameObj/breakObject.h"
+#include "GameObj/BreakObject.h"
 #include <algorithm>
 #include <fstream>
 #include <iostream>

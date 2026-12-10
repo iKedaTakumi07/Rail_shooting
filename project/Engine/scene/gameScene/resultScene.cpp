@@ -2,7 +2,7 @@
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI//Result/ResultObject.h"
 #include "../../../Game/UI//Result/ResultUI.h"
-#include "../../../Game/stage/skydome.h"
+#include "../../../Game/stage/Skydome.h"
 #include "../../2d/Sprite.h"
 #include "../../2d/SpriteCommon.h"
 #include "../../3d/CPUParticle/CPUParticleManager.h"
@@ -52,7 +52,7 @@ void ResultScene::Initialize()
     Transition_ = std::make_unique<SceneTransition>();
     Transition_->Initialize("resources/noise3.png");
 
-    skydome_ = std::make_unique<skydome>();
+    skydome_ = std::make_unique<Skydome>();
     skydome_->Initialize();
 
     ChangeState(std::make_unique<SceneChange>());

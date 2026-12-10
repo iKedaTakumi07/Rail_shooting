@@ -10,7 +10,7 @@ class TitleFloating;
 class TitleUI;
 class GalaxyParticle;
 class Meteorite;
-class skydome;
+class Skydome;
 class SceneTransition;
 
 namespace MyEngine {

@@ -4,7 +4,7 @@
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI/Title/TitleUI.h"
 #include "../../../Game/stage//object/Meteorite.h"
-#include "../../../Game/stage/skydome.h"
+#include "../../../Game/stage/Skydome.h"
 #include "../../2d/Sprite.h"
 #include "../../2d/SpriteCommon.h"
 #include "../../3d/CPUParticle/CPUParticleManager.h"
@@ -63,7 +63,7 @@ void TitleScene::Initialize()
     titleUI_ = std::make_unique<TitleUI>();
     titleUI_->Initialize();
 
-    skydome_ = std::make_unique<skydome>();
+    skydome_ = std::make_unique<Skydome>();
     skydome_->Initialize();
     skydome_->SetTexture("resources/skydone/sky_night.png");
 

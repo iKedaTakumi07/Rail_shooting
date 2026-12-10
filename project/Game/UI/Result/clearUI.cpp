@@ -1,9 +1,9 @@
-#include "clearUI.h"
+#include "ClearUI.h"
 #include "../Engine/2d/Sprite.h"
 #include "../Engine/base/WinApp.h"
 
 using namespace MyEngine;
-void clearUI::Initialize()
+void ClearUI::Initialize()
 {
     MissionCompletedSprite1 = std::make_unique<MyEngine::Sprite>();
     MissionCompletedSprite1->Initialize("resources/UI/MissionCompleted1.png");
@@ -28,7 +28,7 @@ void clearUI::Initialize()
     clearTimer_ = 0.0f;
 }
 
-void clearUI::Update(float clearTimer)
+void ClearUI::Update(float clearTimer)
 {
     clearTimer_ = clearTimer;
 
@@ -38,11 +38,11 @@ void clearUI::Update(float clearTimer)
     MissionCompletedSprite4->Update();
 }
 
-void clearUI::Draw()
+void ClearUI::Draw()
 {
 }
 
-void clearUI::SpritDraw()
+void ClearUI::SpritDraw()
 {
     if (clearTimer_ >= 1.0f) {
         MissionCompletedSprite1->Draw();

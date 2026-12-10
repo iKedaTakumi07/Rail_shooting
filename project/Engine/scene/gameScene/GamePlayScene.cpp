@@ -10,10 +10,10 @@
 #include "../../../Game/Player/PlayerManager.h"
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI/Game/IntroUI.h"
-#include "../../../Game/UI/Game/pauseUI.h"
-#include "../../../Game/UI/Result/clearUI.h"
+#include "../../../Game/UI/Game/PauseUI.h"
+#include "../../../Game/UI/Result/ClearUI.h"
 #include "../../../Game/stage/StageManager.h"
-#include "../../../Game/stage/skydome.h"
+#include "../../../Game/stage/Skydome.h"
 #include "../../../Game/stage/StageObjectManager.h"
 #include "../../2d/Sprite.h"
 #include "../../2d/SpriteCommon.h"
@@ -84,10 +84,10 @@ void GamePlayScene::Initialize()
     stageObject_->Initialize(StageDataLoad::GetInstance()->GetStageObjectData(), player);
     player->SetsStageObjectManager(stageObject_.get());
 
-    ClearUI_ = std::make_unique<clearUI>();
+    ClearUI_ = std::make_unique<ClearUI>();
     ClearUI_->Initialize();
 
-    PauseUI_ = std::make_unique<pauseUI>();
+    PauseUI_ = std::make_unique<PauseUI>();
     PauseUI_->Initialize();
 
     introUI_ = std::make_unique<IntroUI>();
@@ -96,7 +96,7 @@ void GamePlayScene::Initialize()
     gameOverUI_ = std::make_unique<GameOverUI>();
     gameOverUI_->Initialize();
 
-    skydome_ = std::make_unique<skydome>();
+    skydome_ = std::make_unique<Skydome>();
     skydome_->Initialize();
 
     stageDataEditor_ = std::make_unique<StageDataEditor>();

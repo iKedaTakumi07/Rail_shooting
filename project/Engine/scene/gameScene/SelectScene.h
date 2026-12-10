@@ -3,8 +3,8 @@
 #include "../base/BaseScene.h"
 #include <memory>
 class SceneTransition;
-class skydome;
-class stageSelectUI;
+class Skydome;
+class StageSelectUI;
 class SelectUIObject;
 class GalaxyParticle;
 
@@ -40,7 +40,7 @@ private:
     // UI(スプライト)
 
     std::unique_ptr<skydome> skydome_;
-    std::unique_ptr<stageSelectUI> stageSelectUI_;
+    std::unique_ptr<StageSelectUI> stageSelectUI_;
     std::unique_ptr<SelectUIObject> selectUIObject_;
     std::unique_ptr<GalaxyParticle> galaxyParticle_;
 

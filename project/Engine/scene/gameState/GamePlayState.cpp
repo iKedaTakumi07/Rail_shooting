@@ -12,8 +12,8 @@
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI/Game/GameOverUI.h"
 #include "../../../Game/UI/Game/IntroUI.h"
-#include "../../../Game/UI/Game/pauseUI.h"
-#include "../../../Game/UI/Result/clearUI.h"
+#include "../../../Game/UI/Game/PauseUI.h"
+#include "../../../Game/UI/Result/ClearUI.h"
 #include "../../../Game/stage/StageManager.h"
 #include "../../../Game/stage/StageObjectManager.h"
 #include <memory>

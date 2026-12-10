@@ -2,7 +2,7 @@
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI//Result/ResultObject.h"
 #include "../../../Game/UI//Result/ResultUI.h"
-#include "../../../Game/stage/skydome.h"
+#include "../../../Game/stage/Skydome.h"
 #include "../../3d/CameraManager.h"
 #include "../../io/Input.h"
 #include "../gameScene/ResultScene.h"

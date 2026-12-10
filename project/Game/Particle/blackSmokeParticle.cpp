@@ -1,7 +1,5 @@
-#include "blackSmokeParticle.h"
+#include "BlackSmokeParticle.h"
 #include "../../Engine/3d/CPUParticle/CPUParticleManager.h"
-
-#include "blackSmokeParticle.h"
 
 void BlackSmokeParticle::Initialize()
 {
