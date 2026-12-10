@@ -100,7 +100,6 @@ void CPUParticleManager::Initialize(DirectXCommon* DirectXCollision, SrvManager*
 
     // ランダムエンジン初期化
     std::random_device seedGenerator;
-    std::uniform_real_distribution<float> distribution(-1.0f, 1.0f);
     randomEngine = std::mt19937(seedGenerator());
 
     // パイプライン生成
