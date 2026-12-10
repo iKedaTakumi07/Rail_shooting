@@ -36,20 +36,20 @@ public:
     void Draw() override;
 
 private:
-    float SceneChangeTimer = 2.0f;
+    float sceneChangeTimer_ = 2.0f;
     bool isChange = false;
     bool titleSceneTransition_ = false;
     float sceneTransitionTimer_ = 1.0f;
-    MyEngine::Vector3 CameraPos = { 0.0f, 0.0f, 0.0f };
+    MyEngine::Vector3 CameraPos_ = { 0.0f, 0.0f, 0.0f };
 
     float particleTimer_ = 0.0f;
 
     // 3dモデル
     std::unique_ptr<Skydome> skydome_;
     std::unique_ptr<TitleUI> titleUI_;
-    std::unique_ptr<SceneTransition> Transition_;
+    std::unique_ptr<SceneTransition> transition_;
     std::unique_ptr<GalaxyParticle> galaxyParticle_;
-    std::unique_ptr<TitleFloating> TitleFloating_;
+    std::unique_ptr<TitleFloating> titleFloating_;
     std::unique_ptr<Meteorite> meteorite_;
 };
 }

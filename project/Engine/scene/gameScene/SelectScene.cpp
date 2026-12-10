@@ -29,15 +29,13 @@ void SelectScene::Finalize()
 
 void SelectScene::Initialize()
 {
-    TextureLoader::getInstance()->Load(SceneAssetGroup::kCommon); // 必要ないはず。念入りに
-    TextureLoader::getInstance()->Load(SceneAssetGroup::kSelect);
+    TextureLoader::GetInstance()->Load(SceneAssetGroup::kCommon); // 必要ないはず。念入りに
+    TextureLoader::GetInstance()->Load(SceneAssetGroup::kSelect);
 
     Camera* mainCamera = CameraManager::GetInstance()->CreateCamera("PlayMain");
     mainCamera->SetTranslate({ 0.0f, 2.0f, -15.0f });
 
     CameraManager::GetInstance()->SetActiveCamera("PlayMain");
-
-    stageNumber = 1;
 
     selectUIObject_ = std::make_unique<SelectUIObject>();
     selectUIObject_->Initialize();

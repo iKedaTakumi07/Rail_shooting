@@ -190,10 +190,10 @@ void GPUParticleManager::CreateParticleGroup(const std::string& name, const std:
         return; // 登録済み
     }
 
-    TextureManager::getInstance()->LoadTexture(textureFilePath);
-    TextureManager::getInstance()->FlushUploads();
+    TextureManager::GetInstance()->LoadTexture(textureFilePath);
+    TextureManager::GetInstance()->FlushUploads();
 
-    uint32_t texIndex = TextureManager::getInstance()->GetSrvIndex(textureFilePath);
+    uint32_t texIndex = TextureManager::GetInstance()->GetSrvIndex(textureFilePath);
     assert(texIndex != 0 && "Texture SrvIndex returned 0. Ensure the file path is correct and loaded.");
 
     GPUParticleGroup group;

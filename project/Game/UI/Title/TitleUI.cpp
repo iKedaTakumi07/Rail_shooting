@@ -10,27 +10,27 @@ void TitleUI::Initialize()
 {
     TitleScene_ = std::make_unique<Sprite>();
     TitleScene_->Initialize("resources/UI/Title/Title.png");
-    TitleScene_->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 1.0f));
+    TitleScene_->SetPosition(Vector2(WinApp::kClientWidth_ / 2.0f, WinApp::kClientHeight_ / 8.0f * 1.0f));
     TitleScene_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     titleSelectStart_ = std::make_unique<Sprite>();
     titleSelectStart_->Initialize("resources/UI/Title/titleSelectStart.png");
-    titleSelectStart_->SetPosition(Vector2(WinApp::kClientWidth / 16.0f * 12.0f, WinApp::kClientHeight / 8.0f * 6.0f));
+    titleSelectStart_->SetPosition(Vector2(WinApp::kClientWidth_ / 16.0f * 12.0f, WinApp::kClientHeight_ / 8.0f * 6.0f));
     titleSelectStart_->SetAnchorPoint(Vector2(0.0f, 0.0f));
 
     titleSelectEnd_ = std::make_unique<Sprite>();
     titleSelectEnd_->Initialize("resources/UI/Title/titleSelectEnd.png");
-    titleSelectEnd_->SetPosition(Vector2(WinApp::kClientWidth / 16.0f * 12.0f, WinApp::kClientHeight / 8.0f * 7.0f));
+    titleSelectEnd_->SetPosition(Vector2(WinApp::kClientWidth_ / 16.0f * 12.0f, WinApp::kClientHeight_ / 8.0f * 7.0f));
     titleSelectEnd_->SetAnchorPoint(Vector2(0.0f, 0.0f));
 
     titleSelect_ = std::make_unique<Sprite>();
     titleSelect_->Initialize("resources/UI/Title/titleSelect.png");
-    titleSelect_->SetPosition(Vector2(WinApp::kClientWidth / 16.0f * 12.0f, WinApp::kClientHeight / 8.0f * 6.0f));
+    titleSelect_->SetPosition(Vector2(WinApp::kClientWidth_ / 16.0f * 12.0f, WinApp::kClientHeight_ / 8.0f * 6.0f));
     titleSelect_->SetAnchorPoint(Vector2(0.0f, 0.0f));
 
     titleNotSelect_ = std::make_unique<Sprite>();
     titleNotSelect_->Initialize("resources/UI/Title/titleNotSelect.png");
-    titleNotSelect_->SetPosition(Vector2(WinApp::kClientWidth / 16.0f * 12.0f, WinApp::kClientHeight / 8.0f * 7.0f));
+    titleNotSelect_->SetPosition(Vector2(WinApp::kClientWidth_ / 16.0f * 12.0f, WinApp::kClientHeight_ / 8.0f * 7.0f));
     titleNotSelect_->SetAnchorPoint(Vector2(0.0f, 0.0f));
 
     SelectState_ = State::kStartGame;
@@ -105,8 +105,8 @@ void TitleUI::StartGameUpdate()
         SelectState_ = State::kEndGame;
     }
 
-    titleSelect_->SetPosition(Vector2(WinApp::kClientWidth / 16.0f * 12.0f, WinApp::kClientHeight / 8.0f * 6.0f));
-    titleNotSelect_->SetPosition(Vector2(WinApp::kClientWidth / 16.0f * 12.0f, WinApp::kClientHeight / 8.0f * 7.0f));
+    titleSelect_->SetPosition(Vector2(WinApp::kClientWidth_ / 16.0f * 12.0f, WinApp::kClientHeight_ / 8.0f * 6.0f));
+    titleNotSelect_->SetPosition(Vector2(WinApp::kClientWidth_ / 16.0f * 12.0f, WinApp::kClientHeight_ / 8.0f * 7.0f));
 }
 
 void TitleUI::EndGameUpdate()
@@ -142,6 +142,6 @@ void TitleUI::EndGameUpdate()
         SelectState_ = State::kStartGame;
     }
 
-    titleSelect_->SetPosition(Vector2(WinApp::kClientWidth / 16.0f * 12.0f, WinApp::kClientHeight / 8.0f * 7.0f));
-    titleNotSelect_->SetPosition(Vector2(WinApp::kClientWidth / 16.0f * 12.0f, WinApp::kClientHeight / 8.0f * 6.0f));
+    titleSelect_->SetPosition(Vector2(WinApp::kClientWidth_ / 16.0f * 12.0f, WinApp::kClientHeight_ / 8.0f * 7.0f));
+    titleNotSelect_->SetPosition(Vector2(WinApp::kClientWidth_ / 16.0f * 12.0f, WinApp::kClientHeight_ / 8.0f * 6.0f));
 }

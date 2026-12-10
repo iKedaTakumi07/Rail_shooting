@@ -195,7 +195,7 @@ void CPUParticleManager::Update()
             if (useBillboard) {
                 worldMatrix = Multiply(worldMatrix, billboardMatrix);
             }
-            Matrix4x4 projectionMatrix = MakePrespectiveFovMatrix(0.45f, float(winApp_->kClientWidth) / float(winApp_->kClientHeight), 0.1f, 100.0f);
+            Matrix4x4 projectionMatrix = MakePrespectiveFovMatrix(0.45f, float(winApp_->kClientWidth_) / float(winApp_->kClientHeight_), 0.1f, 100.0f);
             Matrix4x4 worldViewProjectionMatrix = Multiply(worldMatrix, Multiply(viewMatrix, projectionMatrix));
 
             // インスタンシングデータ書き込み
@@ -486,7 +486,7 @@ void CPUParticleManager::CreateParticleGroup(const std::string& name, const std:
     // テクスチャ読み込み[TextureLoadで先読みに変更]
 
     // SRVインデクス取得
-    uint32_t textureSrvIndex = TextureManager::getInstance()->GetSrvIndex(textureFilePath);
+    uint32_t textureSrvIndex = TextureManager::GetInstance()->GetSrvIndex(textureFilePath);
 
     group.textureSrvIndex = textureSrvIndex;
     group.material.textureIndex = textureSrvIndex;

@@ -31,16 +31,16 @@ public:
     void FinishAndChangeScene(const std::string& nextSceneName);
 
     ResultObject* GetResultObject() const { return resultObject_.get(); }
-    ResultUI* GetResultUI() const { return ResultUI_.get(); }
-    SceneTransition* GetTransition() const { return Transition_.get(); }
+    ResultUI* GetResultUI() const { return resultUI_.get(); }
+    SceneTransition* GetTransition() const { return transition_.get(); }
 
 private:
     std::unique_ptr<IResultSceneState> currentState_ = nullptr;
 
     std::unique_ptr<ResultObject> resultObject_;
-    std::unique_ptr<ResultUI> ResultUI_;
+    std::unique_ptr<ResultUI> resultUI_;
     std::unique_ptr<Skydome> skydome_;
-    std::unique_ptr<SceneTransition> Transition_;
+    std::unique_ptr<SceneTransition> transition_;
 
     bool isSceneFinished_ = false;
 

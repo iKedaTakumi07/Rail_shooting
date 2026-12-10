@@ -22,7 +22,7 @@ public:
     // passkeyを受け取るコンストラクタ
     explicit TextureManager(ConstructorKey) { }
 
-    static TextureManager* getInstance();
+    static TextureManager* GetInstance();
 
     void Finalize();
 
@@ -53,9 +53,9 @@ private:
     friend struct std::default_delete<TextureManager>;
 
 private:
-    static std::unique_ptr<TextureManager> instance;
-    SrvManager* srvManager = nullptr;
-    DirectXCommon* dxCommon = nullptr;
+    static std::unique_ptr<TextureManager> instance_;
+    SrvManager* srvManager_ = nullptr;
+    DirectXCommon* dxCommon_ = nullptr;
 
     // テクスチャデータ
     struct TextureData {
@@ -68,8 +68,8 @@ private:
     };
 
     // テクスチャデータ
-    std::unordered_map<std::string, TextureData> textureDatas;
+    std::unordered_map<std::string, TextureData> textureDatas_;
 
-    static uint32_t kSRVIndexTop;
+    static uint32_t kSRVIndexTop_;
 };
 }

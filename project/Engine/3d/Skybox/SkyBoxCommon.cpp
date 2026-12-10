@@ -1,6 +1,7 @@
 #include "SkyBoxCommon.h"
 #include "../../base/Logger.h"
 #include <cassert>
+#include <wrl/client.h>
 
 namespace MyEngine {
 SkyBoxCommon* SkyBoxCommon::GetInstance()
@@ -84,7 +85,7 @@ void SkyBoxCommon::RootSignatureInitialize(DirectXCommon* dxcommon)
 
     // バイナリを元に生成
     rootSignature_ = nullptr;
-    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), rootSignature_IID_PPV_ARGS(&rootSignature_));
+    hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature_));
     assert(SUCCEEDED(hr));
 }
 

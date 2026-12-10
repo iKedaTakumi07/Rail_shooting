@@ -49,23 +49,23 @@ public:
     void UpdateCollisions(bool includeStageObjectRoot = false);
 
     // 各get
-    StageManager* GetStageManager() const { return StageManager_.get(); }
+    StageManager* GetStageManager() const { return stageManager_.get(); }
     PlayerManager* GetPlayerManager() const { return playerManager_.get(); }
     EnemyManager* GetEnemyManager() const { return enemyManager_.get(); }
     CameraController* GetCameraController() const { return cameraController_.get(); }
     StageObjectManager* GetStageObjectManager() const { return stageObject_.get(); }
     CollisionManager* GetCollisionManager() const { return collisionManager_.get(); }
-    SceneTransition* GetTransition() const { return Transition_.get(); }
+    SceneTransition* GetTransition() const { return transition_.get(); }
     IntroUI* GetIntroUI() const { return introUI_.get(); }
     GameOverUI* GetGameOverUI() const { return gameOverUI_.get(); }
-    ClearUI* GetClearUI() const { return ClearUI_.get(); }
-    PauseUI* GetPauseUI() const { return PauseUI_.get(); }
+    ClearUI* GetClearUI() const { return clearUI_.get(); }
+    PauseUI* GetPauseUI() const { return pauseUI_.get(); }
 
 private:
     std::unique_ptr<IGamePlayState> currentState_ = nullptr;
     std::unique_ptr<IGamePlayState> pausedState_ = nullptr;
 
-    std::unique_ptr<Skybox> skydox;
+    std::unique_ptr<Skybox> skydox_;
 
     // プレイヤー
     std::unique_ptr<PlayerManager> playerManager_;
@@ -74,8 +74,8 @@ private:
 
     // カメラ管理
     std::unique_ptr<CameraController> cameraController_;
-    std::unique_ptr<Camera> PlayerMainCamera_; // プレイヤーのやつ
-    std::unique_ptr<Camera> BossCamera_; // ボス演出用
+    std::unique_ptr<Camera> playerMainCamera_; // プレイヤーのやつ
+    std::unique_ptr<Camera> bossCamera_; // ボス演出用
 
     std::unique_ptr<Skydome> skydome_;
     std::unique_ptr<IntroUI> introUI_;
@@ -83,10 +83,10 @@ private:
 
     // ステージ置物
     std::unique_ptr<StageObjectManager> stageObject_;
-    std::unique_ptr<StageManager> StageManager_;
-    std::unique_ptr<ClearUI> ClearUI_;
-    std::unique_ptr<PauseUI> PauseUI_;
-    std::unique_ptr<SceneTransition> Transition_;
+    std::unique_ptr<StageManager> stageManager_;
+    std::unique_ptr<ClearUI> clearUI_;
+    std::unique_ptr<PauseUI> pauseUI_;
+    std::unique_ptr<SceneTransition> transition_;
 
     // 当たり半テオ
     std::unique_ptr<CollisionManager> collisionManager_;
@@ -95,7 +95,7 @@ private:
     bool isSceneFinished_ = false;
 
     // 音声データ(のち音声クラス(インスタンス化)になると思われ)
-    Sound fanfare;
-    Sound clearSe;
+    Sound fanfare_;
+    Sound clearSE_;
 };
 }

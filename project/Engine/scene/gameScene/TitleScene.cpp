@@ -32,8 +32,8 @@ TitleScene::~TitleScene() = default;
 
 void TitleScene::Initialize()
 {
-    TextureLoader::getInstance()->Load(SceneAssetGroup::kCommon);
-    TextureLoader::getInstance()->Load(SceneAssetGroup::kTitle);
+    TextureLoader::GetInstance()->Load(SceneAssetGroup::kCommon);
+    TextureLoader::GetInstance()->Load(SceneAssetGroup::kTitle);
 
     Camera* mainCamera = CameraManager::GetInstance()->CreateCamera("PlayMain");
     mainCamera->SetTranslate({ 0.0f, 0.0f, -30.0f });
@@ -51,8 +51,8 @@ void TitleScene::Initialize()
     ModelManager::GetInstance()->LoadModel("human/walk.gltf");
     ModelManager::GetInstance()->LoadModel("human/sneakWalk.gltf");
 
-    Transition_ = std::make_unique<SceneTransition>();
-    Transition_->Initialize("resources/noise5.png");
+    transition_ = std::make_unique<SceneTransition>();
+    transition_->Initialize("resources/noise5.png");
 
     galaxyParticle_ = std::make_unique<GalaxyParticle>();
     galaxyParticle_->Initialize();
@@ -66,15 +66,15 @@ void TitleScene::Initialize()
     skydome_->Initialize();
     skydome_->SetTexture("resources/skydone/sky_night.png");
 
-    TitleFloating_ = std::make_unique<TitleFloating>();
-    TitleFloating_->Initialize();
-    TitleFloating_->SetStartPos(Vector3(-20.0f, 0.0f, 0.0f));
-    TitleFloating_->SetEndPos(Vector3(0.0f, 0.0f, 0.0f));
+    titleFloating_ = std::make_unique<TitleFloating>();
+    titleFloating_->Initialize();
+    titleFloating_->SetStartPos(Vector3(-20.0f, 0.0f, 0.0f));
+    titleFloating_->SetEndPos(Vector3(0.0f, 0.0f, 0.0f));
 
     meteorite_ = std::make_unique<Meteorite>();
     meteorite_->Initialize();
 
-    Transition_->Start(SceneTransition::State::kIn, 1.0f);
+    transition_->Start(SceneTransition::State::kIn, 1.0f);
 }
 
 void TitleScene::Finalize()
@@ -86,7 +86,7 @@ void TitleScene::Update()
     auto* input = Input::GetInstance();
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
     auto* camera = CameraManager::GetInstance()->GetActiveCamera();
-    CameraPos = camera->GetTranslate();
+    CameraPos_ = camera->GetTranslate();
 
 #ifdef USE_IMGUI
     if (input->TriggerKey(DIK_9)) {
@@ -103,9 +103,9 @@ void TitleScene::Update()
 
     titleUI_->Update();
     skydome_->Update();
-    TitleFloating_->Update();
+    titleFloating_->Update();
     meteorite_->Update();
-    Transition_->Update(deltaTime);
+    transition_->Update(deltaTime);
 
     if (titleUI_->GetIsEndGame()) {
         SceneManager::GetInstance()->RequestEnd();
@@ -121,37 +121,37 @@ void TitleScene::Update()
     if (!isChange) {
         if (titleUI_->GetIsStartGame() && titleSceneTransition_) {
             isChange = true;
-            Transition_->SetMask("resources/noise4.png");
-            Transition_->Start(SceneTransition::State::kOut, SceneChangeTimer);
+            transition_->SetMask("resources/noise4.png");
+            transition_->Start(SceneTransition::State::kOut, sceneChangeTimer_);
 
-            Vector3 pos = TitleFloating_->GetPosition();
-            if (TitleFloating_->GetIntro()) {
+            Vector3 pos = titleFloating_->GetPosition();
+            if (titleFloating_->GetIntro()) {
                 pos = Vector3(0.0f, 0.0f, 0.0f);
             }
             float offsetX = 20.0f;
             pos.x += offsetX;
-            TitleFloating_->SetEndPos(Vector3(pos.x, 0.0f, 0.0f));
-            TitleFloating_->SetSortie(true);
+            titleFloating_->SetEndPos(Vector3(pos.x, 0.0f, 0.0f));
+            titleFloating_->SetSortie(true);
         }
     } else {
-        SceneChangeTimer -= deltaTime;
-        if (SceneChangeTimer <= 0.0f) {
+        sceneChangeTimer_ -= deltaTime;
+        if (sceneChangeTimer_ <= 0.0f) {
             SceneManager::GetInstance()->ChangeScene("SELECT");
         }
     }
 
     // x座標だけ追尾
-    if (!TitleFloating_->GetIntro() && !TitleFloating_->GetSortie()) {
+    if (!titleFloating_->GetIntro() && !titleFloating_->GetSortie()) {
 
-        CameraPos.x = TitleFloating_->GetPosition().x;
-        CameraManager::GetInstance()->GetActiveCamera()->SetTranslate(CameraPos);
+        CameraPos_.x = titleFloating_->GetPosition().x;
+        CameraManager::GetInstance()->GetActiveCamera()->SetTranslate(CameraPos_);
     }
 
     // 星の輝きをパーティクルで再現
     particleTimer_ += deltaTime;
     if (particleTimer_ >= 0.5f) {
-        Vector3 TragetPosMax = { CameraPos.x + 100.0f, CameraPos.y + 100.0f, 200.0f };
-        Vector3 TragetPosMin = { CameraPos.x - 100.0f, CameraPos.y - 100.0f, 100.0f };
+        Vector3 TragetPosMax = { CameraPos_.x + 100.0f, CameraPos_.y + 100.0f, 200.0f };
+        Vector3 TragetPosMin = { CameraPos_.x - 100.0f, CameraPos_.y - 100.0f, 100.0f };
         galaxyParticle_->SetMaxPos(TragetPosMax);
         galaxyParticle_->SetMinPos(TragetPosMin);
 
@@ -168,7 +168,7 @@ void TitleScene::Draw()
     Object3dCommon::GetInstance()->PrepareObjectDraw();
 
     skydome_->Draw();
-    TitleFloating_->Draw();
+    titleFloating_->Draw();
     meteorite_->Draw();
 
 #ifdef USE_IMGUI

@@ -93,7 +93,7 @@ void Framework::Initialize()
 
     CameraManager::GetInstance()->CreateCamera("Default");
 
-    TextureManager::getInstance()->Initialize(dxCommon_.get(), srvManager_.get());
+    TextureManager::GetInstance()->Initialize(dxCommon_.get(), srvManager_.get());
     ModelManager::GetInstance()->Initialize(dxCommon_.get());
 
     CPUParticleManager::GetInstance()->Initialize(dxCommon_.get(), srvManager_.get());
@@ -173,7 +173,7 @@ void Framework::Finalize()
 
     CloseHandle(dxCommon_->GetfenceEvent());
 
-    TextureManager::getInstance()->Finalize();
+    TextureManager::GetInstance()->Finalize();
     ModelManager::GetInstance()->Finalize();
     CPUParticleManager::GetInstance()->Finalize();
 

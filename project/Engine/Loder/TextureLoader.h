@@ -28,7 +28,7 @@ public:
     // passkeyを受け取るコンストラクタ
     explicit TextureLoader(ConstructorKey) { }
 
-    static TextureLoader* getInstance();
+    static TextureLoader* GetInstance();
 
     TextureLoader(TextureLoader&) = delete;
     TextureLoader& operator=(TextureLoader&) = delete;
@@ -52,7 +52,7 @@ private:
     ~TextureLoader() = default;
 
 private:
-    static std::unique_ptr<TextureLoader> instance;
+    static std::unique_ptr<TextureLoader> instance_;
     // 多重読み込み防止
     std::unordered_set<SceneAssetGroup> loadedGroups_;
 };

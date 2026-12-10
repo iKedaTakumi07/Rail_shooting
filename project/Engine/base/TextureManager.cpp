@@ -5,34 +5,34 @@
 #include <filesystem>
 #include <format>
 namespace MyEngine {
-uint32_t TextureManager::kSRVIndexTop = 1;
+uint32_t TextureManager::kSRVIndexTop_ = 1;
 
-std::unique_ptr<TextureManager> TextureManager::instance = nullptr;
+std::unique_ptr<TextureManager> TextureManager::instance_ = nullptr;
 
-TextureManager* TextureManager::getInstance()
+TextureManager* TextureManager::GetInstance()
 {
-    if (instance == nullptr) {
-        instance = std::make_unique<TextureManager>(ConstructorKey());
+    if (instance_ == nullptr) {
+        instance_ = std::make_unique<TextureManager>(ConstructorKey());
     }
-    return instance.get();
+    return instance_.get();
 }
 
 void TextureManager::Finalize()
 {
-    instance = nullptr;
+    instance_ = nullptr;
 }
 
 void TextureManager::Initialize(DirectXCommon* DirectXCollision, SrvManager* srvManager)
 {
-    this->dxCommon = DirectXCollision;
-    this->srvManager = srvManager;
+    this->dxCommon_ = DirectXCollision;
+    this->srvManager_ = srvManager;
 
-    textureDatas.reserve(DirectXCommon::kMaxSRVCount_);
+    textureDatas_.reserve(DirectXCommon::kMaxSRVCount_);
 }
 
 void TextureManager::LoadTexture(const std::string& filePath)
 {
-    if (textureDatas.contains(filePath)) {
+    if (textureDatas_.contains(filePath)) {
         return;
     }
 
@@ -78,30 +78,30 @@ void TextureManager::LoadTexture(const std::string& filePath)
     assert(mipImages.GetMetadata().width > 0 && mipImages.GetMetadata().height > 0 && "Texture dimensions must be at least 1x1.");
 
     // 追加したテクスチャデータの参照を取得
-    TextureData& textureData = textureDatas[filePath];
+    TextureData& textureData = textureDatas_[filePath];
 
     textureData.filePath = filePath;
     textureData.metadata = mipImages.GetMetadata();
-    textureData.resource = dxCommon->CreateTextureResource(textureData.metadata);
+    textureData.resource = dxCommon_->CreateTextureResource(textureData.metadata);
 
     // テクスチャデータの要素数番号からSRVのインデクスを計算
-    uint32_t srvIndex = static_cast<uint32_t>(textureDatas.size() - 1) + kSRVIndexTop;
-    assert(textureDatas.size() + kSRVIndexTop < DirectXCommon::kMaxSRVCount_);
+    uint32_t srvIndex = static_cast<uint32_t>(textureDatas_.size() - 1) + kSRVIndexTop_;
+    assert(textureDatas_.size() + kSRVIndexTop_ < DirectXCommon::kMaxSRVCount_);
 
-    textureData.srvIndex = srvManager->Allocate();
-    textureData.srvHandleCPU = srvManager->GetCPUDescriptorHandle(textureData.srvIndex);
-    textureData.srvHandleGPU = srvManager->GetGPUDescriptorHandle(textureData.srvIndex);
+    textureData.srvIndex = srvManager_->Allocate();
+    textureData.srvHandleCPU = srvManager_->GetCPUDescriptorHandle(textureData.srvIndex);
+    textureData.srvHandleGPU = srvManager_->GetGPUDescriptorHandle(textureData.srvIndex);
 
     // SRVの生成
-    srvManager->CreateSRVforTexture2D(textureData.srvIndex, textureData.resource.Get(), textureData.metadata, UINT(textureData.metadata.mipLevels));
+    srvManager_->CreateSRVforTexture2D(textureData.srvIndex, textureData.resource.Get(), textureData.metadata, UINT(textureData.metadata.mipLevels));
 
-    dxCommon->UploadTextureData(textureData.resource, mipImages);
+    dxCommon_->UploadTextureData(textureData.resource, mipImages);
 }
 
 void TextureManager::FlushUploads()
 {
-    if (dxCommon) {
-        dxCommon->FlushTextureUploads();
+    if (dxCommon_) {
+        dxCommon_->FlushTextureUploads();
     }
 }
 
@@ -109,7 +109,7 @@ uint32_t TextureManager::GetTextureIndexByFilePath(const std::string& filePath)
 {
     // 読み込み済みテクスチャを検索
 
-    if (textureDatas.contains(filePath)) {
+    if (textureDatas_.contains(filePath)) {
         uint32_t textureIndex = GetSrvIndex(filePath);
         return textureIndex;
     }
@@ -120,19 +120,19 @@ uint32_t TextureManager::GetTextureIndexByFilePath(const std::string& filePath)
 
 D3D12_GPU_DESCRIPTOR_HANDLE TextureManager::GetSrvHandelGPU(const std::string& filePath)
 {
-    TextureData& textureData = textureDatas[filePath];
+    TextureData& textureData = textureDatas_[filePath];
     return textureData.srvHandleGPU;
 }
 
 uint32_t TextureManager::GetSrvIndex(const std::string& filePath)
 {
-    TextureData& textureData = textureDatas[filePath];
+    TextureData& textureData = textureDatas_[filePath];
     return textureData.srvIndex;
 }
 
 const DirectX::TexMetadata& TextureManager::GetMetadata(const std::string& filePath)
 {
-    TextureData& textureData = textureDatas[filePath];
+    TextureData& textureData = textureDatas_[filePath];
     return textureData.metadata;
 }
 }

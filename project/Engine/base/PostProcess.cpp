@@ -35,7 +35,7 @@ void PostProcess::Initialize(DirectXCommon* dxcommon, SrvManager* srvManager)
 
     AddMaskTexture("resources/noise0.png");
     AddMaskTexture("resources/noise1.png");
-    TextureManager::getInstance()->FlushUploads(); // ここはしゃあないのでそのままアップロード
+    TextureManager::GetInstance()->FlushUploads(); // ここはしゃあないのでそのままアップロード
 
     // 最初は0番目のテクスチャを選択状態にする
     maskTextureFilePath_ = maskTexturePaths_[selectedMaskIndex_];
@@ -425,7 +425,7 @@ void PostProcess::DrawDissolve()
 
     cmd->SetGraphicsRootDescriptorTable(0, srvHandle_);
     cmd->SetGraphicsRootConstantBufferView(1, dissolveBuffer_->GetGPUVirtualAddress());
-    cmd->SetGraphicsRootDescriptorTable(2, TextureManager::getInstance()->GetSrvHandelGPU(maskTextureFilePath_));
+    cmd->SetGraphicsRootDescriptorTable(2, TextureManager::GetInstance()->GetSrvHandelGPU(maskTextureFilePath_));
 
     cmd->DrawInstanced(3, 1, 0, 0);
 }
@@ -618,8 +618,8 @@ void PostProcess::AddMaskTexture(const std::string& filePath)
 
     if (it == maskTexturePaths_.end()) {
         // 1. TextureManagerでテクスチャを読み込む（GPUへの書き込み）
-        TextureManager::getInstance()->LoadTexture(filePath);
-        TextureManager::getInstance()->FlushUploads();
+        TextureManager::GetInstance()->LoadTexture(filePath);
+        TextureManager::GetInstance()->FlushUploads();
 
         // 2. ImGuiなどの選択リスト（std::vector）にパスを書き込む
         maskTexturePaths_.push_back(filePath);

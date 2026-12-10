@@ -27,19 +27,19 @@ public:
     void SetGraphicsRootDescriptorTable(UINT RootParameterIndex, uint32_t srvIndex);
 
     // getter
-    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> GetdescriptorHeap() const { return descriptorHeap; };
+    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> GetdescriptorHeap() const { return descriptorHeap_; };
 
 private:
-    DirectXCommon* directXCommon = nullptr;
+    DirectXCommon* directXCommon_ = nullptr;
 
     // 次使用するやつ
-    uint32_t useIndex = 0;
+    uint32_t useIndex_ = 0;
 
     // 最大SRV数
-    static const uint32_t kMaxSRVCount;
+    static const uint32_t kMaxSRVCount_;
     // SRV用のデスクリプタサイズ
-    uint32_t descriptorSize;
+    uint32_t descriptorSize_;
     // SRV用デスクリプタヒープ
-    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> descriptorHeap;
+    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> descriptorHeap_;
 };
 }

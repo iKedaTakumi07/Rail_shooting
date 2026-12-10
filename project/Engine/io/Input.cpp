@@ -18,11 +18,11 @@ void Input::Initialize()
 {
     winApp_ = WinApp::GetInstance();
 
-    HRESULT result = DirectInput8Create(winApp_->GetHInstance(), DIRECTINPUT_VERSION, IID_IDirectInput8, (void**)&directInput, nullptr);
+    HRESULT result = DirectInput8Create(winApp_->GetHInstance(), DIRECTINPUT_VERSION, IID_IDirectInput8, (void**)&directInput_, nullptr);
     assert(SUCCEEDED(result));
 
     // キーボードデバイスの生成
-    result = directInput->CreateDevice(GUID_SysKeyboard, &keyboard_, NULL);
+    result = directInput_->CreateDevice(GUID_SysKeyboard, &keyboard_, NULL);
     assert(SUCCEEDED(result));
 
     // 入力データ形式のセット
@@ -42,7 +42,7 @@ void Input::Initialize()
 void Input::Update()
 {
     // 前回のキーを保存
-    memcpy(prevKey, key_, sizeof(key_));
+    memcpy(prevKey_, key_, sizeof(key_));
 
     // キーボード入力を取得
     HRESULT result = keyboard_->Acquire();
@@ -79,7 +79,7 @@ bool Input::PushKey(BYTE keyNumber) const
 
 bool Input::TriggerKey(BYTE keyNumber) const
 {
-    if (!prevKey[keyNumber] && key_[keyNumber]) {
+    if (!prevKey_[keyNumber] && key_[keyNumber]) {
         return true;
     }
 
@@ -136,18 +136,18 @@ Vector2 Input::NormalizeStick(SHORT x, SHORT y, SHORT deadZone) const
     if (std::abs(normalizedX) < deadZone) {
         normalizedX = 0.0f;
     } else if (normalizedX > 0.0f) {
-        normalizedX = (normalizedX - deadZone) / (kThumbStickPositiveMax - deadZone);
+        normalizedX = (normalizedX - deadZone) / (kThumbStickPositiveMax_ - deadZone);
     } else {
-        normalizedX = (normalizedX + deadZone) / (kThumbStickNegativeMax - deadZone);
+        normalizedX = (normalizedX + deadZone) / (kThumbStickNegativeMax_ - deadZone);
     }
 
     // Y軸
     if (std::abs(normalizedY) < deadZone) {
         normalizedY = 0.0f;
     } else if (normalizedY > 0.0f) {
-        normalizedY = (normalizedY - deadZone) / (kThumbStickPositiveMax - deadZone);
+        normalizedY = (normalizedY - deadZone) / (kThumbStickPositiveMax_ - deadZone);
     } else {
-        normalizedY = (normalizedY + deadZone) / (kThumbStickNegativeMax - deadZone);
+        normalizedY = (normalizedY + deadZone) / (kThumbStickNegativeMax_ - deadZone);
     }
     return { std::clamp(normalizedX, -1.0f, 1.0f), std::clamp(normalizedY, -1.0f, 1.0f) };
 }
@@ -155,7 +155,7 @@ Vector2 Input::NormalizeStick(SHORT x, SHORT y, SHORT deadZone) const
 void Input::UpdateLastInputDevice()
 {
     // 記録
-    m_preLastDevice = m_lastDevice;
+    preLastDevice_ = lastDevice_;
 
     // キーボードのいずれかが押されているのならば
     bool hasKeyboardInput = false;
@@ -180,9 +180,9 @@ void Input::UpdateLastInputDevice()
 
     // 最終入力更新
     if (hasPadInput) {
-        m_lastDevice = InputDeviceType::XInput;
+        lastDevice_ = InputDeviceType::XInput;
     } else if (hasKeyboardInput) {
-        m_lastDevice = InputDeviceType::DirectInput;
+        lastDevice_ = InputDeviceType::DirectInput;
     }
 }
 
@@ -195,7 +195,7 @@ float Input::GetLeftTrigger() const
     if (trigger < XINPUT_GAMEPAD_TRIGGER_THRESHOLD) {
         return 0.0f;
     }
-    return static_cast<float>(trigger - XINPUT_GAMEPAD_TRIGGER_THRESHOLD) / (kTriggerMax - XINPUT_GAMEPAD_TRIGGER_THRESHOLD);
+    return static_cast<float>(trigger - XINPUT_GAMEPAD_TRIGGER_THRESHOLD) / (kTriggerMax_ - XINPUT_GAMEPAD_TRIGGER_THRESHOLD);
 }
 
 float Input::GetRightTrigger() const
@@ -207,6 +207,6 @@ float Input::GetRightTrigger() const
     if (trigger < XINPUT_GAMEPAD_TRIGGER_THRESHOLD) {
         return 0.0f;
     }
-    return static_cast<float>(trigger - XINPUT_GAMEPAD_TRIGGER_THRESHOLD) / (kTriggerMax - XINPUT_GAMEPAD_TRIGGER_THRESHOLD);
+    return static_cast<float>(trigger - XINPUT_GAMEPAD_TRIGGER_THRESHOLD) / (kTriggerMax_ - XINPUT_GAMEPAD_TRIGGER_THRESHOLD);
 }
 }

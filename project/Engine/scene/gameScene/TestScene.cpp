@@ -54,15 +54,15 @@ void TestScene::Initialize()
 
     CameraManager::GetInstance()->SetActiveCamera("PlayMain");
 
-    TextureManager::getInstance()->LoadTexture("resources/rostock_laage_airport_4k.dds");
-    TextureManager::getInstance()->LoadTexture("resources/uvChecker.png");
-    TextureManager::getInstance()->LoadTexture("resources/grass.png");
-    TextureManager::getInstance()->LoadTexture("resources/AnimatedCube_BaseColor.png");
-    TextureManager::getInstance()->LoadTexture("resources/AnimatedCube_MetallicRoughness.png");
-    TextureManager::getInstance()->LoadTexture("resources/simpleSkin/uvChecker.png");
-    TextureManager::getInstance()->LoadTexture("resources/human/white.png");
-    TextureManager::getInstance()->LoadTexture("resources/circle2.png");
-    TextureManager::getInstance()->FlushUploads();
+    TextureManager::GetInstance()->LoadTexture("resources/rostock_laage_airport_4k.dds");
+    TextureManager::GetInstance()->LoadTexture("resources/uvChecker.png");
+    TextureManager::GetInstance()->LoadTexture("resources/grass.png");
+    TextureManager::GetInstance()->LoadTexture("resources/AnimatedCube_BaseColor.png");
+    TextureManager::GetInstance()->LoadTexture("resources/AnimatedCube_MetallicRoughness.png");
+    TextureManager::GetInstance()->LoadTexture("resources/simpleSkin/uvChecker.png");
+    TextureManager::GetInstance()->LoadTexture("resources/human/white.png");
+    TextureManager::GetInstance()->LoadTexture("resources/circle2.png");
+    TextureManager::GetInstance()->FlushUploads();
 
     ModelManager::GetInstance()->LoadModel("axis.obj");
     ModelManager::GetInstance()->LoadModel("terrain.obj");
