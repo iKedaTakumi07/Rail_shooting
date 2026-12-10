@@ -578,11 +578,91 @@ void Player::HoverUpdate(float length)
     transform_.rotate.y = basetransform_.rotate.y;
 }
 
+void Player::SearchBreakObjectLockon(const MyEngine::Vector3& forwardDir, float& maxDot, uint32_t& outId, int& outIndex, LockonTargetType& outType) const
+{
+    if (stageObjectManager_ == nullptr) {
+        return;
+    }
+
+    for (const auto& obj : stageObjectManager_->GetstageObjects()) {
+        uint32_t id = obj->GetId();
+        // IDとクラス名("breakObject")から座標を取得。breakObject以外や死亡済みならcontinue
+        auto posOpt = stageObjectManager_->GetPositionById(id, "breakObject");
+        if (!posOpt.has_value()) {
+            continue;
+        }
+
+        Vector3 targetPos = posOpt.value();
+        Vector3 toObj = {
+            targetPos.x - basetransform_.translate.x,
+            targetPos.y - basetransform_.translate.y,
+            targetPos.z - basetransform_.translate.z
+        };
+
+        float dist = std::sqrt(toObj.x * toObj.x + toObj.y * toObj.y + toObj.z * toObj.z);
+        if (dist > status_.chargeReticleDist || dist <= 0.0f) {
+            continue;
+        }
+
+        toObj.x /= dist;
+        toObj.y /= dist;
+        toObj.z /= dist;
+
+        float dot = forwardDir.x * toObj.x + forwardDir.y * toObj.y + forwardDir.z * toObj.z;
+        if (dot > maxDot) {
+            maxDot = dot;
+            outId = id;
+            outIndex = 0;
+            outType = LockonTargetType::kBreakObject;
+        }
+    }
+}
+
+void Player::SearchEnemyLockon(const MyEngine::Vector3& forwardDir, float& maxDot, uint32_t& outId, int& outIndex, LockonTargetType& outType) const
+{
+    if (enemyManager_ == nullptr) {
+        return;
+    }
+
+    for (const auto& enemy : enemyManager_->GetEnemyes()) {
+        if (!enemy->GetIsAvile()) {
+            continue; // 死んでいるやつはスルー
+        }
+
+        std::vector<Vector3> targetPositions = enemy->GetTargetPositions();
+        for (int i = 0; i < static_cast<int>(targetPositions.size()); ++i) {
+            Vector3 toEnemy = {
+                targetPositions[i].x - basetransform_.translate.x,
+                targetPositions[i].y - basetransform_.translate.y,
+                targetPositions[i].z - basetransform_.translate.z
+            };
+
+            float dist = std::sqrt(toEnemy.x * toEnemy.x + toEnemy.y * toEnemy.y + toEnemy.z * toEnemy.z);
+            if (dist > status_.chargeReticleDist || dist <= 0.0f) {
+                continue;
+            }
+
+            toEnemy.x /= dist;
+            toEnemy.y /= dist;
+            toEnemy.z /= dist;
+
+            // 内積で近い敵を探す
+            float dot = forwardDir.x * toEnemy.x + forwardDir.y * toEnemy.y + forwardDir.z * toEnemy.z;
+            if (dot > maxDot) {
+                maxDot = dot;
+                outId = enemy->GetId();
+                outIndex = i; // 対象のパーツ番号を保存
+                outType = LockonTargetType::kEnemy;
+            }
+        }
+    }
+}
+
 void Player::BulletUpdate()
 {
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
 
-    // バクとる
+    // 前方ベクトル
     Vector3 forwardDir = GetForwardDirection(basetransform_.rotate);
 
     // ベクトルの正規化
@@ -613,93 +693,29 @@ void Player::BulletUpdate()
         LockonTargetType bestCandidateType = LockonTargetType::kNone;
         float maxDot = status_.lockonAngleThreshold;
 
-        if (stageObjectManager_ != nullptr) {
-            for (const auto& obj : stageObjectManager_->GetstageObjects()) {
-                uint32_t id = obj->GetId();
-                // IDとクラス名("breakObject")から座標を取得。breakObject以外や死亡済みならcontinue
-                auto posOpt = stageObjectManager_->GetPositionById(id, "breakObject");
-                if (!posOpt.has_value()) {
-                    continue;
-                }
+        // 1. 破壊可能オブジェクトのロックオン検索
+        SearchBreakObjectLockon(forwardDir, maxDot, bestCandidateId, bestCandidateIndex, bestCandidateType);
 
-                Vector3 targetPos = posOpt.value();
-                Vector3 toObj = {
-                    targetPos.x - basetransform_.translate.x,
-                    targetPos.y - basetransform_.translate.y,
-                    targetPos.z - basetransform_.translate.z
-                };
-
-                float dist = std::sqrt(toObj.x * toObj.x + toObj.y * toObj.y + toObj.z * toObj.z);
-                if (dist > status_.chargeReticleDist || dist <= 0.0f) {
-                    continue;
-                }
-
-                toObj.x /= dist;
-                toObj.y /= dist;
-                toObj.z /= dist;
-
-                float dot = forwardDir.x * toObj.x + forwardDir.y * toObj.y + forwardDir.z * toObj.z;
-                if (dot > maxDot) {
-                    maxDot = dot;
-                    bestCandidateId = id;
-                    bestCandidateIndex = 0;
-                    bestCandidateType = LockonTargetType::kBreakObject;
-                }
-            }
-        }
-
-        // エラー回避
-        if (enemyManager_ != nullptr) {
-            for (const auto& enemy : enemyManager_->GetEnemyes()) {
-                if (!enemy->GetIsAvile())
-                    continue; // 死んでいるやつはする―
-
-                std::vector<Vector3> targetPositions = enemy->GetTargetPositions();
-                for (int i = 0; i < targetPositions.size(); ++i) {
-                    // ベクトル
-                    Vector3 toEnemy = {
-                        targetPositions[i].x - basetransform_.translate.x,
-                        targetPositions[i].y - basetransform_.translate.y,
-                        targetPositions[i].z - basetransform_.translate.z
-                    };
-
-                    // 正規化
-
-                    float dist = std::sqrt(toEnemy.x * toEnemy.x + toEnemy.y * toEnemy.y + toEnemy.z * toEnemy.z);
-                    if (dist > status_.chargeReticleDist || dist <= 0.0f) {
-                        continue;
-                    }
-
-                    toEnemy.x /= dist;
-                    toEnemy.y /= dist;
-                    toEnemy.z /= dist;
-
-                    // 内積で近い敵を探し
-                    float dot = forwardDir.x * toEnemy.x + forwardDir.y * toEnemy.y + forwardDir.z * toEnemy.z;
-                    if (dot > maxDot) {
-                        maxDot = dot;
-
-                        bestCandidateId = enemy->GetId();
-                        bestCandidateIndex = i; // 対象のパーツ番号を保存
-                    }
-                }
-            }
-        }
+        // 2. 敵のロックオン検索
+        SearchEnemyLockon(forwardDir, maxDot, bestCandidateId, bestCandidateIndex, bestCandidateType);
 
         // ロックオン対象の更新
         if (bestCandidateId != 0) {
             keepLookOnId_ = bestCandidateId;
             keepLookOnIndex_ = bestCandidateIndex;
+            keepLookOnType_ = bestCandidateType;
             lockonTargetId_ = bestCandidateId;
             lockonTargetIndex_ = bestCandidateIndex;
+            lockonTargetType_ = bestCandidateType;
         } else {
             lockonTargetId_ = keepLookOnId_;
             lockonTargetIndex_ = keepLookOnIndex_;
+            lockonTargetType_ = keepLookOnType_;
         }
 
         BulletCharge();
     } else {
-        // チャージ時間が満たしているならちゃ―初
+        // チャージ時間が満たしているなら発射
         if (chargeTimer_ >= status_.chargeTime) {
             auto playerbullet = std::make_unique<PlayerBullet>();
             playerbullet->Initialize(camera_, basetransform_.translate, basetransform_.rotate);
@@ -716,7 +732,7 @@ void Player::BulletUpdate()
             coolTime_ = status_.shotCoolTime;
 
         } else if (chargeTimer_ > 0.0f && coolTime_ <= 0.0f) {
-            // チャージ時間未達なら通常化
+            // チャージ時間未達なら通常弾
             auto playerbullet = std::make_unique<PlayerBullet>();
             playerbullet->Initialize(camera_, basetransform_.translate, basetransform_.rotate);
             playerBullets_.push_back(std::move(playerbullet));
@@ -727,6 +743,8 @@ void Player::BulletUpdate()
         chargeTimer_ = 0.0f;
         lockonTargetId_ = 0;
         keepLookOnId_ = 0;
+        lockonTargetType_ = LockonTargetType::kNone;
+        keepLookOnType_ = LockonTargetType::kNone;
         isChargeLocked_ = false;
     }
 
