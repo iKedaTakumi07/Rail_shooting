@@ -1,30 +1,30 @@
-#include "pauseUI.h"
+#include "PauseUI.h"
 #include "../Engine/2d/Sprite.h"
 #include "../Engine/base/PostProcess.h"
 #include "../Engine/io/Input.h"
 #include "../Engine/scene/SceneManager.h"
 
 using namespace MyEngine;
-void pauseUI::Initialize()
+void PauseUI::Initialize()
 {
     PauseUI1 = std::make_unique<Sprite>();
     PauseUI1->Initialize("resources/UI/PauseUI1.png");
-    PauseUI1->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 8.0f * 1.0f));
+    PauseUI1->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 1.0f));
     PauseUI1->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     GameReturn = std::make_unique<Sprite>();
     GameReturn->Initialize("resources/UI/PauseUI2.png");
-    GameReturn->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 8.0f * 3.0f));
+    GameReturn->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 3.0f));
     GameReturn->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     Reset = std::make_unique<Sprite>();
     Reset->Initialize("resources/UI/PauseUI3.png");
-    Reset->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 8.0f * 5.0f));
+    Reset->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 5.0f));
     Reset->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     ReturnSelect = std::make_unique<Sprite>();
     ReturnSelect->Initialize("resources/UI/PauseUI4.png");
-    ReturnSelect->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 8.0f * 7.0f));
+    ReturnSelect->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 7.0f));
     ReturnSelect->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     gameReturnBaseSize_ = GameReturn->GetSize();
@@ -37,7 +37,7 @@ void pauseUI::Initialize()
     Speed = 0.5f;
 }
 
-void pauseUI::Update()
+void PauseUI::Update()
 {
     auto* input = Input::GetInstance();
 
@@ -63,11 +63,11 @@ void pauseUI::Update()
     ReturnSelect->Update();
 }
 
-void pauseUI::Draw()
+void PauseUI::Draw()
 {
 }
 
-void pauseUI::SpritDraw()
+void PauseUI::SpritDraw()
 {
     if (isPause) {
         PauseUI1->Draw();
@@ -77,7 +77,7 @@ void pauseUI::SpritDraw()
     }
 }
 
-void pauseUI::PauseUpdate()
+void PauseUI::PauseUpdate()
 {
     auto* input = Input::GetInstance();
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
@@ -89,7 +89,7 @@ void pauseUI::PauseUpdate()
     }
 
     switch (nowChoice) {
-    case pauseUI::State::kGameReturn:
+    case PauseUI::State::kGameReturn:
 
         GameReturn->SetSize(Vector2(gameReturnBaseSize_.x * Size, gameReturnBaseSize_.y * Size));
         Reset->SetSize(resetBaseSize_);
@@ -113,7 +113,7 @@ void pauseUI::PauseUpdate()
             nowChoice = State::kNull;
         }
         break;
-    case pauseUI::State::kReset:
+    case PauseUI::State::kReset:
         GameReturn->SetSize(gameReturnBaseSize_);
         Reset->SetSize(Vector2(resetBaseSize_.x * Size, resetBaseSize_.y * Size));
         ReturnSelect->SetSize(returnSelectBaseSize_);
@@ -141,7 +141,7 @@ void pauseUI::PauseUpdate()
             nowChoice = State::kReturnSelect;
         }
         break;
-    case pauseUI::State::kReturnSelect:
+    case PauseUI::State::kReturnSelect:
         GameReturn->SetSize(gameReturnBaseSize_);
         Reset->SetSize(resetBaseSize_);
         ReturnSelect->SetSize(Vector2(returnSelectBaseSize_.x * Size, returnSelectBaseSize_.y * Size));

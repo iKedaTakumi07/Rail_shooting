@@ -5,7 +5,7 @@ namespace MyEngine {
 class Sprite;
 }
 
-class pauseUI {
+class PauseUI {
 public:
     enum class State {
         kNull = -1,

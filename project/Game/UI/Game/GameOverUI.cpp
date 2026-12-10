@@ -9,24 +9,24 @@ void GameOverUI::Initialize()
 
     GameOver = std::make_unique<Sprite>();
     GameOver->Initialize("resources/UI/Game/GameOverUI.png");
-    GameOver->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 8.0f * 3.0f));
+    GameOver->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 3.0f));
     GameOver->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     RetirementUI = std::make_unique<Sprite>();
     RetirementUI->Initialize("resources/UI/Game/RetirementUI.png");
-    RetirementUI->SetPosition(Vector2(WinApp::KClientWidth / 4.0f, WinApp::KClientHeight / 8.0f * 5.0f));
+    RetirementUI->SetPosition(Vector2(WinApp::kClientWidth / 4.0f, WinApp::kClientHeight / 8.0f * 5.0f));
     RetirementUI->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     RetryUI = std::make_unique<Sprite>();
     RetryUI->Initialize("resources/UI/Game/RetryUI.png");
-    RetryUI->SetPosition(Vector2(WinApp::KClientWidth / 4.0f * 3.0f, WinApp::KClientHeight / 8.0f * 5.0f));
+    RetryUI->SetPosition(Vector2(WinApp::kClientWidth / 4.0f * 3.0f, WinApp::kClientHeight / 8.0f * 5.0f));
     RetryUI->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     phase_ = Phase::kNone;
     timer_ = 0.0f;
 
-    baseGameOverPos = Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 8.0f * 3.0f);
-    endGameOverPos = Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 16.0f * 3.0f);
+    baseGameOverPos = Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 3.0f);
+    endGameOverPos = Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 16.0f * 3.0f);
 }
 
 void GameOverUI::Start(bool isInstantExplosion)

@@ -4,7 +4,7 @@
 #include "../../OnCollison/Collider.h"
 #include "../../Particle/ExplosionParticle.h"
 #include "../../Particle/PlayerPowerUnitLaser.h"
-#include "../../Particle/blackSmokeParticle.h"
+#include "../../Particle/BlackSmokeParticle.h"
 #include "../PlayerBullet.h"
 #include "../PlayerState.h"
 #include "../UI/PlayerHUD.h"
@@ -26,9 +26,9 @@ class Object3d;
 class Player : public Collider {
 public:
     enum class LockonTargetType {
-        None,
-        BreakObject,
-        Enemy,
+        kNone,
+        kBreakObject,
+        kEnemy,
     };
 
     void Initialize();
@@ -167,8 +167,8 @@ private:
 
     float chargeTimer_ = 0.0f; // チャージ時間
 
-    LockonTargetType lockonTargetType_ = LockonTargetType::None;
-    LockonTargetType keepLookOnType_ = LockonTargetType::None;
+    LockonTargetType lockonTargetType_ = LockonTargetType::kNone;
+    LockonTargetType keepLookOnType_ = LockonTargetType::kNone;
     uint32_t lockonTargetId_ = 0; // ロックオン対象
     int lockonTargetIndex_ = 0; // ロックオン対象のパーツ番号
     uint32_t keepLookOnId_ = 0; // ロックオン範囲内に敵がいない時の最後にロックオンした敵

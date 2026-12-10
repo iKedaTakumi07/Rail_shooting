@@ -12,8 +12,8 @@
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI/Game/GameOverUI.h"
 #include "../../../Game/UI/Game/IntroUI.h"
-#include "../../../Game/UI/Game/pauseUI.h"
-#include "../../../Game/UI/Result/clearUI.h"
+#include "../../../Game/UI/Game/PauseUI.h"
+#include "../../../Game/UI/Result/ClearUI.h"
 #include "../../../Game/stage/StageManager.h"
 #include "../../../Game/stage/StageObjectManager.h"
 #include <memory>
@@ -215,7 +215,7 @@ void PauseState::Update(GamePlayScene& scene, float deltaTime)
     if (pauseUI->GetSelectOrder()) {
         if (!isChange_ && !isReset_) {
             isChange_ = true;
-            scene.GetTransition()->Start(SceneTransition::State::Out, 0.5f);
+            scene.GetTransition()->Start(SceneTransition::State::kOut, 0.5f);
         }
 
         changeTimer_ -= deltaTime;
@@ -244,8 +244,8 @@ void ClearState::Update(GamePlayScene& scene, float deltaTime)
     scene.GetPlayerManager()->UpdateClear();
 
     auto* transition = scene.GetTransition();
-    if (clearTimer_ >= 4.0f && transition->GetState() == SceneTransition::State::None) {
-        transition->Start(SceneTransition::State::Out, 1.0f);
+    if (clearTimer_ >= 4.0f && transition->GetState() == SceneTransition::State::kNone) {
+        transition->Start(SceneTransition::State::kOut, 1.0f);
     }
 
     transition->Update(deltaTime);

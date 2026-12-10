@@ -1,5 +1,5 @@
 #pragma once
-#include "baseObject.h"
+#include "BaseObject.h"
 class MoveObject : public BaseObject {
 public:
     void Initialize(const MyEngine::Vector3& pos, const MyEngine::Vector3& scale) override;

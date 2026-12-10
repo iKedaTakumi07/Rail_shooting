@@ -3,8 +3,8 @@
 #include "../../../Game/Particle/GalaxyParticle.h"
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI/Select/SelectUIObject.h"
-#include "../../../Game/UI/Select/stageSelectUI.h"
-#include "../../../Game/stage/skydome.h"
+#include "../../../Game/UI/Select/StageSelectUI.h"
+#include "../../../Game/stage/Skydome.h"
 #include "../../2d/SpriteCommon.h"
 #include "../../3d/CPUParticle/CPUParticleManager.h"
 #include "../../3d/Camera.h"
@@ -42,10 +42,10 @@ void SelectScene::Initialize()
     selectUIObject_ = std::make_unique<SelectUIObject>();
     selectUIObject_->Initialize();
 
-    stageSelectUI_ = std::make_unique<stageSelectUI>();
+    stageSelectUI_ = std::make_unique<StageSelectUI>();
     stageSelectUI_->Initialize(selectUIObject_.get());
 
-    skydome_ = std::make_unique<skydome>();
+    skydome_ = std::make_unique<Skydome>();
     skydome_->Initialize();
     skydome_->SetTexture("resources/skydone/sky_night.png");
 
@@ -60,7 +60,7 @@ void SelectScene::Update()
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
     auto* camera = CameraManager::GetInstance()->GetActiveCamera();
 
-    selectUIObject_->Update(deltaTime, stageSelectUI_->GetState() == stageSelectUI::State::kSortie);
+    selectUIObject_->Update(deltaTime, stageSelectUI_->GetState() == StageSelectUI::State::kSortie);
     stageSelectUI_->Update(deltaTime);
     skydome_->Update();
 

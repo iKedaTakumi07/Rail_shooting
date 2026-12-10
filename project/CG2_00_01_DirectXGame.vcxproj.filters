@@ -279,7 +279,7 @@
     <ClCompile Include="Game\Particle\ChargeParticle.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\UI\Game\pauseUI.cpp">
+    <ClCompile Include="Game\UI\Game\PauseUI.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\Enemy\Bullet\LaserBeamBullet.cpp">
@@ -288,7 +288,7 @@
     <ClCompile Include="Game\Enemy\Normal\LaserEnemy.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\UI\Result\clearUI.cpp">
+    <ClCompile Include="Game\UI\Result\ClearUI.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\SceneTransition.cpp">
@@ -300,13 +300,13 @@
     <ClCompile Include="Game\Loder\GameScoreManager.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\stage\skydome.cpp">
+    <ClCompile Include="Game\stage\Skydome.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Engine\scene\gameScene\TestScene.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\UI\Select\stageSelectUI.cpp">
+    <ClCompile Include="Game\UI\Select\StageSelectUI.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\Player\MainBody\TitleFloating.cpp">
@@ -659,7 +659,7 @@
     <ClInclude Include="Game\Particle\ChargeParticle.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\UI\Game\pauseUI.h">
+    <ClInclude Include="Game\UI\Game\PauseUI.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\Enemy\Bullet\LaserBeamBullet.h">
@@ -668,7 +668,7 @@
     <ClInclude Include="Game\Enemy\Normal\LaserEnemy.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\UI\Result\clearUI.h">
+    <ClInclude Include="Game\UI\Result\ClearUI.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\SceneTransition.h">
@@ -680,13 +680,13 @@
     <ClInclude Include="Game\Loder\GameScoreManager.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\stage\skydome.h">
+    <ClInclude Include="Game\stage\Skydome.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Engine\scene\gameScene\TestScene.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\UI\Select\stageSelectUI.h">
+    <ClInclude Include="Game\UI\Select\StageSelectUI.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\Player\MainBody\TitleFloating.h">

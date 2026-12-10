@@ -29,7 +29,7 @@
 #include "../../../Game/Particle/HitParticle.h"
 #include "../../../Game/Particle/LaserParticle.h"
 #include "../../../Game/Player/MainBody/Player.h"
-#include "../../../Game/stage/skydome.h"
+#include "../../../Game/stage/Skydome.h"
 #include "../../3d/CameraManager.h"
 #include "math.h"
 

@@ -8,8 +8,8 @@
 
 #include "../OnCollison/Collider.h"
 #include "../Particle/LaserParticle.h"
-#include "../Particle/chargeParticle.h"
-#include "../Particle/player/shockWaveParticle.h"
+#include "../Particle/ChargeParticle.h"
+#include "../Particle/player/ShockWaveParticle.h"
 
 namespace MyEngine {
 class Camera;

@@ -1,4 +1,4 @@
-#include "skydome.h"
+#include "Skydome.h"
 #include "../../Engine/3d/CameraManager.h"
 #include "../../Engine/3d/ModelManager.h"
 #include "../../Engine/3d/Object3d.h"
@@ -7,7 +7,7 @@
 
 using namespace MyEngine;
 
-void skydome::Initialize()
+void Skydome::Initialize()
 {
 
     ModelManager::GetInstance()->LoadModel("skydone/skydome.obj");
@@ -31,7 +31,7 @@ void skydome::Initialize()
     Object3d_->SetRotate(transform_.rotate);
 }
 
-void skydome::Update()
+void Skydome::Update()
 {
     // 天球の外に出ないように調整
     Vector3 pos = camera_->GetTranslate();
@@ -40,12 +40,12 @@ void skydome::Update()
     Object3d_->Update();
 }
 
-void skydome::Draw()
+void Skydome::Draw()
 {
     Object3d_->Draw();
 }
 
-void skydome::SetTexture(const std::string& maskTexturePath) const
+void Skydome::SetTexture(const std::string& maskTexturePath) const
 {
     TextureManager::getInstance()->LoadTexture(maskTexturePath);
     ObjectModel->SetTextureFilePath(maskTexturePath);

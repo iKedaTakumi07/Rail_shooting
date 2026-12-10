@@ -1,4 +1,4 @@
-#include "sonicBoomParticle.h"
+#include "SonicBoomParticle.h"
 #include "../../Engine/3d/CPUParticle/CPUParticleManager.h"
 #include "../../Engine/base/Math.h"
 #include <cmath>

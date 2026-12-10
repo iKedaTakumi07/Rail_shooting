@@ -5,7 +5,7 @@
 #include <memory>
 class ResultObject;
 class ResultUI;
-class skydome;
+class Skydome;
 
 namespace MyEngine {
 class ResultScene : public BaseScene {
@@ -39,7 +39,7 @@ private:
 
     std::unique_ptr<ResultObject> resultObject_;
     std::unique_ptr<ResultUI> ResultUI_;
-    std::unique_ptr<skydome> skydome_;
+    std::unique_ptr<Skydome> skydome_;
     std::unique_ptr<SceneTransition> Transition_;
 
     bool isSceneFinished_ = false;

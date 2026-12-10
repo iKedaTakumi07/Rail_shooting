@@ -46,25 +46,25 @@ void WinApp::Initialize()
     timeBeginPeriod(1);
 
     // ウィンドウプロ―ジャ
-    wc.lpfnWndProc = Windowproc;
+    wc_.lpfnWndProc = Windowproc;
     // ウィンドウクラス名(なんでもよし)
-    wc.lpszClassName = L"CG2WindowClass";
+    wc_.lpszClassName = L"CG2WindowClass";
     // インスタンスハンドル
-    wc.hInstance = GetModuleHandle(nullptr);
+    wc_.hInstance = GetModuleHandle(nullptr);
     // カーソル
-    wc.hCursor = LoadCursor(nullptr, IDC_ARROW);
+    wc_.hCursor = LoadCursor(nullptr, IDC_ARROW);
     // ウィンドウクラスを登録する
-    RegisterClass(&wc);
+    RegisterClass(&wc_);
 
     // ウィンドウサイズを表す構造体にクライアント領域を入れる
-    RECT wrc = { 0, 0, KClientWidth, KClientHeight };
+    RECT wrc = { 0, 0, kClientWidth, kClientHeight };
 
     // クライアント領域を元に実際のサイズをwrcを変更してもらう
     AdjustWindowRect(&wrc, WS_OVERLAPPEDWINDOW, false);
 
     // ウィンドウの作成
-    hwnd = CreateWindow(
-        wc.lpszClassName, // 利用するクラス名
+    hwnd_ = CreateWindow(
+        wc_.lpszClassName, // 利用するクラス名
         L"レイルシューティング", // タイトルバーの文字
         WS_OVERLAPPEDWINDOW, // よく見るウィンドウスタイル
         CW_USEDEFAULT, // 座標X表示
@@ -72,10 +72,10 @@ void WinApp::Initialize()
         wrc.right - wrc.left, // ウィンドウ横幅
         wrc.bottom - wrc.top, // ウィンドウ縦幅
         nullptr, // メニュースタイル
-        nullptr, wc.hInstance, // インスタンスハンドル
+        nullptr, wc_.hInstance, // インスタンスハンドル
         nullptr); // オプション
     // ウィンドウを表示する
-    ShowWindow(hwnd, SW_SHOW);
+    ShowWindow(hwnd_, SW_SHOW);
 }
 
 void WinApp::Update()
@@ -84,7 +84,7 @@ void WinApp::Update()
 
 void WinApp::Finalize()
 {
-    CloseWindow(hwnd);
+    CloseWindow(hwnd_);
     CoUninitialize();
 }
 

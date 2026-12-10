@@ -8,13 +8,13 @@
 
 class StageDataEditor;
 class IntroUI;
-class skydome;
-class pauseUI;
+class Skydome;
+class PauseUI;
 class SceneTransition;
 class PlayerManager;
 class EnemyManager;
 class CameraController;
-class clearUI;
+class ClearUI;
 class StageObjectManager;
 class StageManager;
 class CollisionManager;
@@ -58,8 +58,8 @@ public:
     SceneTransition* GetTransition() const { return Transition_.get(); }
     IntroUI* GetIntroUI() const { return introUI_.get(); }
     GameOverUI* GetGameOverUI() const { return gameOverUI_.get(); }
-    clearUI* GetClearUI() const { return ClearUI_.get(); }
-    pauseUI* GetPauseUI() const { return PauseUI_.get(); }
+    ClearUI* GetClearUI() const { return ClearUI_.get(); }
+    PauseUI* GetPauseUI() const { return PauseUI_.get(); }
 
 private:
     std::unique_ptr<IGamePlayState> currentState_ = nullptr;
@@ -77,15 +77,15 @@ private:
     std::unique_ptr<Camera> PlayerMainCamera_; // プレイヤーのやつ
     std::unique_ptr<Camera> BossCamera_; // ボス演出用
 
-    std::unique_ptr<skydome> skydome_;
+    std::unique_ptr<Skydome> skydome_;
     std::unique_ptr<IntroUI> introUI_;
     std::unique_ptr<GameOverUI> gameOverUI_;
 
     // ステージ置物
     std::unique_ptr<StageObjectManager> stageObject_;
     std::unique_ptr<StageManager> StageManager_;
-    std::unique_ptr<clearUI> ClearUI_;
-    std::unique_ptr<pauseUI> PauseUI_;
+    std::unique_ptr<ClearUI> ClearUI_;
+    std::unique_ptr<PauseUI> PauseUI_;
     std::unique_ptr<SceneTransition> Transition_;
 
     // 当たり半テオ

@@ -5,9 +5,9 @@
 class SceneTransition {
 public:
     enum class State {
-        None, // 遷移なし
-        In, // フェードイン（画面が現れる）
-        Out // フェードアウト（画面が溶けて消える）
+        kNone, // 遷移なし
+        kIn, // フェードイン（画面が現れる）
+        kOut // フェードアウト（画面が溶けて消える）
     };
 
     void Initialize(const std::string& maskTexturePath);
@@ -19,7 +19,7 @@ public:
     void SetMask(const std::string& maskTexturePath) const;
 
 private:
-    State currentState_ = State::None;
+    State currentState_ = State::kNone;
     float duration_ = 1.0f;
     float timer_ = 0.0f;
     bool isFinished_ = false;

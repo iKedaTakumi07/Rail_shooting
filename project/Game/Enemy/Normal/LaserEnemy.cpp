@@ -1,20 +1,16 @@
 #define NOMINMAX
-
 #include "LaserEnemy.h"
+
+#include <algorithm>
 
 #include "../../../Engine/3d/CameraManager.h"
 #include "../../../Engine/3d/Model.h"
 #include "../../../Engine/3d/ModelManager.h"
-
-#include "../../../Engine/base/TextureManager.h"
-#include "../../OnCollison/CollisionManager.h"
-
 #include "../../../Engine/scene/SceneManager.h"
-
+#include "../../OnCollison/CollisionManager.h"
 #include "../Bullet/EnemyHomingBullet.h"
 #include "../Bullet/LaserBeamBullet.h"
 #include "../Bullet/TargetBullet.h"
-#include <algorithm>
 
 using namespace MyEngine;
 void LaserEnemy::Initialize(const Vector3& pos)

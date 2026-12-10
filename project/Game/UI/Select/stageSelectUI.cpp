@@ -1,4 +1,4 @@
-#include "stageSelectUI.h"
+#include "StageSelectUI.h"
 #include "../../../Engine/2d/Sprite.h"
 #include "../../../Engine/base/PostProcess.h"
 #include "../../../Engine/base/WinApp.h"
@@ -10,14 +10,14 @@
 
 using namespace MyEngine;
 
-void stageSelectUI::Initialize(SelectUIObject* selectObject)
+void StageSelectUI::Initialize(SelectUIObject* selectObject)
 {
     // ポインター保持
     selectUIObject_ = selectObject;
 
     transition_ = std::make_unique<SceneTransition>();
     transition_->Initialize("resources/noise5.png");
-    transition_->Start(SceneTransition::State::In, 1.0f);
+    transition_->Start(SceneTransition::State::kIn, 1.0f);
 
     std::array<std::string, maxStage> stageTexturePaths = {
         "resources/UI/SelectUIStage1.png",
@@ -27,14 +27,14 @@ void stageSelectUI::Initialize(SelectUIObject* selectObject)
     for (int i = 0; i < maxStage; i++) {
         stageSprite[i] = std::make_unique<Sprite>();
         stageSprite[i]->Initialize(stageTexturePaths[i]);
-        stageSprite[i]->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 8.0f));
+        stageSprite[i]->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f));
         stageSprite[i]->SetAnchorPoint(Vector2(0.5f, 0.5f));
         stageSpriteBaseSize_[i] = stageSprite[i]->GetSize();
     }
 
     UI = std::make_unique<Sprite>();
     UI->Initialize("resources/UI/SelectUI1.png");
-    UI->SetPosition(Vector2(0.0f, WinApp::KClientHeight / 8.0f * 6.0f));
+    UI->SetPosition(Vector2(0.0f, WinApp::kClientHeight / 8.0f * 6.0f));
     UI->SetAnchorPoint(Vector2(0.0f, 0.0f));
 
     stageNumber_ = 1;
@@ -42,7 +42,7 @@ void stageSelectUI::Initialize(SelectUIObject* selectObject)
     state_ = State::kSelect;
 }
 
-void stageSelectUI::Update(float deltaTime)
+void StageSelectUI::Update(float deltaTime)
 {
     switch (state_) {
     case State::kSelect:
@@ -65,7 +65,7 @@ void stageSelectUI::Update(float deltaTime)
     }
 }
 
-void stageSelectUI::SpriteDraw()
+void StageSelectUI::SpriteDraw()
 {
     if (state_ != State::kSelect) {
         return;
@@ -75,7 +75,7 @@ void stageSelectUI::SpriteDraw()
     UI->Draw();
 }
 
-void stageSelectUI::ChangeStage(int stageIndex)
+void StageSelectUI::ChangeStage(int stageIndex)
 {
     stageNumber_ = stageIndex;
     if (selectUIObject_) {
@@ -84,7 +84,7 @@ void stageSelectUI::ChangeStage(int stageIndex)
     uiAnimTimer_ = 0.0f;
 }
 
-void stageSelectUI::StartSortie(int stageIndex)
+void StageSelectUI::StartSortie(int stageIndex)
 {
     stageNumber_ = stageIndex;
     if (selectUIObject_) {
@@ -92,7 +92,7 @@ void stageSelectUI::StartSortie(int stageIndex)
     }
 }
 
-void stageSelectUI::SelectUpdate(float deltaTime)
+void StageSelectUI::SelectUpdate(float deltaTime)
 {
     if (selectUIObject_ && selectUIObject_->IsMoving()) {
         return;
@@ -135,7 +135,7 @@ void stageSelectUI::SelectUpdate(float deltaTime)
             titleChangeTimer_ = 1.0f;
             if (selectUIObject_)
                 selectUIObject_->StartTitleBack();
-            transition_->Start(SceneTransition::State::Out, 1.0f);
+            transition_->Start(SceneTransition::State::kOut, 1.0f);
             return;
         }
     }
@@ -171,12 +171,12 @@ void stageSelectUI::SelectUpdate(float deltaTime)
         titleChangeTimer_ = 1.0f;
         if (selectUIObject_)
             selectUIObject_->StartTitleBack();
-        transition_->Start(SceneTransition::State::Out, 1.0f);
+        transition_->Start(SceneTransition::State::kOut, 1.0f);
         return;
     }
 }
 
-void stageSelectUI::SortieUpdate(float deltaTime)
+void StageSelectUI::SortieUpdate(float deltaTime)
 {
     // 4 : 出撃状態
     if (static_cast<int>(selectUIObject_->GetSequenceState()) == 4) {
@@ -200,7 +200,7 @@ void stageSelectUI::SortieUpdate(float deltaTime)
     PostProcess::GetInstance()->SetBlackout(blur);
 }
 
-void stageSelectUI::TitleBackUpdate(float deltaTime)
+void StageSelectUI::TitleBackUpdate(float deltaTime)
 {
     titleChangeTimer_ -= deltaTime;
     if (titleChangeTimer_ <= 0.0f) {
@@ -208,7 +208,7 @@ void stageSelectUI::TitleBackUpdate(float deltaTime)
     }
 }
 
-void stageSelectUI::UIAnimationUpdate(float deltaTime)
+void StageSelectUI::UIAnimationUpdate(float deltaTime)
 {
     if (uiAnimTimer_ < kUIAnimDuration_) {
         uiAnimTimer_ += deltaTime;

@@ -11,7 +11,7 @@ void OffscreenSurface::Initialize(DirectXCommon* dxcommon, SrvManager* srvManage
 
     // テクスチャリソース作成
     Vector4 clearColor = { 0.1f, 0.25f, 0.5f, 1.0f };
-    resource = dxcommon->CreateRenderTextureResource(WinApp::KClientWidth, WinApp::KClientHeight, DXGI_FORMAT_R8G8B8A8_UNORM_SRGB, clearColor);
+    resource = dxcommon->CreateRenderTextureResource(WinApp::kClientWidth, WinApp::kClientHeight, DXGI_FORMAT_R8G8B8A8_UNORM_SRGB, clearColor);
 
     // RTVの作成
     rtvHandleCPU = dxcommon->GetRTVCPUDescriptorHandle(rtvIndex);
@@ -89,8 +89,8 @@ void OffscreenSurface::PreDraw(bool isSceneDraw)
     }
 
     // ビューポート・シザーの設定
-    D3D12_VIEWPORT viewport = { 0.0f, 0.0f, (float)WinApp::KClientWidth, (float)WinApp::KClientHeight, 0.0f, 1.0f };
-    D3D12_RECT scissorRect = { 0, 0, WinApp::KClientWidth, WinApp::KClientHeight };
+    D3D12_VIEWPORT viewport = { 0.0f, 0.0f, (float)WinApp::kClientWidth, (float)WinApp::kClientHeight, 0.0f, 1.0f };
+    D3D12_RECT scissorRect = { 0, 0, WinApp::kClientWidth, WinApp::kClientHeight };
     commandList->RSSetViewports(1, &viewport);
     commandList->RSSetScissorRects(1, &scissorRect);
 }
@@ -116,8 +116,8 @@ void OffscreenSurface::BeginInterruptDraw(bool attachDepth)
     }
 
     // ビューポート・シザーの設定
-    D3D12_VIEWPORT viewport = { 0.0f, 0.0f, (float)WinApp::KClientWidth, (float)WinApp::KClientHeight, 0.0f, 1.0f };
-    D3D12_RECT scissorRect = { 0, 0, WinApp::KClientWidth, WinApp::KClientHeight };
+    D3D12_VIEWPORT viewport = { 0.0f, 0.0f, (float)WinApp::kClientWidth, (float)WinApp::kClientHeight, 0.0f, 1.0f };
+    D3D12_RECT scissorRect = { 0, 0, WinApp::kClientWidth, WinApp::kClientHeight };
     commandList->RSSetViewports(1, &viewport);
     commandList->RSSetScissorRects(1, &scissorRect);
 }

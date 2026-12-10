@@ -20,7 +20,6 @@ std::unique_ptr<BaseScene> SceneFactory::CreateScene(const std::string& sceneNam
 
     if (sceneName == "TITLE") {
         newScene = std::make_unique<TitleScene>();
-
     } else if (sceneName == "GAMEPLAY") {
         newScene = std::make_unique<GamePlayScene>();
     } else if (sceneName == "SELECT") {

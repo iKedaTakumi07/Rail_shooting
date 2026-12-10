@@ -27,7 +27,7 @@ void TextureManager::Initialize(DirectXCommon* DirectXCollision, SrvManager* srv
     this->dxCommon = DirectXCollision;
     this->srvManager = srvManager;
 
-    textureDatas.reserve(DirectXCommon::kMaxSRVCount);
+    textureDatas.reserve(DirectXCommon::kMaxSRVCount_);
 }
 
 void TextureManager::LoadTexture(const std::string& filePath)
@@ -86,7 +86,7 @@ void TextureManager::LoadTexture(const std::string& filePath)
 
     // テクスチャデータの要素数番号からSRVのインデクスを計算
     uint32_t srvIndex = static_cast<uint32_t>(textureDatas.size() - 1) + kSRVIndexTop;
-    assert(textureDatas.size() + kSRVIndexTop < DirectXCommon::kMaxSRVCount);
+    assert(textureDatas.size() + kSRVIndexTop < DirectXCommon::kMaxSRVCount_);
 
     textureData.srvIndex = srvManager->Allocate();
     textureData.srvHandleCPU = srvManager->GetCPUDescriptorHandle(textureData.srvIndex);

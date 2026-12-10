@@ -34,8 +34,8 @@ public:
     bool ProcessMessage();
 
     // getter
-    HWND GetHwnd() const { return hwnd; }
-    HINSTANCE GetHInstance() const { return wc.hInstance; }
+    HWND GetHwnd() const { return hwnd_; }
+    HINSTANCE GetHInstance() const { return wc_.hInstance; }
 
     WinApp(const WinApp&) = delete;
     WinApp& operator=(const WinApp&) = delete;
@@ -47,13 +47,13 @@ private:
 
 public:
     // クライアント領域のサイズ
-    static const int32_t KClientWidth = 1280;
-    static const int32_t KClientHeight = 720;
+    static const int32_t kClientWidth = 1280;
+    static const int32_t kClientHeight = 720;
 
 private:
     // ウィンドウハンドル
-    HWND hwnd = nullptr;
+    HWND hwnd_ = nullptr;
     // ウィンドウクラスの設定
-    WNDCLASS wc { };
+    WNDCLASS wc_ { };
 };
 }

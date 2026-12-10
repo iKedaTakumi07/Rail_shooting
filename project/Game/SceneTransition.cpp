@@ -17,14 +17,14 @@ void SceneTransition::Start(State state, float duration)
     timer_ = 0.0f;
     isFinished_ = false;
 
-    if (currentState_ != State::None) {
+    if (currentState_ != State::kNone) {
         PostProcess::GetInstance()->SetDissolve(true);
     }
 }
 
 void SceneTransition::Update(float deltaTime)
 {
-    if (currentState_ == State::None || isFinished_) {
+    if (currentState_ == State::kNone || isFinished_) {
         return;
     }
 
@@ -37,7 +37,7 @@ void SceneTransition::Update(float deltaTime)
     }
 
     // フェードアウト(画面消滅)の場合は 0.0 -> 1.0、フェードインの場合は 1.0 -> 0.0
-    float threshold = (currentState_ == State::Out) ? progress : (1.0f - progress);
+    float threshold = (currentState_ == State::kOut) ? progress : (1.0f - progress);
     maskData_.gthreshold = threshold;
 
     PostProcess::GetInstance()->SetDissolveParam(
@@ -46,7 +46,7 @@ void SceneTransition::Update(float deltaTime)
         maskData_.gthreshold,
         maskData_.edgeWidth);
 
-    if (isFinished_ && currentState_ == State::In) {
+    if (isFinished_ && currentState_ == State::kIn) {
         PostProcess::GetInstance()->SetDissolve(false);
     }
 }

@@ -25,7 +25,7 @@ public:
     // rtvを獲得するためのやつ
     uint32_t AllocateRTVIndex()
     {
-        assert(nextRtvIndex_ < kMaxRTVCount); // 16個超えたらエラー
+        assert(nextRtvIndex_ < kMaxRTVCount_); // 16個超えたらエラー
         return nextRtvIndex_++;
     }
 
@@ -52,39 +52,39 @@ public:
     // getter
     ID3D12Device* GetDevice() const
     {
-        return device.Get();
+        return device_.Get();
     };
-    ID3D12GraphicsCommandList* GetCommandList() const { return commandList.Get(); }
-    ID3D12CommandQueue* GetCommandQueue() const { return commandQueue.Get(); }
-    HANDLE GetfenceEvent() { return fenceEvent; }
-    ID3D12Resource* GetDepthStencilResource() { return depthStencilResource.Get(); }
+    ID3D12GraphicsCommandList* GetCommandList() const { return commandList_.Get(); }
+    ID3D12CommandQueue* GetCommandQueue() const { return commandQueue_.Get(); }
+    HANDLE GetfenceEvent() { return fenceEvent_; }
+    ID3D12Resource* GetDepthStencilResource() { return depthStencilResource_.Get(); }
 
-    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> createDescriptorHeap(D3D12_DESCRIPTOR_HEAP_TYPE heapType, UINT numDescriptors, bool shaderVisible);
+    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> CreateDescriptorHeap(D3D12_DESCRIPTOR_HEAP_TYPE heapType, UINT numDescriptors, bool shaderVisible);
     // オフスクリーンレンダリング用テクスチャの生成（汎用化）
     Microsoft::WRL::ComPtr<ID3D12Resource> CreateRenderTextureResource(uint32_t width, uint32_t height, DXGI_FORMAT format, const Vector4& clearColor);
 
-    size_t GetSwapChainResourcesNum() const { return swapChainResources.size(); }
+    size_t GetSwapChainResourcesNum() const { return swapChainResources_.size(); }
 
     // 最大SRV
-    static const uint32_t kMaxSRVCount;
+    static const uint32_t kMaxSRVCount_;
 
 private:
     // WindowsAPI
     WinApp* winApp_ = nullptr;
 
-    void deviceInitialize();
+    void DeviceInitialize();
     // DirectX12デバイス
-    Microsoft::WRL::ComPtr<ID3D12Device> device;
+    Microsoft::WRL::ComPtr<ID3D12Device> device_;
     // DXGIファクトリ-
-    Microsoft::WRL::ComPtr<IDXGIFactory7> dxgiFactory;
+    Microsoft::WRL::ComPtr<IDXGIFactory7> dxgiFactory_;
 
     void CommonInitialize();
     // コマンドキュー
-    Microsoft::WRL::ComPtr<ID3D12CommandQueue> commandQueue;
+    Microsoft::WRL::ComPtr<ID3D12CommandQueue> commandQueue_;
     // コマンドリストを生成する
-    Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList> commandList;
+    Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList> commandList_;
     // コマンドアロケータを生成する
-    Microsoft::WRL::ComPtr<ID3D12CommandAllocator> commandAllocator;
+    Microsoft::WRL::ComPtr<ID3D12CommandAllocator> commandAllocator_;
 
     void UploadBufferInitialize();
     static constexpr uint64_t kUploadBufferSize_ = 32 * 1024 * 1024;
@@ -94,34 +94,34 @@ private:
     // 32MB超の超巨大テクスチャ用フォールバック一時保持リスト
     std::vector<Microsoft::WRL::ComPtr<ID3D12Resource>> fallbackIntermediateResources_;
 
-    void swapChainInitialize();
+    void SwapChainInitialize();
     // スワップチェーンを生成する
-    Microsoft::WRL::ComPtr<IDXGISwapChain4> swapChain;
-    DXGI_SWAP_CHAIN_DESC1 swapChainDesc { };
+    Microsoft::WRL::ComPtr<IDXGISwapChain4> swapChain_;
+    DXGI_SWAP_CHAIN_DESC1 swapChainDesc_ { };
 
     void DepthBufferInitialize();
     // Resourceの設定
-    Microsoft::WRL::ComPtr<ID3D12Resource> depthStencilResource;
+    Microsoft::WRL::ComPtr<ID3D12Resource> depthStencilResource_;
 
     void DescriptorInitialize();
-    uint32_t desriptorSizeSRV;
-    uint32_t desriptorSizeRTV;
-    uint32_t desriptorSizeDSV;
-    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> rtvDescripotrHeap;
-    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> srvDescriptorHeap;
-    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> dsvDescriptorHeap;
+    uint32_t desriptorSizeSRV_;
+    uint32_t desriptorSizeRTV_;
+    uint32_t desriptorSizeDSV_;
+    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> rtvDescripotrHeap_;
+    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> srvDescriptorHeap_;
+    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> dsvDescriptorHeap_;
 
-    void rtvInitialize();
+    void RtvInitialize();
     // SwapChainResource
-    std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResources;
-    D3D12_RENDER_TARGET_VIEW_DESC rtvDesc { };
+    std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResources_;
+    D3D12_RENDER_TARGET_VIEW_DESC rtvDesc_ { };
 
     // ディスクリプタテーブル用の数
-    static inline const int kMaxRTVCount = 16;
+    static inline const int kMaxRTVCount_ = 16;
     uint32_t nextRtvIndex_ = 2;
 
     // RTVを二つ作るのでディスクリプタを2つ用意[更新]オフスクリーンように増やした
-    D3D12_CPU_DESCRIPTOR_HANDLE rtvHandles[kMaxRTVCount];
+    D3D12_CPU_DESCRIPTOR_HANDLE rtvHandles_[kMaxRTVCount_];
     static D3D12_CPU_DESCRIPTOR_HANDLE GetCPUDescriptorHandle(const Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>& descriptorHeap, uint32_t descriptorSize, uint32_t index);
     static D3D12_GPU_DESCRIPTOR_HANDLE GetGPUDescriptorHandle(const Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>& descriptorHeap, uint32_t descriptorSize, uint32_t index);
 
@@ -129,23 +129,23 @@ private:
 
     void fenceInitialize();
     // 初期値0でfenceを作る
-    Microsoft::WRL::ComPtr<ID3D12Fence> fence;
-    uint64_t fenceValue = 0;
-    HANDLE fenceEvent;
+    Microsoft::WRL::ComPtr<ID3D12Fence> fence_;
+    uint64_t fenceValue_ = 0;
+    HANDLE fenceEvent_;
 
-    void viewportInitialize();
+    void ViewportInitialize();
     // びゅーポート
-    D3D12_VIEWPORT viewport { };
+    D3D12_VIEWPORT viewport_ { };
 
-    void scissorRectInitialize();
+    void ScissorRectInitialize();
     // シザー矩形
-    D3D12_RECT scissorRect { };
+    D3D12_RECT scissorRect_ { };
 
-    void dxcCompilerInitialize();
+    void DxcCompilerInitialize();
     // dxcCompilerを初期化
-    Microsoft::WRL::ComPtr<IDxcUtils> dxcUtils;
-    Microsoft::WRL::ComPtr<IDxcCompiler3> dxcCompiler;
-    Microsoft::WRL::ComPtr<IDxcIncludeHandler> includeHandler;
+    Microsoft::WRL::ComPtr<IDxcUtils> dxcUtils_;
+    Microsoft::WRL::ComPtr<IDxcCompiler3> dxcCompiler_;
+    Microsoft::WRL::ComPtr<IDxcIncludeHandler> includeHandler_;
 
     void ImguiInitialize();
 

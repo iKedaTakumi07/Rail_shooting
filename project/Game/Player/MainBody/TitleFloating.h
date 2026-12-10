@@ -1,7 +1,7 @@
 #pragma once
 #include "../../../Engine/base/Math.h"
 #include "../../Particle/PlayerPowerUnitLaser.h"
-#include "../../Particle/sonicBoomParticle.h"
+#include "../../Particle/SonicBoomParticle.h"
 #include "../PlayerBullet.h"
 #include <numbers>
 

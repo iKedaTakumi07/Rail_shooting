@@ -5,7 +5,7 @@ namespace MyEngine {
 Camera::Camera()
     : transform({ { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } })
     , horizontalFov_(0.45f)
-    , aspectRatio_(float(WinApp::KClientWidth) / float(WinApp::KClientHeight))
+    , aspectRatio_(float(WinApp::kClientWidth) / float(WinApp::kClientHeight))
     , nearClip_(0.1f)
     , farClip_(100.0f)
     , worldMatrix(MakeAffineMatrix(transform.scale, transform.rotate, transform.translate))
