@@ -110,15 +110,15 @@ void CPUParticleManager::Initialize(DirectXCommon* DirectXCollision, SrvManager*
 
 void CPUParticleManager::Update()
 {
-    Camera_ = CameraManager::GetInstance()->GetActiveCamera();
+    camera_ = CameraManager::GetInstance()->GetActiveCamera();
 
-    const Matrix4x4& viewProjection = Camera_->GetViewProjectionMatrix();
-    Matrix4x4 viewMatrix = Inverse(Camera_->GetWorldMatrix());
+    const Matrix4x4& viewProjection = camera_->GetViewProjectionMatrix();
+    Matrix4x4 viewMatrix = Inverse(camera_->GetWorldMatrix());
 
     const float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
 
     Matrix4x4 backToFrontMatrix = MakeRotateYMatrix(std::numbers::pi_v<float>);
-    Matrix4x4 billboardMatrix = Multiply(backToFrontMatrix, Camera_->GetWorldMatrix());
+    Matrix4x4 billboardMatrix = Multiply(backToFrontMatrix, camera_->GetWorldMatrix());
     billboardMatrix.m[3][0] = 0.0f;
     billboardMatrix.m[3][1] = 0.0f;
     billboardMatrix.m[3][2] = 0.0f;
@@ -492,13 +492,13 @@ void CPUParticleManager::CreateParticleGroup(const std::string& name, const std:
     group.material.textureIndex = textureSrvIndex;
 
     // インスタンシング用リソース生成
-    group.instancingResource = dxCommon_->CreateBufferResource(sizeof(ParticleForGPU) * kMaxInstanceCount_);
+    group.instancingResource = dxCommon_->CreateBufferResource(sizeof(ParticleForGPU) * kMaxInstanceCount);
 
     // インスタンシング用SRV確保
     group.instancingSrvIndex = srvManager_->Allocate();
 
     // StructuredBuffer用SRV作成
-    srvManager_->CreateSRVforStructuredBuffer(group.instancingSrvIndex, group.instancingResource.Get(), kMaxInstanceCount_, sizeof(ParticleForGPU));
+    srvManager_->CreateSRVforStructuredBuffer(group.instancingSrvIndex, group.instancingResource.Get(), kMaxInstanceCount, sizeof(ParticleForGPU));
 
     // マテリアル用のリソースを作る
     group.materialResource = dxCommon_->CreateBufferResource(sizeof(ParticleMaterial));

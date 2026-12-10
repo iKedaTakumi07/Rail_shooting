@@ -33,30 +33,30 @@ public:
     int GetDamage() const override { return dameg_; }
 
     // Set関数
-    void SetTargetPosition(const MyEngine::Vector3& Pos);
+    void SetTargetPosition(const MyEngine::Vector3& pos);
     void SetIsDead(bool num) { isDead_ = num; }
     void SetPlayerPos(const MyEngine::Vector3& pos) override { (void)pos; }
 
 private:
     void MoveUpdate();
-    void RoateUpdate();
+    void RotateUpdate();
 
 private:
     MyEngine::Transform transform_ { };
     MyEngine::PointLigth pointLight_ { };
 
     // 当たり判定
-    float size = 0.5f; // OBBに移植後は知らん。
+    float size_ = 0.5f; // OBBに移植後は知らん。
 
     MyEngine::Vector3 acceleration_ { }; // 弾の速さ(個別で設定)
     float accelerationScalar = 0.10f; // 加速度の強さ
     MyEngine::Vector3 velocity_ = { 0.0f, 0.0f, 0.0f }; // 移動ベクトル
-    static inline const float kmaxSpeed = 1.20f; // 弾の最高速度(青天井でおk)
+    static inline const float kMaxSpeed = 1.20f; // 弾の最高速度(青天井でおk)
     float deathTimer_ = 3.0f; // 弾の寿命（秒）
     bool isDead_ = false;
 
     float particleTimer_ = 0.0f; // 経過時間タイマー
-    const float kParticleInterval_ = 0.025f; // パーティクル発生間隔
+    const float kParticleInterval = 0.025f; // パーティクル発生間隔
 
     int dameg_ = 2;
 

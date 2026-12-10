@@ -26,20 +26,19 @@ public:
 
     // getter
     const MyEngine::Vector2& GetPosition() const { return position_; }
-    const float GetRotation() const { return rotation_; }
+    float GetRotation() const { return rotation_; }
     const MyEngine::Vector4& GetColor() const { return materialData_->color; }
     const MyEngine::Vector2& GetSize() const { return size_; }
-    const uint32_t GetTextureIndex() const { return textureIndex_; }
+    uint32_t GetTextureIndex() const { return textureIndex_; }
     const MyEngine::Vector2& GetAnchorPoint() const { return anchorPoint_; }
-    const bool GetIsFlipX() const { return isFlipX_; }
-    const bool GetIsFlipY() const { return isFlipY_; }
+    bool GetIsFlipX() const { return isFlipX_; }
+    bool GetIsFlipY() const { return isFlipY_; }
     const MyEngine::Vector2& GetTextureLeftTop() const { return textureLeftTop_; }
     const MyEngine::Vector2& GetTextureSize() const { return textureSize_; }
-
     // setter
-    void SetTexture(const std::string& texturefilePath, bool resetSize = true);
+    void SetTexture(const std::string& textureFilePath, bool resetSize = true);
     void SetPosition(const MyEngine::Vector2& position) { this->position_ = position; }
-    void SetRotation(const float rotation) { this->rotation_ = rotation; }
+    void SetRotation(float rotation) { this->rotation_ = rotation; }
     void SetColor(const MyEngine::Vector4& color) { materialData_->color = color; }
     void SetSize(const MyEngine::Vector2& size) { this->size_ = size; }
     void SetAnchorPoint(const MyEngine::Vector2& anchorPoint)
@@ -47,32 +46,32 @@ public:
         this->anchorPoint_ = anchorPoint;
         TransferVertices();
     }
-    void SetisFlipX(const bool isFlipX)
+    void SetIsFlipX(bool isFlipX)
     {
         this->isFlipX_ = isFlipX;
         TransferVertices();
     }
-    void SetisFlipY(const bool isFlipY)
+    void SetIsFlipY(bool isFlipY)
     {
         this->isFlipY_ = isFlipY;
         TransferVertices();
     }
-    void SettextureLeftTop(const MyEngine::Vector2& textureLeftTop)
+    void SetTextureLeftTop(const MyEngine::Vector2& textureLeftTop)
     {
         this->textureLeftTop_ = textureLeftTop;
         TransferVertices();
     }
-    void SettextureSize(const MyEngine::Vector2& textureSize)
+    void SetTextureSize(const MyEngine::Vector2& textureSize)
     {
         this->textureSize_ = textureSize;
         TransferVertices();
     }
-    void SetGaugeRateRight(const float rate)
+    void SetGaugeRateRight(float rate)
     {
-        this->gaugeRateRiget_ = std::clamp(rate, 0.0f, 1.0f);
+        this->gaugeRateRight_ = std::clamp(rate, 0.0f, 1.0f);
         TransferVertices();
     }
-    void SetGaugeRateTop(const float rate)
+    void SetGaugeRateTop(float rate)
     {
         this->gaugeRateTop_ = std::clamp(rate, 0.0f, 1.0f);
         TransferVertices();
@@ -103,10 +102,8 @@ private:
     Microsoft::WRL::ComPtr<ID3D12Resource> materialResource_;
 
     // バッファリソース
-    MyEngine::Material* materialData_;
-
-    // バッファリソース
-    MyEngine::TransformationMatrix* transformationMatrixData_;
+    MyEngine::Material* materialData_ = nullptr;
+    MyEngine::TransformationMatrix* transformationMatrixData_ = nullptr;
 
     // Sprite用のtransformMatrix用のリソースを作る
     Microsoft::WRL::ComPtr<ID3D12Resource> transformationMatrixResource_;
@@ -118,7 +115,7 @@ private:
     float rotation_ = 0.0f;
     MyEngine::Vector2 size_ { 640.0f, 360.0f };
     float gaugeRateTop_ = 1.0f; // 上のフロップ
-    float gaugeRateRiget_ = 1.0f; // 右側のクロップ
+    float gaugeRateRight_ = 1.0f; // 右側のクロップ
 
     uint32_t textureIndex_ = 0;
 
@@ -132,6 +129,6 @@ private:
     // テクスチャ切り出しサイズ
     MyEngine::Vector2 textureSize_ = { 100.0f, 100.0f };
 
-    std::string texturefilePath_;
+    std::string textureFilePath_;
 };
 }

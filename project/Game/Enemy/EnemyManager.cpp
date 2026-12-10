@@ -213,7 +213,7 @@ void EnemyManager::PopEnemyCheck(const EnemyPopData& data)
 
     if (newEnemy) {
         newEnemy->Initialize(data.popPosition);
-        newEnemy->SetbasePos(data.popPosition);
+        newEnemy->SetBasePos(data.popPosition);
         newEnemy->SetTargetPlayer(player_);
         newEnemy->SetMove(data.moveDirection);
         newEnemy->SetHp(data.hp);

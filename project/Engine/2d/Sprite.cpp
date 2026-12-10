@@ -8,14 +8,14 @@
 namespace MyEngine {
 void Sprite::Initialize(const std::string& texturefilePath)
 {
-    texturefilePath_ = texturefilePath;
+    textureFilePath_ = texturefilePath;
 
     VertexResourceInitialize();
     MaterialResourceInitialize();
     TransMatrixResourceInitialize();
     IndexResourceInitialize();
 
-    AdjustTextureSize(texturefilePath_);
+    AdjustTextureSize(textureFilePath_);
 
     TransferVertices();
 }
@@ -85,7 +85,7 @@ void Sprite::TransferVertices()
 {
     float left = 0.0f - anchorPoint_.x;
     float fullRight = 1.0f - anchorPoint_.x;
-    float rigth = left + (fullRight - left) * gaugeRateRiget_;
+    float rigth = left + (fullRight - left) * gaugeRateRight_;
     float fulltop = 0.0f - anchorPoint_.y;
     float bottom = 1.0f - anchorPoint_.y;
     float top = bottom + (fulltop - bottom) * gaugeRateTop_;
@@ -100,9 +100,9 @@ void Sprite::TransferVertices()
         bottom = -bottom;
     }
 
-    const DirectX::TexMetadata& metadata = TextureManager::GetInstance()->GetMetadata(texturefilePath_);
+    const DirectX::TexMetadata& metadata = TextureManager::GetInstance()->GetMetadata(textureFilePath_);
     float tex_left = textureLeftTop_.x / metadata.width;
-    float tex_right = (textureLeftTop_.x + textureSize_.x * gaugeRateRiget_) / metadata.width;
+    float tex_right = (textureLeftTop_.x + textureSize_.x * gaugeRateRight_) / metadata.width;
     float tex_top = (textureLeftTop_.y + textureSize_.y * (1.0f - gaugeRateTop_)) / metadata.height;
     float tex_bottom = (textureLeftTop_.y + textureSize_.y) / metadata.height;
 
@@ -160,7 +160,7 @@ void Sprite::Draw()
     // wvp用のCBufferの場所を設定
     SpriteCommon::GetInstance()->GetDxCommon()->GetCommandList()->SetGraphicsRootConstantBufferView(1, transformationMatrixResource_->GetGPUVirtualAddress());
 
-    SpriteCommon::GetInstance()->GetDxCommon()->GetCommandList()->SetGraphicsRootDescriptorTable(2, TextureManager::GetInstance()->GetSrvHandelGPU(texturefilePath_));
+    SpriteCommon::GetInstance()->GetDxCommon()->GetCommandList()->SetGraphicsRootDescriptorTable(2, TextureManager::GetInstance()->GetSrvHandelGPU(textureFilePath_));
 
     // 描画
     SpriteCommon::GetInstance()->GetDxCommon()->GetCommandList()->DrawIndexedInstanced(6, 1, 0, 0, 0);
@@ -168,10 +168,10 @@ void Sprite::Draw()
 
 void Sprite::SetTexture(const std::string& texturefilePath, bool resetSize)
 {
-    texturefilePath_ = texturefilePath;
+    textureFilePath_ = texturefilePath;
 
     if (resetSize) {
-        AdjustTextureSize(texturefilePath_);
+        AdjustTextureSize(textureFilePath_);
     }
 
     TransferVertices();

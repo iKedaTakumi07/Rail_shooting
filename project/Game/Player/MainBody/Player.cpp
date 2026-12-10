@@ -291,7 +291,7 @@ void Player::HandleActiveCollision(Collider* other)
 
 void Player::DeadInitialize()
 {
-    explosionTimer_ = kExplosionTimer_;
+    explosionTimer_ = kExplosionTimer;
     isSpeedChange_ = false;
 
     deadAngularVelocity_.x = 3.0f;
@@ -593,7 +593,7 @@ void Player::BulletUpdate()
         forwardDir.z /= len;
     }
 
-    bool isChargePushed = Input::GetInstance()->PushKey(DIK_SPACE) || (Input::GetInstance()->GetRightTrigger() > kTriggerThreshold_);
+    bool isChargePushed = Input::GetInstance()->PushKey(DIK_SPACE) || (Input::GetInstance()->GetRightTrigger() > kTriggerThreshold);
 
     if (isChargePushed) {
         // チャージ

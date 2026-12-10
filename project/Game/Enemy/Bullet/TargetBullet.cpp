@@ -70,7 +70,7 @@ void TargetBullet::UpdatePause()
 void TargetBullet::Draw()
 {
 
-    if (particleTimer_ >= kParticleInterval_) {
+    if (particleTimer_ >= kParticleInterval) {
         // リセット
         particleTimer_ = 0.0f;
         laserParticle_->NewParticle(transform_);
@@ -80,8 +80,8 @@ void TargetBullet::Draw()
 AllAABB TargetBullet::GetAllAABB() const
 {
     AABB aabb;
-    aabb.min = { transform_.translate.x - size, transform_.translate.y - size, transform_.translate.z - size };
-    aabb.max = { transform_.translate.x + size, transform_.translate.y + size, transform_.translate.z + size };
+    aabb.min = { transform_.translate.x - size_, transform_.translate.y - size_, transform_.translate.z - size_ };
+    aabb.max = { transform_.translate.x + size_, transform_.translate.y + size_, transform_.translate.z + size_ };
 
     AllAABB compound;
     compound.wholeBox = aabb;
@@ -116,9 +116,9 @@ AllOBB TargetBullet::GetAllOBB() const
     obb.orientations[2] = forward; // ローカル Z 軸
 
     obb.size = {
-        size * transform_.scale.x,
-        size * transform_.scale.y,
-        size * transform_.scale.z
+        size_ * transform_.scale.x,
+        size_ * transform_.scale.y,
+        size_ * transform_.scale.z
     };
 
     AllOBB compound;
@@ -173,7 +173,7 @@ void TargetBullet::MoveUpdate()
     float currentSpeed = sqrtf(velocity_.x * velocity_.x + velocity_.y * velocity_.y + velocity_.z * velocity_.z);
 
     // 弾の速さが最高速度を超えていたら、最高速度に制限する
-    float totalMaxSpeed = maxSpeed; // 合計の限界値を出す
+    float totalMaxSpeed = kMaxSpeed; // 合計の限界値を出す
     if (currentSpeed >= totalMaxSpeed) {
         // 現在の進行方向（長さ1）を計算し、それに最高速度を掛ける
         Vector3 currentDir = Normalize(velocity_);
@@ -182,10 +182,10 @@ void TargetBullet::MoveUpdate()
 
     transform_.translate += velocity_;
 
-    RoateUpdate();
+    RotateUpdate();
 }
 
-void TargetBullet::RoateUpdate()
+void TargetBullet::RotateUpdate()
 {
     Vector3 rotate;
     rotate.y = atan2(velocity_.x, velocity_.z);

@@ -136,7 +136,7 @@ private:
     std::unique_ptr<IPlayerState> currentState_ = nullptr;
 
     float explosionTimer_ = 2.0f;
-    const float kExplosionTimer_ = 2.0f;
+    const float kExplosionTimer = 2.0f;
     MyEngine::Vector3 lastDir_ { 0.0f, 0.0f };
     MyEngine::Vector3 deadAngularVelocity_ { 0.0f, 0.0f, 0.0f };
     float fallingSpeed_ = 2.0f;
@@ -148,7 +148,7 @@ private:
     // 弾の詳細設定
     float coolTime_ = 0.0f;
     // チャージショット
-    static constexpr float kTriggerThreshold_ = 0.1f; // 閾値
+    static constexpr float kTriggerThreshold = 0.1f; // 閾値
 
     // ローリング設定
     bool isRolling_ = false; // ローリング状態[敵の攻撃一時無敵]かどうか

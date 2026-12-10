@@ -88,7 +88,7 @@ public:
 
         Vector2 uvScrollSpeed = { 0.0f, 0.0f }; // 1秒間にどれだけ進むか (xが横方向)
         Vector2 uvOffset = { 0.0f, 0.0f }; // 現在の累積スクロール量
-        ParticleMeshType meshType; // 判別用に保存しておくと便利
+        ParticleMeshType meshType = ParticleMeshType::kPlane; // 判別用に保存しておくと便利
         BlendMode blendMode = BlendMode::kBlendModeNormal; // 通常
     };
 
@@ -97,7 +97,7 @@ public:
     void Finalize();
 
     // 初期化
-    void Initialize(DirectXCommon* DirectXCollision, SrvManager* srvManager);
+    void Initialize(DirectXCommon* dxCommon, SrvManager* srvManager);
 
     void Update();
 
@@ -105,10 +105,10 @@ public:
 
     void CreateParticleGroup(const std::string& name, const std::string& textureFilePath, const ParticleMeshType& meshType, const BlendMode& blendMode = BlendMode::kBlendModeNormal);
 
-    void Emit(const std::string name, const Transform& transform, uint32_t count, const EmitterParam& param);
+    void Emit(const std::string& name, const Transform& transform, uint32_t count, const EmitterParam& param);
 
     // set
-    void SetDefaultCamera(Camera* camera) { this->Camera_ = camera; }
+    void SetDefaultCamera(Camera* camera) { this->camera_ = camera; }
     void SetGroupScrollSpeed(const std::string& name, const Vector2& speed);
 
     CPUParticleManager(CPUParticleManager&) = delete;
@@ -123,12 +123,12 @@ private:
     DirectXCommon* dxCommon_ = nullptr;
     WinApp* winApp_ = nullptr;
 
-    Camera* Camera_ = nullptr;
+    Camera* camera_ = nullptr;
 
     ModelData model_;
 
     static std::unique_ptr<CPUParticleManager> instance_;
-    const uint32_t kMaxInstanceCount_ = 10000;
+    const uint32_t kMaxInstanceCount = 10000;
 
     bool useBillboard_ = false;
 
