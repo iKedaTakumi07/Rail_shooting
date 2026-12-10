@@ -44,6 +44,6 @@ private:
 
     bool isSceneFinished_ = false;
 
-    bool isChange = false;
+    bool isChange_ = false;
 };
 }

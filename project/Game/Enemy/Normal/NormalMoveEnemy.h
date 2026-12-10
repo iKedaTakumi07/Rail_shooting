@@ -34,7 +34,7 @@ public:
     void SetIsDead(bool num) { isDead_ = num; }
     void SetScore(int num) override { Score_ = num; };
     void SetMove(const MyEngine::Vector3& num) override { move_ = num; }
-    void SetbasePos(const MyEngine::Vector3& num) override { basePos_ = num; } // 折り返し地点の中心位置
+    void SetBasePos(const MyEngine::Vector3& num) override { basePos_ = num; } // 折り返し地点の中心位置
     void SetUseBullet(int num) override { useBullet_ = num; }
     void SetHomingPower(float num) override { homingPower_ = num; }
     void SetHp(int num) override { health_ = num; }
