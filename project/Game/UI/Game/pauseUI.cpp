@@ -9,22 +9,22 @@ void PauseUI::Initialize()
 {
     PauseUI1 = std::make_unique<Sprite>();
     PauseUI1->Initialize("resources/UI/PauseUI1.png");
-    PauseUI1->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 8.0f * 1.0f));
+    PauseUI1->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 1.0f));
     PauseUI1->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     GameReturn = std::make_unique<Sprite>();
     GameReturn->Initialize("resources/UI/PauseUI2.png");
-    GameReturn->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 8.0f * 3.0f));
+    GameReturn->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 3.0f));
     GameReturn->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     Reset = std::make_unique<Sprite>();
     Reset->Initialize("resources/UI/PauseUI3.png");
-    Reset->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 8.0f * 5.0f));
+    Reset->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 5.0f));
     Reset->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     ReturnSelect = std::make_unique<Sprite>();
     ReturnSelect->Initialize("resources/UI/PauseUI4.png");
-    ReturnSelect->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 8.0f * 7.0f));
+    ReturnSelect->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 7.0f));
     ReturnSelect->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     gameReturnBaseSize_ = GameReturn->GetSize();

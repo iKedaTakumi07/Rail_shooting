@@ -3,7 +3,7 @@
 #include "../../../Game/Particle/GalaxyParticle.h"
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI/Select/SelectUIObject.h"
-#include "../../../Game/UI/Select/tageSelectUI.h"
+#include "../../../Game/UI/Select/StageSelectUI.h"
 #include "../../../Game/stage/Skydome.h"
 #include "../../2d/SpriteCommon.h"
 #include "../../3d/CPUParticle/CPUParticleManager.h"

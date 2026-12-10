@@ -10,7 +10,7 @@
 namespace MyEngine {
 void SceneChange::Enter(ResultScene& scene)
 {
-    scene.GetTransition()->Start(SceneTransition::State::In, 1.0f);
+    scene.GetTransition()->Start(SceneTransition::State::kIn, 1.0f);
 }
 
 void SceneChange::Update(ResultScene& scene, float deltaTime)
@@ -100,7 +100,7 @@ void PlanetEscape::Update(ResultScene& scene, float deltaTime)
 
 void ReturnSelect::Enter(ResultScene& scene)
 {
-    scene.GetTransition()->Start(SceneTransition::State::Out, 1.0f);
+    scene.GetTransition()->Start(SceneTransition::State::kOut, 1.0f);
 }
 
 void ReturnSelect::Update(ResultScene& scene, float deltaTime)

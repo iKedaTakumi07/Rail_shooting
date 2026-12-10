@@ -58,7 +58,7 @@ private:
 
     MyEngine::Transform transform_ = { 0.0f }; // 座標系
 
-    int health_ = 5; // 体力(jsonで設定予定)
+    uint32_t health_ = 5; // 体力(jsonで設定予定)
     int dameg_ = 3;
     int Score_ = 1;
 

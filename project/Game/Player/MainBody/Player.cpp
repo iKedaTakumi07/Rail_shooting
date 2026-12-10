@@ -606,11 +606,11 @@ void Player::BulletUpdate()
         }
 
         lockonTargetId_ = 0;
-        lockonTargetType_ = LockonTargetType::None;
+        lockonTargetType_ = LockonTargetType::kNone;
 
         uint32_t bestCandidateId = 0;
         int bestCandidateIndex = 0;
-        LockonTargetType bestCandidateType = LockonTargetType::None;
+        LockonTargetType bestCandidateType = LockonTargetType::kNone;
         float maxDot = status_.lockonAngleThreshold;
 
         if (stageObjectManager_ != nullptr) {
@@ -643,7 +643,7 @@ void Player::BulletUpdate()
                     maxDot = dot;
                     bestCandidateId = id;
                     bestCandidateIndex = 0;
-                    bestCandidateType = LockonTargetType::BreakObject;
+                    bestCandidateType = LockonTargetType::kBreakObject;
                 }
             }
         }
@@ -706,9 +706,9 @@ void Player::BulletUpdate()
             playerbullet->SetisChargeBullet(true); // チャージショット扱い
             // ロックオン対象がいればセット
             if (lockonTargetId_ != 0) {
-                if (lockonTargetType_ == LockonTargetType::Enemy) {
+                if (lockonTargetType_ == LockonTargetType::kEnemy) {
                     playerbullet->SetTarget(lockonTargetId_, lockonTargetIndex_, enemyManager_);
-                } else if (lockonTargetType_ == LockonTargetType::BreakObject) {
+                } else if (lockonTargetType_ == LockonTargetType::kBreakObject) {
                     playerbullet->SetObjectTarget(lockonTargetId_, stageObjectManager_);
                 }
             }
@@ -762,7 +762,7 @@ void Player::BulletCharge()
 
 void Player::BulletChargeUpdate()
 {
-    if (keepLookOnType_ == LockonTargetType::Enemy && enemyManager_ != nullptr) {
+    if (keepLookOnType_ == LockonTargetType::kEnemy && enemyManager_ != nullptr) {
         BaseEnemy* target = enemyManager_->GetEnemyById(keepLookOnId_);
         if (target != nullptr && target->GetIsAvile_()) {
             std::vector<Vector3> targetPositions = target->GetTargetPositions();
@@ -775,10 +775,10 @@ void Player::BulletChargeUpdate()
             isChargeLocked_ = false;
             keepLookOnId_ = 0;
             lockonTargetId_ = 0;
-            keepLookOnType_ = LockonTargetType::None;
-            lockonTargetType_ = LockonTargetType::None;
+            keepLookOnType_ = LockonTargetType::kNone;
+            lockonTargetType_ = LockonTargetType::kNone;
         }
-    } else if (keepLookOnType_ == LockonTargetType::BreakObject && stageObjectManager_ != nullptr) {
+    } else if (keepLookOnType_ == LockonTargetType::kBreakObject && stageObjectManager_ != nullptr) {
         auto posOpt = stageObjectManager_->GetPositionById(keepLookOnId_, "breakObject");
         if (posOpt.has_value()) {
             lockonTargetWorldPos_ = posOpt.value();
@@ -787,8 +787,8 @@ void Player::BulletChargeUpdate()
             isChargeLocked_ = false;
             keepLookOnId_ = 0;
             lockonTargetId_ = 0;
-            keepLookOnType_ = LockonTargetType::None;
-            lockonTargetType_ = LockonTargetType::None;
+            keepLookOnType_ = LockonTargetType::kNone;
+            lockonTargetType_ = LockonTargetType::kNone;
         }
     } else {
         isChargeLocked_ = false;

@@ -39,7 +39,7 @@ private:
 
     // UI(スプライト)
 
-    std::unique_ptr<skydome> skydome_;
+    std::unique_ptr<Skydome> skydome_;
     std::unique_ptr<StageSelectUI> stageSelectUI_;
     std::unique_ptr<SelectUIObject> selectUIObject_;
     std::unique_ptr<GalaxyParticle> galaxyParticle_;

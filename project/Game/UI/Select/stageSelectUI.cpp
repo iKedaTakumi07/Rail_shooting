@@ -17,7 +17,7 @@ void StageSelectUI::Initialize(SelectUIObject* selectObject)
 
     transition_ = std::make_unique<SceneTransition>();
     transition_->Initialize("resources/noise5.png");
-    transition_->Start(SceneTransition::State::In, 1.0f);
+    transition_->Start(SceneTransition::State::kIn, 1.0f);
 
     std::array<std::string, maxStage> stageTexturePaths = {
         "resources/UI/SelectUIStage1.png",
@@ -27,14 +27,14 @@ void StageSelectUI::Initialize(SelectUIObject* selectObject)
     for (int i = 0; i < maxStage; i++) {
         stageSprite[i] = std::make_unique<Sprite>();
         stageSprite[i]->Initialize(stageTexturePaths[i]);
-        stageSprite[i]->SetPosition(Vector2(WinApp::KClientWidth / 2.0f, WinApp::KClientHeight / 8.0f));
+        stageSprite[i]->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f));
         stageSprite[i]->SetAnchorPoint(Vector2(0.5f, 0.5f));
         stageSpriteBaseSize_[i] = stageSprite[i]->GetSize();
     }
 
     UI = std::make_unique<Sprite>();
     UI->Initialize("resources/UI/SelectUI1.png");
-    UI->SetPosition(Vector2(0.0f, WinApp::KClientHeight / 8.0f * 6.0f));
+    UI->SetPosition(Vector2(0.0f, WinApp::kClientHeight / 8.0f * 6.0f));
     UI->SetAnchorPoint(Vector2(0.0f, 0.0f));
 
     stageNumber_ = 1;
@@ -135,7 +135,7 @@ void StageSelectUI::SelectUpdate(float deltaTime)
             titleChangeTimer_ = 1.0f;
             if (selectUIObject_)
                 selectUIObject_->StartTitleBack();
-            transition_->Start(SceneTransition::State::Out, 1.0f);
+            transition_->Start(SceneTransition::State::kOut, 1.0f);
             return;
         }
     }
@@ -171,7 +171,7 @@ void StageSelectUI::SelectUpdate(float deltaTime)
         titleChangeTimer_ = 1.0f;
         if (selectUIObject_)
             selectUIObject_->StartTitleBack();
-        transition_->Start(SceneTransition::State::Out, 1.0f);
+        transition_->Start(SceneTransition::State::kOut, 1.0f);
         return;
     }
 }

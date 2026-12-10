@@ -77,7 +77,7 @@ private:
     std::unique_ptr<Camera> PlayerMainCamera_; // プレイヤーのやつ
     std::unique_ptr<Camera> BossCamera_; // ボス演出用
 
-    std::unique_ptr<skydome> skydome_;
+    std::unique_ptr<Skydome> skydome_;
     std::unique_ptr<IntroUI> introUI_;
     std::unique_ptr<GameOverUI> gameOverUI_;
 

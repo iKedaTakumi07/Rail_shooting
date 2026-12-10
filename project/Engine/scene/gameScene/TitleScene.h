@@ -45,7 +45,7 @@ private:
     float particleTimer_ = 0.0f;
 
     // 3dモデル
-    std::unique_ptr<skydome> skydome_;
+    std::unique_ptr<Skydome> skydome_;
     std::unique_ptr<TitleUI> titleUI_;
     std::unique_ptr<SceneTransition> Transition_;
     std::unique_ptr<GalaxyParticle> galaxyParticle_;

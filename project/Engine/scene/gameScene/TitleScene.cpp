@@ -28,7 +28,6 @@ namespace MyEngine {
 TitleScene::TitleScene()
 {
 }
-
 TitleScene::~TitleScene() = default;
 
 void TitleScene::Initialize()
@@ -75,7 +74,7 @@ void TitleScene::Initialize()
     meteorite_ = std::make_unique<Meteorite>();
     meteorite_->Initialize();
 
-    Transition_->Start(SceneTransition::State::In, 1.0f);
+    Transition_->Start(SceneTransition::State::kIn, 1.0f);
 }
 
 void TitleScene::Finalize()
@@ -123,7 +122,7 @@ void TitleScene::Update()
         if (titleUI_->GetIsStartGame() && titleSceneTransition_) {
             isChange = true;
             Transition_->SetMask("resources/noise4.png");
-            Transition_->Start(SceneTransition::State::Out, SceneChangeTimer);
+            Transition_->Start(SceneTransition::State::kOut, SceneChangeTimer);
 
             Vector3 pos = TitleFloating_->GetPosition();
             if (TitleFloating_->GetIntro()) {

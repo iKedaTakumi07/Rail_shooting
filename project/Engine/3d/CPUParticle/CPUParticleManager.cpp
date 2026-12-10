@@ -196,7 +196,7 @@ void CPUParticleManager::Update()
             if (useBillboard) {
                 worldMatrix = Multiply(worldMatrix, billboardMatrix);
             }
-            Matrix4x4 projectionMatrix = MakePrespectiveFovMatrix(0.45f, float(winApp_->KClientWidth) / float(winApp_->KClientHeight), 0.1f, 100.0f);
+            Matrix4x4 projectionMatrix = MakePrespectiveFovMatrix(0.45f, float(winApp_->kClientWidth) / float(winApp_->kClientHeight), 0.1f, 100.0f);
             Matrix4x4 worldViewProjectionMatrix = Multiply(worldMatrix, Multiply(viewMatrix, projectionMatrix));
 
             // インスタンシングデータ書き込み

@@ -72,8 +72,8 @@ private:
     MyEngine::Transform FromPointTransform_ = { 0.0f }; // レーザビーム始点側座標系
     MyEngine::Transform ToStopTransform_ = { 0.0f }; // レーザビーム終点がわ座標系
 
-    int starthealth_ = 6; // 体力
-    int lasthealth_ = 6; // 体力
+    int32_t starthealth_ = 6; // 体力
+    int32_t lasthealth_ = 6; // 体力
     int dameg_ = 5;
     int Score_ = 1;
 

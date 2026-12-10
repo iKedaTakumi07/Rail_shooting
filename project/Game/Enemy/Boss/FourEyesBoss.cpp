@@ -27,7 +27,7 @@ void FourEyesBoss::Initialize(const Vector3& pos)
     deadPos_ = pos;
 
     std::random_device seedGenerator;
-    randomEngine = std::mt19937(seedGenerator());
+    randomEngine_ = std::mt19937(seedGenerator());
 
     ModelManager::GetInstance()->LoadModel("baseEnemy/bossEnemy.obj");
     ModelManager::GetInstance()->LoadModel("baseEnemy/bossEnemyGun.obj");
@@ -62,17 +62,17 @@ void FourEyesBoss::Initialize(const Vector3& pos)
     transform_.rotate = { 0.0f, 0.0f, 0.0f };
     transform_.translate = centerPos_;
 
-    BossMaxHpUI = std::make_unique<Sprite>();
-    BossMaxHpUI->Initialize("resources/EnemyUI/bossHpTank.png");
-    BossMaxHpUI->SetPosition(Vector2(5.0f, 200.0f));
+    BossMaxHpUI_ = std::make_unique<Sprite>();
+    BossMaxHpUI_->Initialize("resources/EnemyUI/bossHpTank.png");
+    BossMaxHpUI_->SetPosition(Vector2(5.0f, 200.0f));
 
-    BossHpUI = std::make_unique<Sprite>();
-    BossHpUI->Initialize("resources/EnemyUI/bossHpBar.png");
-    BossHpUI->SetPosition(Vector2(5.0f, 200.0f));
+    BossHpUI_ = std::make_unique<Sprite>();
+    BossHpUI_->Initialize("resources/EnemyUI/bossHpBar.png");
+    BossHpUI_->SetPosition(Vector2(5.0f, 200.0f));
 
-    BossWarning = std::make_unique<Sprite>();
-    BossWarning->Initialize("resources/EnemyUI/WARNING.png");
-    BossWarning->SetPosition(Vector2(0.0f, 0.0f));
+    BossWarning_ = std::make_unique<Sprite>();
+    BossWarning_->Initialize("resources/EnemyUI/WARNING.png");
+    BossWarning_->SetPosition(Vector2(0.0f, 0.0f));
 
     parts_[0] = { { 0.0f, -6.0f, 3.0f }, { -1.5f, -7.5f, -3.0f }, { +1.5f, -4.5f, +1.5f }, 200 }; // 下 (Bottom)
     parts_[1] = { { 0.0f, 6.0f, 3.0f }, { -1.5f, +4.5f, -3.0f }, { +1.5f, +7.5f, +1.5f }, 200 }; // 上 (Top)
@@ -147,13 +147,13 @@ void FourEyesBoss::Draw()
 
 void FourEyesBoss::SpriteDraw()
 {
-    BossMaxHpUI->Draw();
-    BossHpUI->Draw();
+    BossMaxHpUI_->Draw();
+    BossHpUI_->Draw();
 
     if (isAppearing_) {
         const float kBlinkInterval = 0.1f; // 点滅周期
         if (std::fmod(appearanceTimer_, kBlinkInterval * 2.0f) > kBlinkInterval) {
-            BossWarning->Draw();
+            BossWarning_->Draw();
         }
     }
 }
@@ -327,8 +327,8 @@ void FourEyesBoss::StartAppearance()
     appearanceTimer_ = 0.0f;
 
     transform_.translate = centerPos_;
-    transform_.translate.y = centerPos_.y + kStartOffsetY;
-    transform_.rotate.y = kStartRotateY;
+    transform_.translate.y = centerPos_.y + kStartOffsetY_;
+    transform_.rotate.y = kStartRotateY_;
 
     mainBodyObject_->SetTranslate(transform_.translate);
     mainBodyObject_->SetRotate(transform_.rotate);
@@ -339,18 +339,18 @@ void FourEyesBoss::UpdateAppearance(float deltaTime)
 {
     appearanceTimer_ += deltaTime;
 
-    float t = appearanceTimer_ / kAppearanceDuration;
+    float t = appearanceTimer_ / kAppearanceDuration_;
     t = std::clamp(t, 0.0f, 1.0f);
 
     float easeT = 1 - (1 - t) * (1 - t);
 
-    float currentOffsetY = kStartOffsetY * (1.0f - easeT);
+    float currentOffsetY = kStartOffsetY_ * (1.0f - easeT);
     transform_.translate.y = centerPos_.y + currentOffsetY;
 
-    transform_.rotate.y = kStartRotateY * (1.0f - easeT);
+    transform_.rotate.y = kStartRotateY_ * (1.0f - easeT);
 
     Vector3 pos = CameraManager::GetInstance()->GetActiveCamera()->GetTranslate();
-    pos.z = pos.z + offsetPosZ;
+    pos.z = pos.z + offsetPosZ_;
     transform_.translate.z = pos.z;
 
     UIUpdate();
@@ -359,7 +359,7 @@ void FourEyesBoss::UpdateAppearance(float deltaTime)
     mainBodyObject_->Update();
     UpdateGunObjects();
 
-    if (appearanceTimer_ >= kAppearanceDuration) {
+    if (appearanceTimer_ >= kAppearanceDuration_) {
         isAppearing_ = false; // 演出終了
     }
 }
@@ -369,20 +369,20 @@ void FourEyesBoss::StartDeathProduction()
     isDeathProdiction_ = true;
     isDeadMoveCompletion_ = false;
     deadPos_ = transform_.translate;
-    deathTimer = 0.0f;
+    deathTimer_ = 0.0f;
     currentSpecialState_.reset();
 }
 
 void FourEyesBoss::UpdateDeathProduction(float deltaTime)
 {
-    deathTimer += deltaTime;
-    if (deathTimer >= kdeathTimer) {
+    deathTimer_ += deltaTime;
+    if (deathTimer_ >= kdeathTimer_) {
         isAvile_ = false;
         return;
     }
 
     if (!isDeadMoveCompletion_) {
-        float t = (deathTimer + 4.0f) / kdeathTimer;
+        float t = (deathTimer_ + 4.0f) / kdeathTimer_;
         t = std::clamp(t, 0.0f, 1.0f);
         if (t >= 1.0f) {
             isDeadMoveCompletion_ = true;
@@ -392,7 +392,7 @@ void FourEyesBoss::UpdateDeathProduction(float deltaTime)
 
     } else {
         // 死亡時間までパーティクルとscaleいじいじ
-        float scaleTimer = deathTimer - (kdeathTimer * 0.5f);
+        float scaleTimer = deathTimer_ - (kdeathTimer_ * 0.5f);
 
         const float kFrequency = 19.0f;
         const float kAmplitude = 0.3f;
@@ -403,7 +403,7 @@ void FourEyesBoss::UpdateDeathProduction(float deltaTime)
     }
 
     Vector3 pos = CameraManager::GetInstance()->GetActiveCamera()->GetTranslate();
-    pos.z = pos.z + offsetPosZ;
+    pos.z = pos.z + offsetPosZ_;
     transform_.translate.z = pos.z;
 
     UpdateGun();
@@ -431,15 +431,15 @@ void FourEyesBoss::OnSpecialAttackFinished()
         currentSpecialState_->Exit(*this);
         currentSpecialState_.reset();
     }
-    interval = maxInterval; // タイマーリセット
+    interval_ = maxInterval_; // タイマーリセット
     moveTimer_ = 0.0f;
     ResetPrevPosition(transform_.translate);
 }
 
 Vector3 FourEyesBoss::GetSpecialTargetCenter() const
 {
-    float camZ = camera_ ? camera_->GetTranslate().z : (transform_.translate.z - offsetPosZ);
-    return { centerPos_.x, centerPos_.y, camZ + offsetPosZ };
+    float camZ = camera_ ? camera_->GetTranslate().z : (transform_.translate.z - offsetPosZ_);
+    return { centerPos_.x, centerPos_.y, camZ + offsetPosZ_ };
 }
 
 void FourEyesBoss::SetSpecialPosition(const Vector3& pos)
@@ -504,8 +504,8 @@ void FourEyesBoss::FireFourWayBullets()
         }
     }
 
-    interval -= currentDeltaTime;
-    if (interval <= 0.0f) {
+    interval_ -= currentDeltaTime;
+    if (interval_ <= 0.0f) {
         float hpRate = GetHpRate();
 
         // 選択可能なモードを判定
@@ -513,7 +513,7 @@ void FourEyesBoss::FireFourWayBullets()
         int maxMode = (hpRate <= 0.75f) ? 3 : 2;
         std::uniform_int_distribution<int> dist(0, maxMode);
 
-        int selectedMode = dist(randomEngine);
+        int selectedMode = dist(randomEngine_);
 
         if (selectedMode == 0) {
             // モード0: 全生存パーツから同時発射
@@ -541,7 +541,7 @@ void FourEyesBoss::FireFourWayBullets()
             ExecuteLaserFire();
         }
 
-        interval = maxInterval;
+        interval_ = maxInterval_;
     }
 
     if (player_) {
@@ -553,13 +553,13 @@ void FourEyesBoss::MoveUpdate()
 {
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
 
-    moveTimer_ += deltaTime * kMoveSpeed;
+    moveTimer_ += deltaTime * kMoveSpeed_;
 
-    transform_.translate.x = centerPos_.x + kAmplitudeX * std::sin(moveTimer_);
-    transform_.translate.y = centerPos_.y + kAmplitudeY * std::sin(moveTimer_ * 2.0f);
+    transform_.translate.x = centerPos_.x + kAmplitudeX_ * std::sin(moveTimer_);
+    transform_.translate.y = centerPos_.y + kAmplitudeY_ * std::sin(moveTimer_ * 2.0f);
 
     Vector3 pos = CameraManager::GetInstance()->GetActiveCamera()->GetTranslate();
-    pos.z = pos.z + offsetPosZ;
+    pos.z = pos.z + offsetPosZ_;
     transform_.translate.z = pos.z;
 
     mainBodyObject_->SetTranslate(transform_.translate);
@@ -571,11 +571,11 @@ void FourEyesBoss::UIUpdate()
     float hpRate = static_cast<float>(currentHp_) / static_cast<float>(maxHp_);
     hpRate = std::clamp(hpRate, 0.0f, 1.0f);
 
-    BossHpUI->SetGaugeRateTop(hpRate);
+    BossHpUI_->SetGaugeRateTop(hpRate);
 
-    BossMaxHpUI->Update();
-    BossHpUI->Update();
-    BossWarning->Update();
+    BossMaxHpUI_->Update();
+    BossHpUI_->Update();
+    BossWarning_->Update();
 }
 
 void FourEyesBoss::partsDamage(Collider* other)
@@ -689,9 +689,9 @@ void FourEyesBoss::ExecuteLaserFire()
     size_t idxB = 1;
     if (activePositions.size() > 2) {
         std::uniform_int_distribution<size_t> dist(0, activePositions.size() - 1);
-        idxA = dist(randomEngine);
+        idxA = dist(randomEngine_);
         do {
-            idxB = dist(randomEngine);
+            idxB = dist(randomEngine_);
         } while (idxA == idxB);
     }
 
