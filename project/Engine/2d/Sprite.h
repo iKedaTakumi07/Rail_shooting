@@ -47,14 +47,14 @@ public:
         this->anchorPoint_ = anchorPoint;
         TransferVertices();
     }
-    void SetisFlipX(const bool isFlipX_)
+    void SetisFlipX(const bool isFlipX)
     {
-        this->isFlipX_ = isFlipX_;
+        this->isFlipX_ = isFlipX;
         TransferVertices();
     }
-    void SetisFlipY(const bool isFlipY_)
+    void SetisFlipY(const bool isFlipY)
     {
-        this->isFlipY_ = isFlipY_;
+        this->isFlipY_ = isFlipY;
         TransferVertices();
     }
     void SettextureLeftTop(const MyEngine::Vector2& textureLeftTop)

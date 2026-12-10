@@ -61,7 +61,7 @@ public:
     /* Get関数 */
     const std::vector<std::unique_ptr<BaseEnemyBullet>>& GetBullets() const { return enemyBullet_; }
     virtual MyEngine::Vector3 GetTranslate() = 0;
-    virtual bool GetIsAvile_() = 0;
+    virtual bool GetIsAvile() = 0;
     virtual bool GetIsDead() = 0;
     virtual int GetScore() = 0;
     virtual uint32_t GetId() const { return id_; }

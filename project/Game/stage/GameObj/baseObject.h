@@ -10,7 +10,7 @@ class Object3d;
 class Camera;
 }
 
-struct stageObjectPart {
+struct StageObjectPart {
     MyEngine::Vector3 aabbMinOffset; // 当たり判定 (AABB min) オフセット
     MyEngine::Vector3 aabbMaxOffset; // 当たり判定 (AABB max) オフセット
 };

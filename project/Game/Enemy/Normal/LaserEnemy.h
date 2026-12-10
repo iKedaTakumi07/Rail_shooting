@@ -26,7 +26,7 @@ public:
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemy; }
     void OnCollision(Collider* other) override;
     int GetDamage() const override { return dameg_; }
-    bool GetIsAvile_() override { return allIsAvile_; }
+    bool GetIsAvile() override { return allIsAvile_; }
     bool GetIsDead() override { return allIsDead_; }
     void SetScore(int num) override { Score_ = num; };
     MyEngine::Vector3 GetTranslate() override { return fromPointTransform_.translate; }

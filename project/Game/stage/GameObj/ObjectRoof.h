@@ -33,5 +33,5 @@ private:
 
     std::unique_ptr<MyEngine::Model> objectModel_;
     std::unique_ptr<MyEngine::Object3d> object3d_;
-    std::array<stageObjectPart, 3> parts_ = { 0.0f };
+    std::array<StageObjectPart, 3> parts_ = { 0.0f };
 };

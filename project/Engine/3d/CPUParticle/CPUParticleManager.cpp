@@ -192,7 +192,7 @@ void CPUParticleManager::Update()
 
             // ワールド行列
             Matrix4x4 worldMatrix = MakeAffineMatrix(particle.transform.scale, particle.transform.rotate, particle.transform.translate);
-            if (useBillboard) {
+            if (useBillboard_) {
                 worldMatrix = Multiply(worldMatrix, billboardMatrix);
             }
             Matrix4x4 projectionMatrix = MakePrespectiveFovMatrix(0.45f, float(winApp_->kClientWidth_) / float(winApp_->kClientHeight_), 0.1f, 100.0f);

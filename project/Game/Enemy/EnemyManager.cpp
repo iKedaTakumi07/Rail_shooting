@@ -57,7 +57,7 @@ void EnemyManager::Update()
 
     // 死亡している奴ら削除
     std::erase_if(enemies_, [](const std::unique_ptr<BaseEnemy>& enemy) {
-        return !enemy->GetIsAvile_();
+        return !enemy->GetIsAvile();
     });
 }
 

@@ -651,7 +651,7 @@ void Player::BulletUpdate()
         // エラー回避
         if (enemyManager_ != nullptr) {
             for (const auto& enemy : enemyManager_->GetEnemyes()) {
-                if (!enemy->GetIsAvile_())
+                if (!enemy->GetIsAvile())
                     continue; // 死んでいるやつはする―
 
                 std::vector<Vector3> targetPositions = enemy->GetTargetPositions();
@@ -764,7 +764,7 @@ void Player::BulletChargeUpdate()
 {
     if (keepLookOnType_ == LockonTargetType::kEnemy && enemyManager_ != nullptr) {
         BaseEnemy* target = enemyManager_->GetEnemyById(keepLookOnId_);
-        if (target != nullptr && target->GetIsAvile_()) {
+        if (target != nullptr && target->GetIsAvile()) {
             std::vector<Vector3> targetPositions = target->GetTargetPositions();
             lockonTargetWorldPos_ = target->GetTranslate();
             if (keepLookOnIndex_ >= 0 && keepLookOnIndex_ < static_cast<int>(targetPositions.size())) {
