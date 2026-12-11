@@ -18,7 +18,7 @@ public:
     void CSDraw(const SkinCluster& skinCluster);
 
     // Get
-    Material* GetmaterialData() const { return materialData_; }
+    Material* GetMaterialData() const { return materialData_; }
     const ModelData& GetModelData() const { return modelData_; }
 
     // Set

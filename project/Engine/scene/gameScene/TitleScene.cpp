@@ -86,7 +86,7 @@ void TitleScene::Update()
     auto* input = Input::GetInstance();
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
     auto* camera = CameraManager::GetInstance()->GetActiveCamera();
-    CameraPos_ = camera->GetTranslate();
+    cameraPos_ = camera->GetTranslate();
 
 #ifdef USE_IMGUI
     if (input->TriggerKey(DIK_9)) {
@@ -118,9 +118,9 @@ void TitleScene::Update()
     }
 
     // ゲームスタート処理
-    if (!isChange) {
+    if (!isChange_) {
         if (titleUI_->GetIsStartGame() && titleSceneTransition_) {
-            isChange = true;
+            isChange_ = true;
             transition_->SetMask("resources/noise4.png");
             transition_->Start(SceneTransition::State::kOut, sceneChangeTimer_);
 
@@ -143,15 +143,15 @@ void TitleScene::Update()
     // x座標だけ追尾
     if (!titleFloating_->GetIntro() && !titleFloating_->GetSortie()) {
 
-        CameraPos_.x = titleFloating_->GetPosition().x;
-        CameraManager::GetInstance()->GetActiveCamera()->SetTranslate(CameraPos_);
+        cameraPos_.x = titleFloating_->GetPosition().x;
+        CameraManager::GetInstance()->GetActiveCamera()->SetTranslate(cameraPos_);
     }
 
     // 星の輝きをパーティクルで再現
     particleTimer_ += deltaTime;
     if (particleTimer_ >= 0.5f) {
-        Vector3 TragetPosMax = { CameraPos_.x + 100.0f, CameraPos_.y + 100.0f, 200.0f };
-        Vector3 TragetPosMin = { CameraPos_.x - 100.0f, CameraPos_.y - 100.0f, 100.0f };
+        Vector3 TragetPosMax = { cameraPos_.x + 100.0f, cameraPos_.y + 100.0f, 200.0f };
+        Vector3 TragetPosMin = { cameraPos_.x - 100.0f, cameraPos_.y - 100.0f, 100.0f };
         galaxyParticle_->SetMaxPos(TragetPosMax);
         galaxyParticle_->SetMinPos(TragetPosMin);
 

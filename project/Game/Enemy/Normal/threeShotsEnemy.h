@@ -64,7 +64,7 @@ private:
     int score_ = 1;
 
     float interval = 2.0f; // 弾を発射する間隔
-    static inline const float maxInterval = 2.0f; // 間隔
+    static inline const float kMaxInterval = 2.0f; // 間隔
 
     // 削除予定 //
     MyEngine::Vector3 move_ = { 0.0f };

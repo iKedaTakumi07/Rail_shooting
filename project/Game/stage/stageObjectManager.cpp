@@ -22,11 +22,11 @@ void StageObjectManager::Initialize(const std::string& filePath, Player* player)
 {
     ModelManager::GetInstance()->LoadModel("stage/stageGraunod.obj");
 
-    PopObjFilePath_ = filePath;
+    popObjFilePath_ = filePath;
     player_ = player;
 
     GrauondInitialize();
-    LoadJsonPopData(PopObjFilePath_);
+    LoadJsonPopData(popObjFilePath_);
 }
 
 void StageObjectManager::Update()
@@ -79,7 +79,7 @@ void StageObjectManager::GrauondDraw()
 
 void StageObjectManager::LoadJsonPopData(const std::string& filePath)
 {
-    const std::string& targetPath = filePath.empty() ? PopObjFilePath_ : filePath;
+    const std::string& targetPath = filePath.empty() ? popObjFilePath_ : filePath;
     std::ifstream file(targetPath);
     if (!file.is_open())
         return;
@@ -165,11 +165,11 @@ AllOBB StageObjectManager::GetAllOBB() const
 void StageObjectManager::ReloadJson(const std::string& filePath)
 {
     if (!filePath.empty()) {
-        PopObjFilePath_ = filePath;
+        popObjFilePath_ = filePath;
     }
 
     stageObjects_.clear();
-    LoadJsonPopData(PopObjFilePath_);
+    LoadJsonPopData(popObjFilePath_);
 
     // 進行中のプレイヤー位置に合わせてスポンインデックスをスキップ同期
     currentSpawnIndex_ = 0;
@@ -266,8 +266,8 @@ void StageObjectManager::GrauondInitialize()
 
     section_ = 0;
     grauondtransform_.translate.z = 0.0f;
-    grauondtransform2_.translate.z = grauondSize;
-    grauondtransform3_.translate.z = grauondSize * 2;
+    grauondtransform2_.translate.z = kGrauondSize;
+    grauondtransform3_.translate.z = kGrauondSize * 2;
 
     grauondtransform_.translate.y = center_.y;
     grauondtransform2_.translate.y = center_.y;
@@ -277,10 +277,10 @@ void StageObjectManager::GrauondInitialize()
 void StageObjectManager::GrauondUpdate()
 {
     Vector3 pos = player_->GetTranslate();
-    if (pos.z >= grauondtransform_.translate.z + grauondSize) {
+    if (pos.z >= grauondtransform_.translate.z + kGrauondSize) {
         grauondtransform_.translate.z = grauondtransform2_.translate.z;
         grauondtransform2_.translate.z = grauondtransform3_.translate.z;
-        grauondtransform3_.translate.z = grauondtransform3_.translate.z + grauondSize;
+        grauondtransform3_.translate.z = grauondtransform3_.translate.z + kGrauondSize;
     }
 
     grauond3d_->SetTranslate(grauondtransform_.translate);

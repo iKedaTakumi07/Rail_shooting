@@ -72,29 +72,29 @@ void TestScene::Initialize()
     ModelManager::GetInstance()->LoadModel("human/walk.gltf");
     ModelManager::GetInstance()->LoadModel("human/sneakWalk.gltf");
 
-    skydox = std::make_unique<Skybox>();
+    skydox_ = std::make_unique<Skybox>();
     // skydox->Initialize("resources/rostock_laage_airport_4k.dds");
 
-    object3d = std::make_unique<Object3d>();
-    object3d->Initialize();
+    object3d_ = std::make_unique<Object3d>();
+    object3d_->Initialize();
 
-    model = std::make_unique<Model>();
-    model->Initialize("resources", "terrain.obj");
+    model_ = std::make_unique<Model>();
+    model_->Initialize("resources", "terrain.obj");
     // model->SetEvnTexturefilePath(skydox->GetTextureFilePath());
-    object3d->SetModel(model.get());
+    object3d_->SetModel(model_.get());
 
-    object3d_2 = std::make_unique<Object3d>();
-    object3d_2->Initialize();
+    object3d2_ = std::make_unique<Object3d>();
+    object3d2_->Initialize();
 
-    model_2 = std::make_unique<Model>();
-    model_2->Initialize("resources", "human/walk.gltf");
-    object3d_2->SetScale({ 100.0f, 100.0f, 100.0f });
-    object3d_2->SetRotate({ -1.5f, 3.14f, 0.0f });
+    model2_ = std::make_unique<Model>();
+    model2_->Initialize("resources", "human/walk.gltf");
+    object3d2_->SetScale({ 100.0f, 100.0f, 100.0f });
+    object3d2_->SetRotate({ -1.5f, 3.14f, 0.0f });
     // model_2->SetEvnTexturefilePath(skydox->GetTextureFilePath());
-    object3d_2->SetModel(model_2.get()); // スケルトンもセットで構築
-    object3d_2->LoadAnimation("resources", "human/walk.gltf", "walk");
-    object3d_2->LoadAnimation("resources", "human/sneakWalk.gltf", "sneakWalk");
-    object3d_2->PlayAnimation("sneakWalk", true);
+    object3d2_->SetModel(model2_.get()); // スケルトンもセットで構築
+    object3d2_->LoadAnimation("resources", "human/walk.gltf", "walk");
+    object3d2_->LoadAnimation("resources", "human/sneakWalk.gltf", "sneakWalk");
+    object3d2_->PlayAnimation("sneakWalk", true);
 
     CPUParticleManager::GetInstance()->CreateParticleGroup("pori", "resources/circle2.png", ParticleMeshType::kPlane);
     CPUParticleManager::GetInstance()->CreateParticleGroup("circle3", "resources/circle3.png", ParticleMeshType::kPlane);
@@ -296,21 +296,21 @@ void TestScene::Update()
 
     // skydox->Update();
 
-    object3d->Update();
-    object3d_2->Update();
+    object3d_->Update();
+    object3d2_->Update();
 
     // particleEmitter2->Update();
     // particleEmitter4->Update();
 
     // 5秒ごとに生成(軽いテストなう)
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
-    testTimer += deltaTime;
+    testTimer_ += deltaTime;
 
     // hitParticle->Update();
 
     // IMGUI
-    object3d->DrawImGui("Terrain");
-    object3d_2->DrawImGui("Plane");
+    object3d_->DrawImGui("Terrain");
+    object3d2_->DrawImGui("Plane");
 }
 
 void TestScene::Draw()
@@ -320,12 +320,12 @@ void TestScene::Draw()
     //
     Object3dCommon::GetInstance()->PrepareObjectDraw();
 
-    object3d->Draw();
-    object3d_2->Draw();
+    object3d_->Draw();
+    object3d2_->Draw();
 
 #ifdef USE_IMGUI
     Object3dCommon::GetInstance()->PreLineObjectDraw();
-    object3d_2->DrawSkeleton();
+    object3d2_->DrawSkeleton();
 #endif // USE_IMGUI
 
     CPUParticleManager::GetInstance()->Draw();

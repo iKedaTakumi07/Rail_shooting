@@ -80,7 +80,7 @@ private:
     MyEngine::Vector3 move_ = { 0.0f };
 
     float interval_ = 5.0f; // 弾を発射する間隔
-    static inline const float maxInterval = 5.0f; // 間隔
+    static inline const float kMaxInterval = 5.0f; // 間隔
 
     bool fromIsAvile_ = true; // 存在しているか
     bool fromIsDead_ = false; // 死んでいるか
@@ -95,5 +95,5 @@ private:
     bool toScoreClaimed_ = false;
     int pendingDefeatCount_ = 0;
 
-    float RanAwayOffset_ = 30.0f;
+    float ranAwayOffset_ = 30.0f;
 };

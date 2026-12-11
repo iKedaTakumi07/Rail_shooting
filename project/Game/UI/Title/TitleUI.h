@@ -33,7 +33,7 @@ private:
     };
 
     // 選択したもの
-    State SelectState_ = State::kNull;
+    State selectState_ = State::kNull;
     bool isLock_ = false;
     bool isEndGame_ = false;
     bool isStartGame_ = false;

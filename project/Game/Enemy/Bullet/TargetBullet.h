@@ -43,7 +43,7 @@ private:
 
 private:
     MyEngine::Transform transform_ { };
-    MyEngine::PointLigth pointLight_ { };
+    MyEngine::PointLight pointLight_ { };
 
     // 当たり判定
     float size_ = 0.5f; // OBBに移植後は知らん。

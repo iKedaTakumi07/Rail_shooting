@@ -133,7 +133,7 @@ private:
 
     int life_ = 2;
 
-    MyEngine::PointLigth pointLight_ { };
+    MyEngine::PointLight pointLight_ { };
 
     // 3dモデル
 

@@ -9,7 +9,7 @@ public:
     static constexpr size_t kMaxPointLights = 64;
 
     struct PointLightGroup {
-        PointLigth pointLights[kMaxPointLights];
+        PointLight pointLights[kMaxPointLights];
         int32_t numPointLights;
         float padding[3]; // 16バイトアライメント調整用
     };
@@ -20,8 +20,8 @@ public:
     void Update();
     void DrawImGui();
 
-    void RegisterPointLight(PointLigth* light);
-    void UnregisterPointLight(PointLigth* light);
+    void RegisterPointLight(PointLight* light);
+    void UnregisterPointLight(PointLight* light);
 
     // GPUに渡す用のアドレス取得関数
     D3D12_GPU_VIRTUAL_ADDRESS GetDirectionalLightAddress() const { return directionalLightResource_->GetGPUVirtualAddress(); }
@@ -40,7 +40,7 @@ public:
         }
     }
 
-    void SetSpotLight(const SpotLigth& light)
+    void SetSpotLight(const SpotLight& light)
     {
         if (spotLightData_) {
             *spotLightData_ = light;
@@ -63,10 +63,10 @@ private:
     // Point Light
     Microsoft::WRL::ComPtr<ID3D12Resource> pointLightResource_;
     PointLightGroup* pointLightData_ = nullptr;
-    std::vector<PointLigth*> activePointLights_;
+    std::vector<PointLight*> activePointLights_;
 
     // Spot Light
     Microsoft::WRL::ComPtr<ID3D12Resource> spotLightResource_;
-    SpotLigth* spotLightData_ = nullptr;
+    SpotLight* spotLightData_ = nullptr;
 };
 }

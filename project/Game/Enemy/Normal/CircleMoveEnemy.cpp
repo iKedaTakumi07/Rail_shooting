@@ -158,14 +158,14 @@ void CircleMoveEnemy::BulletUpdate()
 
     if (interval_ <= 0.0f) {
         // 弾の生成
-        if (useBullet == 0) {
+        if (useBullet_ == 0) {
             std::unique_ptr<TargetBullet> newBulletEnemy = std::make_unique<TargetBullet>();
             newBulletEnemy->Initialize(transform_.translate, transform_.rotate);
             newBulletEnemy->SetTargetPosition(player_->GetTranslate());
 
             AddBullet(std::move(newBulletEnemy));
             interval_ = maxInterval;
-        } else if (useBullet == 1) {
+        } else if (useBullet_ == 1) {
             std::unique_ptr<EnemyHomingBullet> newBulletEnemy = std::make_unique<EnemyHomingBullet>();
             newBulletEnemy->Initialize(transform_.translate, transform_.rotate);
             newBulletEnemy->SetTargetPosition(player_->GetTranslate());

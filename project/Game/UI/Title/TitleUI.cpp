@@ -33,12 +33,12 @@ void TitleUI::Initialize()
     titleNotSelect_->SetPosition(Vector2(WinApp::kClientWidth / 16.0f * 12.0f, WinApp::kClientHeight / 8.0f * 7.0f));
     titleNotSelect_->SetAnchorPoint(Vector2(0.0f, 0.0f));
 
-    SelectState_ = State::kStartGame;
+    selectState_ = State::kStartGame;
 }
 
 void TitleUI::Update()
 {
-    switch (SelectState_) {
+    switch (selectState_) {
     case TitleUI::State::kStartGame:
         StartGameUpdate();
         break;
@@ -92,7 +92,7 @@ void TitleUI::StartGameUpdate()
             isStartGame_ = true;
         }
         if (input->TriggerButton(XINPUT_GAMEPAD_DPAD_DOWN) || isStickDown) {
-            SelectState_ = State::kEndGame;
+            selectState_ = State::kEndGame;
         }
     }
 
@@ -102,7 +102,7 @@ void TitleUI::StartGameUpdate()
         isStartGame_ = true;
     }
     if (input->TriggerKey(DIK_DOWNARROW) || input->TriggerKey(DIK_S)) {
-        SelectState_ = State::kEndGame;
+        selectState_ = State::kEndGame;
     }
 
     titleSelect_->SetPosition(Vector2(WinApp::kClientWidth / 16.0f * 12.0f, WinApp::kClientHeight / 8.0f * 6.0f));
@@ -129,7 +129,7 @@ void TitleUI::EndGameUpdate()
         }
 
         if (input->TriggerButton(XINPUT_GAMEPAD_DPAD_UP) || isStickUp) {
-            SelectState_ = State::kStartGame;
+            selectState_ = State::kStartGame;
         }
     }
 
@@ -139,7 +139,7 @@ void TitleUI::EndGameUpdate()
         isEndGame_ = true;
     }
     if (input->TriggerKey(DIK_UPARROW) || input->TriggerKey(DIK_W)) {
-        SelectState_ = State::kStartGame;
+        selectState_ = State::kStartGame;
     }
 
     titleSelect_->SetPosition(Vector2(WinApp::kClientWidth / 16.0f * 12.0f, WinApp::kClientHeight / 8.0f * 7.0f));

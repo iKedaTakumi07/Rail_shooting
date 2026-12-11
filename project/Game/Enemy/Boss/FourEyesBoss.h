@@ -38,7 +38,7 @@ public:
     void SetMove(const MyEngine::Vector3& num) override { (void)num; }
     void SetBasePos(const MyEngine::Vector3& num) override { centerPos_ = num; } // 中心位置
     void SetHp(const int num) override;
-    void SetScore(const int num) override { Score_ = num; };
+    void SetScore(const int num) override { score_ = num; };
 
     float GetHpRate() const override { return static_cast<float>(currentHp_) / maxHp_; }
     int GetCurrentPhase() const override { return currentPhase_; }
@@ -52,7 +52,7 @@ public:
     bool GetIsAvile() override { return isAvile_; }
     bool GetIsDead() override { return isDead_; }
     MyEngine::Vector3 GetTranslate() override { return transform_.translate; }
-    int GetScore() override { return Score_; }
+    int GetScore() override { return score_; }
 
 public:
     void StartAppearance() override;
@@ -73,7 +73,7 @@ private:
     void FireFourWayBullets();
     void MoveUpdate();
     void UIUpdate();
-    void partsDamage(Collider* other);
+    void PartsDamage(Collider* other);
 
     void UpdateSpecialAttack(float deltaTime);
     void ExecuteStaggeredFire();
@@ -96,9 +96,9 @@ private:
     std::array<std::unique_ptr<MyEngine::Object3d>, 4> gunObjects_;
 
     // UI(スプライト)
-    std::unique_ptr<MyEngine::Sprite> BossMaxHpUI_;
-    std::unique_ptr<MyEngine::Sprite> BossHpUI_;
-    std::unique_ptr<MyEngine::Sprite> BossWarning_;
+    std::unique_ptr<MyEngine::Sprite> bossMaxHpUI_;
+    std::unique_ptr<MyEngine::Sprite> bossHpUI_;
+    std::unique_ptr<MyEngine::Sprite> bossWarning_;
 
     float appearanceTimer_ = 0.0f;
     const float kAppearanceDuration = 3.0f;
@@ -113,14 +113,14 @@ private:
     MyEngine::Vector3 centerPos_ = { 0.0f }; // 中心位置
 
     int dameg_ = 5;
-    int Score_ = 1;
+    int score_ = 1;
 
     bool isAvile_ = true; // 存在しているか
     bool isDead_ = false; // 死んでいるか
     bool isDeadMoveCompletion_ = false;
 
     float interval_ = 3.0f; // 弾を発射する間隔
-    static inline const float maxInterval = 3.0f; // 間隔
+    static inline const float kMaxInterval = 3.0f; // 間隔
     const float offsetPosZ = 65.0f; // カメラと離す距離
 
     float moveTimer_ = 0.0f; // 移動計算用タイマー

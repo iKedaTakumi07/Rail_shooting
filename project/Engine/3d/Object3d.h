@@ -54,14 +54,14 @@ public:
 
     void SetEnableLighting(bool enable)
     {
-        if (model_ && model_->GetmaterialData()) {
-            model_->GetmaterialData()->enableEnvironmentMap = enable ? 1 : 0;
+        if (model_ && model_->GetMaterialData()) {
+            model_->GetMaterialData()->enableEnvironmentMap = enable ? 1 : 0;
         }
     }
     void SetEnvironmentCoefficient(float coefficient)
     {
-        if (model_ && model_->GetmaterialData()) {
-            model_->GetmaterialData()->evnironmentCoefficient = coefficient;
+        if (model_ && model_->GetMaterialData()) {
+            model_->GetMaterialData()->evnironmentCoefficient = coefficient;
             model_->SetMaterialDataEvnironmentCoefficient(coefficient);
         }
     }
