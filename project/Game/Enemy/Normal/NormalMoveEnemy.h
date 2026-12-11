@@ -23,21 +23,21 @@ public:
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemy; }
     void OnCollision(Collider* other) override;
-    int GetDamage() const override { return dameg_; }
+    uint32_t GetDamage() const override { return dameg_; }
     bool GetIsAvile() override { return isAvile_; }
     bool GetIsDead() override { return isDead_; }
     MyEngine::Vector3 GetTranslate() override { return transform_.translate; }
-    int GetScore() override { return Score_; }
+    uint32_t GetScore() override { return Score_; }
 
     // set関数
     void SetTargetPlayer(Player* target) override { player_ = target; }
     void SetIsDead(bool num) { isDead_ = num; }
-    void SetScore(int num) override { Score_ = num; };
+    void SetScore(uint32_t num) override { Score_ = num; };
     void SetMove(const MyEngine::Vector3& num) override { move_ = num; }
     void SetBasePos(const MyEngine::Vector3& num) override { basePos_ = num; } // 折り返し地点の中心位置
-    void SetUseBullet(int num) override { useBullet_ = num; }
+    void SetUseBullet(uint32_t num) override { useBullet_ = num; }
     void SetHomingPower(float num) override { homingPower_ = num; }
-    void SetHp(int num) override { health_ = num; }
+    void SetHp(uint32_t num) override { health_ = num; }
 
 private:
     void BulletUpdate();

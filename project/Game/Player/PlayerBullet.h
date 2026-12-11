@@ -51,7 +51,7 @@ public:
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kPlayerBullet; }
     void OnCollision(Collider* other) override;
     void PostCollisionUpdate() override;
-    int GetDamage() const override;
+    uint32_t GetDamage() const override;
 
     // set
     void SetTarget(uint32_t targetId, int targetIndex, EnemyManager* manager)

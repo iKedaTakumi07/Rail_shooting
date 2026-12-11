@@ -49,21 +49,21 @@ public:
 public:
     /* Set関数 */
     virtual void SetTargetPlayer(Player* target) { }; // 対象に向かわせる
-    virtual void SetHp(int num) { };
-    virtual void SetUseBullet(int num) { };
+    virtual void SetHp(uint32_t num) { };
+    virtual void SetUseBullet(uint32_t num) { };
     virtual void SetHomingPower(float num) { (void)num; };
     virtual void SetMove(const MyEngine::Vector3& num) { (void)num; }
     virtual void SetBasePos(const MyEngine::Vector3& num) { (void)num; }
     virtual void SetId(uint32_t id) { id_ = id; }
     virtual void SetLastStopPos(const MyEngine::Vector3& num) { (void)num; };
-    virtual void SetScore(int num) { };
+    virtual void SetScore(uint32_t num) { };
 
     /* Get関数 */
     const std::vector<std::unique_ptr<BaseEnemyBullet>>& GetBullets() const { return enemyBullet_; }
     virtual MyEngine::Vector3 GetTranslate() = 0;
     virtual bool GetIsAvile() = 0;
     virtual bool GetIsDead() = 0;
-    virtual int GetScore() = 0;
+    virtual uint32_t GetScore() = 0;
     virtual uint32_t GetId() const { return id_; }
     virtual std::vector<MyEngine::Vector3> GetTargetPositions() { return { GetTranslate() }; }
 

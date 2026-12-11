@@ -65,11 +65,11 @@ void SelectScene::Update()
     // 星の輝きをパーティクルで再現
     particleTimer_ += deltaTime;
     if (particleTimer_ >= 0.5f) {
-        Vector3 CameraPos = camera->GetTranslate();
-        Vector3 TragetPosMax = { CameraPos.x + 100.0f, CameraPos.y + 100.0f, 200.0f };
-        Vector3 TragetPosMin = { CameraPos.x - 100.0f, CameraPos.y - 100.0f, 100.0f };
-        galaxyParticle_->SetMaxPos(TragetPosMax);
-        galaxyParticle_->SetMinPos(TragetPosMin);
+        Vector3 cameraPos = camera->GetTranslate();
+        Vector3 tragetPosMax = { cameraPos.x + 100.0f, cameraPos.y + 100.0f, 200.0f };
+        Vector3 tragetPosMin = { cameraPos.x - 100.0f, cameraPos.y - 100.0f, 100.0f };
+        galaxyParticle_->SetMaxPos(tragetPosMax);
+        galaxyParticle_->SetMinPos(tragetPosMin);
 
         particleTimer_ -= 0.5f;
         galaxyParticle_->NewParticle();

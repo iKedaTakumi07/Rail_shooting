@@ -161,8 +161,8 @@ private:
     Microsoft::WRL::ComPtr<ID3D12Resource> materialResource_;
     Microsoft::WRL::ComPtr<ID3D12Resource> perViewResource_;
 
-    uint32_t instancingSrvIndex = 0;
-    uint32_t textureSrvIndex = 0;
+    uint32_t instancingSrvIndex_ = 0;
+    uint32_t textureSrvIndex_ = 0;
 
     // IA
     Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource_;

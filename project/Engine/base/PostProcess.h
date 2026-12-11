@@ -54,10 +54,10 @@ public:
     // dissolve用
     struct DissolveData {
         Vector4 thresholdcolor;
-        Vector3 Edegcolor;
+        Vector3 edegcolor;
         float gthreshold;
         float edgeWidth;
-        float Padding[3];
+        float padding[3];
     };
 
     struct LetterboxData {
@@ -168,10 +168,10 @@ public:
     void SetsrvHandle(const D3D12_GPU_DESCRIPTOR_HANDLE& srvHandle) { this->srvHandle_ = srvHandle; }
 
     void SetEnableGrayscale(const bool enable) { enableGrayscale_ = enable; }
-    void SetGrayscaleIntensity(const float intensity) { GrayScaleParam_.intensity = intensity; } // グレイスケールパラメーターセット
+    void SetGrayscaleIntensity(const float intensity) { grayScaleParam_.intensity = intensity; } // グレイスケールパラメーターセット
 
     void SetEnableSepiascale(const bool enable) { enableSepiascale_ = enable; }
-    void SetSepiascaleIntensity(const float intensity) { SepiascaleParam_.intensity = intensity; } // セピアスケールパラメーターセット
+    void SetSepiascaleIntensity(const float intensity) { sepiascaleParam_.intensity = intensity; } // セピアスケールパラメーターセット
 
     void SetEnableVignette(const bool enable) { enableVignette_ = enable; }
     void SetVignetteParam(const float scale, const float& exponent) // ヴィネッティングパラメーターセット
@@ -225,7 +225,7 @@ public:
     void SetDissolveParam(const Vector4& thresholdcolor, const Vector3& Edegcolor, float gthreshold, float edgeWidth)
     {
         dissolveParam_.thresholdcolor = thresholdcolor;
-        dissolveParam_.Edegcolor = Edegcolor;
+        dissolveParam_.edegcolor = Edegcolor;
         dissolveParam_.gthreshold = gthreshold;
         dissolveParam_.edgeWidth = edgeWidth;
     }
@@ -327,14 +327,14 @@ private:
     /* Grayscale */
     Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateGrayscale_ = nullptr;
     Microsoft::WRL::ComPtr<ID3D12Resource> grayScaleBuffer_ = nullptr;
-    GIntensity* GrayscaleData_ = nullptr;
-    GIntensity GrayScaleParam_ = { 1.0f, { 0.0f, 0.0f, 0.0f } };
+    GIntensity* grayscaleData_ = nullptr;
+    GIntensity grayScaleParam_ = { 1.0f, { 0.0f, 0.0f, 0.0f } };
 
     /* SepiaScale */
     Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateSepiascale_ = nullptr;
     Microsoft::WRL::ComPtr<ID3D12Resource> sepiaScaleBuffer_ = nullptr;
-    GIntensity* SepiascaleData_ = nullptr;
-    GIntensity SepiascaleParam_ = { 1.0f, { 0.0f, 0.0f, 0.0f } };
+    GIntensity* sepiascaleData_ = nullptr;
+    GIntensity sepiascaleParam_ = { 1.0f, { 0.0f, 0.0f, 0.0f } };
 
     /* vignette */
     Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineStateVignette_ = nullptr;

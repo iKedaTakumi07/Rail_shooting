@@ -42,7 +42,7 @@ void SceneTransition::Update(float deltaTime)
 
     PostProcess::GetInstance()->SetDissolveParam(
         maskData_.thresholdcolor,
-        maskData_.Edegcolor,
+        maskData_.edegcolor,
         maskData_.gthreshold,
         maskData_.edgeWidth);
 

@@ -58,7 +58,7 @@ private:
     Microsoft::WRL::ComPtr<ID3D12Resource> transformationMatrixResource_;
 
     uint32_t textureIndex_ = 0;
-    uint32_t* indexData = nullptr;
+    uint32_t* indexData_ = nullptr;
     std::string texturefilePath_;
 };
 }

@@ -143,16 +143,16 @@ struct Node {
 };
 
 template <typename tValue>
-struct keyframe {
+struct Keyframe {
     float time;
     tValue value;
 };
-using keyframeVector3 = keyframe<Vector3>;
-using keyframeQuaternion = keyframe<Vector4>;
+using keyframeVector3 = Keyframe<Vector3>;
+using keyframeQuaternion = Keyframe<Vector4>;
 
 template <typename tValue>
 struct AnimationCurve {
-    std::vector<keyframe<tValue>> keyframes;
+    std::vector<Keyframe<tValue>> keyframes;
 };
 
 struct NodeAnimation {

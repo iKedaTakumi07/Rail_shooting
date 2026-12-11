@@ -34,11 +34,11 @@ public:
 
 public:
     void SetTargetPlayer(Player* target) override { player_ = target; }
-    void SetIsDead(const bool num) { isDead_ = num; }
+    void SetIsDead(bool num) { isDead_ = num; }
     void SetMove(const MyEngine::Vector3& num) override { (void)num; }
     void SetBasePos(const MyEngine::Vector3& num) override { centerPos_ = num; } // 中心位置
-    void SetHp(const int num) override;
-    void SetScore(const int num) override { score_ = num; };
+    void SetHp(uint32_t num) override;
+    void SetScore(uint32_t num) override { score_ = num; };
 
     float GetHpRate() const override { return static_cast<float>(currentHp_) / maxHp_; }
     int GetCurrentPhase() const override { return currentPhase_; }
@@ -48,11 +48,11 @@ public:
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemy; }
     std::vector<MyEngine::Vector3> GetTargetPositions() override; // ホーミング用の座標渡し
     void OnCollision(Collider* other) override;
-    int GetDamage() const override { return dameg_; }
+    uint32_t GetDamage() const override { return dameg_; }
     bool GetIsAvile() override { return isAvile_; }
     bool GetIsDead() override { return isDead_; }
     MyEngine::Vector3 GetTranslate() override { return transform_.translate; }
-    int GetScore() override { return score_; }
+    uint32_t GetScore() override { return score_; }
 
 public:
     void StartAppearance() override;
@@ -103,7 +103,7 @@ private:
     float appearanceTimer_ = 0.0f;
     const float kAppearanceDuration = 3.0f;
     float deathTimer_ = 0.0f;
-    const float kdeathTimer = 5.0f;
+    const float kdeathTimer_ = 5.0f;
     MyEngine::Vector3 deadPos_ = { 0.0f, 0.0f, 0.0f };
 
     const float kStartOffsetY = 40.0f;

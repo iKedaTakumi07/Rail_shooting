@@ -30,7 +30,7 @@ public:
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemyBullet; }
     void OnCollision(Collider* other) override;
-    int GetDamage() const override { return dameg_; }
+    uint32_t GetDamage() const override { return dameg_; }
 
     // Set関数
     void SetTargetPosition(const MyEngine::Vector3& Pos);
@@ -55,7 +55,7 @@ private:
     static inline const float maxSpeed = 0.90f; // 弾の最高速度(青天井でおk)
     float deathTimer_ = 3.0f; // 弾の寿命（秒）
     float lockOnTimer_ = 2.0f; // 弾の捕捉時間
-    float homingPower = 0.3f; // 捕捉力
+    float homingPower_ = 0.3f; // 捕捉力
     bool isDead_ = false;
 
     float particleTimer_ = 0.0f; // 経過時間タイマー

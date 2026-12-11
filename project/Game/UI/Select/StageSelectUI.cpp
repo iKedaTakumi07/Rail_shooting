@@ -19,23 +19,23 @@ void StageSelectUI::Initialize(SelectUIObject* selectObject)
     transition_->Initialize("resources/noise5.png");
     transition_->Start(SceneTransition::State::kIn, 1.0f);
 
-    std::array<std::string, maxStage> stageTexturePaths = {
+    std::array<std::string, kMaxStage> stageTexturePaths = {
         "resources/UI/SelectUIStage1.png",
         "resources/UI/SelectUIStage2.png"
     };
 
-    for (int i = 0; i < maxStage; i++) {
-        stageSprite[i] = std::make_unique<Sprite>();
-        stageSprite[i]->Initialize(stageTexturePaths[i]);
-        stageSprite[i]->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f));
-        stageSprite[i]->SetAnchorPoint(Vector2(0.5f, 0.5f));
-        stageSpriteBaseSize_[i] = stageSprite[i]->GetSize();
+    for (int i = 0; i < kMaxStage; i++) {
+        stageSprite_[i] = std::make_unique<Sprite>();
+        stageSprite_[i]->Initialize(stageTexturePaths[i]);
+        stageSprite_[i]->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f));
+        stageSprite_[i]->SetAnchorPoint(Vector2(0.5f, 0.5f));
+        stageSpriteBaseSize_[i] = stageSprite_[i]->GetSize();
     }
 
-    UI = std::make_unique<Sprite>();
-    UI->Initialize("resources/UI/SelectUI1.png");
-    UI->SetPosition(Vector2(0.0f, WinApp::kClientHeight / 8.0f * 6.0f));
-    UI->SetAnchorPoint(Vector2(0.0f, 0.0f));
+    ui_ = std::make_unique<Sprite>();
+    ui_->Initialize("resources/UI/SelectUI1.png");
+    ui_->SetPosition(Vector2(0.0f, WinApp::kClientHeight / 8.0f * 6.0f));
+    ui_->SetAnchorPoint(Vector2(0.0f, 0.0f));
 
     stageNumber_ = 1;
     uiAnimTimer_ = 0.0f;
@@ -59,9 +59,9 @@ void StageSelectUI::Update(float deltaTime)
     UIAnimationUpdate(deltaTime);
     transition_->Update(deltaTime);
 
-    UI->Update();
-    for (int i = 0; i < maxStage; i++) {
-        stageSprite[i]->Update();
+    ui_->Update();
+    for (int i = 0; i < kMaxStage; i++) {
+        stageSprite_[i]->Update();
     }
 }
 
@@ -70,9 +70,9 @@ void StageSelectUI::SpriteDraw()
     if (state_ != State::kSelect) {
         return;
     }
-    int idx = std::clamp(stageNumber_ - 1, 0, maxStage - 1);
-    stageSprite[idx]->Draw();
-    UI->Draw();
+    int idx = std::clamp(stageNumber_ - 1, 0, kMaxStage - 1);
+    stageSprite_[idx]->Draw();
+    ui_->Draw();
 }
 
 void StageSelectUI::ChangeStage(int stageIndex)
@@ -147,10 +147,10 @@ void StageSelectUI::SelectUpdate(float deltaTime)
         isLeftTriggered = true;
     }
 
-    if (isRightTriggered && stageNumber_ < maxStage) {
+    if (isRightTriggered && stageNumber_ < kMaxStage) {
         stageNumber_++;
     }
-    if (isLeftTriggered && stageNumber_ > minStageNumber) {
+    if (isLeftTriggered && stageNumber_ > kMinStageNumber) {
         stageNumber_--;
     }
 
@@ -215,8 +215,8 @@ void StageSelectUI::UIAnimationUpdate(float deltaTime)
         float t = std::clamp(uiAnimTimer_ / kUIAnimDuration, 0.0f, 1.0f);
         float easedT = EaseOutCubic(t);
 
-        int activeIdx = std::clamp(stageNumber_ - 1, 0, maxStage - 1);
+        int activeIdx = std::clamp(stageNumber_ - 1, 0, kMaxStage - 1);
         Vector2 baseSize = stageSpriteBaseSize_[activeIdx];
-        stageSprite[activeIdx]->SetSize({ baseSize.x, baseSize.y * easedT });
+        stageSprite_[activeIdx]->SetSize({ baseSize.x, baseSize.y * easedT });
     }
 }

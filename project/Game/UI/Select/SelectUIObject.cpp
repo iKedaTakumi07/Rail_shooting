@@ -146,7 +146,7 @@ void SelectUIObject::ChangeStage(int stageIndex)
     targetPlanetPos_ = Vector3(stagePos_[idx].x, stagePos_[idx].y - 1.0f, -2.0f);
 
     moveTimer_ = 0.0f;
-    moveDuration_ = kmoveDuration;
+    moveDuration_ = kMoveDuration;
     isMoving_ = true;
 }
 
@@ -282,7 +282,7 @@ void SelectUIObject::MoveUpdate(float deltaTime)
             playerObject3d_->SetTranslate(startPlanetPos_);
         } else {
 
-            float tMove = std::clamp((sequenceTimer_ - kRotateDuration) / kMoveDuration, 0.0f, 1.0f);
+            float tMove = std::clamp((sequenceTimer_ - kRotateDuration) / kBackMoveDuration, 0.0f, 1.0f);
             float easedMove = EaseInQuad(tMove);
 
             Vector3 rot = playerObject3d_->GetRotate();

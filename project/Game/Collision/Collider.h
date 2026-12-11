@@ -46,7 +46,7 @@ public:
     /// 自身が相手に与えるダメージ量
     /// </summary>
     /// <returns>デフォルト0</returns>
-    virtual int GetDamage() const { return 0; }
+    virtual uint32_t GetDamage() const { return 0; }
 
     /// <summary>
     /// 毎フレームの座標更新処理 (現在座標を渡して過去座標をシフト保存)
