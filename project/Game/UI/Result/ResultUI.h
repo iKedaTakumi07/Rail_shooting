@@ -24,7 +24,7 @@ public:
 
 private:
     void SetNumber();
-    void maxEnemies();
+    void MaxEnemies();
     void WindowOpen(float deltaTime);
     void ResultUIUpdate(float deltaTime);
     void NumberUpdate(float deltaTime);

@@ -35,23 +35,23 @@ public:
 
 private:
     // 3dモデル
-    std::unique_ptr<Model> model;
-    std::unique_ptr<Object3d> object3d;
+    std::unique_ptr<Model> model_;
+    std::unique_ptr<Object3d> object3d_;
 
-    std::unique_ptr<Model> model_2;
-    std::unique_ptr<Object3d> object3d_2;
+    std::unique_ptr<Model> model2_;
+    std::unique_ptr<Object3d> object3d2_;
 
-    std::unique_ptr<Skeleton> skeleton_2;
+    std::unique_ptr<Skeleton> skeleton2_;
 
-    std::unique_ptr<Skybox> skydox;
+    std::unique_ptr<Skybox> skydox_;
 
-    std::unique_ptr<ParticleEmitter> particleEmitter2;
+    std::unique_ptr<ParticleEmitter> particleEmitter2_;
 
-    std::unique_ptr<ParticleEmitter> particleEmitter4;
+    std::unique_ptr<ParticleEmitter> particleEmitter4_;
 
-    std::unique_ptr<LaserParticle> laserTest;
-    std::unique_ptr<HitParticle> hitParticle;
-    float testTimer = 0.0f;
+    std::unique_ptr<LaserParticle> laserTest_;
+    std::unique_ptr<HitParticle> hitParticle_;
+    float testTimer_ = 0.0f;
 
     size_t testGpuEmitterHandle_ = 0;
 

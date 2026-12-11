@@ -36,6 +36,6 @@ private:
 
     SrvManager* srvManager_;
 
-    uint32_t SrvIndex_;
+    uint32_t srvIndex_;
 };
 }

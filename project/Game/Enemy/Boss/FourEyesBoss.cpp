@@ -62,17 +62,17 @@ void FourEyesBoss::Initialize(const Vector3& pos)
     transform_.rotate = { 0.0f, 0.0f, 0.0f };
     transform_.translate = centerPos_;
 
-    BossMaxHpUI_ = std::make_unique<Sprite>();
-    BossMaxHpUI_->Initialize("resources/EnemyUI/bossHpTank.png");
-    BossMaxHpUI_->SetPosition(Vector2(5.0f, 200.0f));
+    bossMaxHpUI_ = std::make_unique<Sprite>();
+    bossMaxHpUI_->Initialize("resources/EnemyUI/bossHpTank.png");
+    bossMaxHpUI_->SetPosition(Vector2(5.0f, 200.0f));
 
-    BossHpUI_ = std::make_unique<Sprite>();
-    BossHpUI_->Initialize("resources/EnemyUI/bossHpBar.png");
-    BossHpUI_->SetPosition(Vector2(5.0f, 200.0f));
+    bossHpUI_ = std::make_unique<Sprite>();
+    bossHpUI_->Initialize("resources/EnemyUI/bossHpBar.png");
+    bossHpUI_->SetPosition(Vector2(5.0f, 200.0f));
 
-    BossWarning_ = std::make_unique<Sprite>();
-    BossWarning_->Initialize("resources/EnemyUI/WARNING.png");
-    BossWarning_->SetPosition(Vector2(0.0f, 0.0f));
+    bossWarning_ = std::make_unique<Sprite>();
+    bossWarning_->Initialize("resources/EnemyUI/WARNING.png");
+    bossWarning_->SetPosition(Vector2(0.0f, 0.0f));
 
     parts_[0] = { { 0.0f, -6.0f, 3.0f }, { -1.5f, -7.5f, -3.0f }, { +1.5f, -4.5f, +1.5f }, 200 }; // 下 (Bottom)
     parts_[1] = { { 0.0f, 6.0f, 3.0f }, { -1.5f, +4.5f, -3.0f }, { +1.5f, +7.5f, +1.5f }, 200 }; // 上 (Top)
@@ -147,13 +147,13 @@ void FourEyesBoss::Draw()
 
 void FourEyesBoss::SpriteDraw()
 {
-    BossMaxHpUI_->Draw();
-    BossHpUI_->Draw();
+    bossMaxHpUI_->Draw();
+    bossHpUI_->Draw();
 
     if (isAppearing_) {
         const float kBlinkInterval = 0.1f; // 点滅周期
         if (std::fmod(appearanceTimer_, kBlinkInterval * 2.0f) > kBlinkInterval) {
-            BossWarning_->Draw();
+            bossWarning_->Draw();
         }
     }
 }
@@ -304,7 +304,7 @@ void FourEyesBoss::OnCollision(Collider* other)
         }
 
         currentHp_ -= other->GetDamage();
-        partsDamage(other);
+        PartsDamage(other);
 
         if (currentHp_ <= 0) {
             StartDeathProduction();
@@ -571,14 +571,14 @@ void FourEyesBoss::UIUpdate()
     float hpRate = static_cast<float>(currentHp_) / static_cast<float>(maxHp_);
     hpRate = std::clamp(hpRate, 0.0f, 1.0f);
 
-    BossHpUI_->SetGaugeRateTop(hpRate);
+    bossHpUI_->SetGaugeRateTop(hpRate);
 
-    BossMaxHpUI_->Update();
-    BossHpUI_->Update();
-    BossWarning_->Update();
+    bossMaxHpUI_->Update();
+    bossHpUI_->Update();
+    bossWarning_->Update();
 }
 
-void FourEyesBoss::partsDamage(Collider* other)
+void FourEyesBoss::PartsDamage(Collider* other)
 {
     AllOBB otherAllOBB = other->GetAllOBB();
     AllOBB myAllOBB = GetAllOBB();

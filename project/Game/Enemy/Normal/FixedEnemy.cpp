@@ -124,9 +124,9 @@ void FixedEnemy::OnCollision(Collider* other)
 
 void FixedEnemy::BulletUpdate()
 {
-    interval -= SceneManager::GetInstance()->GetDeltaTime();
+    interval_ -= SceneManager::GetInstance()->GetDeltaTime();
 
-    if (interval <= 0.0f) {
+    if (interval_ <= 0.0f) {
         // 弾の生成
         if (useBullet_ == 0) {
             std::unique_ptr<TargetBullet> newBulletEnemy = std::make_unique<TargetBullet>();
@@ -134,14 +134,14 @@ void FixedEnemy::BulletUpdate()
             newBulletEnemy->SetTargetPosition(player_->GetTranslate());
 
             AddBullet(std::move(newBulletEnemy));
-            interval = maxInterval;
+            interval_ = maxInterval;
         } else if (useBullet_ == 1) {
             std::unique_ptr<EnemyHomingBullet> newBulletEnemy = std::make_unique<EnemyHomingBullet>();
             newBulletEnemy->Initialize(transform_.translate, transform_.rotate);
             newBulletEnemy->SetTargetPosition(player_->GetTranslate());
 
             AddBullet(std::move(newBulletEnemy));
-            interval = maxInterval;
+            interval_ = maxInterval;
         }
     }
 

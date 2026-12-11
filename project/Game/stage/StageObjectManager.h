@@ -60,7 +60,7 @@ private:
     std::vector<std::unique_ptr<BaseObject>> stageObjects_; // 生きている地形のリスト
 
     size_t currentSpawnIndex_ = 0; // 次に出現させる敵のインデックス
-    std::string PopObjFilePath_; // 現在読み込んでいるファイル
+    std::string popObjFilePath_; // 現在読み込んでいるファイル
 
     uint32_t nextObjectId_ = 1; // オブジェクトのIDカウンター
 
@@ -70,7 +70,7 @@ private:
     MyEngine::Transform grauondtransform_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // 座標
     MyEngine::Transform grauondtransform2_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
     MyEngine::Transform grauondtransform3_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
-    const float grauondSize = 200.0f;
+    const float kGrauondSize = 200.0f;
     int section_ = 0;
 
     const float kDespawnDistance = -50.0f; // 破棄する基準となるプレイヤーからの相対距離

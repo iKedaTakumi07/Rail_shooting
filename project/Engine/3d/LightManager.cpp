@@ -94,7 +94,7 @@ void LightManager::DrawImGui()
 #endif
 }
 
-void LightManager::RegisterPointLight(PointLigth* light)
+void LightManager::RegisterPointLight(PointLight* light)
 {
     if (!light)
         return;
@@ -105,7 +105,7 @@ void LightManager::RegisterPointLight(PointLigth* light)
     }
 }
 
-void LightManager::UnregisterPointLight(PointLigth* light)
+void LightManager::UnregisterPointLight(PointLight* light)
 {
     if (!light)
         return;
@@ -144,7 +144,7 @@ void LightManager::PointLightInitialize()
 void LightManager::SpotLightInitialize()
 {
     auto dxCommon = Object3dCommon::GetInstance()->GetDxCommon();
-    spotLightResource_ = dxCommon->CreateBufferResource(sizeof(SpotLigth));
+    spotLightResource_ = dxCommon->CreateBufferResource(sizeof(SpotLight));
 
     // mapして書き込み
     spotLightResource_->Map(0, nullptr, reinterpret_cast<void**>(&spotLightData_));

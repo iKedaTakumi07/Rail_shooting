@@ -24,7 +24,7 @@ public:
     SelectUIObject();
     ~SelectUIObject();
 
-    static constexpr int maxStage = 2;
+    static constexpr int kMaxStage = 2;
 
     void Initialize();
     void Update(float deltaTime, int uiState);
@@ -45,7 +45,7 @@ private:
 
 private:
     std::unique_ptr<MyEngine::Model> objectModel_;
-    std::array<std::unique_ptr<MyEngine::Object3d>, maxStage> object3d_;
+    std::array<std::unique_ptr<MyEngine::Object3d>, kMaxStage> object3d_;
 
     std::unique_ptr<MyEngine::Model> playerObjectModel_;
     std::unique_ptr<MyEngine::Object3d> playerObject3d_;
@@ -59,8 +59,8 @@ private:
     std::unique_ptr<MyEngine::Model> lampCoverModel_;
     std::unique_ptr<MyEngine::Object3d> lampCoverObject3d_;
 
-    std::array<MyEngine::Vector3, maxStage> stagePos_ { };
-    MyEngine::PointLigth pointLight_ { }; // 固有のPointLightパラメータ
+    std::array<MyEngine::Vector3, kMaxStage> stagePos_ { };
+    MyEngine::PointLight pointLight_ { }; // 固有のPointLightパラメータ
 
     MyEngine::Vector3 currentPlanetPos_ { 0.0f, 0.0f, 0.0f };
     MyEngine::Vector3 startPlanetPos_ { 0.0f, 0.0f, 0.0f };

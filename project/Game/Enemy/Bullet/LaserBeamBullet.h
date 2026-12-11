@@ -42,7 +42,7 @@ private:
     // 移動更新するならここに書く
 private:
     MyEngine::Transform transform_ { };
-    MyEngine::PointLigth pointLight_ { }; // 敵弾固有の PointLight パラメータ
+    MyEngine::PointLight pointLight_ { }; // 敵弾固有の PointLight パラメータ
 
     MyEngine::Vector3 fromPos_ { };
     MyEngine::Vector3 toPos_ { };

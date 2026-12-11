@@ -203,7 +203,7 @@ struct ModelData {
     MaterialData material;
     Node rootNode;
 };
-struct PointLigth {
+struct PointLight {
     Vector4 color; // 色
     Vector3 position; // 位置
     float intensity; // 輝度
@@ -340,7 +340,7 @@ struct Emitter {
 struct CameraForGPU {
     Vector3 worldPosition;
 };
-struct SpotLigth {
+struct SpotLight {
     Vector4 color;
     Vector3 position;
     float intensity;

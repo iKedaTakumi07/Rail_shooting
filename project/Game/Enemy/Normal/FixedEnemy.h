@@ -60,8 +60,8 @@ private:
     int dameg_ = 5;
     int score_ = 1;
 
-    float interval = 2.0f; // 弾を発射する間隔
-    static inline const float maxInterval = 2.0f; // 間隔
+    float interval_ = 2.0f; // 弾を発射する間隔
+    static inline const float kMaxInterval = 2.0f; // 間隔
 
     bool isAvile_ = true; // 存在しているか
     bool isDead_ = false; // 死んでいるか
