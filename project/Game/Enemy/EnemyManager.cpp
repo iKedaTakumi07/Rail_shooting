@@ -12,7 +12,7 @@
 
 #include "../../Engine/3d/CameraManager.h"
 #include "../../resources/nlohmann/json.hpp"
-#include "../Loder/GameScoreManager.h"
+#include "../Loader/GameScoreManager.h"
 #include <algorithm>
 
 #include <fstream>

@@ -7,7 +7,7 @@
 #include "../../../Engine/3d/Model.h"
 #include "../../../Engine/3d/ModelManager.h"
 #include "../../../Engine/scene/SceneManager.h"
-#include "../../OnCollison/CollisionManager.h"
+#include "../../Collision/CollisionManager.h"
 #include "../Bullet/EnemyHomingBullet.h"
 #include "../Bullet/LaserBeamBullet.h"
 #include "../Bullet/TargetBullet.h"
@@ -262,7 +262,7 @@ void LaserEnemy::BulletUpdate()
             newBulletEnemy->SetTargetPosition(player_->GetTranslate());
 
             AddBullet(std::move(newBulletEnemy));
-            interval_ = maxInterval;
+            interval_ = kMaxInterval;
         }
     }
 

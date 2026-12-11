@@ -1,6 +1,6 @@
 #pragma once
 #include "../../../Engine/base/Math.h"
-#include "../../OnCollison/Collider.h"
+#include "../../Collision/Collider.h"
 #include "../../Player/MainBody/Player.h"
 #include "../base/BaseEnemy.h"
 #include <memory>

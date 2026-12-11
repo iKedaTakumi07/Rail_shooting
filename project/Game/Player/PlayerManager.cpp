@@ -1,7 +1,7 @@
 #include "PlayerManager.h"
 #include "../../Engine/2d/Sprite.h"
 #include "../../Engine/3d/CameraManager.h"
-#include "../OnCollison/CollisionManager.h"
+#include "../Collision/CollisionManager.h"
 #include "MainBody/Player.h"
 #include "UI/PlayerHUD.h"
 

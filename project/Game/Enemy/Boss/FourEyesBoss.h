@@ -1,5 +1,5 @@
 #pragma once
-#include "../../OnCollison/Collider.h"
+#include "../../Collision/Collider.h"
 #include "../base/BaseBossEnemy.h"
 #include "FourEyesBossState.h"
 #include <memory>

@@ -1,7 +1,7 @@
 #pragma once
 #include "../../../Engine/base/Math.h"
-#include "../../Loder/PlayerStausLoader.h"
-#include "../../OnCollison/Collider.h"
+#include "../../Loader/PlayerStatusLoader.h"
+#include "../../Collision/Collider.h"
 #include "../../Particle/BlackSmokeParticle.h"
 #include "../../Particle/ExplosionParticle.h"
 #include "../../Particle/PlayerPowerUnitLaser.h"

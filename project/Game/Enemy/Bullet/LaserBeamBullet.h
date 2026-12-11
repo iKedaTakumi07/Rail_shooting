@@ -5,7 +5,7 @@
 #include "../../../Engine/3d/Model.h"
 #include "../../../Engine/3d/Object3d.h"
 #include "../../../Engine/base/Math.h"
-#include "../../OnCollison/Collider.h"
+#include "../../Collision/Collider.h"
 #include "../../Particle/EnemyLaserParticle.h"
 #include <memory>
 

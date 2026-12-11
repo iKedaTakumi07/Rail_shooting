@@ -6,7 +6,7 @@
 #include "../../../Engine/base/WinApp.h"
 #include "../../../Engine/io/Input.h"
 #include "../../../Engine/scene/SceneManager.h"
-#include "../../Loder/GameScoreManager.h"
+#include "../../Loader/GameScoreManager.h"
 #include <algorithm>
 #include <cmath>
 #include <numbers>

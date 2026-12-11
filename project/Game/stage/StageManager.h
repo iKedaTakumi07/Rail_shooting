@@ -1,5 +1,5 @@
 #include "../../Engine/base/Math.h"
-#include "../Particle/field/WindStreakParitcle.h"
+#include "../Particle/field/WindStreakParticle.h"
 #include <vector>
 #include <memory>
 
