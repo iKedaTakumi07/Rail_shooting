@@ -75,7 +75,7 @@ void Skybox::VertexResourceInitialize()
     indexBufferView_.Format = DXGI_FORMAT_R32_UINT;
 
     // インデックスリソースにデータを書きこむ
-    indexResource_->Map(0, nullptr, reinterpret_cast<void**>(&indexData));
+    indexResource_->Map(0, nullptr, reinterpret_cast<void**>(&indexData_));
 
     vertexData_[0].position = { 1.0f, 1.0f, 1.0f, 1.0f };
     vertexData_[0].texcoord = { 1.0f, 1.0f, 1.0f };
@@ -140,12 +140,12 @@ void Skybox::VertexResourceInitialize()
     for (uint32_t i = 0; i < 6; ++i) {
         uint32_t vOff = i * 4;
         uint32_t iOff = i * 6;
-        indexData[iOff] = vOff;
-        indexData[iOff + 1] = vOff + 1;
-        indexData[iOff + 2] = vOff + 2;
-        indexData[iOff + 3] = vOff + 1;
-        indexData[iOff + 4] = vOff + 3;
-        indexData[iOff + 5] = vOff + 2;
+        indexData_[iOff] = vOff;
+        indexData_[iOff + 1] = vOff + 1;
+        indexData_[iOff + 2] = vOff + 2;
+        indexData_[iOff + 3] = vOff + 1;
+        indexData_[iOff + 4] = vOff + 3;
+        indexData_[iOff + 5] = vOff + 2;
     }
 }
 

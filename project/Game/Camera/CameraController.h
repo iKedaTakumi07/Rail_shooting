@@ -21,7 +21,7 @@ public:
     /// 毎フレームの更新処理
     /// </summary>
     /// <param name="RailPos">レール位置</param>
-    void Update(const MyEngine::Vector3& RailPos);
+    void Update(const MyEngine::Vector3& railPos);
     void UpdateIntro(const MyEngine::Vector3& railPos);
     void UpdateDead(const MyEngine::Vector3& railPos);
 

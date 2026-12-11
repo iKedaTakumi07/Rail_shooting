@@ -38,8 +38,8 @@ private:
     void UIAnimationUpdate(float deltaTime);
 
 private:
-    static constexpr int maxStage = 2;
-    const int minStageNumber = 1;
+    static constexpr int kMaxStage = 2;
+    const int kMinStageNumber = 1;
     int stageNumber_ = 1;
 
     float prevStickX_ = 0.0f;
@@ -55,9 +55,9 @@ private:
     SelectUIObject* selectUIObject_ = nullptr;
 
     std::unique_ptr<SceneTransition> transition_;
-    std::array<std::unique_ptr<MyEngine::Sprite>, maxStage> stageSprite;
-    std::array<MyEngine::Vector2, maxStage> stageSpriteBaseSize_;
-    std::unique_ptr<MyEngine::Sprite> UI;
+    std::array<std::unique_ptr<MyEngine::Sprite>, kMaxStage> stageSprite_;
+    std::array<MyEngine::Vector2, kMaxStage> stageSpriteBaseSize_;
+    std::unique_ptr<MyEngine::Sprite> ui_;
 
     float uiAnimTimer_ = 0.0f;
     const float kUIAnimDuration = 0.3f;

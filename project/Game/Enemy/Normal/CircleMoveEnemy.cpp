@@ -21,16 +21,16 @@ void CircleMoveEnemy::Initialize(const MyEngine::Vector3& pos)
 
     ModelManager::GetInstance()->LoadModel("baseEnemy/TestEnemy.obj");
 
-    object3d = std::make_unique<Object3d>();
-    object3d->Initialize();
+    object3d_ = std::make_unique<Object3d>();
+    object3d_->Initialize();
 
     isAvile_ = true;
     isDead_ = false;
 
-    model = std::make_unique<Model>();
-    model->Initialize("resources/baseEnemy", "TestEnemy.obj");
+    model_ = std::make_unique<Model>();
+    model_->Initialize("resources/baseEnemy", "TestEnemy.obj");
     // model->SetEvnTexturefilePath(skydox->GetTextureFilePath()); // 反射が必要なら
-    object3d->SetModel(model.get());
+    object3d_->SetModel(model_.get());
 
     transform_.scale = { 1.0f, 1.0f, 1.0f };
     transform_.rotate = { 0.0f, 0.0f, 0.0f };
@@ -68,9 +68,9 @@ void CircleMoveEnemy::Update()
     transform_.translate.y = centerPos_.y + radius_ * std::sin(angle_);
     transform_.translate.z = centerPos_.z;
 
-    object3d->SetTranslate(transform_.translate);
-    object3d->SetRotate(transform_.rotate);
-    object3d->Update();
+    object3d_->SetTranslate(transform_.translate);
+    object3d_->SetRotate(transform_.rotate);
+    object3d_->Update();
 }
 
 void CircleMoveEnemy::UpdatePause()
@@ -80,7 +80,7 @@ void CircleMoveEnemy::UpdatePause()
 
 void CircleMoveEnemy::Draw()
 {
-    object3d->Draw();
+    object3d_->Draw();
 
     DrawBullets();
 }
@@ -185,23 +185,23 @@ void CircleMoveEnemy::BulletUpdate()
 
 void CircleMoveEnemy::WithdrawalUpdate()
 {
-    float DeltaTime = SceneManager::GetInstance()->GetDeltaTime();
+    float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
     // 逃げる
-    const float AwaySpeedX = 15.0f;
-    const float AwaySpeedY = 30.0f;
+    const float awaySpeedX = 15.0f;
+    const float awaySpeedY = 30.0f;
 
     if (transform_.translate.x <= 0.0f) {
-        transform_.translate.x -= AwaySpeedX * DeltaTime;
+        transform_.translate.x -= awaySpeedX * deltaTime;
     } else {
-        transform_.translate.x += AwaySpeedX * DeltaTime;
+        transform_.translate.x += awaySpeedX * deltaTime;
     }
-    transform_.translate.y += AwaySpeedY * DeltaTime;
+    transform_.translate.y += awaySpeedY * deltaTime;
 
     if (transform_.translate.y >= 40.0f) {
         isAvile_ = false;
     }
 
-    object3d->SetTranslate(transform_.translate);
-    object3d->SetRotate(transform_.rotate);
-    object3d->Update();
+    object3d_->SetTranslate(transform_.translate);
+    object3d_->SetRotate(transform_.rotate);
+    object3d_->Update();
 }

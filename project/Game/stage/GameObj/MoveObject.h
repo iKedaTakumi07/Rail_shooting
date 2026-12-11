@@ -20,7 +20,7 @@ public:
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kStageObject; }
     void OnCollision(Collider* other) override;
-    int GetDamage() const override { return dameg_; }
+    uint32_t GetDamage() const override { return dameg_; }
 
 private:
     void MoveUpdate();

@@ -25,12 +25,12 @@ public:
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemy; }
     void OnCollision(Collider* other) override;
-    int GetDamage() const override { return dameg_; }
+    uint32_t GetDamage() const override { return dameg_; }
     bool GetIsAvile() override { return allIsAvile_; }
     bool GetIsDead() override { return allIsDead_; }
-    void SetScore(int num) override { Score_ = num; };
+    void SetScore(uint32_t num) override { Score_ = num; };
     MyEngine::Vector3 GetTranslate() override { return fromPointTransform_.translate; }
-    int GetScore() override { return Score_; }
+    uint32_t GetScore() override { return Score_; }
     std::vector<MyEngine::Vector3> GetTargetPositions() override; // ホーミング用の座標渡し
 
     int ConsumeDefeatCount() override;
@@ -39,9 +39,9 @@ public:
     void SetTargetPlayer(Player* target) override { player_ = target; }
     void SetLastStopPos(const MyEngine::Vector3& num) override { toStopTransform_.translate = num; }
     void SetIsDead(const bool num) { allIsAvile_ = num; }
-    void SetUseBullet(const int num) override { useBullet_ = num; }
+    void SetUseBullet(uint32_t num) override { useBullet_ = num; }
     void SetHomingPower(const float num) override { homingPower_ = num; }
-    void SetHp(const int num) override
+    void SetHp(uint32_t num) override
     {
         // 両方同じに
         starthealth_ = num;

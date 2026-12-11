@@ -75,7 +75,7 @@ private:
     bool isMoving_ = false;
     float moveTimer_ = 0.0f;
     float moveDuration_ = 0.25f;
-    static constexpr float kmoveDuration = 0.25f;
+    static constexpr float kMoveDuration = 0.25f;
 
     // 出撃タイマー
     static constexpr float kRiseDuration = 0.3f;
@@ -85,7 +85,7 @@ private:
     static constexpr float kTitleBackDuration = 1.0f;
 
     static constexpr float kRotateDuration = 0.4f; // 旋回時間
-    static constexpr float kMoveDuration = 0.6f; // 発進時間
+    static constexpr float kBackMoveDuration = 0.6f; // 発進時間
 
     std::unique_ptr<SortieChargeParticle> sortieChargeParticle_;
     std::unique_ptr<PlayerPowerUnitLaser> playerPowerUnitLaser_;

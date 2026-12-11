@@ -31,7 +31,7 @@ public:
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemyBullet; }
     void OnCollision(Collider* other) override;
-    int GetDamage() const override { return dameg_; }
+    uint32_t GetDamage() const override { return dameg_; }
 
     // Set関数
     void SetIsDead(const bool num) { isDead_ = num; }

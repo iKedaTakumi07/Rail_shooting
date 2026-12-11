@@ -179,7 +179,7 @@ void EnemyHomingBullet::MoveUpdate()
     if (direction.z > 0.0f) {
         direction.z = 0.0f; // 後ろの攻撃を除外
     }
-    acceleration_ = direction * homingPower * accelerationScalar_;
+    acceleration_ = direction * homingPower_ * accelerationScalar_;
 
     velocity_ += acceleration_;
 

@@ -24,7 +24,7 @@ public:
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemy; }
     void OnCollision(Collider* other) override;
-    int GetDamage() const override { return dameg_; }
+    uint32_t GetDamage() const override { return dameg_; }
     bool GetIsAvile() override { return isAvile_; }
     bool GetIsDead() override { return isDead_; }
     MyEngine::Vector3 GetTranslate() override { return transform_.translate; }
@@ -34,11 +34,11 @@ public:
     void SetIsDead(const bool num) { isDead_ = num; }
     void SetMove(const MyEngine::Vector3& num) override { (void)num; }
     void SetBasePos(const MyEngine::Vector3& num) override { centerPos_ = num; } // 中心位置
-    void SetScore(const int num) override { score_ = num; };
-    void SetUseBullet(const int num) override { useBullet_ = num; }
+    void SetScore(uint32_t num) override { score_ = num; };
+    void SetUseBullet(uint32_t num) override { useBullet_ = num; }
     void SetHomingPower(const float num) override { homingPower_ = num; }
-    void SetHp(const int num) override { health_ = num; }
-    int GetScore() override { return score_; }
+    void SetHp(uint32_t num) override { health_ = num; }
+    uint32_t GetScore() override { return score_; }
 
 private:
     void BulletUpdate();
@@ -49,8 +49,8 @@ private:
     Player* player_ = nullptr;
 
     // 3dモデル
-    std::unique_ptr<MyEngine::Model> model;
-    std::unique_ptr<MyEngine::Object3d> object3d;
+    std::unique_ptr<MyEngine::Model> model_;
+    std::unique_ptr<MyEngine::Object3d> object3d_;
 
     // 当たり判定
     float size_ = 0.5f; // OBBに移植後は知らん。

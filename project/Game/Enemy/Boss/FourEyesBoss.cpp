@@ -158,7 +158,7 @@ void FourEyesBoss::SpriteDraw()
     }
 }
 
-void FourEyesBoss::SetHp(int num)
+void FourEyesBoss::SetHp(uint32_t num)
 {
     currentHp_ = num;
     maxHp_ = currentHp_;
@@ -376,13 +376,13 @@ void FourEyesBoss::StartDeathProduction()
 void FourEyesBoss::UpdateDeathProduction(float deltaTime)
 {
     deathTimer_ += deltaTime;
-    if (deathTimer_ >= kdeathTimer) {
+    if (deathTimer_ >= kdeathTimer_) {
         isAvile_ = false;
         return;
     }
 
     if (!isDeadMoveCompletion_) {
-        float t = (deathTimer_ + 4.0f) / kdeathTimer;
+        float t = (deathTimer_ + 4.0f) / kdeathTimer_;
         t = std::clamp(t, 0.0f, 1.0f);
         if (t >= 1.0f) {
             isDeadMoveCompletion_ = true;
@@ -392,7 +392,7 @@ void FourEyesBoss::UpdateDeathProduction(float deltaTime)
 
     } else {
         // 死亡時間までパーティクルとscaleいじいじ
-        float scaleTimer = deathTimer_ - (kdeathTimer * 0.5f);
+        float scaleTimer = deathTimer_ - (kdeathTimer_ * 0.5f);
 
         const float kFrequency = 19.0f;
         const float kAmplitude = 0.3f;

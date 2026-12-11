@@ -56,7 +56,7 @@ public:
     MyEngine::AllAABB GetAllAABB() const override;
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kPlayer; }
-    int GetDamage() const override { return status_.damage; }
+    uint32_t GetDamage() const override { return status_.damage; }
 
     bool IsDead() const { return currentState_ && currentState_->IsDeadState(); }
     bool IsExplosion() const { return currentState_ && currentState_->IsExplosionState(); }

@@ -162,7 +162,7 @@ void TargetBullet::SetTargetPosition(const Vector3& Pos)
     velocity_ = { 0.0f, 0.0f, 0.0f };
 
     // 加速度の「大きさ」を決め、それにターゲットの方向を掛け合わせる
-    acceleration_ = direction * accelerationScalar;
+    acceleration_ = direction * accelerationScalar_;
 }
 
 void TargetBullet::MoveUpdate()

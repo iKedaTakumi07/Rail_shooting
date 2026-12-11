@@ -95,7 +95,7 @@ void StageObjectManager::LoadJsonPopData(const std::string& filePath)
     popDatas_.clear();
     if (data.contains("Object") && data["Object"].is_array()) {
         for (const auto& objData : data["Object"]) {
-            stageObjectPopData popdata;
+            StageObjectPopData popdata;
 
             // 絶対に代入するもの
             popdata.ObjectPatan = objData.value("ObjectPatan", "stageCube1");
@@ -124,7 +124,7 @@ void StageObjectManager::LoadJsonPopData(const std::string& filePath)
     }
 
     // sort
-    std::sort(popDatas_.begin(), popDatas_.end(), [](const stageObjectPopData& a, const stageObjectPopData& b) {
+    std::sort(popDatas_.begin(), popDatas_.end(), [](const StageObjectPopData& a, const StageObjectPopData& b) {
         return a.spawn_Z < b.spawn_Z;
     });
 }
@@ -216,7 +216,7 @@ BaseObject* StageObjectManager::GetObjectById(uint32_t id, const std::string& cl
     return nullptr;
 }
 
-void StageObjectManager::PopEnemyCheck(const stageObjectPopData& data)
+void StageObjectManager::PopEnemyCheck(const StageObjectPopData& data)
 {
     std::unique_ptr<BaseObject> newObj;
     // TODO :ObjectPatanではなくtypeで判別するように変更

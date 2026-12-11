@@ -11,7 +11,7 @@ class Camera;
 class Model;
 class Object3d;
 }
-struct stageObjectPopData {
+struct StageObjectPopData {
     std::string ObjectPatan; // 敵の種類
     float spawn_Z; // 出現するタイミング
     MyEngine::Vector3 popPosition; // 出現場所
@@ -37,7 +37,7 @@ public:
 
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kStageObject; }
     void OnCollision(Collider* other) override { }
-    int GetDamage() const override { return 0; }
+    uint32_t GetDamage() const override { return 0; }
 
     // get
     const std::vector<std::unique_ptr<BaseObject>>& GetstageObjects() const { return stageObjects_; };
@@ -48,7 +48,7 @@ public:
     BaseObject* GetObjectById(uint32_t id, const std::string& className = "") const;
 
 private:
-    void PopEnemyCheck(const stageObjectPopData& data);
+    void PopEnemyCheck(const StageObjectPopData& data);
 
     void GrauondInitialize();
     void GrauondUpdate();
@@ -56,7 +56,7 @@ private:
     bool IsMatchClassName(const BaseObject* obj, const std::string& className) const;
 
 private:
-    std::vector<stageObjectPopData> popDatas_; // 読み込んだデータ
+    std::vector<StageObjectPopData> popDatas_; // 読み込んだデータ
     std::vector<std::unique_ptr<BaseObject>> stageObjects_; // 生きている地形のリスト
 
     size_t currentSpawnIndex_ = 0; // 次に出現させる敵のインデックス

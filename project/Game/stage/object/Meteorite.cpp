@@ -17,10 +17,10 @@ void Meteorite::Initialize()
 
     camera_ = CameraManager::GetInstance()->GetActiveCamera();
 
-    ObjectModel_ = std::make_unique<Model>();
-    ObjectModel_->Initialize("resources/skydone", "metrorite.obj"); // 指定したパターンに
+    objectModel_ = std::make_unique<Model>();
+    objectModel_->Initialize("resources/skydone", "metrorite.obj"); // 指定したパターンに
 
-    for (int i = 0; i < maxFrontSideMetrorite; i++) {
+    for (int i = 0; i < kMaxFrontSideMetrorite; i++) {
         frontSidetransform_[i].translate = {
             randomFloat(randomeFrontSidePosMin_.x, randomeFrontSidePosMax_.x),
             randomFloat(randomeFrontSidePosMin_.y, randomeFrontSidePosMax_.y),
@@ -31,7 +31,7 @@ void Meteorite::Initialize()
 
         frontSideMetroriteObject_[i] = std::make_unique<Object3d>();
         frontSideMetroriteObject_[i]->Initialize();
-        frontSideMetroriteObject_[i]->SetModel(ObjectModel_.get());
+        frontSideMetroriteObject_[i]->SetModel(objectModel_.get());
 
         frontSideMetroriteObject_[i]->SetTranslate(frontSidetransform_[i].translate);
         frontSideMetroriteObject_[i]->SetScale(frontSidetransform_[i].scale);
@@ -43,7 +43,7 @@ void Meteorite::Initialize()
             randomFloat(speedMin_.z, speedMax_.z)
         };
     }
-    for (int i = 0; i < maxBackSideMetrorite; i++) {
+    for (int i = 0; i < kMaxBackSideMetrorite; i++) {
         backSidetransform_[i].translate = {
             randomFloat(randomeBackSidePosMin_.x, randomeBackSidePosMax_.x),
             randomFloat(randomeBackSidePosMin_.y, randomeBackSidePosMax_.y),
@@ -54,7 +54,7 @@ void Meteorite::Initialize()
 
         backSideMetroriteObject_[i] = std::make_unique<Object3d>();
         backSideMetroriteObject_[i]->Initialize();
-        backSideMetroriteObject_[i]->SetModel(ObjectModel_.get());
+        backSideMetroriteObject_[i]->SetModel(objectModel_.get());
 
         backSideMetroriteObject_[i]->SetTranslate(backSidetransform_[i].translate);
         backSideMetroriteObject_[i]->SetScale(backSidetransform_[i].scale);
@@ -76,7 +76,7 @@ void Meteorite::Update()
     }
 
     // 移動ナウ
-    for (int i = 0; i < maxFrontSideMetrorite; i++) {
+    for (int i = 0; i < kMaxFrontSideMetrorite; i++) {
         Vector3 cameraPos = camera_->GetTranslate();
         if (changePos_.x + cameraPos.x >= frontSidetransform_[i].translate.x) {
             frontSidetransform_[i].translate = {
@@ -101,7 +101,7 @@ void Meteorite::Update()
     }
 
     // 奥側の更新
-    for (int i = 0; i < maxBackSideMetrorite; i++) {
+    for (int i = 0; i < kMaxBackSideMetrorite; i++) {
         Vector3 cameraPos = camera_->GetTranslate();
         if (changePos_.x + cameraPos.x >= backSidetransform_[i].translate.x) {
             backSidetransform_[i].translate = {
@@ -128,10 +128,10 @@ void Meteorite::Update()
 
 void Meteorite::Draw()
 {
-    for (int i = 0; i < maxFrontSideMetrorite; i++) {
+    for (int i = 0; i < kMaxFrontSideMetrorite; i++) {
         frontSideMetroriteObject_[i]->Draw();
     }
-    for (int i = 0; i < maxBackSideMetrorite; i++) {
+    for (int i = 0; i < kMaxBackSideMetrorite; i++) {
         backSideMetroriteObject_[i]->Draw();
     }
 }

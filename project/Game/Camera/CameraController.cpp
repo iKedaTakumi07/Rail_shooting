@@ -20,7 +20,7 @@ void CameraController::Initialize(const Player* player)
 
 void CameraController::Update(const MyEngine::Vector3& railPos)
 {
-    float deltaTime_ = SceneManager::GetInstance()->GetDeltaTime();
+    float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
 
     // カメラ又はプレイヤーがいないなら早期リターン(ボス実装するなら変更するかも)
     if (!camera_ || !player_) {
@@ -65,7 +65,7 @@ void CameraController::Update(const MyEngine::Vector3& railPos)
     targetCameraPos.y = railPos.y + defaultCameraPos_.y + (rangeY * maxShiftY_);
     targetCameraPos.z = railPos.z + defaultOffsetZ_;
 
-    float t = 1.0f - std::exp(-followSpeed_ * deltaTime_); // イージング
+    float t = 1.0f - std::exp(-followSpeed_ * deltaTime); // イージング
 
     Vector3 newPos;
     newPos.x = currentPos.x + (targetCameraPos.x - currentPos.x) * t;
@@ -102,7 +102,7 @@ void CameraController::UpdateIntro(const MyEngine::Vector3& railPos)
 
 void CameraController::UpdateDead(const MyEngine::Vector3& railPos)
 {
-    float deltaTime_ = MyEngine::SceneManager::GetInstance()->GetDeltaTime();
+    float deltaTime = MyEngine::SceneManager::GetInstance()->GetDeltaTime();
 
     if (!camera_ || !player_) {
         return;
@@ -117,7 +117,7 @@ void CameraController::UpdateDead(const MyEngine::Vector3& railPos)
 
     Vector3 currentPos = camera_->GetTranslate();
 
-    float t = 1.0f - std::exp(-followSpeed_ * deltaTime_);
+    float t = 1.0f - std::exp(-followSpeed_ * deltaTime);
 
     Vector3 newPos;
     newPos.x = currentPos.x + (targetCameraPos.x - currentPos.x) * t;

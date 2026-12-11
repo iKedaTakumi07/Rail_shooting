@@ -93,8 +93,8 @@ void PostProcess::Initialize(DirectXCommon* dxcommon, SrvManager* srvManager)
     assert(SUCCEEDED(hr));
 
     // マップしてC++から書き込める状態にしておく
-    grayScaleBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&GrayscaleData_));
-    sepiaScaleBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&SepiascaleData_));
+    grayScaleBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&grayscaleData_));
+    sepiaScaleBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&sepiascaleData_));
     vignetteBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&vignetteMappedData_));
     boxFilterBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&boxFilterMappedData_));
     gaussianFilterBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&gaussianFilterMappedData_));
@@ -138,12 +138,12 @@ void PostProcess::Update()
 
     /* 反映 */
 
-    if (GrayscaleData_) {
-        *GrayscaleData_ = GrayScaleParam_;
+    if (grayscaleData_) {
+        *grayscaleData_ = grayScaleParam_;
     }
 
-    if (SepiascaleData_) {
-        *SepiascaleData_ = SepiascaleParam_;
+    if (sepiascaleData_) {
+        *sepiascaleData_ = sepiascaleParam_;
     }
 
     if (vignetteMappedData_) {
@@ -475,13 +475,13 @@ void PostProcess::DrawImGui()
     ImGui::Checkbox("Grayscale", &enableGrayscale_);
     if (enableGrayscale_) {
         ImGui::Indent(); // ちょっと右にずらす
-        ImGui::SliderFloat("intensity##GrayScale", &GrayScaleParam_.intensity, 0.0f, 1.0f, "%.2f");
+        ImGui::SliderFloat("intensity##GrayScale", &grayScaleParam_.intensity, 0.0f, 1.0f, "%.2f");
         ImGui::Unindent();
     }
     ImGui::Checkbox("Sepiascale", &enableSepiascale_);
     if (enableSepiascale_) {
         ImGui::Indent(); // ちょっと右にずらす
-        ImGui::SliderFloat("intensity##Sepiascale", &SepiascaleParam_.intensity, 0.0f, 1.0f, "%.2f");
+        ImGui::SliderFloat("intensity##Sepiascale", &sepiascaleParam_.intensity, 0.0f, 1.0f, "%.2f");
         ImGui::Unindent();
     }
 
@@ -548,7 +548,7 @@ void PostProcess::DrawImGui()
         ImGui::ColorEdit4("Threshold Color##Dissolve", &dissolveParam_.thresholdcolor.x);
 
         // 4. エッジの発光色の調整
-        ImGui::ColorEdit3("Edge Color##Dissolve", &dissolveParam_.Edegcolor.x);
+        ImGui::ColorEdit3("Edge Color##Dissolve", &dissolveParam_.edegcolor.x);
 
         // 5. マスクテクスチャを一覧から選べるコンボボックス
         if (ImGui::BeginCombo("Mask Texture##Dissolve", maskTexturePaths_[selectedMaskIndex_].c_str())) {

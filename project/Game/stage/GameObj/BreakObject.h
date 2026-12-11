@@ -21,7 +21,7 @@ public:
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kStageObject; }
     void OnCollision(Collider* other) override;
-    int GetDamage() const override { return dameg_; }
+    uint32_t GetDamage() const override { return dameg_; }
 
 private:
     MyEngine::Camera* camera_ = nullptr; // カメラポインタ
@@ -35,6 +35,6 @@ private:
     int hp_ = 5;
     bool isAvile_ = true;
 
-    std::unique_ptr<MyEngine::Model> ObjectModel;
-    std::unique_ptr<MyEngine::Object3d> Object3d_;
+    std::unique_ptr<MyEngine::Model> objectModel_;
+    std::unique_ptr<MyEngine::Object3d> object3d_;
 };
