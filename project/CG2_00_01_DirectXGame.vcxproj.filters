@@ -231,10 +231,10 @@
     <ClCompile Include="Game\Enemy\Bullet\TargetBullet.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\OnCollison\Collider.cpp">
+    <ClCompile Include="Game\Collision\Collider.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\OnCollison\CollisionManager.cpp">
+    <ClCompile Include="Game\Collision\CollisionManager.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Engine\scene\gameScene\SelectScene.cpp">
@@ -264,7 +264,7 @@
     <ClCompile Include="Game\Enemy\Normal\CircleMoveEnemy.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Loder\StageDataLoad.cpp">
+    <ClCompile Include="Game\Loader\StageDataLoad.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\Enemy\base\BaseBossEnemy.cpp">
@@ -297,7 +297,7 @@
     <ClCompile Include="Game\UI\Result\ResultUI.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Loder\GameScoreManager.cpp">
+    <ClCompile Include="Game\Loader\GameScoreManager.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\stage\Skydome.cpp">
@@ -348,7 +348,7 @@
     <ClCompile Include="Game\Particle\ExplosionParticle.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Loder\StageDataEditor.cpp">
+    <ClCompile Include="Game\Loader\StageDataEditor.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Game\Player\PlayerManager.cpp">
@@ -375,7 +375,7 @@
     <ClCompile Include="Game\Particle\field\WindStreakParitcle.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Loder\PlayerStausLoader.cpp">
+    <ClCompile Include="Game\Loader\PlayerStausLoader.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Loder\TextureLoader.cpp">
@@ -611,10 +611,10 @@
     <ClInclude Include="Game\Enemy\Bullet\TargetBullet.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\OnCollison\Collider.h">
+    <ClInclude Include="Game\Collision\Collider.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\OnCollison\CollisionManager.h">
+    <ClInclude Include="Game\Collision\CollisionManager.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Engine\scene\gameScene\SelectScene.h">
@@ -644,7 +644,7 @@
     <ClInclude Include="Game\Enemy\Normal\CircleMoveEnemy.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Loder\StageDataLoad.h">
+    <ClInclude Include="Game\Loader\StageDataLoad.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\Enemy\base\BaseBossEnemy.h">
@@ -677,7 +677,7 @@
     <ClInclude Include="Game\UI\Result\ResultUI.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Loder\GameScoreManager.h">
+    <ClInclude Include="Game\Loader\GameScoreManager.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\stage\Skydome.h">
@@ -728,7 +728,7 @@
     <ClInclude Include="Game\Particle\ExplosionParticle.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Loder\StageDataEditor.h">
+    <ClInclude Include="Game\Loader\StageDataEditor.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Game\Player\PlayerManager.h">
@@ -755,7 +755,7 @@
     <ClInclude Include="Game\Particle\field\WindStreakParitcle.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Loder\PlayerStausLoader.h">
+    <ClInclude Include="Game\Loader\PlayerStausLoader.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Loder\TextureLoader.h">
