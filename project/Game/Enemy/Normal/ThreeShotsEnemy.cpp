@@ -153,7 +153,7 @@ void ThreeShotsEnemy::BulletUpdate()
                 AddBullet(std::move(newBulletEnemy));
             }
         }
-        interval_ = maxInterval;
+        interval_ = kMaxInterval;
     }
 
     float currentDeltaTime = SceneManager::GetInstance()->GetDeltaTime();

@@ -7,7 +7,7 @@
 #include "../base/BaseEnemyBullet.h"
 #include <memory>
 
-#include "../../OnCollison/Collider.h"
+#include "../../Collision/Collider.h"
 #include "../../Player/MainBody/Player.h"
 
 class TargetBullet : public BaseEnemyBullet {

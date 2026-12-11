@@ -1,10 +1,10 @@
 #include "ResultUI.h"
-#include "../../Loder/GameScoreManager.h"
+#include "../../Loader/GameScoreManager.h"
 #include "../Engine/2d/Sprite.h"
 #include "../Engine/base/WinApp.h"
 #include "../Engine/io/Input.h"
 #include "../Engine/scene/SceneManager.h"
-#include "../Game/Loder/StageDataLoad.h"
+#include "../Game/Loader/StageDataLoad.h"
 #include "../resources/nlohmann/json.hpp"
 #include <algorithm>
 #include <fstream>

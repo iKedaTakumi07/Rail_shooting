@@ -8,7 +8,7 @@
 #include "../../../Engine/3d/Object3d.h"
 #include "../../../Engine/base/TextureManager.h"
 #include "../../../Engine/scene/SceneManager.h"
-#include "../../OnCollison/CollisionManager.h"
+#include "../../Collision/CollisionManager.h"
 #include "../../Player/MainBody/Player.h"
 #include "../Bullet/EnemyHomingBullet.h"
 #include "../Bullet/LaserBeamBullet.h"
@@ -431,7 +431,7 @@ void FourEyesBoss::OnSpecialAttackFinished()
         currentSpecialState_->Exit(*this);
         currentSpecialState_.reset();
     }
-    interval_ = maxInterval; // タイマーリセット
+    interval_ = kMaxInterval; // タイマーリセット
     moveTimer_ = 0.0f;
     ResetPrevPosition(transform_.translate);
 }
@@ -541,7 +541,7 @@ void FourEyesBoss::FireFourWayBullets()
             ExecuteLaserFire();
         }
 
-        interval_ = maxInterval;
+        interval_ = kMaxInterval;
     }
 
     if (player_) {

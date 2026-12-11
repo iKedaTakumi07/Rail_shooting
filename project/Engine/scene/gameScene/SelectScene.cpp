@@ -1,5 +1,5 @@
 #include "SelectScene.h"
-#include "../../../Game/Loder/StageDataLoad.h"
+#include "../../../Game/Loader/StageDataLoad.h"
 #include "../../../Game/Particle/GalaxyParticle.h"
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI/Select/SelectUIObject.h"

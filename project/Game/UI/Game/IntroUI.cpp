@@ -1,5 +1,5 @@
 #include "IntroUI.h"
-#include "../../../Game/Loder/StageDataLoad.h"
+#include "../../../Game/Loader/StageDataLoad.h"
 #include "../Engine/2d/Sprite.h"
 #include "../Engine/base/PostProcess.h"
 

@@ -4,7 +4,7 @@
 #include "../../Engine/base/PostProcess.h"
 #include "../../Engine/scene/SceneManager.h"
 #include "../../resources/nlohmann/json.hpp"
-#include "../Particle/field/WindStreakParitcle.h"
+#include "../Particle/field/WindStreakParticle.h"
 #include <algorithm>
 #include <fstream>
 #include <iostream>

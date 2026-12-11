@@ -165,6 +165,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Game\Loader\PlayerStatusLoader.cpp" />
+    <ClCompile Include="Game\Particle\field\WindStreakParticle.cpp" />
     <ClCompile Include="Game\stage\GameObj\BreakObject.cpp" />
     <ClCompile Include="Game\stage\GameObj\BaseObject.cpp" />
     <ClCompile Include="Engine\scene\gameState\GamePlayState.cpp" />
@@ -309,9 +311,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Game\UI\Result\ResultObject.cpp" />
     <ClCompile Include="Game\Player\PlayerState.cpp" />
     <ClCompile Include="Engine\scene\gameState\ResultSceneState.cpp" />
-    <ClCompile Include="Game\Particle\field\WindStreakParitcle.cpp" />
-    <ClCompile Include="Game\Loader\PlayerStausLoader.cpp" />
-    <ClCompile Include="Engine\Loder\TextureLoader.cpp" />
+    <ClCompile Include="Engine\loader\TextureLoader.cpp" />
     <ClCompile Include="Game\Player\UI\PlayerHUD.cpp" />
     <ClCompile Include="Game\stage\GameObj\ObjectRoof.cpp" />
     <ClCompile Include="Game\stage\GameObj\ObjectCube.cpp" />
@@ -590,6 +590,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     </FxCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Game\Loader\PlayerStatusLoader.h" />
+    <ClInclude Include="Game\Particle\field\WindStreakParticle.h" />
     <ClInclude Include="Game\stage\GameObj\BreakObject.h" />
     <ClInclude Include="Game\stage\GameObj\BaseObject.h" />
     <ClInclude Include="Engine\scene\gameState\GamePlayState.h" />
@@ -714,7 +716,6 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Game\Player\PlayerManager.h" />
     <ClInclude Include="Game\Enemy\Boss\FourEyesBossState.h" />
     <ClInclude Include="Game\Player\PlayerState.h" />
-    <ClInclude Include="Game\Loader\PlayerStausLoader.h" />
     <ClInclude Include="Game\Player\UI\PlayerHUD.h" />
     <ClInclude Include="Game\stage\GameObj\ObjectRoof.h" />
     <ClInclude Include="Game\stage\GameObj\ObjectCube.h" />
@@ -745,8 +746,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Game\Particle\player\ShockWaveParticle.h" />
     <ClInclude Include="Game\UI\Result\ResultObject.h" />
     <ClInclude Include="Engine\scene\gameState\ResultSceneState.h" />
-    <ClInclude Include="Game\Particle\field\WindStreakParitcle.h" />
-    <ClInclude Include="Engine\Loder\TextureLoader.h" />
+    <ClInclude Include="Engine\loader\TextureLoader.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="externals\DirectXTex\DirectXTex_Desktop_2022_Win10.vcxproj">

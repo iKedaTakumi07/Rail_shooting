@@ -3,7 +3,7 @@
 #include "../../../Engine/base/PostProcess.h"
 #include "../../../Engine/base/WinApp.h"
 #include "../../../Engine/io/Input.h"
-#include "../../../Game/Loder/StageDataLoad.h"
+#include "../../../Game/Loader/StageDataLoad.h"
 #include "../../../Game/SceneTransition.h"
 #include "SelectUIObject.h"
 #include <algorithm>

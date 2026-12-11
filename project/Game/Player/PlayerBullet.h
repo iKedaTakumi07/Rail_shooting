@@ -6,7 +6,7 @@
 #include <memory>
 #include <unordered_set>
 
-#include "../OnCollison/Collider.h"
+#include "../Collision/Collider.h"
 #include "../Particle/LaserParticle.h"
 #include "../Particle/ChargeParticle.h"
 #include "../Particle/player/ShockWaveParticle.h"

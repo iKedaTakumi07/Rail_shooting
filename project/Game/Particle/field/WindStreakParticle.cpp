@@ -1,4 +1,4 @@
-#include "WindStreakParitcle.h"
+#include "WindStreakParticle.h"
 #include "../../../Engine/3d/CameraManager.h"
 #include "../../../Engine/3d/GPUParticleManager.h"
 #include "../../../Engine/base/Math.h"

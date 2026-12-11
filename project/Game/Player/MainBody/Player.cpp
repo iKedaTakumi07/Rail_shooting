@@ -10,7 +10,7 @@
 #include "../../Enemy/EnemyManager.h"
 #include "../../Enemy/base/BaseEnemy.h"
 #include "../../Enemy/base/BaseEnemyBullet.h"
-#include "../../Loder/PlayerStausLoader.h"
+#include "../../Loader/PlayerStatusLoader.h"
 #include "../../stage/StageObjectManager.h"
 #include "../PlayerBullet.h"
 
