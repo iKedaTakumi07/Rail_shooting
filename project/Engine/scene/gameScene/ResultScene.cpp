@@ -16,7 +16,7 @@
 #include "../../3d/Object3dCommon.h"
 #include "../../3d/Skybox/SkyBoxCommon.h"
 #include "../../3d/Skybox/Skybox.h"
-#include "../../Loder/TextureLoader.h"
+#include "../../loader/TextureLoader.h"
 #include "../../base/PostProcess.h"
 #include "../../base/TextureManager.h"
 #include "../../base/WinApp.h"
