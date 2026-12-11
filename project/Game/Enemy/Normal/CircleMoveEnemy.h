@@ -35,8 +35,8 @@ public:
     void SetMove(const MyEngine::Vector3& num) override { (void)num; }
     void SetBasePos(const MyEngine::Vector3& num) override { centerPos_ = num; } // 中心位置
     void SetScore(const int num) override { score_ = num; };
-    void SetUseBullet(const int num) override { useBullet = num; }
-    void SetHomingPower(const float num) override { homingPower = num; }
+    void SetUseBullet(const int num) override { useBullet_ = num; }
+    void SetHomingPower(const float num) override { homingPower_ = num; }
     void SetHp(const int num) override { health_ = num; }
     int GetScore() override { return score_; }
 
@@ -54,8 +54,8 @@ private:
 
     // 当たり判定
     float size_ = 0.5f; // OBBに移植後は知らん。
-    int useBullet = 0; // 使う弾
-    float homingPower = 0.0f;
+    int useBullet_ = 0; // 使う弾
+    float homingPower_ = 0.0f;
 
     MyEngine::Transform transform_ = { 0.0f }; // 座標系
 
@@ -64,7 +64,7 @@ private:
     int score_ = 1;
 
     float interval_ = 3.0f; // 弾を発射する間隔
-    static inline const float maxInterval = 3.0f; // 間隔
+    static inline const float kMaxInterval = 3.0f; // 間隔
 
     MyEngine::Vector3 centerPos_ = { 0.0f }; // 中心位置
     float radius_ = 5.0f; // 回転半径

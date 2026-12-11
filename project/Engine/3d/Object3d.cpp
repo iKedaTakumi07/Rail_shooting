@@ -187,7 +187,7 @@ void Object3d::DrawImGui(const std::string& label)
 
         if (ImGui::CollapsingHeader("materialData")) {
             ImGui::Indent();
-            Material* materialData = model_->GetmaterialData();
+            Material* materialData = model_->GetMaterialData();
             bool isLighting = (materialData->enableEnvironmentMap != 0);
             if (ImGui::Checkbox("Enable Lighting (Unlit Texture)", &isLighting)) {
                 materialData->enableEnvironmentMap = isLighting ? 1 : 0;

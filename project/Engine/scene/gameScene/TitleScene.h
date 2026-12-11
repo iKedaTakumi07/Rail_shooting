@@ -37,10 +37,10 @@ public:
 
 private:
     float sceneChangeTimer_ = 2.0f;
-    bool isChange = false;
+    bool isChange_ = false;
     bool titleSceneTransition_ = false;
     float sceneTransitionTimer_ = 1.0f;
-    MyEngine::Vector3 CameraPos_ = { 0.0f, 0.0f, 0.0f };
+    MyEngine::Vector3 cameraPos_ = { 0.0f, 0.0f, 0.0f };
 
     float particleTimer_ = 0.0f;
 

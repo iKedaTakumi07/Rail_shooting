@@ -44,7 +44,7 @@ private:
 
 private:
     MyEngine::Transform transform_ { };
-    MyEngine::PointLigth pointLight_ { }; // 敵弾固有の PointLight パラメータ
+    MyEngine::PointLight pointLight_ { }; // 敵弾固有の PointLight パラメータ
 
     // 当たり判定
     float size_ = 0.5f; // OBBに移植後は知らん。

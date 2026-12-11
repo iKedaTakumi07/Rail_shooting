@@ -36,7 +36,7 @@ void ResultUI::Initialize()
 
     // ステージの敵の数を調べる
     popEnemyFilePath_ = StageDataLoad::GetInstance()->GetEnemyPopData();
-    maxEnemies();
+    MaxEnemies();
 
     // 撃破点/最大Hit数を読み込む
     numberOfDefeats_ = GameScoreManager::GetInstance()->GetTotalScore();
@@ -283,7 +283,7 @@ void ResultUI::SetNumber()
     }
 }
 
-void ResultUI::maxEnemies()
+void ResultUI::MaxEnemies()
 {
     std::ifstream file(popEnemyFilePath_);
     if (!file.is_open())

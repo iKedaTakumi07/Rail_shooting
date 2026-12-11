@@ -17,7 +17,7 @@ void SpriteCommon::Initialize(DirectXCommon* dxcommon)
     assert(dxcommon);
     dxCommon_ = dxcommon;
 
-    graphicsPipelineInitialize(dxCommon_);
+    GraphicsPipelineInitialize(dxCommon_);
 }
 
 void SpriteCommon::PrepareSpriteDraw()
@@ -88,7 +88,7 @@ void SpriteCommon::RootSignatureInitialize(DirectXCommon* dxcommon)
     assert(SUCCEEDED(hr));
 }
 
-void SpriteCommon::graphicsPipelineInitialize(DirectXCommon* dxcommon)
+void SpriteCommon::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
 {
     // ルートシグネチャ作成
     RootSignatureInitialize(dxcommon);

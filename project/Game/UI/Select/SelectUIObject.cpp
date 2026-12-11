@@ -39,7 +39,7 @@ void SelectUIObject::Initialize()
 
     objectModel_ = std::make_unique<Model>();
     objectModel_->Initialize("resources/skydone", "Selectskydome.obj");
-    for (int i = 0; i < maxStage; i++) {
+    for (int i = 0; i < kMaxStage; i++) {
         object3d_[i] = std::make_unique<Object3d>();
         object3d_[i]->Initialize();
         object3d_[i]->SetModel(objectModel_.get());
@@ -119,7 +119,7 @@ void SelectUIObject::Update(float deltaTime, int uiState)
     lampObject3d_->Update();
     lampCoverObject3d_->Update();
 
-    for (int i = 0; i < maxStage; i++) {
+    for (int i = 0; i < kMaxStage; i++) {
         object3d_[i]->Update();
     }
 }
@@ -131,7 +131,7 @@ void SelectUIObject::Draw()
     lampObject3d_->Draw();
     lampCoverObject3d_->Draw();
 
-    for (int i = 0; i < maxStage; i++) {
+    for (int i = 0; i < kMaxStage; i++) {
         object3d_[i]->Draw();
     }
 }
@@ -141,7 +141,7 @@ void SelectUIObject::ChangeStage(int stageIndex)
     if (sequenceState_ != SequenceState::kIdle)
         return;
 
-    int idx = std::clamp(stageIndex - 1, 0, maxStage - 1);
+    int idx = std::clamp(stageIndex - 1, 0, kMaxStage - 1);
     startPlanetPos_ = currentPlanetPos_;
     targetPlanetPos_ = Vector3(stagePos_[idx].x, stagePos_[idx].y - 1.0f, -2.0f);
 
@@ -152,7 +152,7 @@ void SelectUIObject::ChangeStage(int stageIndex)
 
 void SelectUIObject::StartSortie(int stageIndex)
 {
-    int idx = std::clamp(stageIndex - 1, 0, maxStage - 1);
+    int idx = std::clamp(stageIndex - 1, 0, kMaxStage - 1);
     startPlanetPos_ = playerObject3d_->GetTranslate();
     targetPlanetPos_ = stagePos_[idx];
 
@@ -301,7 +301,7 @@ void SelectUIObject::MoveUpdate(float deltaTime)
     }
 
     // 惑星自転
-    for (int i = 0; i < maxStage; i++) {
+    for (int i = 0; i < kMaxStage; i++) {
         Vector3 rot = object3d_[i]->GetRotate();
         rot.y += 0.5f * deltaTime;
         object3d_[i]->SetRotate(rot);

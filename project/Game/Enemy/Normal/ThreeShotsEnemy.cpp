@@ -128,9 +128,9 @@ void ThreeShotsEnemy::OnCollision(Collider* other)
 
 void ThreeShotsEnemy::BulletUpdate()
 {
-    interval -= SceneManager::GetInstance()->GetDeltaTime();
+    interval_ -= SceneManager::GetInstance()->GetDeltaTime();
 
-    if (interval <= 0.0f) {
+    if (interval_ <= 0.0f) {
         // 弾の生成
         for (int i = 0; i < 3; i++) {
             Vector3 pos = {
@@ -153,7 +153,7 @@ void ThreeShotsEnemy::BulletUpdate()
                 AddBullet(std::move(newBulletEnemy));
             }
         }
-        interval = maxInterval;
+        interval_ = maxInterval;
     }
 
     float currentDeltaTime = SceneManager::GetInstance()->GetDeltaTime();
