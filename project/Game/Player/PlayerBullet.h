@@ -7,8 +7,8 @@
 #include <unordered_set>
 
 #include "../Collision/Collider.h"
-#include "../Particle/LaserParticle.h"
 #include "../Particle/ChargeParticle.h"
+#include "../Particle/LaserParticle.h"
 #include "../Particle/player/ShockWaveParticle.h"
 
 namespace MyEngine {
@@ -26,12 +26,16 @@ public:
     void Update(float deltaTime);
     void UpdatePause();
 
+    void EnemyMoveUpdate(float deltaTime);
+    void ObjectMoveUpdate(float deltaTime);
+
     void Draw();
 
 public:
     // Get関数
     const bool IsDead() const { return isDead_; }
     const bool IsChargBullet() const { return isChargeBullet_; }
+    void ApplyHomingToTarget(const MyEngine::Vector3& targetPos, float deltaTime);
     const bool IsAlive() const { return isAlive_; }
     const bool HasHit(const Collider* other) const
     {
@@ -59,11 +63,16 @@ public:
         targetId_ = targetId;
         targetIndex_ = targetIndex;
         enemyManager_ = manager;
+        stageObjectManager_ = nullptr;
+        isObjectTarget_ = false;
     }
     void SetObjectTarget(uint32_t targetId, StageObjectManager* manager)
     {
         targetId_ = targetId;
+        targetIndex_ = 0;
         stageObjectManager_ = manager;
+        enemyManager_ = nullptr;
+        isObjectTarget_ = true;
     }
     // 対象をセット
     void SetIsChargeBullet(bool num)
@@ -123,6 +132,7 @@ private:
 
     uint32_t targetId_ = 0; // 追尾する対象
     int targetIndex_ = 0; // 追尾する部位の番号
+    bool isObjectTarget_ = false;
 
     EnemyManager* enemyManager_ = nullptr;
     StageObjectManager* stageObjectManager_ = nullptr;
