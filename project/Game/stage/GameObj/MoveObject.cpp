@@ -52,6 +52,11 @@ void MoveObject::Draw()
 
 
 
+void MoveObject::SetTexture(const std::string& texturePath)
+{
+    objectModel_->SetTextureFilePath("texturePath");
+}
+
 MyEngine::AllAABB MoveObject::GetAllAABB() const
 {
     AABB aabb;

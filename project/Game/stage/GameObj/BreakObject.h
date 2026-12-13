@@ -12,6 +12,12 @@ public:
 public:
     // Set
     void SetHP(int hp) override { hp_ = hp; };
+    /// <summary>
+    /// テクスチャ差し替え
+    /// </summary>
+    /// <param name="texturePath">フルパス記入</param>
+    void SetTexture(const std::string& texturePath) override;
+
     // Get
     bool GetIsAvile() const override { return isAvile_; }
     MyEngine::Vector3 GetPosition() const override { return transform_.translate; }

@@ -11,6 +11,12 @@ public:
 public:
     // Set
     void SetMoveDirection(MyEngine::Vector3 const speed) override { moveSpeed_ = speed; };
+    /// <summary>
+    /// テクスチャ差し替え
+    /// </summary>
+    /// <param name="texturePath">フルパス記入</param>
+    void SetTexture(const std::string& texturePath) override;
+
     // Get
     bool GetIsAvile() const override { return isAvile_; }
     MyEngine::Vector3 GetPosition() const override { return transform_.translate; }

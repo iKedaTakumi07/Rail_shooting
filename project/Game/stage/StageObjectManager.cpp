@@ -6,10 +6,10 @@
 #include "../../resources/nlohmann/json.hpp"
 #include "../Player/MainBody/Player.h"
 #include "../stage/GameObj/BaseObject.h"
+#include "GameObj/BreakObject.h"
 #include "GameObj/MoveObject.h"
 #include "GameObj/ObjectCube.h"
 #include "GameObj/ObjectRoof.h"
-#include "GameObj/BreakObject.h"
 #include <algorithm>
 #include <fstream>
 #include <iostream>
@@ -97,8 +97,14 @@ void StageObjectManager::LoadJsonPopData(const std::string& filePath)
         for (const auto& objData : data["Object"]) {
             StageObjectPopData popdata;
 
-            // 絶対に代入するもの
-            popdata.ObjectPatan = objData.value("ObjectPatan", "stageCube1");
+            // objectType を取得
+            if (objData.contains("objectType")) {
+                popdata.objectType = objData.value("objectType", "ObjectCube");
+            }
+
+            // テクスチャパスを取得
+            popdata.texturePath = objData.value("texture", "");
+
             popdata.spawn_Z = objData.value("spawn_z", 0.0f);
 
             if (objData.contains("pos")) {
@@ -219,23 +225,27 @@ BaseObject* StageObjectManager::GetObjectById(uint32_t id, const std::string& cl
 void StageObjectManager::PopEnemyCheck(const StageObjectPopData& data)
 {
     std::unique_ptr<BaseObject> newObj;
-    // TODO :ObjectPatanではなくtypeで判別するように変更
-    if (data.ObjectPatan == "stageObjectCube") {
+    if (data.objectType == "ObjectCube") {
         newObj = std::make_unique<ObjectCube>();
         newObj->Initialize(data.popPosition, data.sizeScale);
-    } else if (data.ObjectPatan == "stageCube1") {
+    } else if (data.objectType == "ObjectRoof") {
         newObj = std::make_unique<ObjectRoof>();
         newObj->Initialize(data.popPosition, data.sizeScale);
-    } else if (data.ObjectPatan == "stageCube1") {
+    } else if (data.objectType == "MoveObject") {
         newObj = std::make_unique<MoveObject>();
         newObj->Initialize(data.popPosition, data.sizeScale);
-    } else if (data.ObjectPatan == "stageCube1") {
+    } else if (data.objectType == "BreakObject") {
         newObj = std::make_unique<BreakObject>();
         newObj->Initialize(data.popPosition, data.sizeScale);
     } else {
-        // 目視できるように0.0fにセット
+        // 未定義タイプ時は視認用デフォルトを生成
         newObj = std::make_unique<ObjectCube>();
         newObj->Initialize(Vector3 { 0.0f, 0.0f, 0.0f }, Vector3 { 1.0f, 1.0f, 1.0f });
+    }
+
+    // JSON側でテクスチャが指定されていれば切り替え
+    if (!data.texturePath.empty()) {
+        newObj->SetTexture(data.texturePath);
     }
 
     newObj->SetId(nextObjectId_++);

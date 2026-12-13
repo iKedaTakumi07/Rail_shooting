@@ -30,6 +30,7 @@ public:
     virtual void SetMoveDirection(MyEngine::Vector3 const speed) { };
     virtual void SetHP(int hp) { };
     virtual void SetId(uint32_t id) { myId_ = id; }
+    virtual void SetTexture(const std::string& texturePath) { (void)texturePath; }
 
     // Get
     virtual bool GetIsAvile() const = 0;

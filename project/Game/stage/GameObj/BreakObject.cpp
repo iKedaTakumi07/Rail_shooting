@@ -49,6 +49,11 @@ void BreakObject::Draw()
     object3d_->Draw();
 }
 
+void BreakObject::SetTexture(const std::string& texturePath)
+{
+    objectModel_->SetTextureFilePath("texturePath");
+}
+
 MyEngine::AllAABB BreakObject::GetAllAABB() const
 {
     AABB aabb;

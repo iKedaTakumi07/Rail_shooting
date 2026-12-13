@@ -12,7 +12,8 @@ class Model;
 class Object3d;
 }
 struct StageObjectPopData {
-    std::string ObjectPatan; // 敵の種類
+    std::string objectType; // オブジェクトの種類
+    std::string texturePath; // 切り替えるテクスチャパス
     float spawn_Z; // 出現するタイミング
     MyEngine::Vector3 popPosition; // 出現場所
     MyEngine::Vector3 sizeScale; // 大きさ

@@ -1,7 +1,7 @@
 {
     "Object": [
         {
-            "ObjectPatan": "stageObjectCube",
+            "ObjectPatan": "ObjectCube",
             "Scale": {
                 "x": 12.0,
                 "y": 1.0,
@@ -15,7 +15,7 @@
             "spawn_z": 0.0
         },
         {
-            "ObjectPatan": "stageCube1",
+            "ObjectPatan": "ObjectRoof",
             "Scale": {
                 "x": 4.0,
                 "y": 8.0,
@@ -29,7 +29,7 @@
             "spawn_z": 250.0
         },
         {
-            "ObjectPatan": "stageCube1",
+            "ObjectPatan": "ObjectRoof",
             "Scale": {
                 "x": 4.0,
                 "y": 8.0,
@@ -43,7 +43,7 @@
             "spawn_z": 420.0
         },
         {
-            "ObjectPatan": "stageObjectCube",
+            "ObjectPatan": "ObjectCube",
             "Scale": {
                 "x": 10.0,
                 "y": 1.5,
@@ -57,7 +57,7 @@
             "spawn_z": 600.0
         },
         {
-            "ObjectPatan": "stageCube1",
+            "ObjectPatan": "ObjectRoof",
             "Scale": {
                 "x": 3.5,
                 "y": 10.0,
@@ -71,7 +71,7 @@
             "spawn_z": 820.0
         },
         {
-            "ObjectPatan": "stageCube1",
+            "ObjectPatan": "ObjectRoof",
             "Scale": {
                 "x": 3.5,
                 "y": 10.0,
@@ -99,7 +99,7 @@
             "spawn_z": 1210.0
         },
         {
-            "ObjectPatan": "stageCube1",
+            "ObjectPatan": "ObjectRoof",
             "Scale": {
                 "x": 4.0,
                 "y": 8.0,
@@ -113,7 +113,7 @@
             "spawn_z": 1410.0
         },
         {
-            "ObjectPatan": "stageCube1",
+            "ObjectPatan": "ObjectRoof",
             "Scale": {
                 "x": 4.0,
                 "y": 8.0,
@@ -127,7 +127,7 @@
             "spawn_z": 1410.0
         },
         {
-            "ObjectPatan": "stageCube1",
+            "ObjectPatan": "ObjectRoof",
             "Scale": {
                 "x": 5.0,
                 "y": 5.0,
@@ -141,7 +141,7 @@
             "spawn_z": 1620.0
         },
         {
-            "ObjectPatan": "stageObjectCube",
+            "ObjectPatan": "ObjectCube",
             "Scale": {
                 "x": 12.0,
                 "y": 1.0,
@@ -155,7 +155,7 @@
             "spawn_z": 1810.0
         },
         {
-            "ObjectPatan": "stageCube1",
+            "ObjectPatan": "ObjectRoof",
             "Scale": {
                 "x": 4.0,
                 "y": 12.0,
@@ -169,7 +169,7 @@
             "spawn_z": 2050.0
         },
         {
-            "ObjectPatan": "stageCube1",
+            "ObjectPatan": "ObjectRoof",
             "Scale": {
                 "x": 4.0,
                 "y": 12.0,
