@@ -703,7 +703,7 @@ void Player::BulletUpdate()
         }
     }
 
-    if (isJustReleased) {
+    if (isChargeMode_) {
         // ロックオン検索
         lockonTargetId_ = 0;
         lockonTargetType_ = LockonTargetType::kNone;
@@ -814,7 +814,8 @@ void Player::BulletCharge()
 
     // イージングもどき
     if (isChargeLocked_) {
-        chargeProgress_ = hasInstantCharge_ ? 1.0f : std::clamp(lookOnChargeTimer_ / status_.chargeTime, 0.0f, 1.0f);
+        float denom = (status_.chargeTime > 0.0f) ? status_.chargeTime : 1.0f;
+        chargeProgress_ = std::clamp(lookOnChargeTimer_ / denom, 0.0f, 1.0f);
     } else {
         chargeProgress_ = 0.0f;
     }

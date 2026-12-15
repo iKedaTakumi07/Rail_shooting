@@ -26,7 +26,7 @@ public:
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kStageObject; }
     void OnCollision(Collider* other) override;
-    uint32_t GetDamage() const override { return dameg_; }
+    int32_t GetDamage() const override { return dameg_; }
 
 private:
     void MoveUpdate();
@@ -38,7 +38,7 @@ private:
     MyEngine::Transform transform_;
 
     float baseSize_ = 1.0f; // scaleが1.0fなら2mなのでscaleと同じにする
-    int dameg_ = 5; // 衝突ダメージ
+    int32_t dameg_ = 5; // 衝突ダメージ
     bool isAvile_ = true;
     MyEngine::Vector3 moveSpeed_;
 

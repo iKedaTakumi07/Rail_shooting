@@ -55,11 +55,12 @@ public:
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kPlayerBullet; }
     void OnCollision(Collider* other) override;
     void PostCollisionUpdate() override;
-    uint32_t GetDamage() const override;
+    int32_t GetDamage() const override;
 
     // set
     void SetTarget(uint32_t targetId, int targetIndex, EnemyManager* manager)
     {
+
         targetId_ = targetId;
         targetIndex_ = targetIndex;
         enemyManager_ = manager;
@@ -82,6 +83,7 @@ public:
             life_ = 5;
             speed_ = chageSpeed_;
             deathTimer_ = chageDeathTimer_;
+            size_ = 0.5f; // チャージショットのみ判定縮小
         } else {
             life_ = 2;
             speed_ = normalSpeed_;
@@ -106,7 +108,7 @@ private:
     MyEngine::Transform pretransform_ = { 0.0f, 0.0f, 0.0f }; // 座標
 
     // 当たり判定
-    float size_ = 0.5f; // OBBに移植後は知らん。
+    float size_ = 1.25f; // OBBに移植後は知らん。
 
     MyEngine::Vector3 velocity_ = { 0.0f, 0.0f, 0.0f }; // 移動ベクトル
 

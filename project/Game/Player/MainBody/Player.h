@@ -56,7 +56,7 @@ public:
     MyEngine::AllAABB GetAllAABB() const override;
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kPlayer; }
-    uint32_t GetDamage() const override { return status_.damage; }
+    int32_t GetDamage() const override { return status_.damage; }
 
     bool IsDead() const { return currentState_ && currentState_->IsDeadState(); }
     bool IsExplosion() const { return currentState_ && currentState_->IsExplosionState(); }
@@ -134,7 +134,7 @@ private:
     // ローダー及びステータス
     std::unique_ptr<PlayerStatusLoader> statusLoader_;
     PlayerStatus status_;
-    int hp_ = 100;
+    int32_t hp_ = 100;
 
     // ステートパターン
     std::unique_ptr<IPlayerState> currentState_ = nullptr;
@@ -178,8 +178,8 @@ private:
     // ===============================
     static constexpr float kTriggerThreshold = 0.1f; // トリガー閾値
     static constexpr float kChargeThresholdTime = 0.25f; // 射撃状態閾値
-    const float kFiringDuration = 0.45f; // 射撃維持時間(固定値)
-    const float kFiringInterval = 0.2f; // 射撃間隔時間(固定値)
+    const float kFiringDuration = 0.32f; // 射撃維持時間(固定値)
+    const float kFiringInterval = 0.1f; // 射撃間隔時間(固定値)
 
     bool wasFirePushed_ = false; // 前フレームの射撃ボタン押下状態
     float buttonHoldTimer_ = 0.0f;

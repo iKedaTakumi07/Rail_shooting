@@ -38,7 +38,7 @@ public:
 
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kStageObject; }
     void OnCollision(Collider* other) override { }
-    uint32_t GetDamage() const override { return 0; }
+    int32_t GetDamage() const override { return 0; }
 
     // get
     const std::vector<std::unique_ptr<BaseObject>>& GetstageObjects() const { return stageObjects_; };

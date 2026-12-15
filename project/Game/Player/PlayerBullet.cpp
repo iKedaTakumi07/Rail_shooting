@@ -324,7 +324,7 @@ void PlayerBullet::PostCollisionUpdate()
     }
 }
 
-uint32_t PlayerBullet::GetDamage() const
+int32_t PlayerBullet::GetDamage() const
 {
     if (isChargeBullet_) {
         return chageDameg_;

@@ -23,7 +23,7 @@ public:
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemy; }
     void OnCollision(Collider* other) override;
-    uint32_t GetDamage() const override { return dameg_; }
+    int32_t GetDamage() const override { return dameg_; }
     bool GetIsAvile() override { return isAvile_; }
     bool GetIsDead() override { return isDead_; }
     void SetScore(uint32_t num) override { score_ = num; };
@@ -56,7 +56,7 @@ private:
 
     MyEngine::Transform transform_ = { 0.0f }; // 座標系
 
-    uint32_t health_ = 5; // 体力(jsonで設定予定)
+    int32_t health_ = 5; // 体力(jsonで設定予定)
     int dameg_ = 5;
     int score_ = 1;
 
