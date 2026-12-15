@@ -98,12 +98,18 @@ void StageObjectManager::LoadJsonPopData(const std::string& filePath)
             StageObjectPopData popdata;
 
             // objectType を取得
-            if (objData.contains("objectType")) {
+            if (objData.contains("objectType") && objData["objectType"].is_string()) {
                 popdata.objectType = objData.value("objectType", "ObjectCube");
+            } else {
+                popdata.objectType = "ObjectCube";
             }
 
             // テクスチャパスを取得
-            popdata.texturePath = objData.value("texture", "");
+            if (objData.contains("texture") && objData["texture"].is_string()) {
+                popdata.texturePath = objData.value("texture", "");
+            } else {
+                popdata.texturePath = "";
+            }
 
             popdata.spawn_Z = objData.value("spawn_z", 0.0f);
 
@@ -310,7 +316,7 @@ bool StageObjectManager::IsMatchClassName(const BaseObject* obj, const std::stri
     if (className.empty()) {
         return true;
     }
-    if (className == "breakObject") {
+    if (className == "breakObject" || className == "BreakObject") {
         return dynamic_cast<const BreakObject*>(obj) != nullptr;
     }
     if (className == "ObjectCube") {
