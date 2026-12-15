@@ -114,7 +114,7 @@ private:
     float deathTimer_ = 3.0f; // 弾の寿命（秒）
 
     // 通常弾
-    float normalSpeed_ = 160.0f; // 弾速
+    float normalSpeed_ = 200.0f; // 弾速
     float normalDeathTimer_ = 1.0f; // 弾の寿命（秒）
 
     // チャージ弾
@@ -124,7 +124,7 @@ private:
     bool isAlive_ = false; // 衝撃波含め消滅したか
 
     // チャージ弾衝撃波
-    float shockwaveTimer_ = 0.2f; // 衝撃波の寿命
+    float shockwaveTimer_ = 0.4f; // 衝撃波の寿命
     float radius_ = 3.0f; // 衝撃波の半径
     const float kExpandSpeed = 10.0f;
     bool isShockWave_ = false; // 衝撃波があるか
