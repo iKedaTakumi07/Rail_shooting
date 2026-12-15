@@ -11,6 +11,12 @@ public:
 public:
     // Set
     void SetMoveDirection(MyEngine::Vector3 const speed) override { moveSpeed_ = speed; };
+    /// <summary>
+    /// テクスチャ差し替え
+    /// </summary>
+    /// <param name="texturePath">フルパス記入</param>
+    void SetTexture(const std::string& texturePath) override;
+
     // Get
     bool GetIsAvile() const override { return isAvile_; }
     MyEngine::Vector3 GetPosition() const override { return transform_.translate; }
@@ -20,7 +26,7 @@ public:
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kStageObject; }
     void OnCollision(Collider* other) override;
-    uint32_t GetDamage() const override { return dameg_; }
+    int32_t GetDamage() const override { return dameg_; }
 
 private:
     void MoveUpdate();
@@ -32,7 +38,7 @@ private:
     MyEngine::Transform transform_;
 
     float baseSize_ = 1.0f; // scaleが1.0fなら2mなのでscaleと同じにする
-    int dameg_ = 5; // 衝突ダメージ
+    int32_t dameg_ = 5; // 衝突ダメージ
     bool isAvile_ = true;
     MyEngine::Vector3 moveSpeed_;
 

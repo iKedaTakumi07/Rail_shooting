@@ -25,7 +25,7 @@ public:
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemy; }
     void OnCollision(Collider* other) override;
-    uint32_t GetDamage() const override { return dameg_; }
+    int32_t GetDamage() const override { return dameg_; }
     bool GetIsAvile() override { return allIsAvile_; }
     bool GetIsDead() override { return allIsDead_; }
     void SetScore(uint32_t num) override { Score_ = num; };

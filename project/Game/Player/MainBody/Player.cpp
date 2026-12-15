@@ -674,17 +674,37 @@ void Player::BulletUpdate()
     }
 
     bool isChargePushed = Input::GetInstance()->PushKey(DIK_SPACE) || (Input::GetInstance()->GetRightTrigger() > kTriggerThreshold);
+    bool isJustReleased = (!isChargePushed && wasFirePushed_);
+    bool isTriggered = (isChargePushed && !wasFirePushed_);
 
     if (isChargePushed) {
-        // チャージ
-        chargeTimer_ += deltaTime;
+        if (isTriggered) {
+            buttonHoldTimer_ = 0.0f;
 
-        // 回避フラグが成立中なら
-        if (hasInstantCharge_) {
-            chargeTimer_ = 1.0f;
-            hasInstantCharge_ = false;
+            // ローリング相殺成功していた場合は即チャージショット発射可能に
+            if (hasInstantCharge_) {
+                isChargeMode_ = true;
+                lookOnChargeTimer_ = 1.0f;
+                hasInstantCharge_ = false;
+            }
+        } else {
+            buttonHoldTimer_ += deltaTime;
         }
 
+        // 0.25秒以上の長押しを検知したら連射を止める
+        if (!isChargeMode_ && buttonHoldTimer_ >= kChargeThresholdTime) {
+            isChargeMode_ = true;
+            firingDuration_ = 0.0f;
+            firingInterval_ = 0.0f;
+            lookOnChargeTimer_ = std::max(lookOnChargeTimer_, buttonHoldTimer_);
+        } else if (isChargeMode_) {
+            // チャージ加算
+            lookOnChargeTimer_ += deltaTime;
+        }
+    }
+
+    if (isChargeMode_) {
+        // ロックオン検索
         lockonTargetId_ = 0;
         lockonTargetType_ = LockonTargetType::kNone;
 
@@ -693,10 +713,9 @@ void Player::BulletUpdate()
         LockonTargetType bestCandidateType = LockonTargetType::kNone;
         float maxDot = status_.lockonAngleThreshold;
 
-        // 1. 破壊可能オブジェクトのロックオン検索
+        // 破壊可能オブジェクトのロックオン検索
         SearchBreakObjectLockon(forwardDir, maxDot, bestCandidateId, bestCandidateIndex, bestCandidateType);
-
-        // 2. 敵のロックオン検索
+        // 敵のロックオン検索
         SearchEnemyLockon(forwardDir, maxDot, bestCandidateId, bestCandidateIndex, bestCandidateType);
 
         // ロックオン対象の更新
@@ -714,44 +733,67 @@ void Player::BulletUpdate()
         }
 
         BulletCharge();
-    } else {
-        // チャージ時間が満たしているなら発射
-        if (chargeTimer_ >= status_.chargeTime) {
+    }
+
+    if (isJustReleased) {
+        if (isChargeMode_) {
             auto playerbullet = std::make_unique<PlayerBullet>();
             playerbullet->Initialize(camera_, basetransform_.translate, basetransform_.rotate);
-            playerbullet->SetIsChargeBullet(true); // チャージショット扱い
-            // ロックオン対象がいればセット
-            if (lockonTargetId_ != 0) {
-                if (lockonTargetType_ == LockonTargetType::kEnemy) {
-                    playerbullet->SetTarget(lockonTargetId_, lockonTargetIndex_, enemyManager_);
-                } else if (lockonTargetType_ == LockonTargetType::kBreakObject) {
-                    playerbullet->SetObjectTarget(lockonTargetId_, stageObjectManager_);
+            // チャージショット扱い
+            if (lookOnChargeTimer_ >= status_.chargeTime) {
+                playerbullet->SetIsChargeBullet(true);
+                if (lockonTargetId_ != 0) {
+                    if (lockonTargetType_ == LockonTargetType::kEnemy) {
+                        playerbullet->SetTarget(lockonTargetId_, lockonTargetIndex_, enemyManager_);
+                    } else if (lockonTargetType_ == LockonTargetType::kBreakObject) {
+                        playerbullet->SetObjectTarget(lockonTargetId_, stageObjectManager_);
+                    }
                 }
             }
-            playerBullets_.push_back(std::move(playerbullet));
-            coolTime_ = status_.shotCoolTime;
 
-        } else if (chargeTimer_ > 0.0f && coolTime_ <= 0.0f) {
-            // チャージ時間未達なら通常弾
+            playerBullets_.push_back(std::move(playerbullet));
+
+            // チャージのリセット
+            isChargeMode_ = false;
+            lookOnChargeTimer_ = 0.0f;
+            lockonTargetId_ = 0;
+            keepLookOnId_ = 0;
+            lockonTargetType_ = LockonTargetType::kNone;
+            keepLookOnType_ = LockonTargetType::kNone;
+            isChargeLocked_ = false;
+        } else {
+            // チャージ未達で通常弾に変更
+            bool wasInRapidFire = (firingDuration_ > 0.0f);
+            firingDuration_ = kFiringDuration;
+
+            if (!wasInRapidFire) {
+                // 新規に連射モードへ入った瞬間は即座に1発目を撃ち、次弾までの間隔をセット
+                auto playerbullet = std::make_unique<PlayerBullet>();
+                playerbullet->Initialize(camera_, basetransform_.translate, basetransform_.rotate);
+                playerBullets_.push_back(std::move(playerbullet));
+                firingInterval_ = kFiringInterval;
+            }
+        }
+        buttonHoldTimer_ = 0.0f;
+    } else if (!isChargeMode_ && firingDuration_ > 0.0f) {
+        // 押しまくらなくても良いように一定間隔で射撃
+        firingDuration_ -= deltaTime;
+        firingInterval_ -= deltaTime;
+
+        if (firingInterval_ <= 0.0f) {
             auto playerbullet = std::make_unique<PlayerBullet>();
             playerbullet->Initialize(camera_, basetransform_.translate, basetransform_.rotate);
             playerBullets_.push_back(std::move(playerbullet));
-            coolTime_ = status_.shotCoolTime;
+            firingInterval_ += kFiringInterval; // 余剰時間を繰り越して間隔精度を保つ
         }
 
-        // リセット
-        chargeTimer_ = 0.0f;
-        lockonTargetId_ = 0;
-        keepLookOnId_ = 0;
-        lockonTargetType_ = LockonTargetType::kNone;
-        keepLookOnType_ = LockonTargetType::kNone;
-        isChargeLocked_ = false;
+        if (firingDuration_ <= 0.0f) {
+            firingDuration_ = 0.0f;
+            firingInterval_ = 0.0f;
+        }
     }
 
-    // クールタイム
-    if (coolTime_ > 0.0f) {
-        coolTime_ -= deltaTime;
-    }
+    wasFirePushed_ = isChargePushed;
 
     for (auto& bullet_ : playerBullets_) {
         bullet_->Update(deltaTime);
@@ -772,7 +814,8 @@ void Player::BulletCharge()
 
     // イージングもどき
     if (isChargeLocked_) {
-        chargeProgress_ = hasInstantCharge_ ? 1.0f : std::clamp(chargeTimer_ / status_.chargeTime, 0.0f, 1.0f);
+        float denom = (status_.chargeTime > 0.0f) ? status_.chargeTime : 1.0f;
+        chargeProgress_ = std::clamp(lookOnChargeTimer_ / denom, 0.0f, 1.0f);
     } else {
         chargeProgress_ = 0.0f;
     }

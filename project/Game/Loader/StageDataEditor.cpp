@@ -379,10 +379,12 @@ void StageDataEditor::DrawObjectEditor()
 
     if (ImGui::Button("+ Add New Object")) {
         json newObj = {
-            { "ObjectPatan", "stageCube1" },
+            { "objectType", "ObjectCube" },
+            { "texture", "" },
             { "spawn_z", 0.0f },
             { "pos", { { "x", 0.0f }, { "y", 0.0f }, { "z", 40.0f } } },
-            { "Scale", { { "x", 1.0f }, { "y", 1.0f }, { "z", 1.0f } } }
+            { "Scale", { { "x", 1.0f }, { "y", 1.0f }, { "z", 1.0f } } },
+
         };
         objects.push_back(newObj);
     }
@@ -392,15 +394,22 @@ void StageDataEditor::DrawObjectEditor()
         ImGui::PushID(i);
         auto& item = objects[i];
 
-        std::string headerLabel = "Object [" + std::to_string(i) + "] : " + item.value("ObjectPatan", "Unknown");
+        std::string currentType = item.value("objectType", "Unknown");
+        std::string headerLabel = "Object [" + std::to_string(i) + "] : " + currentType;
         if (ImGui::TreeNode(headerLabel.c_str())) {
 
             // ObjectPatan
-            char patanBuf[128];
-            std::string currentPatan = item.value("ObjectPatan", "stageCube1");
-            strcpy_s(patanBuf, currentPatan.c_str());
-            if (ImGui::InputText("Object Patan", patanBuf, sizeof(patanBuf))) {
-                item["ObjectPatan"] = std::string(patanBuf);
+            const char* objectTypes[] = { "ObjectCube", "ObjectRoof", "BreakObject", "MoveObject" };
+            int currentTypeIdx = 0;
+            for (int t = 0; t < IM_ARRAYSIZE(objectTypes); ++t) {
+                if (currentType == objectTypes[t]) {
+                    currentTypeIdx = t;
+                    break;
+                }
+            }
+            if (ImGui::Combo("Object Type", &currentTypeIdx, objectTypes, IM_ARRAYSIZE(objectTypes))) {
+                currentType = objectTypes[currentTypeIdx];
+                item["objectType"] = currentType;
             }
 
             // Spawn Z
@@ -431,6 +440,18 @@ void StageDataEditor::DrawObjectEditor()
                 item["Scale"]["x"] = scale[0];
                 item["Scale"]["y"] = scale[1];
                 item["Scale"]["z"] = scale[2];
+            }
+
+            // texture変更
+            if (!item.contains("texture") || !item["texture"].is_string()) {
+                item["texture"] = "";
+            }
+
+            char textureBuf[256] = { };
+            std::string currentTexture = item.value("texture", "");
+            strcpy_s(textureBuf, currentTexture.c_str());
+            if (ImGui::InputText("Texture Path", textureBuf, sizeof(textureBuf))) {
+                item["texture"] = std::string(textureBuf);
             }
 
             if (ImGui::Button("Delete Object")) {

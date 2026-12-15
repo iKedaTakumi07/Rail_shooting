@@ -48,7 +48,7 @@ public:
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kEnemy; }
     std::vector<MyEngine::Vector3> GetTargetPositions() override; // ホーミング用の座標渡し
     void OnCollision(Collider* other) override;
-    uint32_t GetDamage() const override { return dameg_; }
+    int32_t GetDamage() const override { return dameg_; }
     bool GetIsAvile() override { return isAvile_; }
     bool GetIsDead() override { return isDead_; }
     MyEngine::Vector3 GetTranslate() override { return transform_.translate; }
@@ -131,8 +131,8 @@ private:
     // 発射位置,耐久力、当たり判定offset(各頂点の中心位置)
     std::array<BossPart, 4> parts_;
 
-    uint32_t maxHp_ = 1000;
-    uint32_t currentHp_ = 1000;
+    int32_t maxHp_ = 1000;
+    int32_t currentHp_ = 1000;
     int currentPhase_ = 1;
     bool isAppearing_ = true;
     bool isDeathProdiction_ = false;

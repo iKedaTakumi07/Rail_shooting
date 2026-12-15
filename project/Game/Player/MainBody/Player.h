@@ -1,7 +1,7 @@
 #pragma once
 #include "../../../Engine/base/Math.h"
-#include "../../Loader/PlayerStatusLoader.h"
 #include "../../Collision/Collider.h"
+#include "../../Loader/PlayerStatusLoader.h"
 #include "../../Particle/BlackSmokeParticle.h"
 #include "../../Particle/ExplosionParticle.h"
 #include "../../Particle/PlayerPowerUnitLaser.h"
@@ -56,7 +56,7 @@ public:
     MyEngine::AllAABB GetAllAABB() const override;
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kPlayer; }
-    uint32_t GetDamage() const override { return status_.damage; }
+    int32_t GetDamage() const override { return status_.damage; }
 
     bool IsDead() const { return currentState_ && currentState_->IsDeadState(); }
     bool IsExplosion() const { return currentState_ && currentState_->IsExplosionState(); }
@@ -122,7 +122,9 @@ private:
     void ColliderUpdate(Collider* other);
 
 private:
+    // ===============================
     // 座標
+    // ===============================
     MyEngine::Transform transform_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // モデル座標
     MyEngine::Transform basetransform_ = { { 0.5f, 0.5f, 0.5f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // 揺れ成分を含まない座標他
     MyEngine::Vector3 localPos_ = { 0.0f, 0.0f, 0.0f }; // レール中心位置からの座標
@@ -132,27 +134,29 @@ private:
     // ローダー及びステータス
     std::unique_ptr<PlayerStatusLoader> statusLoader_;
     PlayerStatus status_;
-    int hp_ = 100;
+    int32_t hp_ = 100;
 
     // ステートパターン
     std::unique_ptr<IPlayerState> currentState_ = nullptr;
 
+    // ===============================
+    // 死亡時
+    // ===============================
     float explosionTimer_ = 2.0f;
     const float kExplosionTimer = 2.0f;
     MyEngine::Vector3 lastDir_ { 0.0f, 0.0f };
     MyEngine::Vector3 deadAngularVelocity_ { 0.0f, 0.0f, 0.0f };
     float fallingSpeed_ = 2.0f;
 
+    // ===============================
     // 移動系パラメータ,移動速度
+    // ===============================
     MyEngine::Vector3 velocity_ = { 0.0f, 0.0f, 0.0f };
     float idleTimer_ = 0.0f; // 揺れタイマー
 
-    // 弾の詳細設定
-    float coolTime_ = 0.0f;
-    // チャージショット
-    static constexpr float kTriggerThreshold = 0.1f; // 閾値
-
+    // ===============================
     // ローリング設定
+    // ===============================
     bool isRolling_ = false; // ローリング状態[敵の攻撃一時無敵]かどうか
     float rollingDirection_ = 0.0f; // -1.0f: 左ロール, 1.0f: 右ロール
     float rollingTimer_ = 0.0f; // ローリング時間
@@ -161,13 +165,30 @@ private:
     bool leftFirstInput_ = false;
     bool rightFirstInput_ = false;
 
+    // ===============================
     // ブースト/ブレーキ設定
+    // ===============================
     bool isSpeedChange_ = false;
     int speedChangeDir_ = 0;
     float speedChangeTimer_ = 0.0f; // カウント用
     float speedChangeCoolTimer_ = 0.0f;
 
-    float chargeTimer_ = 0.0f; // チャージ時間
+    // ===============================
+    // 射撃関連
+    // ===============================
+    static constexpr float kTriggerThreshold = 0.1f; // トリガー閾値
+    static constexpr float kChargeThresholdTime = 0.25f; // 射撃状態閾値
+    const float kFiringDuration = 0.32f; // 射撃維持時間(固定値)
+    const float kFiringInterval = 0.1f; // 射撃間隔時間(固定値)
+
+    bool wasFirePushed_ = false; // 前フレームの射撃ボタン押下状態
+    float buttonHoldTimer_ = 0.0f;
+    bool isChargeMode_ = false;
+
+    float coolTime_ = 0.0f; // 削除予定
+    float lookOnChargeTimer_ = 0.0f; // チャージ時間件ホールド時間
+    float firingDuration_ = 0.0f; // 射撃維持時間
+    float firingInterval_ = 0.0f; // 射撃間隔時間
 
     LockonTargetType lockonTargetType_ = LockonTargetType::kNone;
     LockonTargetType keepLookOnType_ = LockonTargetType::kNone;
@@ -176,11 +197,12 @@ private:
     uint32_t keepLookOnId_ = 0; // ロックオン範囲内に敵がいない時の最後にロックオンした敵
     int keepLookOnIndex_ = 0; // ロックオン範囲内に敵がいない時の最後にロックオンした敵のパーツ番号
 
+    // ===============================
     // 3d照準の距離/ロックオン座標記録
+    // ===============================
     bool isChargeLocked_ = false;
     MyEngine::Vector3 lockonTargetWorldPos_ = { 0.0f, 0.0f, 0.0f };
     float chargeProgress_ = 0.0f;
-
     bool hasInstantCharge_ = false;
 
     // 3dモデル

@@ -5,13 +5,14 @@
 #include "../../Engine/3d/Object3d.h"
 #include "../../Engine/base/Math.h"
 #include "../../Engine/base/TextureManager.h"
+#include "../stage/StageObjectManager.h"
 
 #include "../../Engine/io/Input.h"
 #include "../Enemy/EnemyManager.h"
 #include "../Enemy/base/BaseEnemy.h"
 
-#include "../Particle/LaserParticle.h"
 #include "../Particle/ChargeParticle.h"
+#include "../Particle/LaserParticle.h"
 
 using namespace MyEngine;
 
@@ -82,67 +83,16 @@ void PlayerBullet::Update(float deltaTime)
         return;
     }
 
-    BaseEnemy* target = nullptr;
-    if (targetId_ != 0 && enemyManager_) {
-        target = enemyManager_->GetEnemyById(targetId_);
-
-        if (homingStrength_ <= 1.0f) {
-            float HomingUp = 0.005f; // 時間経過で追尾強化
-            homingStrength_ += HomingUp * deathTimer_;
+    // ターゲット種別ごとのホーミング更新
+    if (targetId_ != 0) {
+        if (isObjectTarget_) {
+            ObjectMoveUpdate(deltaTime);
+        } else {
+            EnemyMoveUpdate(deltaTime);
         }
     }
 
-    if (target && target->GetIsAvile()) { // ターゲットが存在し、生きている場合
-        std::vector<Vector3> targetPositions = target->GetTargetPositions();
-
-        if (!targetPositions.empty()) {
-            Vector3 targetPos = targetPositions[0];
-
-            // 指定された番号の座標を取得
-            if (targetIndex_ >= 0 && targetIndex_ < targetPositions.size()) {
-                targetPos = targetPositions[targetIndex_];
-            }
-
-            // ベクトル計算
-            Vector3 toTarget = {
-                targetPos.x - transform_.translate.x,
-                targetPos.y - transform_.translate.y,
-                targetPos.z - transform_.translate.z
-            };
-
-            // 正規化
-            float dist = std::sqrt(toTarget.x * toTarget.x + toTarget.y * toTarget.y + toTarget.z * toTarget.z);
-            if (dist > 0.0f) {
-                toTarget.x /= dist;
-                toTarget.y /= dist;
-                toTarget.z /= dist;
-            }
-
-            // 速度ベクトルを正規化
-            Vector3 currentDir = velocity_;
-            float currentSpeed = std::sqrt(currentDir.x * currentDir.x + currentDir.y * currentDir.y + currentDir.z * currentDir.z);
-            if (currentSpeed > 0.0f) {
-                currentDir.x /= currentSpeed;
-                currentDir.y /= currentSpeed;
-                currentDir.z /= currentSpeed;
-            }
-
-            // 現在の進行方向とターゲット方向を線形補間(Lerp)して曲げる
-            currentDir.x = std::lerp(currentDir.x, toTarget.x, homingStrength_);
-            currentDir.y = std::lerp(currentDir.y, toTarget.y, homingStrength_);
-            currentDir.z = std::lerp(currentDir.z, toTarget.z, homingStrength_);
-
-            // 再度正規化して速度を掛け直す
-            float newDirLen = std::sqrt(currentDir.x * currentDir.x + currentDir.y * currentDir.y + currentDir.z * currentDir.z);
-            if (newDirLen > 0.0f) {
-                velocity_.x = (currentDir.x / newDirLen) * speed_;
-                velocity_.y = (currentDir.y / newDirLen) * speed_;
-                velocity_.z = (currentDir.z / newDirLen) * speed_;
-            }
-        }
-    }
-
-    // 弾の移動
+    // 弾の移動（ホーミングが切れた後は直前の velocity_ のまま直進する）
     transform_.translate.x += velocity_.x * deltaTime;
     transform_.translate.y += velocity_.y * deltaTime;
     transform_.translate.z += velocity_.z * deltaTime;
@@ -152,12 +102,11 @@ void PlayerBullet::Update(float deltaTime)
         isDead_ = true;
     }
 
-    // 弾の向きをベクトルにする
+    // 弾の向きを速度ベクトルに合わせる
     Vector3 rotate;
-    rotate.y = atan2(velocity_.x, velocity_.z);
-    // 横軸方向の長さを求める
+    rotate.y = std::atan2(velocity_.x, velocity_.z);
     float hypotXZ = std::hypot(velocity_.x, velocity_.z);
-    rotate.x = atan2(-velocity_.y, hypotXZ);
+    rotate.x = std::atan2(-velocity_.y, hypotXZ);
     rotate.z = 0.0f;
     transform_.rotate = rotate;
 
@@ -178,11 +127,111 @@ void PlayerBullet::UpdatePause()
     }
 }
 
+void PlayerBullet::EnemyMoveUpdate(float deltaTime)
+{
+    if (!enemyManager_) {
+        targetId_ = 0;
+        return;
+    }
+
+    BaseEnemy* target = enemyManager_->GetEnemyById(targetId_);
+    if (!target || !target->GetIsAvile()) {
+        targetId_ = 0;
+        return;
+    }
+
+    std::vector<Vector3> targetPositions = target->GetTargetPositions();
+    if (targetPositions.empty()) {
+        targetId_ = 0;
+        return;
+    }
+
+    Vector3 targetPos = targetPositions[0];
+    if (targetIndex_ >= 0 && targetIndex_ < static_cast<int>(targetPositions.size())) {
+        targetPos = targetPositions[targetIndex_];
+    }
+
+    ApplyHomingToTarget(targetPos, deltaTime);
+}
+
+void PlayerBullet::ObjectMoveUpdate(float deltaTime)
+{
+    if (!stageObjectManager_) {
+        targetId_ = 0;
+        return;
+    }
+
+    auto posOpt = stageObjectManager_->GetPositionById(targetId_, "breakObject");
+    if (!posOpt.has_value()) {
+        targetId_ = 0;
+        return;
+    }
+
+    ApplyHomingToTarget(posOpt.value(), deltaTime);
+}
+
 void PlayerBullet::Draw()
 {
     if (laserParticle_) {
         laserParticle_->NewParticle(transform_);
         laserParticle_->NewParticle(pretransform_);
+    }
+}
+
+void PlayerBullet::ApplyHomingToTarget(const MyEngine::Vector3& targetPos, float deltaTime)
+{// 弾がターゲットより奥（+Z側）へ進んだ場合はホーミングを切る
+    if (transform_.translate.z > targetPos.z) {
+        targetId_ = 0;
+        return;
+    }
+
+    // ターゲットへの方向ベクトル
+    Vector3 toTarget = {
+        targetPos.x - transform_.translate.x,
+        targetPos.y - transform_.translate.y,
+        targetPos.z - transform_.translate.z
+    };
+
+    float dist = std::sqrt(toTarget.x * toTarget.x + toTarget.y * toTarget.y + toTarget.z * toTarget.z);
+    if (dist > 0.0f) {
+        toTarget.x /= dist;
+        toTarget.y /= dist;
+        toTarget.z /= dist;
+    }
+
+    // 現在の速度ベクトルを正規化
+    Vector3 currentDir = velocity_;
+    float currentSpeed = std::sqrt(currentDir.x * currentDir.x + currentDir.y * currentDir.y + currentDir.z * currentDir.z);
+    if (currentSpeed > 0.0f) {
+        currentDir.x /= currentSpeed;
+        currentDir.y /= currentSpeed;
+        currentDir.z /= currentSpeed;
+    }
+
+    // 進行方向に対してターゲットが真横〜後方（内積 <= 0）に入った場合も通過とみなしてホーミングを切る
+    float forwardDot = currentDir.x * toTarget.x + currentDir.y * toTarget.y + currentDir.z * toTarget.z;
+    if (forwardDot <= 0.0f) {
+        targetId_ = 0;
+        return;
+    }
+
+    // フレームレート非依存で追尾強度を上昇させる
+    if (homingStrength_ < 1.0f) {
+        constexpr float kHomingUpPerSec = 0.5f;
+        homingStrength_ = std::min(1.0f, homingStrength_ + kHomingUpPerSec * deltaTime);
+    }
+
+    // 現在の進行方向とターゲット方向を線形補間(Lerp)して曲げる
+    currentDir.x = std::lerp(currentDir.x, toTarget.x, homingStrength_);
+    currentDir.y = std::lerp(currentDir.y, toTarget.y, homingStrength_);
+    currentDir.z = std::lerp(currentDir.z, toTarget.z, homingStrength_);
+
+    // 再度正規化して速度を掛け直す
+    float newDirLen = std::sqrt(currentDir.x * currentDir.x + currentDir.y * currentDir.y + currentDir.z * currentDir.z);
+    if (newDirLen > 0.0f) {
+        velocity_.x = (currentDir.x / newDirLen) * speed_;
+        velocity_.y = (currentDir.y / newDirLen) * speed_;
+        velocity_.z = (currentDir.z / newDirLen) * speed_;
     }
 }
 
@@ -275,7 +324,7 @@ void PlayerBullet::PostCollisionUpdate()
     }
 }
 
-uint32_t PlayerBullet::GetDamage() const
+int32_t PlayerBullet::GetDamage() const
 {
     if (isChargeBullet_) {
         return chageDameg_;

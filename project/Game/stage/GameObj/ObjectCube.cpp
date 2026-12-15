@@ -50,6 +50,11 @@ void ObjectCube::Draw()
     object3d_->Draw();
 }
 
+void ObjectCube::SetTexture(const std::string& texturePath)
+{
+    objectModel_->SetTextureFilePath("texturePath");
+}
+
 MyEngine::AllAABB ObjectCube::GetAllAABB() const
 {
     AABB aabb;

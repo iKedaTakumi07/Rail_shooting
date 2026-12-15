@@ -7,8 +7,8 @@
 #include <unordered_set>
 
 #include "../Collision/Collider.h"
-#include "../Particle/LaserParticle.h"
 #include "../Particle/ChargeParticle.h"
+#include "../Particle/LaserParticle.h"
 #include "../Particle/player/ShockWaveParticle.h"
 
 namespace MyEngine {
@@ -26,12 +26,16 @@ public:
     void Update(float deltaTime);
     void UpdatePause();
 
+    void EnemyMoveUpdate(float deltaTime);
+    void ObjectMoveUpdate(float deltaTime);
+
     void Draw();
 
 public:
     // Get関数
     const bool IsDead() const { return isDead_; }
     const bool IsChargBullet() const { return isChargeBullet_; }
+    void ApplyHomingToTarget(const MyEngine::Vector3& targetPos, float deltaTime);
     const bool IsAlive() const { return isAlive_; }
     const bool HasHit(const Collider* other) const
     {
@@ -51,19 +55,25 @@ public:
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kPlayerBullet; }
     void OnCollision(Collider* other) override;
     void PostCollisionUpdate() override;
-    uint32_t GetDamage() const override;
+    int32_t GetDamage() const override;
 
     // set
     void SetTarget(uint32_t targetId, int targetIndex, EnemyManager* manager)
     {
+
         targetId_ = targetId;
         targetIndex_ = targetIndex;
         enemyManager_ = manager;
+        stageObjectManager_ = nullptr;
+        isObjectTarget_ = false;
     }
     void SetObjectTarget(uint32_t targetId, StageObjectManager* manager)
     {
         targetId_ = targetId;
+        targetIndex_ = 0;
         stageObjectManager_ = manager;
+        enemyManager_ = nullptr;
+        isObjectTarget_ = true;
     }
     // 対象をセット
     void SetIsChargeBullet(bool num)
@@ -73,6 +83,7 @@ public:
             life_ = 5;
             speed_ = chageSpeed_;
             deathTimer_ = chageDeathTimer_;
+            size_ = 0.5f; // チャージショットのみ判定縮小
         } else {
             life_ = 2;
             speed_ = normalSpeed_;
@@ -97,7 +108,7 @@ private:
     MyEngine::Transform pretransform_ = { 0.0f, 0.0f, 0.0f }; // 座標
 
     // 当たり判定
-    float size_ = 0.5f; // OBBに移植後は知らん。
+    float size_ = 1.25f; // OBBに移植後は知らん。
 
     MyEngine::Vector3 velocity_ = { 0.0f, 0.0f, 0.0f }; // 移動ベクトル
 
@@ -105,7 +116,7 @@ private:
     float deathTimer_ = 3.0f; // 弾の寿命（秒）
 
     // 通常弾
-    float normalSpeed_ = 160.0f; // 弾速
+    float normalSpeed_ = 200.0f; // 弾速
     float normalDeathTimer_ = 1.0f; // 弾の寿命（秒）
 
     // チャージ弾
@@ -115,7 +126,7 @@ private:
     bool isAlive_ = false; // 衝撃波含め消滅したか
 
     // チャージ弾衝撃波
-    float shockwaveTimer_ = 0.2f; // 衝撃波の寿命
+    float shockwaveTimer_ = 0.4f; // 衝撃波の寿命
     float radius_ = 3.0f; // 衝撃波の半径
     const float kExpandSpeed = 10.0f;
     bool isShockWave_ = false; // 衝撃波があるか
@@ -123,6 +134,7 @@ private:
 
     uint32_t targetId_ = 0; // 追尾する対象
     int targetIndex_ = 0; // 追尾する部位の番号
+    bool isObjectTarget_ = false;
 
     EnemyManager* enemyManager_ = nullptr;
     StageObjectManager* stageObjectManager_ = nullptr;
