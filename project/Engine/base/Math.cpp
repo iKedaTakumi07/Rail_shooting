@@ -1,4 +1,6 @@
 #include "Math.h"
+#include "../3d/Camera.h"
+#include "WinApp.h"
 #include <assert.h>
 
 namespace MyEngine {
@@ -513,5 +515,27 @@ Vector3 CatmullRom(const Vector3& p0, const Vector3& p1, const Vector3& p2, cons
     result.z = 0.5f * ((2.0f * p1.z) + (-p0.z + p2.z) * t + (2.0f * p0.z - 5.0f * p1.z + 4.0f * p2.z - p3.z) * t2 + (-p0.z + 3.0f * p1.z - 3.0f * p2.z + p3.z) * t3);
 
     return result;
+}
+Vector2 WorldToScreen(const Vector3& worldPos, Camera* camera)
+{
+    if (!camera) {
+        return Vector2(0.0f, 0.0f);
+    }
+
+    const Matrix4x4& vp = camera->GetViewProjectionMatrix();
+    float x = worldPos.x * vp.m[0][0] + worldPos.y * vp.m[1][0] + worldPos.z * vp.m[2][0] + vp.m[3][0];
+    float y = worldPos.x * vp.m[0][1] + worldPos.y * vp.m[1][1] + worldPos.z * vp.m[2][1] + vp.m[3][1];
+    float w = worldPos.x * vp.m[0][3] + worldPos.y * vp.m[1][3] + worldPos.z * vp.m[2][3] + vp.m[3][3];
+
+    if (w <= 0.0f) {
+        return Vector2(0.0f, 0.0f);
+    }
+
+    float ndcX = x / w;
+    float ndcY = y / w;
+
+    return Vector2(
+        (ndcX + 1.0f) * 0.5f * static_cast<float>(WinApp::kClientWidth),
+        (1.0f - ndcY) * 0.5f * static_cast<float>(WinApp::kClientHeight));
 }
 }

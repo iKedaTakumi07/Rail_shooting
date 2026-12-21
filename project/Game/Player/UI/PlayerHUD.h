@@ -42,8 +42,6 @@ private:
     void UpdateScoreUI(); // 画面右上のスコアUI更新用フック
     void UpdateGuide();
 
-    MyEngine::Vector2 WorldToScreen(const MyEngine::Vector3& worldPos, MyEngine::Camera* camera) const;
-
 private:
     // レティクルUI
     float totalDeltaTime_ = 0.0f;

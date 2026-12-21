@@ -1,12 +1,17 @@
 #pragma once
+#include "../../../Engine/2d/Sprite.h"
 #include <memory>
 #include <string>
 #include <unordered_map>
 #include <vector>
+#include "../../../Engine/base/Math.h"
 
-namespace MyEngine {
-class Sprite;
-}
+struct HitUIData {
+    std::unique_ptr<MyEngine::Sprite> hitSprite; // HITスプライト
+    std::array<std::unique_ptr<MyEngine::Sprite>, 2> digitSprites; // 数字スプライト
+    int digitCount = 0; // 数字カウント
+    float lifeTimer = 0.0f; // ライフカウント
+};
 
 class HitUI {
 public:
@@ -24,11 +29,22 @@ public:
     HitUI& operator=(const HitUI&) = delete;
 
 public:
+    void Initialize();
+
     /// <summary>
-    /// 配置
+    /// 配置（スクリーン座標とスコアを受け取る）
     /// </summary>
-    /// <param name="number">ヒット数</param>
-    void SetUp(int number);
+    void SetUp(int score, const MyEngine::Vector3& position);
+
+    /// <summary>
+    /// 更新
+    /// </summary>
+    void Update();
+
+    /// <summary>
+    /// 表示消去
+    /// </summary>
+    void Clear();
 
     /// <summary>
     /// 描画
@@ -41,6 +57,8 @@ private:
 
 private:
     static std::unique_ptr<HitUI> instance_;
+    static constexpr float kLifeTimeMax = 2.0f;
+    std::array<std::string, 10> numberList_; // マクロもどき
 
-    std::vector<std::unique_ptr<MyEngine::Sprite>> sprite_;
+    std::vector<HitUIData> sprites_;
 };
