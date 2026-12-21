@@ -1,3 +1,5 @@
+#define NOMINMAX
+
 #include "EnemyManager.h"
 #include "Normal/CircleMoveEnemy.h"
 #include "Normal/FixedEnemy.h"
@@ -167,11 +169,30 @@ void EnemyManager::LoadJsonPopData()
 
             // 固定以外
             if (popData.enemyPopType != "FixedEnemy") {
+                if (enemyData.contains("waypoints") && enemyData["waypoints"].is_array()) {
+                    for (const auto& wpData : enemyData["waypoints"]) {
+                        if (!wpData.is_object()) {
+                            continue;
+                        }
+                        EnemyWaypoint wp;
+                        if (wpData.contains("pos") && wpData["pos"].is_object()) {
+                            wp.pos.x = wpData["pos"].value("x", popData.popPosition.x);
+                            wp.pos.y = wpData["pos"].value("y", popData.popPosition.y);
+                            wp.pos.z = wpData["pos"].value("z", popData.popPosition.z);
+                        } else {
+                            wp.pos = popData.popPosition;
+                        }
+                        wp.moveDuration = std::max(0.05f, wpData.value("moveDuration", 1.5f));
+                        wp.stayDuration = std::max(0.0f, wpData.value("stayDuration", 1.0f));
+                        popData.waypoints.push_back(wp);
+                    }
+                }
+
                 if (enemyData.contains("MoveDirection")) {
                     const auto& posData = enemyData["MoveDirection"];
                     popData.moveDirection.x = posData.value("x", 0.0f);
                     popData.moveDirection.y = posData.value("y", 0.0f);
-                    popData.moveDirection.z = posData.value("z", 1.0f); // エラーの時わかりやすくする溜
+                    popData.moveDirection.z = posData.value("z", 1.0f);
                 } else {
                     popData.moveDirection = { 0.0f, 0.0f, 1.0f };
                 }
@@ -216,6 +237,7 @@ void EnemyManager::PopEnemyCheck(const EnemyPopData& data)
         newEnemy->SetBasePos(data.popPosition);
         newEnemy->SetTargetPlayer(player_);
         newEnemy->SetMove(data.moveDirection);
+        newEnemy->SetWaypoints(data.waypoints); // ウェイポイント受け渡し
         newEnemy->SetHp(data.hp);
         newEnemy->SetScore(data.score);
         // ID割り当て

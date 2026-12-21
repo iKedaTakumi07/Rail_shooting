@@ -34,11 +34,11 @@ void ThreeShotsEnemy::Initialize(const Vector3& pos)
 
 void ThreeShotsEnemy::Update()
 {
+    float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
     camera_ = CameraManager::GetInstance()->GetActiveCamera();
     UpdatePrevPosition(transform_.translate);
 
     if (transform_.translate.z - ranAwayOffset_ <= camera_->GetTranslate().z) {
-        // カメラに近いので逃走を開始する
         isRanAway_ = true;
     }
 
@@ -47,6 +47,9 @@ void ThreeShotsEnemy::Update()
         WithdrawalUpdate();
         return;
     }
+
+    // ウェイポイント移動
+    UpdateWaypointMove(deltaTime);
 
     object3d_->SetTranslate(transform_.translate);
     object3d_->SetRotate(transform_.rotate);
@@ -126,41 +129,109 @@ void ThreeShotsEnemy::OnCollision(Collider* other)
     }
 }
 
+void ThreeShotsEnemy::SetWaypoints(const std::vector<EnemyWaypoint>& waypoints)
+{
+    waypoints_.clear();
+    EnemyWaypoint start;
+    start.pos = transform_.translate;
+    start.moveDuration = 0.0f;
+    start.stayDuration = 0.0f;
+    waypoints_.push_back(start);
+
+    for (const auto& wp : waypoints) {
+        waypoints_.push_back(wp);
+    }
+
+    currentSegment_ = 0;
+    moveTimer_ = 0.0f;
+    stayTimer_ = 0.0f;
+    isStaying_ = false;
+}
+
 void ThreeShotsEnemy::BulletUpdate()
 {
-    interval_ -= SceneManager::GetInstance()->GetDeltaTime();
+    float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
 
-    if (interval_ <= 0.0f) {
-        // 弾の生成
-        for (int i = 0; i < 3; i++) {
+    if (burstRemaining_ > 0) {
+        burstTimer_ -= deltaTime;
+        if (burstTimer_ <= 0.0f) {
+            int muzzleIdx = 3 - burstRemaining_; // 0 -> 1 -> 2 の順で発射
             Vector3 pos = {
-                transform_.translate.x + muzzleOffsets_[i].x,
-                transform_.translate.y + muzzleOffsets_[i].y,
-                transform_.translate.z + muzzleOffsets_[i].z
+                transform_.translate.x + muzzleOffsets_[muzzleIdx].x,
+                transform_.translate.y + muzzleOffsets_[muzzleIdx].y,
+                transform_.translate.z + muzzleOffsets_[muzzleIdx].z
             };
+
             if (useBullet_ == 1) {
                 std::unique_ptr<EnemyHomingBullet> newBulletEnemy = std::make_unique<EnemyHomingBullet>();
-
                 newBulletEnemy->Initialize(pos, transform_.rotate);
                 newBulletEnemy->SetTargetPosition(player_->GetTranslate());
-
                 AddBullet(std::move(newBulletEnemy));
-            } else if (useBullet_ == 0) {
+            } else {
                 std::unique_ptr<TargetBullet> newBulletEnemy = std::make_unique<TargetBullet>();
                 newBulletEnemy->Initialize(pos, transform_.rotate);
                 newBulletEnemy->SetTargetPosition(player_->GetTranslate());
-
                 AddBullet(std::move(newBulletEnemy));
             }
+
+            burstRemaining_--;
+            if (burstRemaining_ > 0) {
+                burstTimer_ = kBurstInterval;
+            } else {
+                interval_ = kMaxInterval;
+            }
         }
-        interval_ = kMaxInterval;
+    } else {
+        interval_ -= deltaTime;
+        if (interval_ <= 0.0f) {
+            burstRemaining_ = 3;
+            burstTimer_ = 0.0f;
+        }
     }
 
-    float currentDeltaTime = SceneManager::GetInstance()->GetDeltaTime();
-
-    // 更新処理,削除
     if (player_) {
-        UpdateBullets(currentDeltaTime, player_->GetTranslate());
+        UpdateBullets(deltaTime, player_->GetTranslate());
+    }
+}
+
+void ThreeShotsEnemy::UpdateWaypointMove(float deltaTime)
+{
+    if (waypoints_.size() < 2 || currentSegment_ + 1 >= waypoints_.size()) {
+        return;
+    }
+
+    if (isStaying_) {
+        stayTimer_ -= deltaTime;
+        if (stayTimer_ <= 0.0f) {
+            isStaying_ = false;
+            moveTimer_ = 0.0f;
+            currentSegment_++;
+        }
+        return;
+    }
+
+    const EnemyWaypoint& target = waypoints_[currentSegment_ + 1];
+    float duration = (target.moveDuration > 0.0001f) ? target.moveDuration : 0.0001f;
+
+    moveTimer_ += deltaTime;
+    float t = std::clamp(moveTimer_ / duration, 0.0f, 1.0f);
+
+    const Vector3& p1 = waypoints_[currentSegment_].pos;
+    const Vector3& p2 = target.pos;
+    const Vector3& p0 = (currentSegment_ == 0) ? p1 : waypoints_[currentSegment_ - 1].pos;
+    const Vector3& p3 = (currentSegment_ + 2 < waypoints_.size()) ? waypoints_[currentSegment_ + 2].pos : p2;
+
+    transform_.translate = CatmullRom(p0, p1, p2, p3, t);
+
+    if (t >= 1.0f) {
+        transform_.translate = p2;
+        if (target.stayDuration > 0.0f) {
+            isStaying_ = true;
+            stayTimer_ = target.stayDuration;
+        } else {
+            moveTimer_ = 0.0f;
+            currentSegment_++;
+        }
     }
 }
 

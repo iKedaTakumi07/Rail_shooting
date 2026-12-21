@@ -51,8 +51,8 @@ public:
     MyEngine::Vector3 GetTranslate() const { return basetransform_.translate; } // 座標の取得
     MyEngine::Transform GetTransform() const { return basetransform_; } // 回転角含む
     const std::list<std::unique_ptr<PlayerBullet>>& GetBullets() const { return playerBullets_; } // 弾の入手
-    float GetLimitX() const { return status_.moveLimitX; }
-    float GetLimitY() const { return status_.moveLimitY; }
+    float GetLimitX() const { return moveLimitX_; }
+    float GetLimitY() const { return moveLimitY_; }
     MyEngine::AllAABB GetAllAABB() const override;
     MyEngine::AllOBB GetAllOBB() const override;
     CollisionGroup GetCollisionGroup() const override { return CollisionGroup::kPlayer; }
@@ -64,6 +64,11 @@ public:
 
     // set
     void SetBasePosition(const MyEngine::Vector3& pos) { railBasePos_ = pos; }
+    void SetMoveLimit(float limitX, float limitY)
+    {
+        moveLimitX_ = limitX;
+        moveLimitY_ = limitY;
+    }
     void SetEnemyManager(EnemyManager* enemyManager) { enemyManager_ = enemyManager; }
     void SetsStageObjectManager(StageObjectManager* stageObjectManager) { stageObjectManager_ = stageObjectManager; }
     void SetIsClear(bool num);
@@ -153,6 +158,8 @@ private:
     // ===============================
     MyEngine::Vector3 velocity_ = { 0.0f, 0.0f, 0.0f };
     float idleTimer_ = 0.0f; // 揺れタイマー
+    float moveLimitX_ = 8.0f;
+    float moveLimitY_ = 5.0f;
 
     // ===============================
     // ローリング設定

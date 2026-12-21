@@ -38,14 +38,23 @@ public:
     void SetUseBullet(uint32_t num) override { useBullet_ = num; }
     void SetHomingPower(float num) override { homingPower_ = num; }
     void SetHp(uint32_t num) override { health_ = num; }
+    void SetWaypoints(const std::vector<EnemyWaypoint>& waypoints) override;
 
 private:
     void BulletUpdate();
     void WithdrawalUpdate() override;
+    void UpdateWaypointMove(float deltaTime);
 
 private:
     MyEngine::Camera* camera_ = nullptr; // カメラ(ポインタ)
     Player* player_ = nullptr;
+
+    // スプライン移動
+    std::vector<EnemyWaypoint> waypoints_;
+    size_t currentSegment_ = 0;
+    float moveTimer_ = 0.0f;
+    float stayTimer_ = 0.0f;
+    bool isStaying_ = false;
 
     // 3dモデル
     std::unique_ptr<MyEngine::Model> model_;

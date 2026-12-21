@@ -489,8 +489,8 @@ void Player::MoveUpdate()
     localPos_.x += velocity_.x;
     localPos_.y += velocity_.y;
     // オーバーしていたら戻す
-    localPos_.x = std::clamp(localPos_.x, -status_.moveLimitX, status_.moveLimitX);
-    localPos_.y = std::clamp(localPos_.y, -status_.moveLimitY, status_.moveLimitY);
+    localPos_.x = std::clamp(localPos_.x, -moveLimitX_, moveLimitX_);
+    localPos_.y = std::clamp(localPos_.y, -moveLimitY_, moveLimitY_);
 
     // レール座標を加算
     basetransform_.translate.x = railBasePos_.x + localPos_.x;
@@ -938,8 +938,8 @@ void Player::ColliderUpdate(Collider* other)
             velocity_.y = 0.0f;
         }
 
-        float clampedX = std::clamp(localPos_.x, -status_.moveLimitX, status_.moveLimitX);
-        float clampedY = std::clamp(localPos_.y, -status_.moveLimitY, status_.moveLimitY);
+      float clampedX = std::clamp(localPos_.x, -moveLimitX_, moveLimitX_);
+        float clampedY = std::clamp(localPos_.y, -moveLimitY_, moveLimitY_);
 
         // 押し出し位置がレール範囲外なら
         if (clampedX != localPos_.x || clampedY != localPos_.y) {

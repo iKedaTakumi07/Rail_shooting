@@ -1,10 +1,10 @@
 #pragma once
 #include "../../Engine/base/Math.h"
+#include "base/BaseEnemy.h"
 #include <memory>
 #include <unordered_set>
 #include <vector>
 
-class BaseEnemy;
 class FixedEnemy;
 class Player;
 namespace MyEngine {
@@ -20,7 +20,8 @@ struct EnemyPopData {
     int score; // 敵の点数
 
     // 動く系のみ
-    MyEngine::Vector3 moveDirection; // 進行方向
+    MyEngine::Vector3 moveDirection; // CircleMoveEnemy / LaserEnemy 等で使用
+    std::vector<EnemyWaypoint> waypoints; // NormalMoveEnemy / threeShotsEnemy 用
     //
 
     // 追尾弾のみ

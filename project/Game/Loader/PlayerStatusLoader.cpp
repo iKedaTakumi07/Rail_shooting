@@ -47,8 +47,6 @@ bool PlayerStatusLoader::Load()
     status_.acceleration = p.value("acceleration", def.acceleration);
     status_.shiftUpSpeed = p.value("shiftUpSpeed", def.shiftUpSpeed);
     status_.friction = p.value("friction", def.friction);
-    status_.moveLimitX = p.value("moveLimitX", def.moveLimitX);
-    status_.moveLimitY = p.value("moveLimitY", def.moveLimitY);
 
     // 3. 機体傾き
     status_.maxRollShift = p.value("maxRollShift", def.maxRollShift);
@@ -107,8 +105,6 @@ bool PlayerStatusLoader::Save() const
     p["acceleration"] = status_.acceleration;
     p["shiftUpSpeed"] = status_.shiftUpSpeed;
     p["friction"] = status_.friction;
-    p["moveLimitX"] = status_.moveLimitX;
-    p["moveLimitY"] = status_.moveLimitY;
 
     // 3. 機体傾き
     p["maxRollShift"] = status_.maxRollShift;
@@ -184,8 +180,6 @@ bool PlayerStatusLoader::DrawImGui()
             changed |= ImGui::DragFloat("Acceleration", &status_.acceleration, 0.005f, 0.001f, 1.0f);
             changed |= ImGui::DragFloat("Shift Up Speed", &status_.shiftUpSpeed, 0.05f, 0.5f, 5.0f);
             changed |= ImGui::DragFloat("Friction", &status_.friction, 0.01f, 0.5f, 0.99f);
-            changed |= ImGui::DragFloat("Move Limit X", &status_.moveLimitX, 0.1f, 1.0f, 50.0f);
-            changed |= ImGui::DragFloat("Move Limit Y", &status_.moveLimitY, 0.1f, 1.0f, 50.0f);
         }
 
         if (ImGui::CollapsingHeader("Bank & Hover")) {

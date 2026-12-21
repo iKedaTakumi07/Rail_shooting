@@ -1,11 +1,17 @@
 #include "../../Engine/base/Math.h"
 #include "../Particle/field/WindStreakParticle.h"
-#include <vector>
 #include <memory>
+#include <vector>
+
+struct RailControlPoint {
+    MyEngine::Vector3 position = { 0.0f, 0.0f, 0.0f };
+    float limitX = 8.0f; // この制御点における左右の移動限界
+    float limitY = 5.0f; // この制御点における上下の移動限界
+};
 
 struct StageData {
     int stageID;
-    std::vector<MyEngine::Vector3> controlPoints;
+    std::vector<RailControlPoint> controlPoints;
 };
 
 class StageManager {
@@ -30,7 +36,7 @@ public:
         if (stageData_.controlPoints.empty()) {
             return false;
         }
-        return currentZ_ >= stageData_.controlPoints.back().z;
+        return currentZ_ >= stageData_.controlPoints.back().position.z;
     }
 
     bool IsPaused() const { return isPaused_; }
@@ -46,6 +52,8 @@ public:
 
     // レールの中心座標を求める
     MyEngine::Vector3 CalcRailPosition();
+    // 現在の進行Zにおける左右・上下の移動限界範囲を求める（x: limitX, y: limitY）
+    MyEngine::Vector2 CalcRailMoveLimit() const;
 
 private:
     /// <summary>

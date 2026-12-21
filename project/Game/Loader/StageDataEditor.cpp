@@ -115,6 +115,10 @@ void StageDataEditor::SaveEnemyJson(const std::string& filePath)
                     { "z", item["MoveDirection"].value("z", 1.0f) }
                 };
             }
+            if ((orderedItem["type"] == "NormalMoveEnemy" || orderedItem["type"] == "threeShotsEnemy")
+                && item.contains("waypoints") && item["waypoints"].is_array()) {
+                orderedItem["waypoints"] = item["waypoints"];
+            }
 
             item = std::move(orderedItem);
         }
@@ -319,13 +323,72 @@ void StageDataEditor::DrawEnemyEditor()
                 }
             }
 
-            // Move Direction (Fixed以外)
-            if (currentType != "FixedEnemy") {
-                // 項目がない場合初期化
+            // MoveDirection / waypoints (Fixed以外)
+            if (currentType == "NormalMoveEnemy" || currentType == "threeShotsEnemy") {
+                if (!item.contains("waypoints") || !item["waypoints"].is_array()) {
+                    item["waypoints"] = json::array();
+                }
+                auto& waypoints = item["waypoints"];
+
+                ImGui::Text("[ Waypoints (Spline Move) ]");
+                if (ImGui::Button("+ Add Waypoint")) {
+                    float lastX = item["pos"].value("x", 0.0f);
+                    float lastY = item["pos"].value("y", 0.0f);
+                    float lastZ = item["pos"].value("z", 40.0f);
+                    if (!waypoints.empty() && waypoints.back().contains("pos")) {
+                        lastX = waypoints.back()["pos"].value("x", lastX);
+                        lastY = waypoints.back()["pos"].value("y", lastY);
+                        lastZ = waypoints.back()["pos"].value("z", lastZ);
+                    }
+                    waypoints.push_back({ { "pos", { { "x", lastX }, { "y", lastY }, { "z", lastZ } } },
+                        { "moveDuration", 1.5f },
+                        { "stayDuration", 1.0f } });
+                }
+
+                int removeWpIdx = -1;
+                for (int w = 0; w < static_cast<int>(waypoints.size()); ++w) {
+                    ImGui::PushID(w);
+                    auto& wp = waypoints[w];
+                    std::string wpLabel = "Waypoint [" + std::to_string(w) + "]";
+                    if (ImGui::TreeNode(wpLabel.c_str())) {
+                        if (!wp.contains("pos") || !wp["pos"].is_object()) {
+                            wp["pos"] = { { "x", 0.0f }, { "y", 0.0f }, { "z", 40.0f } };
+                        }
+                        float wpPos[3] = {
+                            wp["pos"].value("x", 0.0f),
+                            wp["pos"].value("y", 0.0f),
+                            wp["pos"].value("z", 40.0f)
+                        };
+                        if (ImGui::DragFloat3("Position", wpPos, 0.5f)) {
+                            wp["pos"]["x"] = wpPos[0];
+                            wp["pos"]["y"] = wpPos[1];
+                            wp["pos"]["z"] = wpPos[2];
+                        }
+
+                        float moveDur = wp.value("moveDuration", 1.5f);
+                        if (ImGui::DragFloat("Move Duration (s)", &moveDur, 0.05f, 0.05f, 30.0f)) {
+                            wp["moveDuration"] = moveDur;
+                        }
+
+                        float stayDur = wp.value("stayDuration", 1.0f);
+                        if (ImGui::DragFloat("Stay Duration (s)", &stayDur, 0.05f, 0.0f, 30.0f)) {
+                            wp["stayDuration"] = stayDur;
+                        }
+
+                        if (ImGui::Button("Delete Waypoint")) {
+                            removeWpIdx = w;
+                        }
+                        ImGui::TreePop();
+                    }
+                    ImGui::PopID();
+                }
+                if (removeWpIdx >= 0) {
+                    waypoints.erase(removeWpIdx);
+                }
+            } else if (currentType != "FixedEnemy") {
                 if (!item.contains("MoveDirection") || !item["MoveDirection"].is_object()) {
                     item["MoveDirection"] = { { "x", 0.0f }, { "y", 0.0f }, { "z", 1.0f } };
                 }
-
                 float moveDir[3] = {
                     item["MoveDirection"].value("x", 0.0f),
                     item["MoveDirection"].value("y", 0.0f),
@@ -508,10 +571,22 @@ void StageDataEditor::DrawRailEditor()
     // 2. 制御点の追加機能
     if (ImGui::Button("+ Add New Control Point")) {
         float lastZ = 0.0f;
+        float lastLimitX = 8.0f;
+        float lastLimitY = 5.0f;
         if (!points.empty()) {
-            lastZ = points.back().value("z", 0.0f) + 50.0f;
+            const auto& back = points.back();
+            lastZ = back.value("z", 0.0f) + 50.0f;
+            lastLimitX = back.value("limitX", 8.0f);
+            lastLimitY = back.value("limitY", 5.0f);
         }
-        json newPoint = { { "x", 0.0f }, { "y", 0.0f }, { "z", lastZ } };
+        // [修正] limitX / limitY を初期値付きで追加
+        json newPoint = {
+            { "x", 0.0f },
+            { "y", 0.0f },
+            { "z", lastZ },
+            { "limitX", lastLimitX },
+            { "limitY", lastLimitY }
+        };
         points.push_back(newPoint);
     }
 
@@ -530,11 +605,20 @@ void StageDataEditor::DrawRailEditor()
                 item.value("y", 0.0f),
                 item.value("z", 0.0f)
             };
-
             if (ImGui::DragFloat3("Position (X, Y, Z)", pos, 0.5f)) {
                 item["x"] = pos[0];
                 item["y"] = pos[1];
                 item["z"] = pos[2];
+            }
+
+            // [追加] この制御点での移動限界範囲を編集
+            float limits[2] = {
+                item.value("limitX", 8.0f),
+                item.value("limitY", 5.0f)
+            };
+            if (ImGui::DragFloat2("Move Limit (X, Y)", limits, 0.1f, 0.5f, 100.0f)) {
+                item["limitX"] = limits[0];
+                item["limitY"] = limits[1];
             }
 
             if (ImGui::Button("Delete Point")) {

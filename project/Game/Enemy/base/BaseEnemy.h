@@ -10,6 +10,12 @@ class Player;
 namespace MyEngine {
 class Camera;
 }
+struct EnemyWaypoint {
+    MyEngine::Vector3 pos = { 0.0f, 0.0f, 0.0f };
+    float moveDuration = 1.5f; // この地点への移動完了時間（秒）
+    float stayDuration = 1.0f; // この地点での滞在時間（秒）
+};
+
 class BaseEnemy : public Collider {
 public:
     virtual void Initialize(const MyEngine::Vector3& pos) = 0;
@@ -57,6 +63,7 @@ public:
     virtual void SetId(uint32_t id) { id_ = id; }
     virtual void SetLastStopPos(const MyEngine::Vector3& num) { (void)num; };
     virtual void SetScore(uint32_t num) { };
+    virtual void SetWaypoints(const std::vector<EnemyWaypoint>& waypoints) { (void)waypoints; }
 
     /* Get関数 */
     const std::vector<std::unique_ptr<BaseEnemyBullet>>& GetBullets() const { return enemyBullet_; }
