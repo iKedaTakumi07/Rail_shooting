@@ -189,8 +189,9 @@ void StageDataEditor::LoadRailJson(const std::string& filePath)
 void StageDataEditor::SaveRailJson(const std::string& filePath)
 {
     std::ofstream file(filePath);
-    if (!file.is_open())
+    if (!file.is_open()) {
         return;
+    }
 
     // Z座標昇順でソートして書き出し
     if (rawRailJson_.contains("control_points") && rawRailJson_["control_points"].is_array()) {
@@ -202,6 +203,8 @@ void StageDataEditor::SaveRailJson(const std::string& filePath)
 
     file << rawRailJson_.dump(4);
     std::cout << "Successfully saved rail data: " << filePath << std::endl;
+    file.flush();
+    file.close();
 
     if (stageManager_) {
         stageManager_->ReloadJson(); // StageManagerへ即時反映

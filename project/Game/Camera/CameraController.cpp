@@ -36,36 +36,34 @@ void CameraController::Update(const MyEngine::Vector3& railPos)
     float pLimitX = player_->GetLimitX();
     float pLimitY = player_->GetLimitY();
 
-    // カメラが動くか判別
-    float deadZoneX = 0.0f;
-    float deadZoneY = 0.0f;
+    // 現在の移動限界に合わせて実効デッドゾーンを安全にクランプ
+    float effectiveDeadZoneX = std::min(baseDeadZoneX_, pLimitX);
+    float effectiveDeadZoneY = std::min(baseDeadZoneY_, pLimitY);
 
-    if (localPlayerX > baseDeadZoneX_) {
-        deadZoneX = localPlayerX - baseDeadZoneX_;
-    } else if (localPlayerX < -baseDeadZoneX_) {
-        deadZoneX = localPlayerX + baseDeadZoneX_;
-    }
-    if (localPlayerY > baseDeadZoneY_) {
-        deadZoneY = localPlayerY - baseDeadZoneY_;
-    } else if (localPlayerY < -baseDeadZoneY_) {
-        deadZoneY = localPlayerY + baseDeadZoneY_;
+    float shiftX = 0.0f;
+    float shiftY = 0.0f;
+
+    if (localPlayerX > effectiveDeadZoneX) {
+        shiftX = localPlayerX - effectiveDeadZoneX;
+    } else if (localPlayerX < -effectiveDeadZoneX) {
+        shiftX = localPlayerX + effectiveDeadZoneX;
     }
 
-    float rangeX = deadZoneX / (pLimitX - baseDeadZoneX_);
-    float rangeY = deadZoneY / (pLimitY - baseDeadZoneY_);
+    if (localPlayerY > effectiveDeadZoneY) {
+        shiftY = localPlayerY - effectiveDeadZoneY;
+    } else if (localPlayerY < -effectiveDeadZoneY) {
+        shiftY = localPlayerY + effectiveDeadZoneY;
+    }
 
-    rangeX = std::clamp(rangeX, -1.0f, 1.0f);
-    rangeY = std::clamp(rangeY, -1.0f, 1.0f);
-
-    // カメラの移動量を計算
-    Vector3 targetCameraPos = defaultCameraPos_;
+    // カメラの目標座標を計算
     Vector3 currentPos = camera_->GetTranslate();
-
-    targetCameraPos.x = railPos.x + defaultCameraPos_.x + (rangeX * maxShiftX_);
-    targetCameraPos.y = railPos.y + defaultCameraPos_.y + (rangeY * maxShiftY_);
+    Vector3 targetCameraPos;
+    targetCameraPos.x = railPos.x + defaultCameraPos_.x + shiftX;
+    targetCameraPos.y = railPos.y + defaultCameraPos_.y + shiftY;
     targetCameraPos.z = railPos.z + defaultOffsetZ_;
 
-    float t = 1.0f - std::exp(-followSpeed_ * deltaTime); // イージング
+    // フレームレート非依存の指数補間
+    float t = 1.0f - std::exp(-followSpeed_ * deltaTime);
 
     Vector3 newPos;
     newPos.x = currentPos.x + (targetCameraPos.x - currentPos.x) * t;
