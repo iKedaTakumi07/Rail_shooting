@@ -3,7 +3,9 @@
 #include "../../Collision/Collider.h"
 #include "../../Player/MainBody/Player.h"
 #include "../base/BaseEnemy.h"
+#include <algorithm>
 #include <memory>
+#include <vector>
 
 namespace MyEngine {
 class Model;
@@ -38,10 +40,11 @@ public:
     void SetScore(uint32_t num) override { score_ = num; };
     void SetHomingPower(float num) override { homingPower_ = num; }
     void SetHp(uint32_t num) override { health_ = num; }
+    void SetWaypoints(const std::vector<EnemyWaypoint>& waypoints) override;
 
 private:
     void BulletUpdate();
-
+    void UpdateWaypointMove(float deltaTime);
     void WithdrawalUpdate() override;
 
 private:
@@ -51,6 +54,13 @@ private:
     // 3dモデル
     std::unique_ptr<MyEngine::Model> model_;
     std::unique_ptr<MyEngine::Object3d> object3d_;
+
+    // ウェイポイント移動管理
+    std::vector<EnemyWaypoint> waypoints_;
+    size_t currentSegment_ = 0;
+    float moveTimer_ = 0.0f;
+    float stayTimer_ = 0.0f;
+    bool isStaying_ = false;
 
     // 当たり判定
     float size_ = 0.5f; // OBBに移植後は知らん。
@@ -64,7 +74,11 @@ private:
     int score_ = 1;
 
     float interval_ = 2.0f; // 弾を発射する間隔
-    static inline const float kMaxInterval = 2.0f; // 間隔
+    static inline const float kMaxInterval = 3.0f; // クールダウン間隔
+    // 3点バースト射撃管理（0.25f〜0.5f間隔で1発ずつ計3発）
+    int burstRemaining_ = 0;
+    float burstTimer_ = 0.0f;
+    static inline const float kBurstInterval = 0.35f; // バースト間隔
 
     // 削除予定 //
     MyEngine::Vector3 move_ = { 0.0f };

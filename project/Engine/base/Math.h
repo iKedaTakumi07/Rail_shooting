@@ -10,7 +10,10 @@
 #include <string>
 #include <vector>
 #include <wrl/client.h>
+
 namespace MyEngine {
+class Camera;
+
 struct Vector2 {
     float x;
     float y;
@@ -443,4 +446,6 @@ float EaseOutCubic(float t);
 float EaseInQuad(float t);
 
 Vector3 CatmullRom(const Vector3& p0, const Vector3& p1, const Vector3& p2, const Vector3& p3, float t);
+
+Vector2 WorldToScreen(const Vector3& worldPos, Camera* camera);
 }

@@ -36,15 +36,11 @@ void NormalMoveEnemy::Initialize(const Vector3& pos)
 
 void NormalMoveEnemy::Update()
 {
-
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
     camera_ = CameraManager::GetInstance()->GetActiveCamera();
     UpdatePrevPosition(transform_.translate);
 
-    Vector3 velocity = { move_.x * deltaTime, move_.y * deltaTime, move_.z * deltaTime };
-
     if (transform_.translate.z - RanAwayOffset_ <= camera_->GetTranslate().z) {
-        // カメラに近いので逃走を開始する
         isRanAway_ = true;
     }
 
@@ -54,19 +50,8 @@ void NormalMoveEnemy::Update()
         return;
     }
 
-    transform_.translate.x += velocity.x;
-    transform_.translate.y += velocity.y;
-    transform_.translate.z += velocity.z;
-
-    if (transform_.translate.x + velocity.x >= basePos_.x + maxBaseMove_ || transform_.translate.x + velocity.x <= basePos_.x - maxBaseMove_) {
-        move_.x = -move_.x;
-    }
-    if (transform_.translate.y + velocity.y >= basePos_.y + maxBaseMove_ || transform_.translate.y + velocity.y <= basePos_.y - maxBaseMove_) {
-        move_.y = -move_.y;
-    }
-    if (transform_.translate.z + velocity.z >= basePos_.z + maxBaseMove_ || transform_.translate.z + velocity.z <= basePos_.z - maxBaseMove_) {
-        move_.z = -move_.z;
-    }
+    // スプライン補間ウェイポイント移動へ置換
+    UpdateWaypointMove(deltaTime);
 
     object3d_->SetTranslate(transform_.translate);
     object3d_->SetRotate(transform_.rotate);
@@ -153,6 +138,26 @@ void NormalMoveEnemy::OnCollision(Collider* other)
     }
 }
 
+void NormalMoveEnemy::SetWaypoints(const std::vector<EnemyWaypoint>& waypoints)
+{
+    waypoints_.clear();
+    // スポーン位置を始点(index 0)として先頭に追加
+    EnemyWaypoint start;
+    start.pos = transform_.translate;
+    start.moveDuration = 0.0f;
+    start.stayDuration = 0.0f;
+    waypoints_.push_back(start);
+
+    for (const auto& wp : waypoints) {
+        waypoints_.push_back(wp);
+    }
+
+    currentSegment_ = 0;
+    moveTimer_ = 0.0f;
+    stayTimer_ = 0.0f;
+    isStaying_ = false;
+}
+
 void NormalMoveEnemy::BulletUpdate()
 {
     interval_ -= SceneManager::GetInstance()->GetDeltaTime();
@@ -204,4 +209,45 @@ void NormalMoveEnemy::WithdrawalUpdate()
     object3d_->SetTranslate(transform_.translate);
     object3d_->SetRotate(transform_.rotate);
     object3d_->Update();
+}
+
+void NormalMoveEnemy::UpdateWaypointMove(float deltaTime)
+{
+    if (waypoints_.size() < 2 || currentSegment_ + 1 >= waypoints_.size()) {
+        return;
+    }
+
+    if (isStaying_) {
+        stayTimer_ -= deltaTime;
+        if (stayTimer_ <= 0.0f) {
+            isStaying_ = false;
+            moveTimer_ = 0.0f;
+            currentSegment_++;
+        }
+        return;
+    }
+
+    const EnemyWaypoint& target = waypoints_[currentSegment_ + 1];
+    float duration = (target.moveDuration > 0.0001f) ? target.moveDuration : 0.0001f;
+
+    moveTimer_ += deltaTime;
+    float t = std::clamp(moveTimer_ / duration, 0.0f, 1.0f);
+
+    const Vector3& p1 = waypoints_[currentSegment_].pos;
+    const Vector3& p2 = target.pos;
+    const Vector3& p0 = (currentSegment_ == 0) ? p1 : waypoints_[currentSegment_ - 1].pos;
+    const Vector3& p3 = (currentSegment_ + 2 < waypoints_.size()) ? waypoints_[currentSegment_ + 2].pos : p2;
+
+    transform_.translate = CatmullRom(p0, p1, p2, p3, t);
+
+    if (t >= 1.0f) {
+        transform_.translate = p2;
+        if (target.stayDuration > 0.0f) {
+            isStaying_ = true;
+            stayTimer_ = target.stayDuration;
+        } else {
+            moveTimer_ = 0.0f;
+            currentSegment_++;
+        }
+    }
 }

@@ -5,8 +5,8 @@
 #include "../SceneManager.h"
 
 #include "../../../Game/Camera/CameraController.h"
-#include "../../../Game/Enemy/EnemyManager.h"
 #include "../../../Game/Collision/CollisionManager.h"
+#include "../../../Game/Enemy/EnemyManager.h"
 #include "../../../Game/Player/MainBody/Player.h"
 #include "../../../Game/Player/PlayerManager.h"
 #include "../../../Game/SceneTransition.h"
@@ -29,6 +29,7 @@ void IntroState::Update(GamePlayScene& scene, float deltaTime)
 
     stageManager->Update();
     Vector3 railPos = stageManager->CalcRailPosition();
+    Vector2 railMoveLimit = stageManager->CalcRailMoveLimit();
 
     pauseUI->Update();
     if (pauseUI->GetPause()) {
@@ -38,6 +39,7 @@ void IntroState::Update(GamePlayScene& scene, float deltaTime)
 
     Player* player = playerManager->GetPlayer();
     player->SetBasePosition(railPos);
+    player->SetMoveLimit(railMoveLimit.x, railMoveLimit.y);
 
     // 進行速度の5秒分
     float currentZ = stageManager->GetCurrentZ();
@@ -83,6 +85,7 @@ void PlayState::Update(GamePlayScene& scene, float deltaTime)
     auto* enemyManager = scene.GetEnemyManager();
 
     Vector3 railPos = stageManager->CalcRailPosition();
+    Vector2 railMoveLimit = stageManager->CalcRailMoveLimit();
 
     pauseUI->Update();
     if (pauseUI->GetPause()) {
@@ -92,6 +95,7 @@ void PlayState::Update(GamePlayScene& scene, float deltaTime)
 
     Player* player = playerManager->GetPlayer();
     player->SetBasePosition(railPos);
+    player->SetMoveLimit(railMoveLimit.x, railMoveLimit.y);
     playerManager->Update();
     stageManager->SetScrollSpeedMultiplier(player->GetSpeedChangeDir());
 
@@ -138,7 +142,9 @@ void DeadState::Update(GamePlayScene& scene, float deltaTime)
     Player* player = playerManager->GetPlayer();
     stageManager->Update();
     Vector3 railPos = stageManager->CalcRailPosition();
+    Vector2 railMoveLimit = stageManager->CalcRailMoveLimit();
 
+    player->SetMoveLimit(railMoveLimit.x, railMoveLimit.y);
     player->SetBasePosition(railPos);
     playerManager->Update();
 

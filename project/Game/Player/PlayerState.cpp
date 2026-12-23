@@ -1,5 +1,5 @@
 #include "PlayerState.h"
-#include "../OnCollison/Collider.h"
+#include "../Collision/Collider.h"
 #include "MainBody/Player.h"
 #include <cmath>
 #include <memory>

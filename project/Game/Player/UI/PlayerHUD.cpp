@@ -249,27 +249,3 @@ void PlayerHUD::UpdateGuide()
 
     playerOperationInstructionsUI_->Update();
 }
-
-// 他のクラスで使う場合Mathに移動検討
-Vector2 PlayerHUD::WorldToScreen(const Vector3& worldPos, Camera* camera) const
-{
-    if (!camera) {
-        return Vector2(0.0f, 0.0f);
-    }
-
-    const Matrix4x4& vp = camera->GetViewProjectionMatrix();
-    float x = worldPos.x * vp.m[0][0] + worldPos.y * vp.m[1][0] + worldPos.z * vp.m[2][0] + vp.m[3][0];
-    float y = worldPos.x * vp.m[0][1] + worldPos.y * vp.m[1][1] + worldPos.z * vp.m[2][1] + vp.m[3][1];
-    float w = worldPos.x * vp.m[0][3] + worldPos.y * vp.m[1][3] + worldPos.z * vp.m[2][3] + vp.m[3][3];
-
-    if (w <= 0.0f) {
-        return Vector2(0.0f, 0.0f);
-    }
-
-    float ndcX = x / w;
-    float ndcY = y / w;
-
-    return Vector2(
-        (ndcX + 1.0f) * 0.5f * static_cast<float>(WinApp::kClientWidth),
-        (1.0f - ndcY) * 0.5f * static_cast<float>(WinApp::kClientHeight));
-}

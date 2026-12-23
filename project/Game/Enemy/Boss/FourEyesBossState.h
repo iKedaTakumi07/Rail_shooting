@@ -54,3 +54,15 @@ private:
     static constexpr float kStunDuration = 3.0f;
     float timer_ = 0.0f;
 };
+
+// とどめ
+class BossCoreExposedState : public IBossSpecialState {
+public:
+    void Enter(FourEyesBoss& boss) override;
+    void Update(FourEyesBoss& boss, float deltaTime) override;
+
+private:
+    float timer_ = 0.0f;
+    static constexpr float kMoveToCenterDuration = 1.0f;
+    MyEngine::Vector3 startPos_ = { 0.0f, 0.0f, 0.0f };
+};

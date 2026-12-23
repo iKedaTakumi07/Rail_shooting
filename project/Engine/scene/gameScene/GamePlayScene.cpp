@@ -1,19 +1,20 @@
 #include "GamePlayScene.h"
 #include "../../../Game/Camera/CameraController.h"
+#include "../../../Game/Collision/CollisionManager.h"
 #include "../../../Game/Enemy/EnemyManager.h"
 #include "../../../Game/Enemy/base/BaseEnemy.h"
 #include "../../../Game/Loader/GameScoreManager.h"
 #include "../../../Game/Loader/StageDataEditor.h"
 #include "../../../Game/Loader/StageDataLoad.h"
-#include "../../../Game/Collision/CollisionManager.h"
 #include "../../../Game/Player/MainBody/Player.h"
 #include "../../../Game/Player/PlayerManager.h"
 #include "../../../Game/SceneTransition.h"
+#include "../../../Game/UI/Game/HitUI.h"
 #include "../../../Game/UI/Game/IntroUI.h"
 #include "../../../Game/UI/Game/PauseUI.h"
 #include "../../../Game/UI/Result/ClearUI.h"
-#include "../../../Game/stage/StageManager.h"
 #include "../../../Game/stage/Skydome.h"
+#include "../../../Game/stage/StageManager.h"
 #include "../../../Game/stage/StageObjectManager.h"
 #include "../../2d/Sprite.h"
 #include "../../2d/SpriteCommon.h"
@@ -23,8 +24,8 @@
 #include "../../3d/Object3dCommon.h"
 #include "../../3d/Skybox/SkyBoxCommon.h"
 #include "../../3d/Skybox/Skybox.h"
-#include "../../loader/TextureLoader.h"
 #include "../../io/Input.h"
+#include "../../loader/TextureLoader.h"
 #include "../SceneManager.h"
 
 namespace MyEngine {
@@ -54,6 +55,8 @@ void GamePlayScene::Initialize()
 
     Camera* bossCamera = CameraManager::GetInstance()->CreateCamera("PlayBoss");
     bossCamera->SetTranslate({ 0.0f, 10.0f, -40.0f });
+
+    HitUI::GetInstance()->Initialize();
 
     // skydox = std::make_unique<Skybox>();
     // skydox->Initialize("resources/rostock_laage_airport_4k.dds");
@@ -143,6 +146,7 @@ void GamePlayScene::Update()
     if (currentState_) {
         currentState_->Update(*this, deltaTime);
     }
+    HitUI::GetInstance()->Update();
 }
 
 void GamePlayScene::Draw()
@@ -191,6 +195,7 @@ void GamePlayScene::Draw()
     enemyManager_->SpriteDraw();
     clearUI_->SpritDraw();
     pauseUI_->SpritDraw();
+    HitUI::GetInstance()->Draw();
 
     if (currentState_) {
         currentState_->DrawSprite(*this);

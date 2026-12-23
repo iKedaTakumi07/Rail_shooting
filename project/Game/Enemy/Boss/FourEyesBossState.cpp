@@ -70,3 +70,24 @@ void BossStunnedState::Update(FourEyesBoss& boss, float deltaTime)
         boss.OnSpecialAttackFinished();
     }
 }
+
+void BossCoreExposedState::Enter(FourEyesBoss& boss)
+{
+    timer_ = 0.0f;
+    startPos_ = boss.GetTranslate();
+}
+
+void BossCoreExposedState::Update(FourEyesBoss& boss, float deltaTime)
+{
+    timer_ += deltaTime;
+    float t = std::clamp(timer_ / kMoveToCenterDuration, 0.0f, 1.0f);
+
+    // 全部位破壊後、中央へ移動してとどめを待ち受ける
+    Vector3 targetCenter = boss.GetSpecialTargetCenter();
+    Vector3 nextPos = {
+        std::lerp(startPos_.x, targetCenter.x, t),
+        std::lerp(startPos_.y, targetCenter.y, t),
+        targetCenter.z
+    };
+    boss.SetSpecialPosition(nextPos);
+}
