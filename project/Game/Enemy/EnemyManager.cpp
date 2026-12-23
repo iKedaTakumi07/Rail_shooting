@@ -53,10 +53,15 @@ void EnemyManager::Update()
 
         // スコア加算
         int defeatedCount = enemy->ConsumeDefeatCount();
+
         for (int i = 0; i < defeatedCount; ++i) {
-            int score = enemy->GetScore();
-            GameScoreManager::GetInstance()->OnEnemyDefeated(score);
-            HitUI::GetInstance()->SetUp(score, enemy->GetTranslate());
+            int addedScore = GameScoreManager::GetInstance()->OnEnemyDefeated(enemy->GetScore());
+
+            // 2体以上の同時撃破時のみ撃破点を表示
+            int simKillCount = GameScoreManager::GetInstance()->GetSimultaneousKillCount();
+            if (simKillCount >= 2) {
+                HitUI::GetInstance()->SetUp(addedScore, enemy->GetTranslate());
+            }
         }
     }
 

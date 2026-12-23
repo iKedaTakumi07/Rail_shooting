@@ -27,7 +27,7 @@ public:
 
     void Update();
 
-    void OnEnemyDefeated(int baseScore);
+    int OnEnemyDefeated(int baseScore);
 
     /// <summary>
     /// 撃破数の加算

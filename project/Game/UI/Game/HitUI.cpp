@@ -61,21 +61,30 @@ void HitUI::SetUp(int score, const MyEngine::Vector3& position)
     Vector2 screenPos = WorldToScreen(position, camera);
 
     // スプライト生成
+    const float digitsTotalWidth = static_cast<float>(digits.size()) * kDigitSpacing;
+    const float totalWidth = digitsTotalWidth + kHitGapX + kHitWidth;
+    const float startX = screenPos.x - (totalWidth * 0.5f);
+    const float startY = screenPos.y - (kDigitHeight * 0.5f);
+
     HitUIData data;
     data.lifeTimer = 0.0f;
     data.digitCount = static_cast<int>(digits.size());
-
-    data.hitSprite = std::make_unique<Sprite>();
-    data.hitSprite->Initialize("resources/UI/Game/number/HitUI.png");
-    data.hitSprite->SetPosition(Vector2(screenPos.x + kHitOffsetX, screenPos.y));
 
     data.digitSprites.reserve(digits.size());
     for (int i = 0; i < data.digitCount; ++i) {
         auto digitSprite = std::make_unique<Sprite>();
         digitSprite->Initialize(numberList_[digits[i]]);
-        digitSprite->SetPosition(Vector2(screenPos.x + kDigitSpacing * i, screenPos.y));
+        digitSprite->SetSize(Vector2(kDigitWidth, kDigitHeight));
+        digitSprite->SetPosition(Vector2(startX + kDigitSpacing * i, startY));
         data.digitSprites.push_back(std::move(digitSprite));
     }
+
+    data.hitSprite = std::make_unique<Sprite>();
+    data.hitSprite->Initialize("resources/UI/Game/number/HitUI.png");
+    data.hitSprite->SetSize(Vector2(kHitWidth, kHitHeight));
+    data.hitSprite->SetPosition(Vector2(startX + digitsTotalWidth + kHitGapX, startY));
+
+    sprites_.push_back(std::move(data));
 
     // リストへ追加
     sprites_.push_back(std::move(data));

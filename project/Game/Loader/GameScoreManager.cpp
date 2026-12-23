@@ -38,29 +38,25 @@ void GameScoreManager::Update()
     }
 }
 
-void GameScoreManager::OnEnemyDefeated(int baseScore)
+int GameScoreManager::OnEnemyDefeated(int baseScore)
 {
     if (comboGraceFrames_ > 0) {
-        // 猶予内に撃破した場合は同時撃破カウント増加
         ++simultaneousKillCount_;
     } else {
-        // 新規撃破開始
         simultaneousKillCount_ = 1;
         comboGraceFrames_ = kMaxComboGraceFrames_;
     }
 
-    // 最大hit数を更新
     maxHitCount_ = (std::max)(maxHitCount_, simultaneousKillCount_);
-    // 撃破数のカウント
     defeatCount_ += 1;
 
-    // 基本撃破スコア加算
     int totalAddScore = baseScore;
     if (simultaneousKillCount_ >= 2) {
         int bonus = (simultaneousKillCount_ - 1) * kMultiKillBonus;
         totalAddScore += bonus;
     }
     totalScore_ += totalAddScore;
+    return totalAddScore;
 }
 
 void GameScoreManager::AddDefeatCount(int count)

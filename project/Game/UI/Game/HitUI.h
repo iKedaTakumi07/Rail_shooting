@@ -58,8 +58,13 @@ private:
 private:
     static std::unique_ptr<HitUI> instance_;
     static constexpr float kLifeTimeMax = 2.0f;
-    static constexpr float kDigitSpacing = 28.0f; // 数字スプライトの横間隔(px)
-    static constexpr float kHitOffsetX = -48.0f; // HITロゴのオフセット(px)
+    static constexpr float kDigitWidth = 32.0f; // 数字1桁の幅
+    static constexpr float kDigitHeight = 48.0f; // 数字1桁の高さ
+    static constexpr float kHitWidth = 96.0f; // hitスプライトの幅
+    static constexpr float kHitHeight = 48.0f; // hitスプライトの高さ
+    static constexpr float kDigitSpacing = 32.0f; // 重なり防止
+    static constexpr float kHitGapX = 4.0f; // 数字とhitの隙間(px)
+
     std::array<std::string, 10> numberList_; // マクロもどき
 
     std::vector<HitUIData> sprites_;
