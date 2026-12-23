@@ -83,6 +83,10 @@ private:
     void UpdateGunObjects();
     void UpdateGun();
 
+    bool AreAllPartsBroken() const;
+    void EnterCoreExposedPhase();
+    float GetCurrentAttackInterval();
+
 private:
     MyEngine::Camera* camera_ = nullptr; // カメラ(ポインタ)
     Player* player_ = nullptr;
@@ -115,12 +119,18 @@ private:
     int dameg_ = 5;
     int score_ = 1;
 
+    // とどめフェーズ管理
+    bool isCoreExposed_ = false;
+    int32_t coreHp_ = 1; // コア露出後のとどめ用HP
+    static inline const MyEngine::Vector3 kCoreHalfSize = { 2.0f, 2.0f, 2.0f };
+
     bool isAvile_ = true; // 存在しているか
     bool isDead_ = false; // 死んでいるか
     bool isDeadMoveCompletion_ = false;
 
     float interval_ = 3.0f; // 弾を発射する間隔
-    static inline const float kMaxInterval = 3.0f; // 間隔
+    static inline const float kMaxInterval = 3.0f; // 通常時の攻撃間隔
+    static inline const float kLowHpInterval = 2.0f; // HP50%以下時の攻撃間隔
     const float offsetPosZ = 65.0f; // カメラと離す距離
 
     float moveTimer_ = 0.0f; // 移動計算用タイマー

@@ -84,6 +84,9 @@ void FourEyesBoss::Initialize(const Vector3& pos)
     hasTriggeredHalfHpSpecial_ = false;
     currentSpecialState_ = nullptr;
     isStaggeredFiring_ = false;
+
+    isCoreExposed_ = false;
+    coreHp_ = 1;
 }
 
 void FourEyesBoss::Update()
@@ -103,7 +106,7 @@ void FourEyesBoss::Update()
     }
 
     float hpRate = GetHpRate();
-    if (!hasTriggeredHalfHpSpecial_ && hpRate <= 0.5f) {
+    if (!isCoreExposed_ && !hasTriggeredHalfHpSpecial_ && hpRate <= 0.5f) {
         hasTriggeredHalfHpSpecial_ = true;
         ChangeSpecialState(std::make_unique<BossReturnToCenterState>());
         isStaggeredFiring_ = false; // 通常時差攻撃を中断
@@ -177,7 +180,19 @@ AllAABB FourEyesBoss::GetAllAABB() const
     whole.max = { transform_.translate.x + 7.5f, transform_.translate.y + 7.5f, transform_.translate.z + 1.5f };
     compound.wholeBox = whole;
 
-    // ===== 変更: 生存している部位(HP > 0)のAABBのみ登録 =====
+    // 死にかけなら中心部の判定を提出
+    if (isCoreExposed_) {
+        AABB coreBox;
+        coreBox.min = { transform_.translate.x - kCoreHalfSize.x,
+            transform_.translate.y - kCoreHalfSize.y,
+            transform_.translate.z - kCoreHalfSize.z };
+        coreBox.max = { transform_.translate.x + kCoreHalfSize.x,
+            transform_.translate.y + kCoreHalfSize.y,
+            transform_.translate.z + kCoreHalfSize.z };
+        compound.dividBoxes.push_back(coreBox);
+        return compound;
+    }
+
     for (const auto& part : parts_) {
         if (part.hp > 0) {
             AABB box;
@@ -210,6 +225,22 @@ AllOBB FourEyesBoss::GetAllOBB() const
         Normalize({ rotMat.m[1][0], rotMat.m[1][1], rotMat.m[1][2] }),
         Normalize({ rotMat.m[2][0], rotMat.m[2][1], rotMat.m[2][2] })
     };
+
+    // 瀕死なら中心部の座標提出
+    if (isCoreExposed_) {
+        OBB coreOBB;
+        coreOBB.center = transform_.translate;
+        coreOBB.orientations[0] = orientations[0];
+        coreOBB.orientations[1] = orientations[1];
+        coreOBB.orientations[2] = orientations[2];
+        coreOBB.size = {
+            kCoreHalfSize.x * transform_.scale.x,
+            kCoreHalfSize.y * transform_.scale.y,
+            kCoreHalfSize.z * transform_.scale.z
+        };
+        compound.dividBoxes.push_back(coreOBB);
+        return compound;
+    }
 
     // 全体のサイズ
     Vector3 wholeMin = { -7.5f, -7.5f, -3.0f };
@@ -280,6 +311,11 @@ std::vector<Vector3> FourEyesBoss::GetTargetPositions()
 {
     std::vector<Vector3> positions;
 
+    if (isCoreExposed_) {
+        positions.push_back(transform_.translate);
+        return positions;
+    }
+
     // 生きている発射位置のみロック対象
     for (const auto& part : parts_) {
         if (part.hp > 0) {
@@ -294,29 +330,44 @@ std::vector<Vector3> FourEyesBoss::GetTargetPositions()
 void FourEyesBoss::OnCollision(Collider* other)
 {
     // 当たったもの次第で分岐
-    if (other->GetCollisionGroup() == CollisionGroup::kPlayerBullet) {
-        // ダメージ処理
+    if (isDeathProdiction_) {
+        return;
+    }
 
-        // p弾型で変数を入れヒット済みかをチェックする
+    if (other->GetCollisionGroup() == CollisionGroup::kPlayerBullet) {
         auto* bullet = static_cast<PlayerBullet*>(other);
         if (bullet->HasHit(this)) {
             return;
         }
 
-        currentHp_ -= other->GetDamage();
-        PartsDamage(other);
+        const int damage = other->GetDamage();
 
-        if (currentHp_ <= 0) {
-            StartDeathProduction();
-            isDead_ = true; // 死亡演出トリガー用
+        if (isCoreExposed_) {
+            // コア露出中はコアに直接ダメージを与えてとどめを刺す
+            coreHp_ -= damage;
+            currentHp_ = std::max(0, coreHp_);
+            if (coreHp_ <= 0) {
+                StartDeathProduction();
+                isDead_ = true;
+            }
+            return;
+        }
+
+        // 通常時：部位にダメージを適用
+        PartsDamage(other);
+        currentHp_ = std::max(1, currentHp_ - damage);
+
+        if (AreAllPartsBroken()) {
+            EnterCoreExposedPhase();
         }
     } else if (other->GetCollisionGroup() == CollisionGroup::kPlayer) {
-        // お互いダメージ処理(接触するはずがない)
-        currentHp_ -= 1;
-
-        if (currentHp_ <= 0) {
-            StartDeathProduction();
-            isDead_ = true; // 死亡演出トリガー用
+        if (isCoreExposed_) {
+            coreHp_ -= 1;
+            currentHp_ = std::max(0, coreHp_);
+            if (coreHp_ <= 0) {
+                StartDeathProduction();
+                isDead_ = true;
+            }
         }
     }
 }
@@ -349,9 +400,9 @@ void FourEyesBoss::UpdateAppearance(float deltaTime)
 
     transform_.rotate.y = kStartRotateY * (1.0f - easeT);
 
-    Vector3 pos = CameraManager::GetInstance()->GetActiveCamera()->GetTranslate();
-    pos.z = pos.z + offsetPosZ;
-    transform_.translate.z = pos.z;
+    Vector3 camPos = CameraManager::GetInstance()->GetActiveCamera()->GetTranslate();
+    transform_.translate.y = camPos.y + currentOffsetY;
+    transform_.translate.z = camPos.z + offsetPosZ;
 
     UIUpdate();
     mainBodyObject_->SetTranslate(transform_.translate);
@@ -431,15 +482,15 @@ void FourEyesBoss::OnSpecialAttackFinished()
         currentSpecialState_->Exit(*this);
         currentSpecialState_.reset();
     }
-    interval_ = kMaxInterval; // タイマーリセット
+    interval_ = GetCurrentAttackInterval(); // タイマーリセット
     moveTimer_ = 0.0f;
     ResetPrevPosition(transform_.translate);
 }
 
 Vector3 FourEyesBoss::GetSpecialTargetCenter() const
 {
-    float camZ = camera_ ? camera_->GetTranslate().z : (transform_.translate.z - offsetPosZ);
-    return { centerPos_.x, centerPos_.y, camZ + offsetPosZ };
+    Vector3 camPos = camera_ ? camera_->GetTranslate() : Vector3 { centerPos_.x, centerPos_.y, transform_.translate.z - offsetPosZ };
+    return { centerPos_.x, camPos.y, camPos.z + offsetPosZ };
 }
 
 void FourEyesBoss::SetSpecialPosition(const Vector3& pos)
@@ -541,7 +592,7 @@ void FourEyesBoss::FireFourWayBullets()
             ExecuteLaserFire();
         }
 
-        interval_ = kMaxInterval;
+        interval_ = GetCurrentAttackInterval();
     }
 
     if (player_) {
@@ -555,12 +606,11 @@ void FourEyesBoss::MoveUpdate()
 
     moveTimer_ += deltaTime * kMoveSpeed;
 
-    transform_.translate.x = centerPos_.x + kAmplitudeX * std::sin(moveTimer_);
-    transform_.translate.y = centerPos_.y + kAmplitudeY * std::sin(moveTimer_ * 2.0f);
+    Vector3 camPos = camera_ ? camera_->GetTranslate() : Vector3 { 0.0f, centerPos_.y, transform_.translate.z - offsetPosZ };
 
-    Vector3 pos = CameraManager::GetInstance()->GetActiveCamera()->GetTranslate();
-    pos.z = pos.z + offsetPosZ;
-    transform_.translate.z = pos.z;
+    transform_.translate.x = centerPos_.x + kAmplitudeX * std::sin(moveTimer_);
+    transform_.translate.y = camPos.y + kAmplitudeY * std::sin(moveTimer_ * 2.0f);
+    transform_.translate.z = camPos.z + offsetPosZ;
 
     mainBodyObject_->SetTranslate(transform_.translate);
     mainBodyObject_->SetRotate(transform_.rotate);
@@ -749,4 +799,32 @@ void FourEyesBoss::UpdateGun()
             }
         }
     }
+}
+
+bool FourEyesBoss::AreAllPartsBroken() const
+{
+    for (const auto& part : parts_) {
+        if (part.hp > 0) {
+            return false;
+        }
+    }
+    return true;
+}
+
+void FourEyesBoss::EnterCoreExposedPhase()
+{
+    if (isCoreExposed_) {
+        return;
+    }
+    isCoreExposed_ = true;
+    isStaggeredFiring_ = false;
+    pendingPartIndices_.clear();
+    currentHp_ = coreHp_; // HPゲージをとどめ用HPに同期（お好みで maxHp_ 基準に調整可）
+    ChangeSpecialState(std::make_unique<BossCoreExposedState>());
+}
+
+float FourEyesBoss::GetCurrentAttackInterval()
+{
+    float currentInterval = (GetHpRate() <= 0.5f) ? kLowHpInterval : kMaxInterval;
+    return currentInterval;
 }
