@@ -1,6 +1,7 @@
 #define NOMINMAX
 
 #include "EnemyManager.h"
+#include "../UI/Game/HitUI.h"
 #include "Normal/CircleMoveEnemy.h"
 #include "Normal/FixedEnemy.h"
 #include "Normal/LaserEnemy.h"
@@ -53,7 +54,9 @@ void EnemyManager::Update()
         // スコア加算
         int defeatedCount = enemy->ConsumeDefeatCount();
         for (int i = 0; i < defeatedCount; ++i) {
-            GameScoreManager::GetInstance()->OnEnemyDefeated(enemy->GetScore());
+            int score = enemy->GetScore();
+            GameScoreManager::GetInstance()->OnEnemyDefeated(score);
+            HitUI::GetInstance()->SetUp(score, enemy->GetTranslate());
         }
     }
 

@@ -1,14 +1,14 @@
 #pragma once
 #include "../../../Engine/2d/Sprite.h"
+#include "../../../Engine/base/Math.h"
 #include <memory>
 #include <string>
 #include <unordered_map>
 #include <vector>
-#include "../../../Engine/base/Math.h"
 
 struct HitUIData {
     std::unique_ptr<MyEngine::Sprite> hitSprite; // HITスプライト
-    std::array<std::unique_ptr<MyEngine::Sprite>, 2> digitSprites; // 数字スプライト
+    std::vector<std::unique_ptr<MyEngine::Sprite>> digitSprites; // 数字スプライト
     int digitCount = 0; // 数字カウント
     float lifeTimer = 0.0f; // ライフカウント
 };
@@ -58,6 +58,8 @@ private:
 private:
     static std::unique_ptr<HitUI> instance_;
     static constexpr float kLifeTimeMax = 2.0f;
+    static constexpr float kDigitSpacing = 28.0f; // 数字スプライトの横間隔(px)
+    static constexpr float kHitOffsetX = -48.0f; // HITロゴのオフセット(px)
     std::array<std::string, 10> numberList_; // マクロもどき
 
     std::vector<HitUIData> sprites_;

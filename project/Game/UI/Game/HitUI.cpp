@@ -1,3 +1,5 @@
+#define NOMINMAX
+
 #include "HitUI.h"
 #include "../../../Engine/3d/CameraManager.h"
 #include "../../../Engine/base/Math.h"
@@ -19,35 +21,66 @@ HitUI* HitUI::GetInstance()
 
 void HitUI::Initialize()
 {
+    // HITスプライト "resources/UI/Game/number/HitUI.png"
+
     numberList_ = {
-        "resources/UI/number/GameNumber0.png",
-        "resources/UI/number/GameNumber1.png",
-        "resources/UI/number/GameNumber2.png",
-        "resources/UI/number/GameNumber3.png",
-        "resources/UI/number/GameNumber4.png",
-        "resources/UI/number/GameNumber5.png",
-        "resources/UI/number/GameNumber6.png",
-        "resources/UI/number/GameNumber7.png",
-        "resources/UI/number/GameNumber8.png",
-        "resources/UI/number/GameNumber9.png"
+        "resources/UI/Game/number/HitUINumber0.png",
+        "resources/UI/Game/number/HitUINumber1.png",
+        "resources/UI/Game/number/HitUINumber2.png",
+        "resources/UI/Game/number/HitUINumber3.png",
+        "resources/UI/Game/number/HitUINumber4.png",
+        "resources/UI/Game/number/HitUINumber5.png",
+        "resources/UI/Game/number/HitUINumber6.png",
+        "resources/UI/Game/number/HitUINumber7.png",
+        "resources/UI/Game/number/HitUINumber8.png",
+        "resources/UI/Game/number/HitUINumber9.png",
     };
 }
 
 void HitUI::SetUp(int score, const MyEngine::Vector3& position)
 {
+    auto* camera = CameraManager::GetInstance()->GetActiveCamera();
+    if (!camera) {
+        return;
+    }
+
     // 数字を桁ごとに分ける
-    int number = score;
+    int number = std::max(0, score);
     std::vector<int> digits;
-    digits[0] = number / 100; // 百の位
-    digits[1] = (number / 10) % 10; // 十の位
-    digits[2] = number % 10; // 一の位ist;
+    if (number == 0) {
+        digits.push_back(0);
+    } else {
+        while (number > 0) {
+            digits.push_back(number % 10);
+            number /= 10;
+        }
+        std::reverse(digits.begin(), digits.end());
+    }
 
-    // フォントの位置
-    Vector2 screenPos = WorldToScreen(position, CameraManager::GetInstance()->GetActiveCamera());
+    // スクリーン座標に変換
+    Vector2 screenPos = WorldToScreen(position, camera);
 
+    // スプライト生成
+    HitUIData data;
+    data.lifeTimer = 0.0f;
+    data.digitCount = static_cast<int>(digits.size());
 
-    // 生成、vectorに挿入
+    data.hitSprite = std::make_unique<Sprite>();
+    data.hitSprite->Initialize("resources/UI/Game/number/HitUI.png");
+    data.hitSprite->SetPosition(Vector2(screenPos.x + kHitOffsetX, screenPos.y));
+
+    data.digitSprites.reserve(digits.size());
+    for (int i = 0; i < data.digitCount; ++i) {
+        auto digitSprite = std::make_unique<Sprite>();
+        digitSprite->Initialize(numberList_[digits[i]]);
+        digitSprite->SetPosition(Vector2(screenPos.x + kDigitSpacing * i, screenPos.y));
+        data.digitSprites.push_back(std::move(digitSprite));
+    }
+
+    // リストへ追加
+    sprites_.push_back(std::move(data));
 }
+
 void HitUI::Update()
 {
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
