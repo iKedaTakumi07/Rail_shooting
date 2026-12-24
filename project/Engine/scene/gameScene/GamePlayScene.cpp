@@ -165,6 +165,8 @@ void GamePlayScene::Draw()
     stageObject_->Draw();
 
 #ifdef USE_IMGUI
+    stageDataEditor_->DrawPreview();
+
     // リリース版使用不可
     Object3dCommon::GetInstance()->PreLineObjectDraw();
     if (currentState_) {

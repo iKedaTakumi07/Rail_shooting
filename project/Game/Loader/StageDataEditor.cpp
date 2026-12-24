@@ -1,4 +1,5 @@
 #include "StageDataEditor.h"
+#include "../../Engine/scene/SceneManager.h"
 #include "../Enemy/EnemyManager.h"
 #include "../Enemy/base/BaseEnemy.h"
 #include "../stage/StageManager.h"
@@ -25,6 +26,9 @@ void StageDataEditor::Initialize(EnemyManager* enemyManager, StageObjectManager*
         currentRailFilePath_ = stageManager_->GetJsonFilePath();
     }
     LoadRailJson(currentRailFilePath_);
+
+    // プレビュー初期化
+    preview_.Initialize();
 }
 
 void StageDataEditor::DrawImGui()
@@ -32,16 +36,26 @@ void StageDataEditor::DrawImGui()
 #ifdef USE_IMGUI
     if (ImGui::Begin("Stage Data Editor (JSON)")) {
 
+        // 表示／非表示チェックボックス
+        bool isPreviewEnabled = preview_.IsEnabled();
+        if (ImGui::Checkbox("Enable Preview", &isPreviewEnabled)) {
+            preview_.SetEnabled(isPreviewEnabled);
+        }
+        ImGui::Separator();
+
         if (ImGui::BeginTabBar("EditorTabs")) {
             if (ImGui::BeginTabItem("Enemy Pop Data")) {
+                preview_.SetMode(StageDataPreview::Mode::kEnemy); // [追加]
                 DrawEnemyEditor();
                 ImGui::EndTabItem();
             }
             if (ImGui::BeginTabItem("Stage Object Data")) {
+                preview_.SetMode(StageDataPreview::Mode::kObject); // [追加]
                 DrawObjectEditor();
                 ImGui::EndTabItem();
             }
             if (ImGui::BeginTabItem("rail Data")) {
+                preview_.SetMode(StageDataPreview::Mode::kRail); // [追加]
                 DrawRailEditor();
                 ImGui::EndTabItem();
             }
@@ -49,7 +63,16 @@ void StageDataEditor::DrawImGui()
         }
     }
     ImGui::End();
+
+    // プレビューの毎フレーム更新
+    float deltaTime = MyEngine::SceneManager::GetInstance()->GetDeltaTime();
+    preview_.Update(deltaTime, rawEnemyJson_, rawObjectJson_, rawRailJson_);
 #endif
+}
+
+void StageDataEditor::DrawPreview()
+{
+    preview_.Draw();
 }
 
 void StageDataEditor::LoadEnemyJson(const std::string& filePath)
@@ -254,7 +277,7 @@ void StageDataEditor::DrawEnemyEditor()
 
         std::string headerLabel = "Enemy [" + std::to_string(i) + "] : " + item.value("type", "Unknown");
         if (ImGui::TreeNode(headerLabel.c_str())) {
-
+            int activeWpIdx = -1;
             // 敵タイプの選択
             const char* enemyTypes[] = { "FixedEnemy", "NormalMoveEnemy", "CircleMoveEnemy", "threeShotsEnemy", "FourEyesBoss", "LaserEnemy" };
             std::string currentType = item.value("type", "FixedEnemy");
@@ -354,6 +377,7 @@ void StageDataEditor::DrawEnemyEditor()
                     auto& wp = waypoints[w];
                     std::string wpLabel = "Waypoint [" + std::to_string(w) + "]";
                     if (ImGui::TreeNode(wpLabel.c_str())) {
+                        activeWpIdx = w;
                         if (!wp.contains("pos") || !wp["pos"].is_object()) {
                             wp["pos"] = { { "x", 0.0f }, { "y", 0.0f }, { "z", 40.0f } };
                         }
@@ -408,6 +432,7 @@ void StageDataEditor::DrawEnemyEditor()
                 removeIndex = i;
             }
 
+            preview_.SetSelectedEnemy(i, activeWpIdx);
             ImGui::TreePop();
         }
         ImGui::PopID();
@@ -463,6 +488,7 @@ void StageDataEditor::DrawObjectEditor()
         std::string currentType = item.value("objectType", "Unknown");
         std::string headerLabel = "Object [" + std::to_string(i) + "] : " + currentType;
         if (ImGui::TreeNode(headerLabel.c_str())) {
+            preview_.SetSelectedObject(i);
 
             // ObjectPatan
             const char* objectTypes[] = { "ObjectCube", "ObjectRoof", "BreakObject", "MoveObject" };
@@ -602,6 +628,7 @@ void StageDataEditor::DrawRailEditor()
 
         std::string headerLabel = "Point [" + std::to_string(i) + "] Z: " + std::to_string(item.value("z", 0.0f));
         if (ImGui::TreeNode(headerLabel.c_str())) {
+            preview_.SetSelectedRailSegment(i);
 
             float pos[3] = {
                 item.value("x", 0.0f),

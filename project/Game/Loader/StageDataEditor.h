@@ -1,6 +1,7 @@
 #pragma once
 #include "../../Engine/base/Math.h"
 #include "../../resources/nlohmann/json.hpp"
+#include "StageDataPreview.h"
 #include <string>
 #include <vector>
 
@@ -22,6 +23,7 @@ public:
     /// ImGui描画・編集ウィンドウ
     /// </summary>
     void DrawImGui();
+    void DrawPreview(); // 3Dプレビュー描画用
 
 private:
     // JSONファイル読み込み / 保存
@@ -43,6 +45,7 @@ private:
     EnemyManager* enemyManager_ = nullptr;
     StageObjectManager* stageObjManager_ = nullptr;
     StageManager* stageManager_ = nullptr;
+    StageDataPreview preview_;
 
     std::string currentEnemyFilePath_ = "resources/StageData/enemyPopData1.json";
     std::string currentObjectFilePath_ = "resources/StageData/stageObjectData1.json";
