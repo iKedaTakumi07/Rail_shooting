@@ -72,11 +72,13 @@ public:
     void SetEnemyManager(EnemyManager* enemyManager) { enemyManager_ = enemyManager; }
     void SetsStageObjectManager(StageObjectManager* stageObjectManager) { stageObjectManager_ = stageObjectManager; }
     void SetIsClear(bool num);
+    void SetTutorialMode(bool enable) { isTutorialMode_ = enable; }
 
     // その他
     void OnCollision(Collider* other) override;
     bool HasInstantCharge() const { return hasInstantCharge_; }
     void SetInstantCharge(bool enable) { hasInstantCharge_ = enable; }
+    bool IsTutorialMode() const { return isTutorialMode_; }
 
 public:
     void ChangeState(std::unique_ptr<IPlayerState> nextState);
@@ -143,6 +145,9 @@ private:
 
     // ステートパターン
     std::unique_ptr<IPlayerState> currentState_ = nullptr;
+
+    // チュートリアル
+    bool isTutorialMode_ = false;
 
     // ===============================
     // 死亡時

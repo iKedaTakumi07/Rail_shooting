@@ -8,6 +8,7 @@
 #include "../../../Game/Loader/StageDataLoad.h"
 #include "../../../Game/Player/MainBody/Player.h"
 #include "../../../Game/Player/PlayerManager.h"
+#include "../../../Game/Player/PlayerTutorial.h"
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI/Game/HitUI.h"
 #include "../../../Game/UI/Game/IntroUI.h"
@@ -70,6 +71,9 @@ void GamePlayScene::Initialize()
     playerManager_ = std::make_unique<PlayerManager>();
     playerManager_->Initialize();
     Player* player = playerManager_->GetPlayer();
+    // ステージ0判定追加
+    playerTutorial_ = std::make_unique<PlayerTutorial>();
+    playerTutorial_->Initialize(player);
 
     enemyManager_ = std::make_unique<EnemyManager>();
     enemyManager_->Initialize(player, StageDataLoad::GetInstance()->GetEnemyPopData()); // 読み込むファイルを決めるクラス(インスタンス化)で作成する
@@ -143,6 +147,14 @@ void GamePlayScene::Update()
 
     skydome_->Update();
 
+    if (playerTutorial_) {
+        playerTutorial_->Update(deltaTime);
+        if (playerTutorial_->ShouldExitToSelect()) {
+            FinishAndChangeScene("SELECT");
+            return;
+        }
+    }
+
     if (currentState_) {
         currentState_->Update(*this, deltaTime);
     }
@@ -198,6 +210,9 @@ void GamePlayScene::Draw()
     clearUI_->SpritDraw();
     pauseUI_->SpritDraw();
     HitUI::GetInstance()->Draw();
+    if (playerTutorial_) {
+        playerTutorial_->Draw();
+    }
 
     if (currentState_) {
         currentState_->DrawSprite(*this);

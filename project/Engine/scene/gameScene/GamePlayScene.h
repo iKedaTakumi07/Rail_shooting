@@ -10,6 +10,7 @@ class StageDataEditor;
 class IntroUI;
 class Skydome;
 class PauseUI;
+class PlayerTutorial;
 class SceneTransition;
 class PlayerManager;
 class EnemyManager;
@@ -69,6 +70,7 @@ private:
 
     // プレイヤー
     std::unique_ptr<PlayerManager> playerManager_;
+    std::unique_ptr<PlayerTutorial> playerTutorial_;
     // 敵
     std::unique_ptr<EnemyManager> enemyManager_;
 
