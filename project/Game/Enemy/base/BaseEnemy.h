@@ -60,6 +60,7 @@ public:
     virtual void SetHomingPower(float num) { (void)num; };
     virtual void SetMove(const MyEngine::Vector3& num) { (void)num; }
     virtual void SetBasePos(const MyEngine::Vector3& num) { (void)num; }
+    virtual void SetTranslate(const MyEngine::Vector3& pos) { (void)pos; }
     virtual void SetId(uint32_t id) { id_ = id; }
     virtual void SetLastStopPos(const MyEngine::Vector3& num) { (void)num; };
     virtual void SetScore(uint32_t num) { };

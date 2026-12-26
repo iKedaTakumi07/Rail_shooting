@@ -165,6 +165,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Game\Enemy\EnemyTutorial.cpp" />
     <ClCompile Include="Game\Loader\PlayerStatusLoader.cpp" />
     <ClCompile Include="Game\Particle\field\WindStreakParticle.cpp" />
     <ClCompile Include="Game\stage\GameObj\BreakObject.cpp" />
@@ -319,6 +320,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Game\stage\GameObj\MoveObject.cpp" />
     <ClCompile Include="Game\Loader\StageDataPreview.cpp" />
     <ClCompile Include="Game\Player\PlayerTutorial.cpp" />
+    <ClCompile Include="Game\stage\StageObjectTutorial.cpp" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="resources\shaders\Particle.PS.hlsl">
@@ -593,6 +595,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     </FxCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Game\Enemy\EnemyTutorial.h" />
     <ClInclude Include="Game\Loader\PlayerStatusLoader.h" />
     <ClInclude Include="Game\Particle\field\WindStreakParticle.h" />
     <ClInclude Include="Game\stage\GameObj\BreakObject.h" />
@@ -753,6 +756,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\scene\gameState\ResultSceneState.h" />
     <ClInclude Include="Engine\loader\TextureLoader.h" />
     <ClInclude Include="Game\Loader\StageDataPreview.h" />
+    <ClInclude Include="Game\stage\StageObjectTutorial.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="externals\DirectXTex\DirectXTex_Desktop_2022_Win10.vcxproj">

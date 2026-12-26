@@ -42,9 +42,12 @@ void EnemyManager::Update()
     camera_ = CameraManager::GetInstance()->GetActiveCamera();
     Vector3 pos = player_->GetTranslate();
 
-    while (currentSpawnIndex_ < popDatas_.size() && pos.z >= popDatas_[currentSpawnIndex_].spawn_Z) {
-        PopEnemyCheck(popDatas_[currentSpawnIndex_]);
-        currentSpawnIndex_++;
+    // チュートリアルのみ例外
+    if (!disableAutoSpawn_) {
+        while (currentSpawnIndex_ < popDatas_.size() && pos.z >= popDatas_[currentSpawnIndex_].spawn_Z) {
+            PopEnemyCheck(popDatas_[currentSpawnIndex_]);
+            currentSpawnIndex_++;
+        }
     }
 
     for (auto& enemy : enemies_) {

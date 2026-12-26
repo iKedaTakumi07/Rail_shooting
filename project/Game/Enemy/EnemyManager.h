@@ -48,6 +48,9 @@ public:
     bool IsAllPopFinished() const { return currentSpawnIndex_ >= popDatas_.size(); } // 全てpopしたか
     bool IsAllEnemiesCleared() const { return IsAllPopFinished() && enemies_.empty(); } // なおかつ敵が全滅しているか。
     BaseEnemy* GetEnemyById(uint32_t id) const;
+    const std::vector<EnemyPopData>& GetPopDatas() const { return popDatas_; }
+    void ClearEnemies() { enemies_.clear(); }
+    void DisableAutoSpawn(bool disable) { disableAutoSpawn_ = disable; }
 
     void LoadJsonPopData();
 
@@ -64,4 +67,6 @@ private:
     std::vector<EnemyPopData> popDatas_; // 読み込んだデータ
 
     uint32_t nextEnemyId_ = 1; // 敵のIDカウンター
+
+    bool disableAutoSpawn_ = false;
 };
