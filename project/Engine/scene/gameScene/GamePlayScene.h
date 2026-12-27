@@ -63,6 +63,10 @@ public:
     GameOverUI* GetGameOverUI() const { return gameOverUI_.get(); }
     ClearUI* GetClearUI() const { return clearUI_.get(); }
     PauseUI* GetPauseUI() const { return pauseUI_.get(); }
+    bool IsTutorialStage() const { return isTutorialStage_; }
+    PlayerTutorial* GetPlayerTutorial() const { return playerTutorial_.get(); }
+    EnemyTutorial* GetEnemyTutorial() const { return enemyTutorial_.get(); }
+    StageObjectTutorial* GetStageObjectTutorial() const { return stageObjectTutorial_.get(); }
 
 private:
     std::unique_ptr<IGamePlayState> currentState_ = nullptr;

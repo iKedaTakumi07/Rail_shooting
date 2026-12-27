@@ -1,14 +1,11 @@
 #include "GamePlayState.h"
-#include "../gameScene/GamePlayScene.h"
-
-#include "../../3d/CameraManager.h"
-#include "../SceneManager.h"
-
 #include "../../../Game/Camera/CameraController.h"
 #include "../../../Game/Collision/CollisionManager.h"
 #include "../../../Game/Enemy/EnemyManager.h"
+#include "../../../Game/Enemy/EnemyTutorial.h"
 #include "../../../Game/Player/MainBody/Player.h"
 #include "../../../Game/Player/PlayerManager.h"
+#include "../../../Game/Player/PlayerTutorial.h"
 #include "../../../Game/SceneTransition.h"
 #include "../../../Game/UI/Game/GameOverUI.h"
 #include "../../../Game/UI/Game/IntroUI.h"
@@ -16,6 +13,10 @@
 #include "../../../Game/UI/Result/ClearUI.h"
 #include "../../../Game/stage/StageManager.h"
 #include "../../../Game/stage/StageObjectManager.h"
+#include "../../../Game/stage/StageObjectTutorial.h"
+#include "../../3d/CameraManager.h"
+#include "../SceneManager.h"
+#include "../gameScene/GamePlayScene.h"
 #include <memory>
 namespace MyEngine {
 // イントロ
@@ -93,6 +94,28 @@ void PlayState::Update(GamePlayScene& scene, float deltaTime)
         return;
     }
 
+    if (scene.IsTutorialStage()) {
+        if (auto* playerTutorial = scene.GetPlayerTutorial()) {
+            playerTutorial->Update(deltaTime);
+            if (auto* stageObjTutorial = scene.GetStageObjectTutorial()) {
+                stageObjTutorial->Update();
+            }
+            if (auto* enemyTutorial = scene.GetEnemyTutorial()) {
+                enemyTutorial->Update();
+            }
+            // ステップ6完了時はクリア演出（ClearState）へ遷移
+            if (playerTutorial->ShouldEnterClearState()) {
+                scene.ChangeState(std::make_unique<ClearState>());
+                return;
+            }
+            // ESC / START による途中中断のみ即 SELECT へ戻る
+            if (playerTutorial->ShouldExitToSelect()) {
+                scene.FinishAndChangeScene("SELECT");
+                return;
+            }
+        }
+    }
+
     Player* player = playerManager->GetPlayer();
     player->SetBasePosition(railPos);
     player->SetMoveLimit(railMoveLimit.x, railMoveLimit.y);
@@ -125,6 +148,15 @@ void PlayState::Update(GamePlayScene& scene, float deltaTime)
 void PlayState::DrawDebug(GamePlayScene& scene)
 {
     scene.GetCollisionManager()->DrawDebug(CameraManager::GetInstance()->GetActiveCamera());
+}
+
+void PlayState::DrawSprite(GamePlayScene& scene)
+{
+    if (scene.IsTutorialStage()) {
+        if (auto* playerTutorial = scene.GetPlayerTutorial()) {
+            playerTutorial->Draw();
+        }
+    }
 }
 
 void DeadState::Enter(GamePlayScene& scene)
@@ -259,7 +291,11 @@ void ClearState::Update(GamePlayScene& scene, float deltaTime)
     scene.GetClearUI()->Update(clearTimer_);
 
     if (clearTimer_ >= 5.0f) {
-        scene.FinishAndChangeScene("RESULT");
+        if (scene.IsTutorialStage()) {
+            scene.FinishAndChangeScene("SELECT");
+        } else {
+            scene.FinishAndChangeScene("RESULT");
+        }
     }
 }
 }

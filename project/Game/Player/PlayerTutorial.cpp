@@ -14,6 +14,8 @@ void PlayerTutorial::Initialize(Player* player)
     }
 
     shouldExitToSelect_ = false;
+    shouldEnterClearState_ = false;
+    clearStepTimer_ = 0.0f;
     p1Cleared_ = false;
     p2Cleared_ = false;
     p3Cleared_ = false;
@@ -38,16 +40,10 @@ void PlayerTutorial::Initialize(Player* player)
         "resources/UI/number/number8.png",
         "resources/UI/number/number9.png",
     };
-    constexpr float kGaugeWidth = 400.0f;
-    constexpr float kGaugeHeight = 60.0f;
-    constexpr float kDigitSize = 48.0f;
-    constexpr float kCommaWidth = 12.0f;
-    constexpr float kCommaHeight = 48.0f;
-    constexpr float kDigitOffsetX = 30.0f;
 
     const float centerX = WinApp::kClientWidth / 2.0f;
     const float stepY = WinApp::kClientHeight / 8.0f * 1.0f;
-    const float gaugeY = WinApp::kClientHeight / 8.0f * 2.0f;
+    const float gaugeY = WinApp::kClientHeight / 8.0f * 1.5f;
 
     stepNumberUI_ = std::make_unique<Sprite>();
     stepNumberUI_->Initialize("resources/UI/Game/tutorial/step1UI.png");
@@ -58,12 +54,21 @@ void PlayerTutorial::Initialize(Player* player)
     step5GaugeFrameUI_->Initialize("resources/UI/Game/tutorial/step5gaugeFrameUI.png");
     step5GaugeFrameUI_->SetPosition(Vector2(centerX, gaugeY));
     step5GaugeFrameUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
+    step5GaugeFrameUI_->SetSize(Vector2(kGaugeWidth, kGaugeHeight));
 
     step5GaugeUI_ = std::make_unique<Sprite>();
     step5GaugeUI_->Initialize("resources/UI/Game/tutorial/step5gaugeUI.png");
-    step5GaugeUI_->SetAnchorPoint(Vector2(0.0f, 0.5f));
-    step5GaugeUI_->SetPosition(Vector2(centerX - kGaugeWidth * 0.5f, gaugeY));
-    step5GaugeUI_->SetSize(Vector2(0.0f, kGaugeHeight));
+    step5GaugeUI_->SetPosition(Vector2(centerX, gaugeY));
+    step5GaugeUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
+    step5GaugeUI_->SetSize(Vector2(kGaugeWidth, kGaugeHeight));
+    step5GaugeUI_->SetGaugeRateRight(0.0f);
+
+    //  スラッシュ
+    slashUI_ = std::make_unique<Sprite>();
+    slashUI_->Initialize("resources/UI/number/numberSlash.png");
+    slashUI_->SetPosition(Vector2(centerX, gaugeY));
+    slashUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
+    slashUI_->SetSize(Vector2(32.0f, 48.0f));
 
     // ブレーキ・ブースト使用時間はゲージと同じ位置で描画順的に最後?に描画
     const char* commaPath = "resources/UI/number/numberComma.png";
@@ -71,7 +76,7 @@ void PlayerTutorial::Initialize(Player* player)
     auto initTimeSprites = [&](std::array<std::unique_ptr<Sprite>, 3>& arr, float baseX, float baseY, int sec, int deci) {
         arr[0] = std::make_unique<Sprite>();
         arr[0]->Initialize(numberList_[std::clamp(sec, 0, 9)]);
-        arr[0]->SetPosition(Vector2(baseX - 40.0f, baseY));
+        arr[0]->SetPosition(Vector2(baseX - 32.0f, baseY));
         arr[0]->SetAnchorPoint(Vector2(0.5f, 0.5f));
         arr[0]->SetSize(Vector2(kDigitSize, kDigitSize));
 
@@ -83,7 +88,7 @@ void PlayerTutorial::Initialize(Player* player)
 
         arr[2] = std::make_unique<Sprite>();
         arr[2]->Initialize(numberList_[std::clamp(deci, 0, 9)]);
-        arr[2]->SetPosition(Vector2(baseX + 40.0f, baseY));
+        arr[2]->SetPosition(Vector2(baseX + 32.0f, baseY));
         arr[2]->SetAnchorPoint(Vector2(0.5f, 0.5f));
         arr[2]->SetSize(Vector2(kDigitSize, kDigitSize));
     };
@@ -102,13 +107,7 @@ void PlayerTutorial::Update(float deltaTime)
         return;
     }
 
-    // ESC で即終了してステージセレクトへ
-    auto* input = Input::GetInstance();
-    if (input->TriggerKey(DIK_ESCAPE) || input->TriggerButton(XINPUT_GAMEPAD_START)) {
-        shouldExitToSelect_ = true;
-        currentStep_ = TutorialStep::kFinished;
-        return;
-    }
+    // ポーズ機能が使えたので削除。
 
     stepNumberUI_->Update();
 
@@ -118,30 +117,67 @@ void PlayerTutorial::Update(float deltaTime)
             ChangeStep(TutorialStep::kRapidFire);
         }
         break;
-    case TutorialStep::kRapidFire:
+    case TutorialStep::kRapidFire: {
+        const float progress = (p2TotalCount_ > 0)
+            ? std::clamp(static_cast<float>(p2DefeatedCount_) / static_cast<float>(p2TotalCount_), 0.0f, 1.0f)
+            : 0.0f;
+        if (step5GaugeUI_) {
+            step5GaugeUI_->SetGaugeRateRight(progress);
+            step5GaugeUI_->Update();
+        }
+        if (step5GaugeFrameUI_) {
+            step5GaugeFrameUI_->Update();
+        }
+        if (slashUI_) {
+            slashUI_->Update();
+        }
+        if (numberUI_[0]) {
+            numberUI_[0]->SetTexture(numberList_[std::clamp(p2DefeatedCount_, 0, 9)], false);
+            numberUI_[0]->Update();
+        }
+        if (maxNumberUI_[0]) {
+            maxNumberUI_[0]->SetTexture(numberList_[std::clamp(p2TotalCount_, 0, 9)], false);
+            maxNumberUI_[0]->Update();
+        }
         if (p2Cleared_) {
             ChangeStep(TutorialStep::kChargeShot);
         }
         break;
+    }
     case TutorialStep::kChargeShot:
         if (p3Cleared_) {
             ChangeStep(TutorialStep::kRolling);
         }
         break;
-    case TutorialStep::kRolling:
+    case TutorialStep::kRolling: {
         UpdateP4Rolling();
+        const float progress = std::clamp(
+            static_cast<float>(rollingCount_) / static_cast<float>(kTargetRollingCount), 0.0f, 1.0f);
+        if (step5GaugeUI_) {
+            step5GaugeUI_->SetGaugeRateRight(progress);
+            step5GaugeUI_->Update();
+        }
+        if (step5GaugeFrameUI_) {
+            step5GaugeFrameUI_->Update();
+        }
+        if (slashUI_) {
+            slashUI_->Update();
+        }
+        if (numberUI_[0]) {
+            numberUI_[0]->SetTexture(numberList_[std::clamp(rollingCount_, 0, 9)], false);
+            numberUI_[0]->Update();
+        }
+        if (maxNumberUI_[0]) {
+            maxNumberUI_[0]->SetTexture(numberList_[std::clamp(kTargetRollingCount, 0, 9)], false);
+            maxNumberUI_[0]->Update();
+        }
         if (rollingCount_ >= kTargetRollingCount) {
             ChangeStep(TutorialStep::kBoostBrake);
         }
         break;
+    }
     case TutorialStep::kBoostBrake:
         UpdateP5BoostBrake(deltaTime);
-        if (step5GaugeFrameUI_) {
-            step5GaugeFrameUI_->Update();
-        }
-        if (step5GaugeUI_) {
-            step5GaugeUI_->Update();
-        }
 
         {
             float clampedTime = std::clamp(boostBrakeAccumTime_, 0.0f, kTargetBoostBrakeTime);
@@ -149,11 +185,14 @@ void PlayerTutorial::Update(float deltaTime)
 
             // 進捗率（0.0〜1.0）に応じてゲージ幅を更新
             if (step5GaugeUI_) {
-                step5GaugeUI_->SetSize(Vector2(400.0f * progress, 60.0f));
+                step5GaugeUI_->SetGaugeRateRight(progress);
                 step5GaugeUI_->Update();
             }
             if (step5GaugeFrameUI_) {
                 step5GaugeFrameUI_->Update();
+            }
+            if (slashUI_) {
+                slashUI_->Update();
             }
 
             int totalTenths = static_cast<int>(clampedTime * 10.0f);
@@ -161,10 +200,10 @@ void PlayerTutorial::Update(float deltaTime)
             int deci = std::clamp(totalTenths % 10, 0, 9);
 
             if (numberUI_[0]) {
-                numberUI_[0]->SetTexture(numberList_[sec]);
+                numberUI_[0]->SetTexture(numberList_[sec], false);
             }
             if (numberUI_[2]) {
-                numberUI_[2]->SetTexture(numberList_[deci]);
+                numberUI_[2]->SetTexture(numberList_[deci], false);
             }
             for (auto& sp : numberUI_) {
                 if (sp) {
@@ -179,7 +218,14 @@ void PlayerTutorial::Update(float deltaTime)
         }
 
         if (boostBrakeAccumTime_ >= kTargetBoostBrakeTime) {
-            shouldExitToSelect_ = true;
+            ChangeStep(TutorialStep::kClear);
+        }
+        break;
+    case TutorialStep::kClear:
+        // ステップ6のクリアおめでとう表記を一定時間表示してから ClearState へ
+        clearStepTimer_ += deltaTime;
+        if (clearStepTimer_ >= kClearStepDuration) {
+            shouldEnterClearState_ = true;
             ChangeStep(TutorialStep::kFinished);
         }
         break;
@@ -198,12 +244,32 @@ void PlayerTutorial::Draw()
         stepNumberUI_->Draw();
     }
 
-    if (currentStep_ == TutorialStep::kBoostBrake) {
+    if (currentStep_ == TutorialStep::kRapidFire || currentStep_ == TutorialStep::kRolling) {
         if (step5GaugeFrameUI_) {
             step5GaugeFrameUI_->Draw();
         }
         if (step5GaugeUI_) {
             step5GaugeUI_->Draw();
+        }
+        if (slashUI_) {
+            slashUI_->Draw();
+        }
+        // 整数表示（[0] 現在値 / [0] 目標値）
+        if (numberUI_[0]) {
+            numberUI_[0]->Draw();
+        }
+        if (maxNumberUI_[0]) {
+            maxNumberUI_[0]->Draw();
+        }
+    } else if (currentStep_ == TutorialStep::kBoostBrake) {
+        if (step5GaugeFrameUI_) {
+            step5GaugeFrameUI_->Draw();
+        }
+        if (step5GaugeUI_) {
+            step5GaugeUI_->Draw();
+        }
+        if (slashUI_) {
+            slashUI_->Draw();
         }
         for (const auto& sp : numberUI_) {
             if (sp) {
@@ -226,6 +292,31 @@ void PlayerTutorial::ChangeStep(TutorialStep nextStep)
 
     currentStep_ = nextStep;
     prevRolling_ = player_ ? player_->IsRolling() : false;
+
+    const float centerX = WinApp::kClientWidth / 2.0f;
+    const float gaugeY = WinApp::kClientHeight / 8.0f * 1.5f;
+
+    if (step5GaugeUI_) {
+        step5GaugeUI_->SetGaugeRateRight(0.0f);
+    }
+
+    if (currentStep_ == TutorialStep::kRapidFire || currentStep_ == TutorialStep::kRolling) {
+        // step2, 4: 整数表示 "0 / 4" を "/" の左右に対称配置
+        if (numberUI_[0]) {
+            numberUI_[0]->SetPosition(Vector2(centerX - kIntOffsetX, gaugeY));
+        }
+        if (maxNumberUI_[0]) {
+            maxNumberUI_[0]->SetPosition(Vector2(centerX + kIntOffsetX, gaugeY));
+        }
+    } else if (currentStep_ == TutorialStep::kBoostBrake) {
+        // step5: 小数表示 "0.0 / 4.0" の座標に戻す
+        if (numberUI_[0]) {
+            numberUI_[0]->SetPosition(Vector2(centerX - kDecBaseOffsetX - kDecDigitOffsetX, gaugeY));
+        }
+        if (maxNumberUI_[0]) {
+            maxNumberUI_[0]->SetPosition(Vector2(centerX + kDecBaseOffsetX - kDecDigitOffsetX, gaugeY));
+        }
+    }
 
     if (stepNumberUI_) {
         bool isPad = Input::GetInstance()->IsControllerConnected();
@@ -253,6 +344,10 @@ void PlayerTutorial::ChangeStep(TutorialStep nextStep)
             stepNumberUI_->SetTexture(isPad
                     ? "resources/UI/Game/tutorial/step5controllerUI.png"
                     : "resources/UI/Game/tutorial/step5keyboardUI.png");
+            break;
+        case TutorialStep::kClear:
+            clearStepTimer_ = 0.0f;
+            stepNumberUI_->SetTexture("resources/UI/Game/tutorial/step6UI.png");
             break;
         }
     }

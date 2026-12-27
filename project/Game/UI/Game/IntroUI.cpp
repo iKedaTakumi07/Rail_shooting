@@ -9,6 +9,7 @@ void IntroUI::Initialize()
     int i = StageDataLoad::GetInstance()->GetloadNumber();
 
     textNumber_ = {
+        "resources/UI/intro/IntroStage0.png",
         "resources/UI/intro/IntroStage1.png",
         "resources/UI/intro/IntroStage2.png"
     };
@@ -23,6 +24,9 @@ void IntroUI::Initialize()
 
     introMission_ = std::make_unique<Sprite>();
     introMission_->Initialize("resources/UI/intro/IntroMission.png");
+    if (safeIndex == 0) {
+        introMission_->SetTexture("resources/UI/intro/IntroMission0.png");
+    }
     introMission_->SetPosition(Vector2(WinApp::kClientWidth / 2.0f, WinApp::kClientHeight / 8.0f * 3.0f));
     introMission_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 }

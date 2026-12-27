@@ -20,7 +20,7 @@ void StageSelectUI::Initialize(SelectUIObject* selectObject)
     transition_->Start(SceneTransition::State::kIn, 1.0f);
 
     std::array<std::string, kMaxStage> stageTexturePaths = {
-        "resources/UI/SelectUIStage1.png",
+        "resources/UI/SelectUIStage0.png",
         "resources/UI/SelectUIStage1.png",
         "resources/UI/SelectUIStage2.png"
     };

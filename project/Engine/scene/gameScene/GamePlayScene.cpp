@@ -175,21 +175,6 @@ void GamePlayScene::Update()
 
     skydome_->Update();
 
-    if (isTutorialStage_ && playerTutorial_) {
-        playerTutorial_->Update(deltaTime);
-        if (stageObjectTutorial_) {
-            stageObjectTutorial_->Update();
-        }
-        if (enemyTutorial_) {
-            enemyTutorial_->Update();
-        }
-
-        if (playerTutorial_->ShouldExitToSelect()) {
-            FinishAndChangeScene("SELECT");
-            return;
-        }
-    }
-
     if (currentState_) {
         currentState_->Update(*this, deltaTime);
     }
@@ -245,9 +230,7 @@ void GamePlayScene::Draw()
     clearUI_->SpritDraw();
     pauseUI_->SpritDraw();
     HitUI::GetInstance()->Draw();
-    if (isTutorialStage_ && playerTutorial_) {
-        playerTutorial_->Draw();
-    }
+
     if (currentState_) {
         currentState_->DrawSprite(*this);
     }

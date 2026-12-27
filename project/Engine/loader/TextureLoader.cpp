@@ -75,6 +75,7 @@ std::vector<std::string> TextureLoader::GetTexturePaths(SceneAssetGroup group) c
             "resources/stage/1x1white.png", // パトランプカバー画像
             "resources/stage/test.png", // パトランプ画像
             "resources/circle2.png", // 出撃前のエネルギーが集まるパーティクル[未作成]
+            "resources/UI/SelectUIStage0.png",
             "resources/UI/SelectUIStage1.png",
             "resources/UI/SelectUIStage2.png",
             "resources/UI/SelectUI1.png",
@@ -150,6 +151,7 @@ std::vector<std::string> TextureLoader::GetTexturePaths(SceneAssetGroup group) c
             "resources/UI/number/number8.png",
             "resources/UI/number/number9.png",
             "resources/UI/number/numberComma.png",
+            "resources/UI/number/numberSlash.png",
             "resources/UI/Game/tutorial/step1UI.png",
             "resources/UI/Game/tutorial/step2controllerUI.png",
             "resources/UI/Game/tutorial/step2keyboardUI.png",
@@ -161,6 +163,9 @@ std::vector<std::string> TextureLoader::GetTexturePaths(SceneAssetGroup group) c
             "resources/UI/Game/tutorial/step5keyboardUI.png",
             "resources/UI/Game/tutorial/step5gaugeFrameUI.png",
             "resources/UI/Game/tutorial/step5gaugeUI.png",
+            "resources/UI/Game/tutorial/step6UI.png",
+            "resources/UI/intro/IntroMission0.png",
+            "resources/UI/intro/IntroStage0.png",
         };
 
     case SceneAssetGroup::kResult:

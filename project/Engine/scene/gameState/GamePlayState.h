@@ -31,6 +31,7 @@ class PlayState : public IGamePlayState {
 public:
     void Update(GamePlayScene& scene, float deltaTime) override;
     void DrawDebug(GamePlayScene& scene) override;
+    void DrawSprite(GamePlayScene& scene) override;
 };
 
 class DeadState : public IGamePlayState {
