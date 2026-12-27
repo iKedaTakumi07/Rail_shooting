@@ -27,53 +27,65 @@ void PlayerTutorial::Initialize(Player* player)
     }
 
     numberList_ = {
-        "resources/UI/Game/number/number0.png",
-        "resources/UI/Game/number/number1.png",
-        "resources/UI/Game/number/number2.png",
-        "resources/UI/Game/number/number3.png",
-        "resources/UI/Game/number/number4.png",
-        "resources/UI/Game/number/number5.png",
-        "resources/UI/Game/number/number6.png",
-        "resources/UI/Game/number/number7.png",
-        "resources/UI/Game/number/number8.png",
-        "resources/UI/Game/number/number9.png",
+        "resources/UI/number/number0.png",
+        "resources/UI/number/number1.png",
+        "resources/UI/number/number2.png",
+        "resources/UI/number/number3.png",
+        "resources/UI/number/number4.png",
+        "resources/UI/number/number5.png",
+        "resources/UI/number/number6.png",
+        "resources/UI/number/number7.png",
+        "resources/UI/number/number8.png",
+        "resources/UI/number/number9.png",
     };
-    // コンマ(.) :"resources/UI/Game/number/numberComma.png"
-    // 2以降 : "resources/UI/Game/tutorial/step2controllerUI.png" or "resources/UI/Game/tutorial/step2keyboardUI.png"で判別
-    // stepNumberUI_->SetTexture(テクスチャパス);切り替え
-    // 数字64*64 コンマ16*64 ゲージ&フレーム400*60
+    constexpr float kGaugeWidth = 400.0f;
+    constexpr float kGaugeHeight = 60.0f;
+    constexpr float kDigitSize = 48.0f;
+    constexpr float kCommaWidth = 12.0f;
+    constexpr float kCommaHeight = 48.0f;
+    constexpr float kDigitOffsetX = 30.0f;
 
     const float centerX = WinApp::kClientWidth / 2.0f;
-    const float stepY = WinApp::kClientHeight / 8.0f * 7.0f;
-    const float gaugeY = WinApp::kClientHeight / 8.0f * 6.0f;
+    const float stepY = WinApp::kClientHeight / 8.0f * 1.0f;
+    const float gaugeY = WinApp::kClientHeight / 8.0f * 2.0f;
 
     stepNumberUI_ = std::make_unique<Sprite>();
     stepNumberUI_->Initialize("resources/UI/Game/tutorial/step1UI.png");
     stepNumberUI_->SetPosition(Vector2(centerX, stepY));
+    stepNumberUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     step5GaugeFrameUI_ = std::make_unique<Sprite>();
     step5GaugeFrameUI_->Initialize("resources/UI/Game/tutorial/step5gaugeFrameUI.png");
     step5GaugeFrameUI_->SetPosition(Vector2(centerX, gaugeY));
+    step5GaugeFrameUI_->SetAnchorPoint(Vector2(0.5f, 0.5f));
 
     step5GaugeUI_ = std::make_unique<Sprite>();
     step5GaugeUI_->Initialize("resources/UI/Game/tutorial/step5gaugeUI.png");
-    step5GaugeUI_->SetPosition(Vector2(centerX, gaugeY));
+    step5GaugeUI_->SetAnchorPoint(Vector2(0.0f, 0.5f));
+    step5GaugeUI_->SetPosition(Vector2(centerX - kGaugeWidth * 0.5f, gaugeY));
+    step5GaugeUI_->SetSize(Vector2(0.0f, kGaugeHeight));
 
     // ブレーキ・ブースト使用時間はゲージと同じ位置で描画順的に最後?に描画
-    const char* commaPath = "resources/UI/Game/number/numberComma.png";
+    const char* commaPath = "resources/UI/number/numberComma.png";
 
     auto initTimeSprites = [&](std::array<std::unique_ptr<Sprite>, 3>& arr, float baseX, float baseY, int sec, int deci) {
         arr[0] = std::make_unique<Sprite>();
         arr[0]->Initialize(numberList_[std::clamp(sec, 0, 9)]);
         arr[0]->SetPosition(Vector2(baseX - 40.0f, baseY));
+        arr[0]->SetAnchorPoint(Vector2(0.5f, 0.5f));
+        arr[0]->SetSize(Vector2(kDigitSize, kDigitSize));
 
         arr[1] = std::make_unique<Sprite>();
         arr[1]->Initialize(commaPath);
         arr[1]->SetPosition(Vector2(baseX, baseY));
+        arr[1]->SetAnchorPoint(Vector2(0.5f, 0.5f));
+        arr[1]->SetSize(Vector2(kCommaWidth, kCommaHeight));
 
         arr[2] = std::make_unique<Sprite>();
         arr[2]->Initialize(numberList_[std::clamp(deci, 0, 9)]);
         arr[2]->SetPosition(Vector2(baseX + 40.0f, baseY));
+        arr[2]->SetAnchorPoint(Vector2(0.5f, 0.5f));
+        arr[2]->SetSize(Vector2(kDigitSize, kDigitSize));
     };
 
     // 現在時間（初期値 0.0）
@@ -133,6 +145,17 @@ void PlayerTutorial::Update(float deltaTime)
 
         {
             float clampedTime = std::clamp(boostBrakeAccumTime_, 0.0f, kTargetBoostBrakeTime);
+            float progress = clampedTime / kTargetBoostBrakeTime;
+
+            // 進捗率（0.0〜1.0）に応じてゲージ幅を更新
+            if (step5GaugeUI_) {
+                step5GaugeUI_->SetSize(Vector2(400.0f * progress, 60.0f));
+                step5GaugeUI_->Update();
+            }
+            if (step5GaugeFrameUI_) {
+                step5GaugeFrameUI_->Update();
+            }
+
             int totalTenths = static_cast<int>(clampedTime * 10.0f);
             int sec = std::clamp(totalTenths / 10, 0, 9);
             int deci = std::clamp(totalTenths % 10, 0, 9);

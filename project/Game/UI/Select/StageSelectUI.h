@@ -38,7 +38,7 @@ private:
     void UIAnimationUpdate(float deltaTime);
 
 private:
-    static constexpr int kMaxStage = 2;
+    static constexpr int kMaxStage = 3;
     const int kMinStageNumber = 1;
     int stageNumber_ = 1;
 

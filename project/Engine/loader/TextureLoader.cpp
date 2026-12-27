@@ -137,6 +137,32 @@ std::vector<std::string> TextureLoader::GetTexturePaths(SceneAssetGroup group) c
             "resources/UI/Game/number/HitUINumber8.png",
             "resources/UI/Game/number/HitUINumber9.png",
         };
+    case SceneAssetGroup::kTutorial:
+        return {
+            "resources/UI/number/number0.png",
+            "resources/UI/number/number1.png",
+            "resources/UI/number/number2.png",
+            "resources/UI/number/number3.png",
+            "resources/UI/number/number4.png",
+            "resources/UI/number/number5.png",
+            "resources/UI/number/number6.png",
+            "resources/UI/number/number7.png",
+            "resources/UI/number/number8.png",
+            "resources/UI/number/number9.png",
+            "resources/UI/number/numberComma.png",
+            "resources/UI/Game/tutorial/step1UI.png",
+            "resources/UI/Game/tutorial/step2controllerUI.png",
+            "resources/UI/Game/tutorial/step2keyboardUI.png",
+            "resources/UI/Game/tutorial/step3controllerUI.png",
+            "resources/UI/Game/tutorial/step3keyboardUI.png",
+            "resources/UI/Game/tutorial/step4controllerUI.png",
+            "resources/UI/Game/tutorial/step4keyboardUI.png",
+            "resources/UI/Game/tutorial/step5controllerUI.png",
+            "resources/UI/Game/tutorial/step5keyboardUI.png",
+            "resources/UI/Game/tutorial/step5gaugeFrameUI.png",
+            "resources/UI/Game/tutorial/step5gaugeUI.png",
+        };
+
     case SceneAssetGroup::kResult:
         // リザルトシーン限定テクスチャ
         return {

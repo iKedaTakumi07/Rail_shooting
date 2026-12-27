@@ -18,7 +18,9 @@ class CameraController;
 class ClearUI;
 class StageObjectManager;
 class StageManager;
+class EnemyTutorial;
 class CollisionManager;
+class StageObjectTutorial;
 
 namespace MyEngine {
 class Model;
@@ -70,7 +72,12 @@ private:
 
     // プレイヤー
     std::unique_ptr<PlayerManager> playerManager_;
+
+    // 各チュートリアルクラス(マネージャークラス作るカモメ)
     std::unique_ptr<PlayerTutorial> playerTutorial_;
+    std::unique_ptr<EnemyTutorial> enemyTutorial_;
+    std::unique_ptr<StageObjectTutorial> stageObjectTutorial_;
+    bool isTutorialStage_ = false;
     // 敵
     std::unique_ptr<EnemyManager> enemyManager_;
 

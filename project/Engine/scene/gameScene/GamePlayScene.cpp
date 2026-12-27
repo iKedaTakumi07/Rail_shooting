@@ -2,6 +2,7 @@
 #include "../../../Game/Camera/CameraController.h"
 #include "../../../Game/Collision/CollisionManager.h"
 #include "../../../Game/Enemy/EnemyManager.h"
+#include "../../../Game/Enemy/EnemyTutorial.h"
 #include "../../../Game/Enemy/base/BaseEnemy.h"
 #include "../../../Game/Loader/GameScoreManager.h"
 #include "../../../Game/Loader/StageDataEditor.h"
@@ -17,6 +18,7 @@
 #include "../../../Game/stage/Skydome.h"
 #include "../../../Game/stage/StageManager.h"
 #include "../../../Game/stage/StageObjectManager.h"
+#include "../../../Game/stage/StageObjectTutorial.h"
 #include "../../2d/Sprite.h"
 #include "../../2d/SpriteCommon.h"
 #include "../../3d/CPUParticle/CPUParticleManager.h"
@@ -45,6 +47,10 @@ GamePlayScene::~GamePlayScene() = default;
 void GamePlayScene::Initialize()
 {
     TextureLoader::GetInstance()->Load(SceneAssetGroup::kGamePlay);
+    isTutorialStage_ = (StageDataLoad::GetInstance()->GetloadNumber() == 1);
+    if (isTutorialStage_) {
+        TextureLoader::GetInstance()->Load(SceneAssetGroup::kTutorial);
+    }
     GPUParticleManager::GetInstance()->ParticleGroupClrea();
 
     CameraManager::GetInstance()->Clear();
@@ -71,9 +77,6 @@ void GamePlayScene::Initialize()
     playerManager_ = std::make_unique<PlayerManager>();
     playerManager_->Initialize();
     Player* player = playerManager_->GetPlayer();
-    // ステージ0判定追加
-    playerTutorial_ = std::make_unique<PlayerTutorial>();
-    playerTutorial_->Initialize(player);
 
     enemyManager_ = std::make_unique<EnemyManager>();
     enemyManager_->Initialize(player, StageDataLoad::GetInstance()->GetEnemyPopData()); // 読み込むファイルを決めるクラス(インスタンス化)で作成する
@@ -90,6 +93,31 @@ void GamePlayScene::Initialize()
     stageObject_ = std::make_unique<StageObjectManager>();
     stageObject_->Initialize(StageDataLoad::GetInstance()->GetStageObjectData(), player);
     player->SetsStageObjectManager(stageObject_.get());
+
+    if (isTutorialStage_) {
+        playerTutorial_ = std::make_unique<PlayerTutorial>();
+        enemyTutorial_ = std::make_unique<EnemyTutorial>();
+        stageObjectTutorial_ = std::make_unique<StageObjectTutorial>();
+
+        // ステップ切替時に StageObjectTutorial と EnemyTutorial の両方を呼ぶ
+        playerTutorial_->SetOnStepEnter([this](TutorialStep step) {
+            if (stageObjectTutorial_) {
+                stageObjectTutorial_->OnStepEnter(step);
+            }
+            if (enemyTutorial_) {
+                enemyTutorial_->OnStepEnter(step);
+            }
+        });
+
+        // 先に Manager 側の自動スポーンを止めてから PlayerTutorial を開始する
+        stageObjectTutorial_->Initialize(player, stageObject_.get(), playerTutorial_.get());
+        enemyTutorial_->Initialize(player, enemyManager_.get(), playerTutorial_.get());
+        playerTutorial_->Initialize(player);
+    } else {
+        playerTutorial_.reset();
+        enemyTutorial_.reset();
+        stageObjectTutorial_.reset();
+    }
 
     clearUI_ = std::make_unique<ClearUI>();
     clearUI_->Initialize();
@@ -147,8 +175,15 @@ void GamePlayScene::Update()
 
     skydome_->Update();
 
-    if (playerTutorial_) {
+    if (isTutorialStage_ && playerTutorial_) {
         playerTutorial_->Update(deltaTime);
+        if (stageObjectTutorial_) {
+            stageObjectTutorial_->Update();
+        }
+        if (enemyTutorial_) {
+            enemyTutorial_->Update();
+        }
+
         if (playerTutorial_->ShouldExitToSelect()) {
             FinishAndChangeScene("SELECT");
             return;
@@ -210,10 +245,9 @@ void GamePlayScene::Draw()
     clearUI_->SpritDraw();
     pauseUI_->SpritDraw();
     HitUI::GetInstance()->Draw();
-    if (playerTutorial_) {
+    if (isTutorialStage_ && playerTutorial_) {
         playerTutorial_->Draw();
     }
-
     if (currentState_) {
         currentState_->DrawSprite(*this);
     }

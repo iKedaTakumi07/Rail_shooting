@@ -12,6 +12,7 @@ namespace MyEngine {
 enum class SceneAssetGroup {
     kCommon, // 全シーン共通
     kTitle, // タイトルシーン固有
+    kTutorial, // チュートリアルのみ
     kSelect, // ステージセレクト固有
     kGamePlay, // ゲームプレイ固有
     kResult // リザルト固有

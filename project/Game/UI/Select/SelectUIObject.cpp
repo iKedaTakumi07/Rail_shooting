@@ -36,6 +36,7 @@ void SelectUIObject::Initialize()
 
     stagePos_[0] = { 0.0f, 0.0f, 20.0f };
     stagePos_[1] = { 15.0f, 0.0f, 20.0f };
+    stagePos_[2] = { 30.0f, 0.0f, 20.0f };
 
     objectModel_ = std::make_unique<Model>();
     objectModel_->Initialize("resources/skydone", "Selectskydome.obj");

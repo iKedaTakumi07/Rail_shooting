@@ -24,7 +24,7 @@ public:
     SelectUIObject();
     ~SelectUIObject();
 
-    static constexpr int kMaxStage = 2;
+    static constexpr int kMaxStage = 3;
 
     void Initialize();
     void Update(float deltaTime, int uiState);

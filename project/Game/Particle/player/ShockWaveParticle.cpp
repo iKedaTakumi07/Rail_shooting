@@ -27,8 +27,8 @@ void ShockWaveParticle::Initialize()
         // 徐々に拡大
         emitterData->minStartScale = Vector3(0.2f, 0.2f, 0.2f);
         emitterData->maxStartScale = Vector3(0.2f, 0.2f, 0.2f);
-        emitterData->minEndScale = Vector3(2.0f, 2.0f, 2.0f);
-        emitterData->maxEndScale = Vector3(2.0f, 2.0f, 2.0f);
+        emitterData->minEndScale = Vector3(5.0f, 5.0f, 5.0f);
+        emitterData->maxEndScale = Vector3(5.0f, 5.0f, 5.0f);
 
         // 回転はする
         emitterData->minStartRotation = Vector3(0.0f, 0.0f, 0.0f);

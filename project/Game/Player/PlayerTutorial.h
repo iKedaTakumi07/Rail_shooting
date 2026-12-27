@@ -71,7 +71,7 @@ private:
     // step5のみ
     std::unique_ptr<MyEngine::Sprite> step5GaugeFrameUI_; // 枠
     std::unique_ptr<MyEngine::Sprite> step5GaugeUI_; // ゲージ
-    // [0]: 秒 ,[1] : コンマ ,[2]: 1/10秒 
+    // [0]: 秒 ,[1] : コンマ ,[2]: 1/10秒
     std::array<std::unique_ptr<MyEngine::Sprite>, 3> maxNumberUI_; // 使用するべき合計秒数
     std::array<std::unique_ptr<MyEngine::Sprite>, 3> numberUI_; // 使用した秒数
 

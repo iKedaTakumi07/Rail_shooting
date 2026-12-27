@@ -21,6 +21,7 @@ void StageSelectUI::Initialize(SelectUIObject* selectObject)
 
     std::array<std::string, kMaxStage> stageTexturePaths = {
         "resources/UI/SelectUIStage1.png",
+        "resources/UI/SelectUIStage1.png",
         "resources/UI/SelectUIStage2.png"
     };
 

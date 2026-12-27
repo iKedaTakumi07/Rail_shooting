@@ -85,9 +85,6 @@ void HitUI::SetUp(int score, const MyEngine::Vector3& position)
     data.hitSprite->SetPosition(Vector2(startX + digitsTotalWidth + kHitGapX, startY));
 
     sprites_.push_back(std::move(data));
-
-    // リストへ追加
-    sprites_.push_back(std::move(data));
 }
 
 void HitUI::Update()
@@ -106,10 +103,10 @@ void HitUI::Update()
             data.hitSprite->SetColor(color);
             data.hitSprite->Update();
         }
-        for (int i = 0; i < data.digitCount; ++i) {
-            if (data.digitSprites[i]) {
-                data.digitSprites[i]->SetColor(color);
-                data.digitSprites[i]->Update();
+        for (auto& digitSprite : data.digitSprites) {
+            if (digitSprite) {
+                digitSprite->SetColor(color);
+                digitSprite->Update();
             }
         }
     }
@@ -128,10 +125,12 @@ void HitUI::Clear()
 void HitUI::Draw()
 {
     for (auto& data : sprites_) {
-        data.hitSprite->Draw();
-        for (int i = 0; i < data.digitCount; ++i) {
-            if (data.digitSprites[i]) {
-                data.digitSprites[i]->Draw();
+        if (data.hitSprite) {
+            data.hitSprite->Draw();
+        }
+        for (auto& digitSprite : data.digitSprites) {
+            if (digitSprite) {
+                digitSprite->Draw();
             }
         }
     }
