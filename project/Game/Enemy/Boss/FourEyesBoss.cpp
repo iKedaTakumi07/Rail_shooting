@@ -62,18 +62,6 @@ void FourEyesBoss::Initialize(const Vector3& pos)
     transform_.rotate = { 0.0f, 0.0f, 0.0f };
     transform_.translate = centerPos_;
 
-    bossMaxHpUI_ = std::make_unique<Sprite>();
-    bossMaxHpUI_->Initialize("resources/EnemyUI/bossHpTank.png");
-    bossMaxHpUI_->SetPosition(Vector2(5.0f, 200.0f));
-
-    bossHpUI_ = std::make_unique<Sprite>();
-    bossHpUI_->Initialize("resources/EnemyUI/bossHpBar.png");
-    bossHpUI_->SetPosition(Vector2(5.0f, 200.0f));
-
-    bossWarning_ = std::make_unique<Sprite>();
-    bossWarning_->Initialize("resources/EnemyUI/WARNING.png");
-    bossWarning_->SetPosition(Vector2(0.0f, 0.0f));
-
     parts_[0] = { { 0.0f, -6.0f, 3.0f }, { -1.5f, -7.5f, -3.0f }, { +1.5f, -4.5f, +1.5f }, 200 }; // 下 (Bottom)
     parts_[1] = { { 0.0f, 6.0f, 3.0f }, { -1.5f, +4.5f, -3.0f }, { +1.5f, +7.5f, +1.5f }, 200 }; // 上 (Top)
     parts_[2] = { { -6.0f, 0.0f, -3.0f }, { -7.5f, -1.5f, -3.0f }, { -4.5f, +1.5f, +1.5f }, 200 }; // 右 (Right)
@@ -150,15 +138,7 @@ void FourEyesBoss::Draw()
 
 void FourEyesBoss::SpriteDraw()
 {
-    bossMaxHpUI_->Draw();
-    bossHpUI_->Draw();
-
-    if (isAppearing_) {
-        const float kBlinkInterval = 0.1f; // 点滅周期
-        if (std::fmod(appearanceTimer_, kBlinkInterval * 2.0f) > kBlinkInterval) {
-            bossWarning_->Draw();
-        }
-    }
+    // hudに一任
 }
 
 void FourEyesBoss::SetHp(uint32_t num)
@@ -618,14 +598,7 @@ void FourEyesBoss::MoveUpdate()
 
 void FourEyesBoss::UIUpdate()
 {
-    float hpRate = static_cast<float>(currentHp_) / static_cast<float>(maxHp_);
-    hpRate = std::clamp(hpRate, 0.0f, 1.0f);
-
-    bossHpUI_->SetGaugeRateTop(hpRate);
-
-    bossMaxHpUI_->Update();
-    bossHpUI_->Update();
-    bossWarning_->Update();
+    // hudに一任
 }
 
 void FourEyesBoss::PartsDamage(Collider* other)

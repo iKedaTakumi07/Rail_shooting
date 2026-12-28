@@ -99,11 +99,6 @@ private:
     std::unique_ptr<MyEngine::Object3d> mainBodyObject_;
     std::array<std::unique_ptr<MyEngine::Object3d>, 4> gunObjects_;
 
-    // UI(スプライト)
-    std::unique_ptr<MyEngine::Sprite> bossMaxHpUI_;
-    std::unique_ptr<MyEngine::Sprite> bossHpUI_;
-    std::unique_ptr<MyEngine::Sprite> bossWarning_;
-
     float appearanceTimer_ = 0.0f;
     const float kAppearanceDuration = 3.0f;
     float deathTimer_ = 0.0f;
