@@ -32,6 +32,9 @@ void EnemyManager::Initialize(Player* player, const std::string& filePath)
     popEnemyFilePath_ = filePath;
     currentSpawnIndex_ = 0;
 
+    enemyHud_ = std::make_unique<EnemyHud>();
+    enemyHud_->Initialize();
+
     LoadJsonPopData();
 }
 
@@ -72,6 +75,9 @@ void EnemyManager::Update()
     std::erase_if(enemies_, [](const std::unique_ptr<BaseEnemy>& enemy) {
         return !enemy->GetIsAvile();
     });
+
+    // UI更新
+    enemyHud_->Update(enemies_, camera_);
 }
 
 void EnemyManager::UpdatePause()
@@ -90,9 +96,7 @@ void EnemyManager::Draw()
 
 void EnemyManager::SpriteDraw()
 {
-    for (auto& enemy : enemies_) {
-        enemy->SpriteDraw();
-    }
+    enemyHud_->Draw();
 }
 
 void EnemyManager::ReloadJson(const std::string& filePath)

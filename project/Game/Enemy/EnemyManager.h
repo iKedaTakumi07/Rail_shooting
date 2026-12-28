@@ -1,5 +1,6 @@
 #pragma once
 #include "../../Engine/base/Math.h"
+#include "EnemyHud.h"
 #include "base/BaseEnemy.h"
 #include <memory>
 #include <unordered_set>
@@ -61,6 +62,7 @@ private:
     Player* player_ = nullptr; // ターゲット用のプレイヤーポインタ
 
     std::vector<std::unique_ptr<BaseEnemy>> enemies_; // 生きている敵のリスト
+    std::unique_ptr<EnemyHud> enemyHud_; // UI
 
     size_t currentSpawnIndex_ = 0; // 次に出現させる敵のインデックス
     std::string popEnemyFilePath_; // 現在読み込んでいるファイル
