@@ -5,8 +5,17 @@
 #include <unordered_map>
 
 namespace MyEngine {
+
+/**
+ * @brief 複数のCameraインスタンスを名前付きで管理するシングルトンクラス
+ *
+ * カメラの作成・登録・取得・一括更新・削除、およびアクティブカメラの切り替えを行う。
+ */
 class CameraManager {
 public:
+    /**
+     * @brief CameraManagerのコンストラクタ呼び出しをクラス内部に制限するための鍵クラス
+     */
     class ConstructorKey {
     private:
         ConstructorKey() = default;

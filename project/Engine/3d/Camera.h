@@ -3,6 +3,13 @@
 
 namespace MyEngine {
 class WinApp;
+
+/**
+ * @brief 3D描画用のカメラ（視点・投影）を管理するクラス
+ *
+ * 位置・回転および視野角・アスペクト比・クリップ面を保持し、
+ * ワールド・ビュー・プロジェクション・ビュープロジェクションの各行列を算出する。
+ */
 class Camera {
 public:
     Camera();

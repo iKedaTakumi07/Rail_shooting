@@ -3,6 +3,12 @@
 #include "CPUParticleManager.h"
 #include <string>
 namespace MyEngine {
+/**
+ * @brief 指定したパーティクルグループへ定期的にパーティクルを発生させるエミッタクラス
+ *
+ * 発生位置・発生頻度・1回あたりの発生数・ループ再生の有無およびパラメータを保持し、
+ * CPUParticleManagerを介してパーティクルを放出する。
+ */
 class ParticleEmitter {
 public:
     // コンストラクタ

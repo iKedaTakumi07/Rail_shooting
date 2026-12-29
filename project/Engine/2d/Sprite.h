@@ -8,11 +8,18 @@
 #include <wrl.h>
 
 namespace MyEngine {
-
 class SpriteCommon;
 class WinApp;
 class TextureManager;
 
+/**
+ * @brief 2Dスプライト描画を行うクラス
+ *
+ * 頂点・インデックス・マテリアル・座標変換行列の各バッファを管理し、
+ * 位置・回転・サイズ・アンカーポイント・反転・テクスチャ切り出し・ゲージ表示などの
+ *
+ 制御および描画処理を行う。
+ */
 class Sprite {
 public:
     // 初期化
@@ -37,7 +44,7 @@ public:
     const MyEngine::Vector2& GetTextureSize() const { return textureSize_; }
 
     // setter
-   void SetTexture(const std::string& textureFilePath, bool resetSize = true);
+    void SetTexture(const std::string& textureFilePath, bool resetSize = true);
     void SetPosition(const MyEngine::Vector2& position) { this->position_ = position; }
     void SetRotation(float rotation) { this->rotation_ = rotation; }
     void SetColor(const MyEngine::Vector4& color) { materialData_->color = color; }

@@ -62,22 +62,10 @@ void FourEyesBoss::Initialize(const Vector3& pos)
     transform_.rotate = { 0.0f, 0.0f, 0.0f };
     transform_.translate = centerPos_;
 
-    bossMaxHpUI_ = std::make_unique<Sprite>();
-    bossMaxHpUI_->Initialize("resources/EnemyUI/bossHpTank.png");
-    bossMaxHpUI_->SetPosition(Vector2(5.0f, 200.0f));
-
-    bossHpUI_ = std::make_unique<Sprite>();
-    bossHpUI_->Initialize("resources/EnemyUI/bossHpBar.png");
-    bossHpUI_->SetPosition(Vector2(5.0f, 200.0f));
-
-    bossWarning_ = std::make_unique<Sprite>();
-    bossWarning_->Initialize("resources/EnemyUI/WARNING.png");
-    bossWarning_->SetPosition(Vector2(0.0f, 0.0f));
-
-    parts_[0] = { { 0.0f, -6.0f, 3.0f }, { -1.5f, -7.5f, -3.0f }, { +1.5f, -4.5f, +1.5f }, 200 }; // 下 (Bottom)
-    parts_[1] = { { 0.0f, 6.0f, 3.0f }, { -1.5f, +4.5f, -3.0f }, { +1.5f, +7.5f, +1.5f }, 200 }; // 上 (Top)
-    parts_[2] = { { -6.0f, 0.0f, -3.0f }, { -7.5f, -1.5f, -3.0f }, { -4.5f, +1.5f, +1.5f }, 200 }; // 右 (Right)
-    parts_[3] = { { 6.0f, 0.0f, -3.0f }, { +4.5f, -1.5f, -3.0f }, { +7.5f, +1.5f, +1.5f }, 200 }; // 左 (Left)
+    parts_[0] = { { 0.0f, -6.0f, 3.0f }, { }, { 1.5f, 1.5f, 2.25f }, 200, false, false }; // 下
+    parts_[1] = { { 0.0f, 6.0f, 3.0f }, { }, { 1.5f, 1.5f, 2.25f }, 200, false, false }; // 上
+    parts_[2] = { { -6.0f, 0.0f, -3.0f }, { }, { 1.5f, 1.5f, 2.25f }, 200, false, false }; // 右
+    parts_[3] = { { 6.0f, 0.0f, -3.0f }, { }, { 1.5f, 1.5f, 2.25f }, 200, false, false }; // 左
 
     ResetPrevPosition(transform_.translate);
 
@@ -114,6 +102,11 @@ void FourEyesBoss::Update()
 
     // 特殊フェーズ処理
     if (currentSpecialState_) {
+        // 本体移動
+        if (currentSpecialState_->ShouldMoveBody()) {
+            MoveUpdate();
+        }
+
         UpdateSpecialAttack(deltaTime);
         UIUpdate();
         UpdateGun();
@@ -150,15 +143,7 @@ void FourEyesBoss::Draw()
 
 void FourEyesBoss::SpriteDraw()
 {
-    bossMaxHpUI_->Draw();
-    bossHpUI_->Draw();
-
-    if (isAppearing_) {
-        const float kBlinkInterval = 0.1f; // 点滅周期
-        if (std::fmod(appearanceTimer_, kBlinkInterval * 2.0f) > kBlinkInterval) {
-            bossWarning_->Draw();
-        }
-    }
+    // hudに一任
 }
 
 void FourEyesBoss::SetHp(uint32_t num)
@@ -169,6 +154,11 @@ void FourEyesBoss::SetHp(uint32_t num)
     for (auto& part : parts_) {
         part.hp = partsHp;
     }
+}
+
+MyEngine::Vector3 FourEyesBoss::GetPlayerWorldPos() const
+{
+    return player_ ? player_->GetTranslate() : transform_.translate;
 }
 
 AllAABB FourEyesBoss::GetAllAABB() const
@@ -196,16 +186,16 @@ AllAABB FourEyesBoss::GetAllAABB() const
     for (const auto& part : parts_) {
         if (part.hp > 0) {
             AABB box;
-            box.min = { transform_.translate.x + part.aabbMinOffset.x,
-                transform_.translate.y + part.aabbMinOffset.y,
-                transform_.translate.z + part.aabbMinOffset.z };
-            box.max = { transform_.translate.x + part.aabbMaxOffset.x,
-                transform_.translate.y + part.aabbMaxOffset.y,
-                transform_.translate.z + part.aabbMaxOffset.z };
+            Vector3 half = {
+                part.halfSize.x * part.transform.scale.x,
+                part.halfSize.y * part.transform.scale.y,
+                part.halfSize.z * part.transform.scale.z
+            };
+            box.min = { part.transform.translate.x - half.x, part.transform.translate.y - half.y, part.transform.translate.z - half.z };
+            box.max = { part.transform.translate.x + half.x, part.transform.translate.y + half.y, part.transform.translate.z + half.z };
             compound.dividBoxes.push_back(box);
         }
     }
-
     return compound;
 }
 
@@ -273,37 +263,26 @@ AllOBB FourEyesBoss::GetAllOBB() const
 
     // 部位ごとの当たり判定
     for (const auto& part : parts_) {
-        if (part.hp > 0) {
-            // ローカルの中心点とサイズを計算
-            Vector3 localCenter = {
-                (part.aabbMinOffset.x + part.aabbMaxOffset.x) / 2.0f * transform_.scale.x,
-                (part.aabbMinOffset.y + part.aabbMaxOffset.y) / 2.0f * transform_.scale.y,
-                (part.aabbMinOffset.z + part.aabbMaxOffset.z) / 2.0f * transform_.scale.z
-            };
-            Vector3 halfSize = {
-                (part.aabbMaxOffset.x - part.aabbMinOffset.x) / 2.0f * transform_.scale.x,
-                (part.aabbMaxOffset.y - part.aabbMinOffset.y) / 2.0f * transform_.scale.y,
-                (part.aabbMaxOffset.z - part.aabbMinOffset.z) / 2.0f * transform_.scale.z
-            };
-
-            // ワールド座標の中心位置への変換
-            Vector3 worldCenter = {
-                transform_.translate.x + (localCenter.x * rotMat.m[0][0] + localCenter.y * rotMat.m[1][0] + localCenter.z * rotMat.m[2][0]),
-                transform_.translate.y + (localCenter.x * rotMat.m[0][1] + localCenter.y * rotMat.m[1][1] + localCenter.z * rotMat.m[2][1]),
-                transform_.translate.z + (localCenter.x * rotMat.m[0][2] + localCenter.y * rotMat.m[1][2] + localCenter.z * rotMat.m[2][2])
-            };
+        if (part.hp > 0 && !part.isBroken) {
+            Matrix4x4 pRotX = MakeRotateXMatrix(part.transform.rotate.x);
+            Matrix4x4 pRotY = MakeRotateYMatrix(part.transform.rotate.y);
+            Matrix4x4 pRotZ = MakeRotateZMatrix(part.transform.rotate.z);
+            Matrix4x4 pRotMat = Multiply(pRotX, Multiply(pRotY, pRotZ));
 
             OBB box;
-            box.center = worldCenter;
-            box.orientations[0] = orientations[0];
-            box.orientations[1] = orientations[1];
-            box.orientations[2] = orientations[2];
-            box.size = halfSize;
+            box.center = part.transform.translate;
+            box.orientations[0] = Normalize({ pRotMat.m[0][0], pRotMat.m[0][1], pRotMat.m[0][2] });
+            box.orientations[1] = Normalize({ pRotMat.m[1][0], pRotMat.m[1][1], pRotMat.m[1][2] });
+            box.orientations[2] = Normalize({ pRotMat.m[2][0], pRotMat.m[2][1], pRotMat.m[2][2] });
+            box.size = {
+                part.halfSize.x * part.transform.scale.x,
+                part.halfSize.y * part.transform.scale.y,
+                part.halfSize.z * part.transform.scale.z
+            };
 
             compound.dividBoxes.push_back(box);
         }
     }
-
     return compound;
 }
 
@@ -319,9 +298,7 @@ std::vector<Vector3> FourEyesBoss::GetTargetPositions()
     // 生きている発射位置のみロック対象
     for (const auto& part : parts_) {
         if (part.hp > 0) {
-            positions.push_back({ transform_.translate.x + part.muzzleOffset.x,
-                transform_.translate.y + part.muzzleOffset.y,
-                transform_.translate.z + part.muzzleOffset.z });
+            positions.push_back(part.transform.translate);
         }
     }
     return positions;
@@ -478,12 +455,18 @@ void FourEyesBoss::ChangeSpecialState(std::unique_ptr<IBossSpecialState> nextSta
 
 void FourEyesBoss::OnSpecialAttackFinished()
 {
+    bool shouldResetMoveTimer = false;
     if (currentSpecialState_) {
+        // reset前にステート側のポリシーを確認
+        shouldResetMoveTimer = currentSpecialState_->ShouldResetMoveTimer();
         currentSpecialState_->Exit(*this);
         currentSpecialState_.reset();
     }
     interval_ = GetCurrentAttackInterval(); // タイマーリセット
-    moveTimer_ = 0.0f;
+    if (shouldResetMoveTimer) {
+        // 必殺技なら中心にリセット
+        moveTimer_ = 0.0f;
+    }
     ResetPrevPosition(transform_.translate);
 }
 
@@ -510,11 +493,7 @@ void FourEyesBoss::FireMinigunFromNextPart(size_t& partIndex)
             const auto& part = parts_[targetIdx];
 
             auto bullet = std::make_unique<TargetBullet>();
-            Vector3 pos = {
-                transform_.translate.x + part.muzzleOffset.x,
-                transform_.translate.y + part.muzzleOffset.y,
-                transform_.translate.z + part.muzzleOffset.z
-            };
+            Vector3 pos = parts_[targetIdx].transform.translate;
             bullet->Initialize(pos, transform_.rotate);
             if (player_) {
                 bullet->SetTargetPosition(player_->GetTranslate());
@@ -538,11 +517,7 @@ void FourEyesBoss::FireFourWayBullets()
             for (size_t idx : pendingPartIndices_) {
                 if (idx < parts_.size() && parts_[idx].hp > 0) {
                     auto bullet = std::make_unique<EnemyHomingBullet>();
-                    Vector3 pos = {
-                        transform_.translate.x + parts_[idx].muzzleOffset.x,
-                        transform_.translate.y + parts_[idx].muzzleOffset.y,
-                        transform_.translate.z + parts_[idx].muzzleOffset.z
-                    };
+                    Vector3 pos = parts_[idx].transform.translate;
                     bullet->Initialize(pos, transform_.rotate);
                     if (player_) {
                         bullet->SetTargetPosition(player_->GetTranslate());
@@ -573,11 +548,7 @@ void FourEyesBoss::FireFourWayBullets()
                     continue;
 
                 auto bullet = std::make_unique<EnemyHomingBullet>();
-                Vector3 pos = {
-                    transform_.translate.x + part.muzzleOffset.x,
-                    transform_.translate.y + part.muzzleOffset.y,
-                    transform_.translate.z + part.muzzleOffset.z
-                };
+                Vector3 pos = part.transform.translate;
                 bullet->Initialize(pos, transform_.rotate);
                 if (player_) {
                     bullet->SetTargetPosition(player_->GetTranslate());
@@ -588,8 +559,11 @@ void FourEyesBoss::FireFourWayBullets()
             // モード1: 時差発射（前半2部位発射0.5s後残り発射）
             ExecuteStaggeredFire();
         } else if (selectedMode == 2) {
-            // モード2: 固定レーザー発射
-            ExecuteLaserFire();
+            // モード2: パンチ攻撃（壊れている部位も使用可能）
+            ChangeSpecialState(std::make_unique<BossPunchAttackState>());
+        } else if (selectedMode == 3) {
+            // モード3: 画面端レーザー攻撃
+            ChangeSpecialState(std::make_unique<BossEdgeLaserState>());
         }
 
         interval_ = GetCurrentAttackInterval();
@@ -618,14 +592,7 @@ void FourEyesBoss::MoveUpdate()
 
 void FourEyesBoss::UIUpdate()
 {
-    float hpRate = static_cast<float>(currentHp_) / static_cast<float>(maxHp_);
-    hpRate = std::clamp(hpRate, 0.0f, 1.0f);
-
-    bossHpUI_->SetGaugeRateTop(hpRate);
-
-    bossMaxHpUI_->Update();
-    bossHpUI_->Update();
-    bossWarning_->Update();
+    // hudに一任
 }
 
 void FourEyesBoss::PartsDamage(Collider* other)
@@ -686,11 +653,7 @@ void FourEyesBoss::ExecuteStaggeredFire()
     for (size_t i = 0; i < firstCount; ++i) {
         size_t idx = activeIndices[i];
         auto bullet = std::make_unique<EnemyHomingBullet>();
-        Vector3 pos = {
-            transform_.translate.x + parts_[idx].muzzleOffset.x,
-            transform_.translate.y + parts_[idx].muzzleOffset.y,
-            transform_.translate.z + parts_[idx].muzzleOffset.z
-        };
+        Vector3 pos = parts_[idx].transform.translate;
         bullet->Initialize(pos, transform_.rotate);
         if (player_) {
             bullet->SetTargetPosition(player_->GetTranslate());
@@ -715,9 +678,7 @@ void FourEyesBoss::ExecuteLaserFire()
     std::vector<Vector3> activePositions;
     for (const auto& part : parts_) {
         if (part.hp > 0) {
-            activePositions.push_back({ transform_.translate.x + part.muzzleOffset.x,
-                transform_.translate.y + part.muzzleOffset.y,
-                transform_.translate.z + part.muzzleOffset.z });
+            activePositions.push_back(part.transform.translate);
         }
     }
 
@@ -757,7 +718,7 @@ Vector3 FourEyesBoss::GetPartMuzzleWorldPos(size_t partIndex) const
         return transform_.translate;
     }
 
-    const Vector3& offset = parts_[partIndex].muzzleOffset;
+    const Vector3& offset = parts_[partIndex].baseLocalOffset;
     Vector3 scaledOffset = {
         offset.x * transform_.scale.x,
         offset.y * transform_.scale.y,
@@ -782,9 +743,16 @@ void FourEyesBoss::UpdateGunObjects()
         if (!gunObjects_[i]) {
             continue;
         }
-        gunObjects_[i]->SetScale(transform_.scale);
-        gunObjects_[i]->SetRotate(transform_.rotate);
-        gunObjects_[i]->SetTranslate(GetPartMuzzleWorldPos(i));
+        // 分離中はステート側が parts_[i].transform を直接制御する
+        if (!parts_[i].isDetached) {
+            parts_[i].transform.scale = transform_.scale;
+            parts_[i].transform.rotate = transform_.rotate;
+            parts_[i].transform.translate = GetPartMuzzleWorldPos(i);
+        }
+
+        gunObjects_[i]->SetScale(parts_[i].transform.scale);
+        gunObjects_[i]->SetRotate(parts_[i].transform.rotate);
+        gunObjects_[i]->SetTranslate(parts_[i].transform.translate);
         gunObjects_[i]->Update();
     }
 }
@@ -827,4 +795,16 @@ float FourEyesBoss::GetCurrentAttackInterval()
 {
     float currentInterval = (GetHpRate() <= 0.5f) ? kLowHpInterval : kMaxInterval;
     return currentInterval;
+}
+
+void FourEyesBoss::SpawnEdgeLaser(size_t partA, size_t partB, float duration)
+{
+    Vector3 posA = parts_[partA].transform.translate;
+    Vector3 posB = parts_[partB].transform.translate;
+
+    auto laser = std::make_unique<LaserBeamBullet>();
+    laser->Initialize(posA, { 0.0f, 0.0f, 0.0f });
+    laser->SetPositions(posA, posB);
+    laser->SetLifeTime(duration);
+    AddBullet(std::move(laser));
 }

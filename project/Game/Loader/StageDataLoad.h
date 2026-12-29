@@ -35,7 +35,7 @@ private:
 private:
     static std::unique_ptr<StageDataLoad> instance_;
 
-    static constexpr int maxStage = 2;
+    static constexpr int maxStage = 3;
     int loadNumber_ = 1;
     std::string loadStageObjectData_;
     std::string loadStageData_;

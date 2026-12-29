@@ -1,0 +1,94 @@
+{
+    "enemies": [
+        {
+           "type": "NormalMoveEnemy",
+            "spawn_z": 10.0,
+            "pos": { "x": -5.0, "y": 5.0, "z": 60.0 },
+            "UseBullet": "TargetBullet",
+            "score": 1,
+            "hp": 4,
+            "waypoints": [
+                {
+                    "pos": { "x": -5.0, "y": 5.0, "z": 60.0 },
+                    "moveDuration": 1.5,
+                    "stayDuration": 0.5
+                }
+            ]
+        },
+       {
+           "type": "NormalMoveEnemy",
+            "spawn_z": 10.0,
+            "pos": { "x": 0.0, "y": 5.0, "z": 60.0 },
+            "UseBullet": "TargetBullet",
+            "score": 1,
+            "hp": 4,
+            "waypoints": [
+                {
+                    "pos": { "x": 0.0, "y": 5.0, "z": 60.0 },
+                    "moveDuration": 1.5,
+                    "stayDuration": 0.5
+                }
+            ]
+        },
+       {
+           "type": "NormalMoveEnemy",
+            "spawn_z": 10.0,
+            "pos": { "x": 5.0, "y": 5.0, "z": 60.0 },
+            "UseBullet": "TargetBullet",
+            "score": 1,
+            "hp": 4,
+            "waypoints": [
+                {
+                    "pos": { "x": 5.0, "y": 5.0, "z": 60.0 },
+                    "moveDuration": 1.5,
+                    "stayDuration": 0.5
+                }
+            ]
+        }, 
+        {
+           "type": "NormalMoveEnemy",
+            "spawn_z": 20.0,
+            "pos": { "x": -1.0, "y": 5.0, "z": 60.0 },
+            "UseBullet": "TargetBullet",
+            "score": 1,
+            "hp": 4,
+            "waypoints": [
+                {
+                    "pos": { "x": -1.0, "y": 5.0, "z": 60.0 },
+                    "moveDuration": 1.5,
+                    "stayDuration": 0.5
+                }
+            ]
+        },
+       {
+           "type": "NormalMoveEnemy",
+            "spawn_z": 20.0,
+            "pos": { "x": 0.0, "y": 5.0, "z": 60.0 },
+            "UseBullet": "TargetBullet",
+            "score": 1,
+            "hp": 4,
+            "waypoints": [
+                {
+                    "pos": { "x": 0.0, "y": 5.0, "z": 60.0 },
+                    "moveDuration": 1.5,
+                    "stayDuration": 0.5
+                }
+            ]
+        },
+       {
+           "type": "NormalMoveEnemy",
+            "spawn_z": 20.0,
+            "pos": { "x": 1.0, "y": 5.0, "z": 60.0 },
+            "UseBullet": "TargetBullet",
+            "score": 1,
+            "hp": 4,
+            "waypoints": [
+                {
+                    "pos": { "x": 1.0, "y": 5.0, "z": 60.0 },
+                    "moveDuration": 1.5,
+                    "stayDuration": 0.5
+                }
+            ]
+        }
+    ]
+}

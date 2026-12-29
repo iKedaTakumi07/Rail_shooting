@@ -3,9 +3,15 @@
 #include <memory>
 
 namespace MyEngine {
+
+/**
+ * @brief 3Dモデル処理で共通利用するDirectXCommonへの参照を保持するシングルトンクラス
+ */
 class ModelCommon {
 public:
-    // コンストラクタに渡すための鍵
+    /**
+     * @brief ModelCommonのコンストラクタ呼び出しをクラス内部に制限するための鍵クラス
+     */
     class ConstructorKey {
     private:
         ConstructorKey() = default;

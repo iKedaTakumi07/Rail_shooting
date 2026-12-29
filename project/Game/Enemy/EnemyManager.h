@@ -1,5 +1,6 @@
 #pragma once
 #include "../../Engine/base/Math.h"
+#include "EnemyHud.h"
 #include "base/BaseEnemy.h"
 #include <memory>
 #include <unordered_set>
@@ -48,6 +49,9 @@ public:
     bool IsAllPopFinished() const { return currentSpawnIndex_ >= popDatas_.size(); } // 全てpopしたか
     bool IsAllEnemiesCleared() const { return IsAllPopFinished() && enemies_.empty(); } // なおかつ敵が全滅しているか。
     BaseEnemy* GetEnemyById(uint32_t id) const;
+    const std::vector<EnemyPopData>& GetPopDatas() const { return popDatas_; }
+    void ClearEnemies() { enemies_.clear(); }
+    void DisableAutoSpawn(bool disable) { disableAutoSpawn_ = disable; }
 
     void LoadJsonPopData();
 
@@ -58,10 +62,13 @@ private:
     Player* player_ = nullptr; // ターゲット用のプレイヤーポインタ
 
     std::vector<std::unique_ptr<BaseEnemy>> enemies_; // 生きている敵のリスト
+    std::unique_ptr<EnemyHud> enemyHud_; // UI
 
     size_t currentSpawnIndex_ = 0; // 次に出現させる敵のインデックス
     std::string popEnemyFilePath_; // 現在読み込んでいるファイル
     std::vector<EnemyPopData> popDatas_; // 読み込んだデータ
 
     uint32_t nextEnemyId_ = 1; // 敵のIDカウンター
+
+    bool disableAutoSpawn_ = false;
 };

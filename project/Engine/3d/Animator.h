@@ -11,6 +11,12 @@
 namespace MyEngine {
 class Object3dCommon;
 
+/**
+ * @brief 3Dモデルのスケルタルアニメーションを管理・更新するクラス
+ *
+ * アニメーションデータの読み込み・再生・停止を制御し、
+ * スケルトンおよびスキンクラスターの生成・行列更新を行う。
+ */
 class Animator {
 public:
     Animator() = default;

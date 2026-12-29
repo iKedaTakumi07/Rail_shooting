@@ -138,6 +138,19 @@ void NormalMoveEnemy::OnCollision(Collider* other)
     }
 }
 
+void NormalMoveEnemy::SetTranslate(const MyEngine::Vector3& pos)
+{
+    // ほぼチュートリアル用
+    transform_.translate = pos;
+    // ウェイポイント補間移動で古いZ座標に戻されないよう同期
+    for (auto& wp : waypoints_) {
+        wp.pos.z = pos.z;
+    }
+    if (object3d_) {
+        object3d_->SetTranslate(transform_.translate);
+    }
+}
+
 void NormalMoveEnemy::SetWaypoints(const std::vector<EnemyWaypoint>& waypoints)
 {
     waypoints_.clear();

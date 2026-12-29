@@ -16,7 +16,7 @@ private:
     MyEngine::Vector3 gravity_ = { 0.0f, 0.0f, 0.0f };
     MyEngine::Vector3 acceleration_ = { 0.0f, 0.0f, 0.0f };
     float airResistance_ = 0.1f;
-    float emitTimer_ = 1.0f;
+    float emitTimer_ = 0.6f;
     bool autoEmit_ = false;
     int emitCount_ = 1;
 };

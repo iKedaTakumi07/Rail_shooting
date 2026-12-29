@@ -10,6 +10,7 @@ class StageDataEditor;
 class IntroUI;
 class Skydome;
 class PauseUI;
+class PlayerTutorial;
 class SceneTransition;
 class PlayerManager;
 class EnemyManager;
@@ -17,7 +18,9 @@ class CameraController;
 class ClearUI;
 class StageObjectManager;
 class StageManager;
+class EnemyTutorial;
 class CollisionManager;
+class StageObjectTutorial;
 
 namespace MyEngine {
 class Model;
@@ -60,6 +63,10 @@ public:
     GameOverUI* GetGameOverUI() const { return gameOverUI_.get(); }
     ClearUI* GetClearUI() const { return clearUI_.get(); }
     PauseUI* GetPauseUI() const { return pauseUI_.get(); }
+    bool IsTutorialStage() const { return isTutorialStage_; }
+    PlayerTutorial* GetPlayerTutorial() const { return playerTutorial_.get(); }
+    EnemyTutorial* GetEnemyTutorial() const { return enemyTutorial_.get(); }
+    StageObjectTutorial* GetStageObjectTutorial() const { return stageObjectTutorial_.get(); }
 
 private:
     std::unique_ptr<IGamePlayState> currentState_ = nullptr;
@@ -69,6 +76,12 @@ private:
 
     // プレイヤー
     std::unique_ptr<PlayerManager> playerManager_;
+
+    // 各チュートリアルクラス(マネージャークラス作るカモメ)
+    std::unique_ptr<PlayerTutorial> playerTutorial_;
+    std::unique_ptr<EnemyTutorial> enemyTutorial_;
+    std::unique_ptr<StageObjectTutorial> stageObjectTutorial_;
+    bool isTutorialStage_ = false;
     // 敵
     std::unique_ptr<EnemyManager> enemyManager_;
 

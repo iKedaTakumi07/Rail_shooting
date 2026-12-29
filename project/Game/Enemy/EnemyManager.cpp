@@ -32,6 +32,9 @@ void EnemyManager::Initialize(Player* player, const std::string& filePath)
     popEnemyFilePath_ = filePath;
     currentSpawnIndex_ = 0;
 
+    enemyHud_ = std::make_unique<EnemyHud>();
+    enemyHud_->Initialize();
+
     LoadJsonPopData();
 }
 
@@ -42,9 +45,12 @@ void EnemyManager::Update()
     camera_ = CameraManager::GetInstance()->GetActiveCamera();
     Vector3 pos = player_->GetTranslate();
 
-    while (currentSpawnIndex_ < popDatas_.size() && pos.z >= popDatas_[currentSpawnIndex_].spawn_Z) {
-        PopEnemyCheck(popDatas_[currentSpawnIndex_]);
-        currentSpawnIndex_++;
+    // チュートリアルのみ例外
+    if (!disableAutoSpawn_) {
+        while (currentSpawnIndex_ < popDatas_.size() && pos.z >= popDatas_[currentSpawnIndex_].spawn_Z) {
+            PopEnemyCheck(popDatas_[currentSpawnIndex_]);
+            currentSpawnIndex_++;
+        }
     }
 
     for (auto& enemy : enemies_) {
@@ -69,6 +75,9 @@ void EnemyManager::Update()
     std::erase_if(enemies_, [](const std::unique_ptr<BaseEnemy>& enemy) {
         return !enemy->GetIsAvile();
     });
+
+    // UI更新
+    enemyHud_->Update(enemies_, camera_);
 }
 
 void EnemyManager::UpdatePause()
@@ -87,9 +96,7 @@ void EnemyManager::Draw()
 
 void EnemyManager::SpriteDraw()
 {
-    for (auto& enemy : enemies_) {
-        enemy->SpriteDraw();
-    }
+    enemyHud_->Draw();
 }
 
 void EnemyManager::ReloadJson(const std::string& filePath)

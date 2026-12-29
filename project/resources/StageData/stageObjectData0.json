@@ -1,0 +1,46 @@
+{
+    "Object": [
+        {
+            "objectType": "ObjectCube",
+            "Scale": {
+                "x": 2.5,
+                "y": 7.5,
+                "z": 5.0
+            },
+            "pos": {
+                "x": 0.0,
+                "y": -0.0,
+                "z": 60.0
+            },
+            "spawn_z": 0.0
+        },
+         {
+            "objectType": "ObjectCube",
+            "Scale": {
+                "x": 2.5,
+                "y": 7.5,
+                "z": 5.0
+            },
+            "pos": {
+                "x": -7.5,
+                "y": -0.0,
+                "z": 120.0
+            },
+            "spawn_z": 10.0
+        },
+         {
+            "objectType": "ObjectCube",
+            "Scale": {
+                "x": 2.5,
+                "y": 7.5,
+                "z": 5.0
+            },
+            "pos": {
+                "x":  7.5,
+                "y": -0.0,
+                "z": 120.0
+            },
+            "spawn_z": 10.0
+        }
+    ]
+}

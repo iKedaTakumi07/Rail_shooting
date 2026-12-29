@@ -4,9 +4,17 @@
 #include <memory>
 
 namespace MyEngine {
+/**
+ * @brief スプライト描画の共通設定・リソースを管理するシングルトンクラス
+ *
+ * ルートシグネチャおよびグラフィックスパイプラインステートを生成・保持し、
+ * スプライト描画前の共通設定（PSO・ルートシグネチャ・プリミティブトポロジ）を行う。
+ */
 class SpriteCommon {
 public:
-    // コンストラクタに渡すための鍵
+    /**
+     * @brief SpriteCommonのコンストラクタ呼び出しをクラス内部に制限するための鍵クラス
+     */
     class ConstructorKey {
     private:
         ConstructorKey() = default;

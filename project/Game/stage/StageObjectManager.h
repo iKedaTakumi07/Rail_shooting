@@ -48,6 +48,11 @@ public:
     std::optional<MyEngine::Vector3> GetPositionById(uint32_t id, const std::string& className) const;
     BaseObject* GetObjectById(uint32_t id, const std::string& className = "") const;
 
+    const std::vector<StageObjectPopData>& GetPopDatas() const { return popDatas_; }
+    void ClearStageObjects() { stageObjects_.clear(); }
+    void DisableAutoSpawn(bool disable) { disableAutoSpawn_ = disable; }
+    void SpawnObject(const StageObjectPopData& data) { PopEnemyCheck(data); }
+
 private:
     void PopEnemyCheck(const StageObjectPopData& data);
 
@@ -77,6 +82,7 @@ private:
     const float kDespawnDistance = -50.0f; // 破棄する基準となるプレイヤーからの相対距離
 
     Player* player_ = nullptr; // ポインタ
+    bool disableAutoSpawn_ = false;
 
     std::unique_ptr<MyEngine::Model> grauondModel_;
     std::unique_ptr<MyEngine::Object3d> grauond3d_;

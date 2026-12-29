@@ -5,9 +5,17 @@
 namespace MyEngine {
 class Camera;
 
+/**
+ * @brief 3Dオブジェクト描画の共通設定・パイプラインを管理するシングルトンクラス
+ *
+ * 通常モデル・スキンモデル・Compute Shader・デバッグ用ライン描画それぞれの
+ * ルートシグネチャおよびパイプラインステートを生成・保持し、描画前の共通設定を行う。
+ */
 class Object3dCommon {
 public:
-    // コンストラクタに渡すための鍵
+    /**
+     * @brief Object3dCommonのコンストラクタ呼び出しをクラス内部に制限するための鍵クラス
+     */
     class ConstructorKey {
     private:
         ConstructorKey() = default;

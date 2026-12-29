@@ -5,6 +5,13 @@
 #include "../externals/imgui/imgui.h"
 #endif // USE_IMGUI
 
+/**
+ * @brief スプライト描画の共通設定・リソースを管理するシングルトンクラス
+ *
+ * ルートシグネチャおよびグラフィックスパイプラインステートを生成・保持し、
+ * スプライト描画前の共通設定（PSO・ルートシグネチャ・プリミティブトポロジ）を行う。
+ */
+
 namespace MyEngine {
 void Sprite::Initialize(const std::string& texturefilePath)
 {

@@ -32,7 +32,7 @@ void StageObjectManager::Initialize(const std::string& filePath, Player* player)
 void StageObjectManager::Update()
 {
 
-    if (player_) {
+    if (player_ && !disableAutoSpawn_) {
         Vector3 pos = player_->GetTranslate();
         while (currentSpawnIndex_ < popDatas_.size() && pos.z >= popDatas_[currentSpawnIndex_].spawn_Z) {
             PopEnemyCheck(popDatas_[currentSpawnIndex_]);

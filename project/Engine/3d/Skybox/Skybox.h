@@ -11,6 +11,12 @@ class SkyBoxCommon;
 class Camera;
 class WinApp;
 class TextureManager;
+/**
+ * @brief 3D空間の背景（スカイボックス）を描画するクラス
+ *
+ * 立方体メッシュの頂点・インデックスおよびマテリアル・座標変換行列リソースを管理し、
+ * カメラの回転のみを反映したビュー行列を用いて背景を描画する。
+ */
 class Skybox {
 public:
     // 初期化

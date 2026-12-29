@@ -265,23 +265,26 @@ void Player::HandleActiveCollision(Collider* other)
             return;
         }
 
-        hp_ -= other->GetDamage();
-
-        if (hp_ <= 0) {
-            ChangeState(std::make_unique<PlayerDeadState>());
-            return;
+        // チュートリアルでないなら、ダメージを入れる
+        if (!isTutorialMode_) {
+            hp_ -= other->GetDamage();
+            if (hp_ <= 0) {
+                ChangeState(std::make_unique<PlayerDeadState>());
+                return;
+            }
         }
 
         ChangeState(std::make_unique<PlayerInvincibleState>());
     } else if (other->GetCollisionGroup() == CollisionGroup::kStageObject) {
-        hp_ -= other->GetDamage();
-
-        if (hp_ <= 0) {
-
-            isSpeedChange_ = false;
-            speedChangeDir_ = 0;
-            ChangeState(std::make_unique<PlayerExplosionState>());
-            return;
+        // チュートリアルでないなら、ダメージを入れる
+        if (!isTutorialMode_) {
+            hp_ -= other->GetDamage();
+            if (hp_ <= 0) {
+                isSpeedChange_ = false;
+                speedChangeDir_ = 0;
+                ChangeState(std::make_unique<PlayerExplosionState>());
+                return;
+            }
         }
 
         ColliderUpdate(other);
@@ -938,7 +941,7 @@ void Player::ColliderUpdate(Collider* other)
             velocity_.y = 0.0f;
         }
 
-      float clampedX = std::clamp(localPos_.x, -moveLimitX_, moveLimitX_);
+        float clampedX = std::clamp(localPos_.x, -moveLimitX_, moveLimitX_);
         float clampedY = std::clamp(localPos_.y, -moveLimitY_, moveLimitY_);
 
         // 押し出し位置がレール範囲外なら
