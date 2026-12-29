@@ -58,6 +58,14 @@ void LaserBeamBullet::Update(float deltaTime)
         return;
     }
 
+    if (maxLifeTime_ > 0.0f) {
+        lifeTimer_ += deltaTime;
+        if (lifeTimer_ >= maxLifeTime_) {
+            isDead_ = true;
+            return;
+        }
+    }
+
     transform_.translate = {
         (fromPos_.x + toPos_.x) * 0.5f,
         (fromPos_.y + toPos_.y) * 0.5f,

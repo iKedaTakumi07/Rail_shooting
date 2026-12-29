@@ -13,13 +13,17 @@ class Sprite;
 class Model;
 }
 struct BossPart {
-    MyEngine::Vector3 muzzleOffset; // 弾発射位置オフセット
-    MyEngine::Vector3 aabbMinOffset; // 当たり判定 (AABB min) オフセット
-    MyEngine::Vector3 aabbMaxOffset; // 当たり判定 (AABB max) オフセット
-    int hp = 200; // 部位耐久力
-    bool isBroken = false;
-};
+    // 基準となるローカルオフセット
+    MyEngine::Vector3 baseLocalOffset = { 0.0f, 0.0f, 0.0f };
+    // 現在のワールド座標系
+    MyEngine::Transform transform = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
+    // 当たり判定の半サイズ
+    MyEngine::Vector3 halfSize = { 1.5f, 1.5f, 2.25f };
 
+    int hp = 200;
+    bool isBroken = false;
+    bool isDetached = false; // パンチ・画面端レーザーで本体から切り離し中か
+};
 class FourEyesBoss : public BaseBossEnemy {
 public:
     FourEyesBoss();
@@ -39,6 +43,14 @@ public:
     void SetBasePos(const MyEngine::Vector3& num) override { centerPos_ = num; } // 中心位置
     void SetHp(uint32_t num) override;
     void SetScore(uint32_t num) override { score_ = num; };
+
+    size_t GetPartCount() const { return parts_.size(); }
+    MyEngine::Vector3 GetPartWorldPos(size_t index) const { return parts_[index].transform.translate; }
+    MyEngine::Vector3 GetPartHomeWorldPos(size_t index) const { return GetPartMuzzleWorldPos(index); }
+    void SetPartDetached(size_t index, bool detached) { parts_[index].isDetached = detached; }
+    void SetPartWorldPos(size_t index, const MyEngine::Vector3& pos) { parts_[index].transform.translate = pos; }
+    void SetPartWorldRotate(size_t index, const MyEngine::Vector3& rot) { parts_[index].transform.rotate = rot; }
+    MyEngine::Vector3 GetPlayerWorldPos() const;
 
     float GetHpRate() const override { return static_cast<float>(currentHp_) / maxHp_; }
     int GetCurrentPhase() const override { return currentPhase_; }
@@ -69,6 +81,11 @@ public:
     void SetSpecialPosition(const MyEngine::Vector3& pos);
     void FireMinigunFromNextPart(size_t& partIndex);
 
+    bool AreAllPartsBroken() const;
+    void EnterCoreExposedPhase();
+    float GetCurrentAttackInterval();
+    void SpawnEdgeLaser(size_t partA, size_t partB, float duration);
+
 private:
     void FireFourWayBullets();
     void MoveUpdate();
@@ -82,10 +99,6 @@ private:
     MyEngine::Vector3 GetPartMuzzleWorldPos(size_t partIndex) const;
     void UpdateGunObjects();
     void UpdateGun();
-
-    bool AreAllPartsBroken() const;
-    void EnterCoreExposedPhase();
-    float GetCurrentAttackInterval();
 
 private:
     MyEngine::Camera* camera_ = nullptr; // カメラ(ポインタ)

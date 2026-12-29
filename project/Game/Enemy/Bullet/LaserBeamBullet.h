@@ -37,6 +37,11 @@ public:
     void SetIsDead(const bool num) { isDead_ = num; }
     void SetPlayerPos(const MyEngine::Vector3& pos) override { (void)pos; }
     void SetPositions(const MyEngine::Vector3& start, const MyEngine::Vector3& end);
+    void SetLifeTime(float seconds)
+    {
+        maxLifeTime_ = seconds;
+        lifeTimer_ = 0.0f;
+    }
 
 private:
     // 移動更新するならここに書く
@@ -47,6 +52,9 @@ private:
     MyEngine::Vector3 fromPos_ { };
     MyEngine::Vector3 toPos_ { };
     float laserRadius_ = 0.25f;
+
+    float lifeTimer_ = 0.0f;
+    float maxLifeTime_ = 0.0f;
 
     // 当たり判定
     float size_ = 0.5f; // OBBに移植後は知らん。
