@@ -14,6 +14,13 @@ class DirectXCommon;
 class SrvManager;
 class Camera;
 class WinApp;
+
+/**
+ * @brief GPUパーティクルの描画グループ情報を保持する構造体
+ *
+ * テクスチャ・ブレンドモード・メッシュ種別・カラー設定のほか、
+ * マテリアル/パーティクル/フリーリストの各GPUリソースとSRVインデックスを管理する。
+ */
 struct GPUParticleGroup {
     std::string name;
     std::string textureFilePath;
@@ -33,9 +40,17 @@ struct GPUParticleGroup {
     uint32_t maxParticles = 1024;
 };
 
+/**
+ * @brief Compute Shaderを用いてGPUパーティクルの初期化・射出・更新・描画を行うシングルトンクラス
+ *
+ * パーティクルグループとエミッターを管理し、各Compute/Graphicsパイプラインを通じて
+ * 大量パーティクルの並列処理とインスタンシング描画を行う。
+ */
 class GPUParticleManager {
 public:
-    // コンストラクタに渡すための鍵
+    /**
+     * @brief GPUParticleManagerのコンストラクタ呼び出しをクラス内部に制限するための鍵クラス
+     */
     class ConstructorKey {
     private:
         ConstructorKey() = default;

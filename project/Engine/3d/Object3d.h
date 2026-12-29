@@ -17,6 +17,12 @@ class WinApp;
 class Object3dCommon;
 class Camera;
 
+/**
+ * @brief 3Dオブジェクトの座標変換・モデル描画・アニメーションを管理するクラス
+ *
+ * ワールド変換行列・カメラデータの定数バッファを保持し、
+ * Modelを用いた描画およびAnimatorを用いたスケルタルアニメーション制御を行う。
+ */
 class Object3d {
 public:
     Matrix4x4 MakeIdentity4x4()

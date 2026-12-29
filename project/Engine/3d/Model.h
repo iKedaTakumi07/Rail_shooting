@@ -5,6 +5,12 @@
 namespace MyEngine {
 class ModelCommon;
 
+/**
+ * @brief 3Dモデルのメッシュ・マテリアルリソースおよび描画処理を管理するクラス
+ *
+ * 頂点・インデックス・マテリアル・スキニング情報の各バッファを保持し、
+ * 通常モデル描画・スキンモデル描画・Compute Shader用描画を行う。
+ */
 class Model {
 public:
     // 初期化

@@ -4,10 +4,20 @@
 #include <string>
 #include <wrl.h>
 namespace MyEngine {
+
+/**
+ * @brief シーン内の各種ライトとGPU定数バッファを管理するシングルトンクラス
+ *
+ * 平行光源・点光源（最大64個）・スポットライトのデータを保持・更新し、
+ * 描画時にシェーダーへ渡すGPU仮想アドレスを提供する。
+ */
 class LightManager {
 public:
     static constexpr size_t kMaxPointLights = 64;
 
+    /**
+     * @brief 複数の点光源データを定数バッファへまとめて転送するための構造体
+     */
     struct PointLightGroup {
         PointLight pointLights[kMaxPointLights];
         int32_t numPointLights;

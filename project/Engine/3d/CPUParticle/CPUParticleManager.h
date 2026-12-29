@@ -18,7 +18,12 @@ class Camera;
 class WinApp;
 
 // パーティクルのタイプ
-
+/**
+ * @brief パーティクル発生時の各種パラメータを保持する構造体
+ *
+ * スケール・回転・速度・開始色/終了色・寿命の最小値および最大値や、
+ * 無限寿命フラグを管理する。固定値設定用のセッターも備える。
+ */
 struct EmitterParam {
     // スケールの最小・最大
     Vector3 minScale = { 1.0f, 1.0f, 1.0f };
@@ -56,9 +61,17 @@ struct EmitterParam {
     void SetLifeTime(float lifeTime) { minLifeTime = maxLifeTime = lifeTime; }
 };
 
+/**
+ * @brief CPUベースでパーティクルを管理・更新・インスタンシング描画するシングルトンクラス
+ *
+ * グループ単位でメッシュ・マテリアル・テクスチャ・ブレンドモード・UVスクロールを管理し、
+ * パーティクルの発生、寿命・補間更新、および各ブレンドモードのパイプラインによる描画を行う。
+ */
 class CPUParticleManager {
 public:
-    // コンストラクタに渡すための鍵
+    /**
+     * @brief CPUParticleManagerのコンストラクタ呼び出しをクラス内部に制限するための鍵クラス
+     */
     class ConstructorKey {
     private:
         ConstructorKey() = default;
@@ -68,6 +81,12 @@ public:
     // passkeyを受け取るコンストラクタ
     explicit CPUParticleManager(ConstructorKey) { }
 
+    /**
+     * @brief 同一設定（メッシュ・テクスチャ・ブレンドモード）で描画するパーティクルグループ構造体
+     *
+     * パーティクルのリスト、マテリアル、インスタンシング用バッファ/SRV、
+     * メッシュデータ、およびUVスクロール状態を保持する。
+     */
     struct ParticleGroup {
         // 1. マテリアルデータ
         MaterialData material;

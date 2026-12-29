@@ -7,9 +7,17 @@
 namespace MyEngine {
 class Camera;
 
+/**
+ * @brief スカイボックス描画の共通設定・リソースを管理するシングルトンクラス
+ *
+ * ルートシグネチャおよびグラフィックスパイプラインステートを生成・保持し、
+ * スカイボックス描画前の共通設定（PSO・ルートシグネチャ・プリミティブトポロジ）を行う。
+ */
 class SkyBoxCommon {
 public:
-    // コンストラクタに渡すための鍵
+    /**
+     * @brief SkyBoxCommonのコンストラクタ呼び出しをクラス内部に制限するための鍵クラス
+     */
     class ConstructorKey {
     private:
         ConstructorKey() = default;

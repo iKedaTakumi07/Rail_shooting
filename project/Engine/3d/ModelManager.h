@@ -9,9 +9,16 @@ namespace MyEngine {
 class DirectXCommon;
 class ModelCommon;
 
+/**
+ * @brief 読み込んだ3Dモデル（Model）を一元管理・キャッシュするシングルトンクラス
+ *
+ * ファイルパスをキーとしてモデルを読み込み・保持し、検索機能を提供する。
+ */
 class ModelManager {
 public:
-    // コンストラクタに渡すための鍵
+    /**
+     * @brief ModelManagerのコンストラクタ呼び出しをクラス内部に制限するための鍵クラス
+     */
     class ConstructorKey {
     private:
         ConstructorKey() = default;
