@@ -125,7 +125,7 @@ private:
     MyEngine::Vector3 centerPos_ = { 0.0f }; // 中心位置
 
     int dameg_ = 5;
-    int score_ = 1;
+    int score_ = 50;
 
     // とどめフェーズ管理
     bool isCoreExposed_ = false;

@@ -88,10 +88,11 @@ public:
     bool ShouldMoveBody() const override { return true; }
 
 private:
-    enum class Phase { Aim,
-        Rush,
-        Return };
-    Phase phase_ = Phase::Aim;
+    enum class Phase { 
+        kAim,
+        kRush,
+        kReturn };
+    Phase phase_ = Phase::kAim;
     size_t targetPartIndex_ = 0;
     float timer_ = 0.0f;
     MyEngine::Vector3 startPos_ { };
@@ -107,11 +108,13 @@ public:
     bool ShouldMoveBody() const override { return true; }
 
 private:
-    enum class Phase { MoveToEdge,
-        Charge,
-        Fire,
-        Return };
-    Phase phase_ = Phase::MoveToEdge;
+    enum class Phase {
+        kMoveToEdge,
+        kCharge,
+        kFire,
+        kReturn
+    };
+    Phase phase_ = Phase::kMoveToEdge;
     size_t partA_ = 2; // 右パーツ等
     size_t partB_ = 3; // 左パーツ等
     float timer_ = 0.0f;

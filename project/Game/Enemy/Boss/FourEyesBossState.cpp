@@ -94,7 +94,7 @@ void BossCoreExposedState::Update(FourEyesBoss& boss, float deltaTime)
 
 void BossPunchAttackState::Enter(FourEyesBoss& boss)
 {
-    phase_ = Phase::Aim;
+    phase_ = Phase::kAim;
     timer_ = 0.0f;
     // ※ 壊れている部位も使用可能（例：0〜3を順番またはランダムで選択）
     targetPartIndex_ = 0;
@@ -110,15 +110,15 @@ void BossPunchAttackState::Update(FourEyesBoss& boss, float deltaTime)
     constexpr float kRushTime = 0.75f;
     constexpr float kReturnTime = 0.75f;
 
-    if (phase_ == Phase::Aim) {
+    if (phase_ == Phase::kAim) {
         // 溜め中にプレイヤーの最新座標へ照準を合わせる
         targetPos_ = boss.GetPlayerWorldPos();
         if (timer_ >= kAimTime) {
             timer_ = 0.0f;
             startPos_ = boss.GetPartWorldPos(targetPartIndex_);
-            phase_ = Phase::Rush;
+            phase_ = Phase::kRush;
         }
-    } else if (phase_ == Phase::Rush) {
+    } else if (phase_ == Phase::kRush) {
         float t = std::clamp(timer_ / kRushTime, 0.0f, 1.0f);
         Vector3 pos = {
             std::lerp(startPos_.x, targetPos_.x, t),
@@ -129,9 +129,9 @@ void BossPunchAttackState::Update(FourEyesBoss& boss, float deltaTime)
         if (t >= 1.0f) {
             timer_ = 0.0f;
             startPos_ = pos;
-            phase_ = Phase::Return;
+            phase_ = Phase::kReturn;
         }
-    } else if (phase_ == Phase::Return) {
+    } else if (phase_ == Phase::kReturn) {
         float t = std::clamp(timer_ / kReturnTime, 0.0f, 1.0f);
         Vector3 homePos = boss.GetPartHomeWorldPos(targetPartIndex_);
         Vector3 pos = {
@@ -153,7 +153,7 @@ void BossPunchAttackState::Exit(FourEyesBoss& boss)
 
 void BossEdgeLaserState::Enter(FourEyesBoss& boss)
 {
-    phase_ = Phase::MoveToEdge;
+    phase_ = Phase::kMoveToEdge;
     timer_ = 0.0f;
     partA_ = 2; // 右パーツ
     partB_ = 3; // 左パーツ
@@ -194,7 +194,7 @@ void BossEdgeLaserState::Update(FourEyesBoss& boss, float deltaTime)
         return { rotX, -rotY, 0.0f };
     };
 
-    if (phase_ == Phase::MoveToEdge) {
+    if (phase_ == Phase::kMoveToEdge) {
         float t = std::clamp(timer_ / kMoveTime, 0.0f, 1.0f);
         Vector3 posA = { std::lerp(startA_.x, edgeA_.x, t), std::lerp(startA_.y, edgeA_.y, t), std::lerp(startA_.z, edgeA_.z, t) };
         Vector3 posB = { std::lerp(startB_.x, edgeB_.x, t), std::lerp(startB_.y, edgeB_.y, t), std::lerp(startB_.z, edgeB_.z, t) };
@@ -207,9 +207,9 @@ void BossEdgeLaserState::Update(FourEyesBoss& boss, float deltaTime)
 
         if (t >= 1.0f) {
             timer_ = 0.0f;
-            phase_ = Phase::Charge;
+            phase_ = Phase::kCharge;
         }
-    } else if (phase_ == Phase::Charge) {
+    } else if (phase_ == Phase::kCharge) {
         Vector3 posA = boss.GetPartWorldPos(partA_);
         Vector3 posB = boss.GetPartWorldPos(partB_);
         boss.SetPartWorldRotate(partA_, calcLookAtRotate(posA, posB));
@@ -218,16 +218,16 @@ void BossEdgeLaserState::Update(FourEyesBoss& boss, float deltaTime)
         if (timer_ >= kChargeTime) {
             timer_ = 0.0f;
             boss.SpawnEdgeLaser(partA_, partB_, kFireTime);
-            phase_ = Phase::Fire;
+            phase_ = Phase::kFire;
         }
-    } else if (phase_ == Phase::Fire) {
+    } else if (phase_ == Phase::kFire) {
         if (timer_ >= kFireTime) {
             timer_ = 0.0f;
             startA_ = boss.GetPartWorldPos(partA_);
             startB_ = boss.GetPartWorldPos(partB_);
-            phase_ = Phase::Return;
+            phase_ = Phase::kReturn;
         }
-    } else if (phase_ == Phase::Return) {
+    } else if (phase_ == Phase::kReturn) {
         float t = std::clamp(timer_ / kReturnTime, 0.0f, 1.0f);
         Vector3 homeA = boss.GetPartHomeWorldPos(partA_);
         Vector3 homeB = boss.GetPartHomeWorldPos(partB_);
