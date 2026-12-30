@@ -104,6 +104,8 @@ std::vector<std::string> TextureLoader::GetTexturePaths(SceneAssetGroup group) c
             "resources/baseEnemy/FixedEnemy.png", // 固定砲台&現在全ての敵に適応中(ボスは本体に使用中)
             "resources/baseEnemy/bossEnemy.png",
             "resources/baseEnemy/bossEnemyBrokenGun.png",
+            "resources/baseEnemy/ArmBossMainBody.png",
+            "resources/baseEnemy/ArmBossArm.png",
             "resources/EnemyUI/bossHpBar.png",
             "resources/EnemyUI/bossHpTank.png",
             "resources/EnemyUI/WARNING.png",

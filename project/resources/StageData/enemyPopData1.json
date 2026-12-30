@@ -619,6 +619,17 @@
             "score": 5,
             "hp": 20,
             "MoveDirection": { "x": -3.0, "y": 0.0, "z": 0.0 }
+        },
+        {
+            "type": "ArmBoss",
+            "spawn_z": 2300.0,
+            "pos": {
+                "x": 0.0,
+                "y": 20.0,
+                "z": 2360.0
+            },
+            "UseBullet": "TargetBullet",
+            "hp": 300
         }
     ]
 }

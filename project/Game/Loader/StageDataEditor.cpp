@@ -279,7 +279,7 @@ void StageDataEditor::DrawEnemyEditor()
         if (ImGui::TreeNode(headerLabel.c_str())) {
             int activeWpIdx = -1;
             // 敵タイプの選択
-            const char* enemyTypes[] = { "FixedEnemy", "NormalMoveEnemy", "CircleMoveEnemy", "threeShotsEnemy", "FourEyesBoss", "LaserEnemy" };
+            const char* enemyTypes[] = { "FixedEnemy", "NormalMoveEnemy", "CircleMoveEnemy", "threeShotsEnemy", "FourEyesBoss", "LaserEnemy", "ArmBoss" };
             std::string currentType = item.value("type", "FixedEnemy");
             int currentTypeIdx = 0;
             for (int t = 0; t < IM_ARRAYSIZE(enemyTypes); ++t) {
@@ -293,8 +293,8 @@ void StageDataEditor::DrawEnemyEditor()
                 item["type"] = enemyTypes[currentTypeIdx];
                 currentType = enemyTypes[currentTypeIdx];
 
-                int prevDefaultScore = (prevType == "FourEyesBoss") ? 50 : 1;
-                int newDefaultScore = (currentType == "FourEyesBoss") ? 50 : 1;
+                int prevDefaultScore = (prevType == "FourEyesBoss" || prevType == "ArmBoss") ? 50 : 1;
+                int newDefaultScore = (currentType == "FourEyesBoss" || currentType == "ArmBoss") ? 50 : 1;
                 if (item.value("score", prevDefaultScore) == prevDefaultScore) {
                     item["score"] = newDefaultScore;
                 }
@@ -328,7 +328,7 @@ void StageDataEditor::DrawEnemyEditor()
             }
 
             // score
-            int defaultScore = (currentType == "FourEyesBoss") ? 50 : 1;
+            int defaultScore = (currentType == "FourEyesBoss" || currentType == "ArmBoss") ? 50 : 1;
             int score = item.contains("score") ? item.value("score", defaultScore) : item.value("Score", defaultScore);
             if (ImGui::InputInt("Score", &score)) {
                 item["score"] = (std::max)(0, score);

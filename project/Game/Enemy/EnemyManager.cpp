@@ -2,6 +2,7 @@
 
 #include "EnemyManager.h"
 #include "../UI/Game/HitUI.h"
+#include "Boss/ArmBoss.h"
 #include "Normal/CircleMoveEnemy.h"
 #include "Normal/FixedEnemy.h"
 #include "Normal/LaserEnemy.h"
@@ -242,6 +243,8 @@ void EnemyManager::PopEnemyCheck(const EnemyPopData& data)
         newEnemy = std::make_unique<FourEyesBoss>();
     } else if (data.enemyPopType == "LaserEnemy") {
         newEnemy = std::make_unique<LaserEnemy>();
+    } else if (data.enemyPopType == "ArmBoss") {
+        newEnemy = std::make_unique<ArmBoss>();
     } else {
         // 万が一のエラー対策
         newEnemy = std::make_unique<FixedEnemy>();
@@ -265,7 +268,7 @@ void EnemyManager::PopEnemyCheck(const EnemyPopData& data)
             newEnemy->SetUseBullet(0); // 0番をTargetBullet
         }
 
-        if (data.enemyPopType == "LaserEnemy") {
+        if (data.enemyPopType == "LaserEnemy" || data.enemyPopType == "ArmBoss") {
             Vector3 endPos = { data.popPosition.x + data.moveDirection.x, data.popPosition.y + data.moveDirection.y, data.popPosition.z + data.moveDirection.z };
             newEnemy->SetLastStopPos(endPos);
         }
