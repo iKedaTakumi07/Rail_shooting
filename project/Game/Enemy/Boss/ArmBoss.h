@@ -140,7 +140,7 @@ private:
     const float kAmplitudeX = 12.0f;
 
     int dameg_ = 5;
-    int score_ = 1;
+    int score_ = 50;
 
     // とどめ位置
     bool isCoreExposed_ = false;

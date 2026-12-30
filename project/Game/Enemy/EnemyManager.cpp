@@ -173,7 +173,7 @@ void EnemyManager::LoadJsonPopData()
                 popData.popPosition = { 0.0f, 0.0f, 40.0f };
             }
 
-            int defaultScore = (popData.enemyPopType == "FourEyesBoss") ? 50 : 1;
+            int defaultScore = (popData.enemyPopType == "FourEyesBoss"|| popData.enemyPopType == "ArmBoss") ? 50 : 1;
             popData.score = enemyData.value("score", defaultScore);
 
             popData.useBullet = enemyData.value("UseBullet", "TargetBullet");
