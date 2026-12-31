@@ -22,61 +22,89 @@ public:
         friend class CameraManager;
     };
 
+    // --- コンストラクタ / シングルトン管理 ---
+    /// <summary>
+    /// passkeyを受け取るコンストラクタ
+    /// </summary>
     explicit CameraManager(ConstructorKey) { }
-
-    static CameraManager* GetInstance();
 
     CameraManager(const CameraManager&) = delete;
     CameraManager& operator=(const CameraManager&) = delete;
 
-public:
     /// <summary>
-    /// カメラ新規作成
+    /// シングルトンインスタンスを取得する
     /// </summary>
-    /// <param name="name">名前("重複不可")</param>
-    /// <returns></returns>
-    Camera* CreateCamera(const std::string& name);
+    /// <returns>CameraManagerのインスタンス</returns>
+    static CameraManager* GetInstance();
 
+    // --- ライフサイクル ---
     /// <summary>
-    /// 既存のカメラを登録(多分使う気がしない)
-    /// </summary>
-    void AddCamera(const std::string& name, std::unique_ptr<Camera> camera);
-
-    /// <summary>
-    /// 名前からカメラを取得
-    /// </summary>
-    Camera* GetCamera(const std::string& name) const;
-
-    /// <summary>
-    /// アクティブなカメラを切り替える（Object3dCommonなどのを全て変更）
-    /// </summary>
-    /// <param name="name">切り替えるカメラの名前</param>
-    void SetActiveCamera(const std::string& name);
-
-    /// <summary>
-    /// 更新
+    /// アクティブなカメラの行列を更新する
     /// </summary>
     void Update();
 
     /// <summary>
-    /// 登録されているカメラを全削除
+    /// 登録されている全てのカメラを削除する
     /// </summary>
     void Clear();
 
-    // get
-    Camera* GetActiveCamera() const { return activeCamera_; } // カメラのポインタ
-    const std::string& GetActiveCameraName() const { return activeCameraName_; } // カメラの名前
+    // --- カメラ管理 ---
+    /// <summary>
+    /// 新しいカメラを作成して名前付きで登録する
+    /// </summary>
+    /// <param name="name">カメラ名（重複不可）</param>
+    /// <returns>作成したカメラへのポインタ</returns>
+    Camera* CreateCamera(const std::string& name);
+
+    /// <summary>
+    /// 既存のカメラインスタンスを名前付きで登録する
+    /// </summary>
+    /// <param name="name">カメラ名</param>
+    /// <param name="camera">登録するカメラの所有権</param>
+    void AddCamera(const std::string& name, std::unique_ptr<Camera> camera);
+
+    // --- Getter ---
+    /// <summary>
+    /// 名前からカメラを取得する
+    /// </summary>
+    /// <param name="name">取得するカメラ名</param>
+    /// <returns>該当カメラへのポインタ（未登録時は nullptr）</returns>
+    Camera* GetCamera(const std::string& name) const;
+
+    /// <summary>
+    /// 現在アクティブなカメラを取得する
+    /// </summary>
+    /// <returns>アクティブカメラへのポインタ</returns>
+    Camera* GetActiveCamera() const { return activeCamera_; }
+
+    /// <summary>
+    /// 現在アクティブなカメラの名前を取得する
+    /// </summary>
+    /// <returns>アクティブカメラ名</returns>
+    const std::string& GetActiveCameraName() const { return activeCameraName_; }
+
+    // --- Setter ---
+    /// <summary>
+    /// アクティブなカメラを切り替え、各描画システムへ反映する
+    /// </summary>
+    /// <param name="name">切り替えるカメラ名</param>
+    void SetActiveCamera(const std::string& name);
 
 private:
-    ~CameraManager() = default;
-
     friend struct std::default_delete<CameraManager>;
 
+    /// <summary>
+    /// デストラクタ
+    /// </summary>
+    ~CameraManager() = default;
+
 private:
+    // --- シングルトン ---
     static std::unique_ptr<CameraManager> instance_;
 
-    std::unordered_map<std::string, std::unique_ptr<Camera>> cameras_; // 登録したカメラたち
-    Camera* activeCamera_ = nullptr; // 現在使用されているカメラ
-    std::string activeCameraName_ = ""; // 現在使用されているカメラ(名前)
+    // --- カメラ管理データ ---
+    std::unordered_map<std::string, std::unique_ptr<Camera>> cameras_;
+    Camera* activeCamera_ = nullptr;
+    std::string activeCameraName_ = "";
 };
 }

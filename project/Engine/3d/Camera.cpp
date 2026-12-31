@@ -18,12 +18,15 @@ Camera::Camera()
 
 void Camera::Update()
 {
+    // ワールド行列およびビュー行列を再計算
     worldMatrix_ = MakeAffineMatrix(transform_.scale, transform_.rotate, transform_.translate);
     viewMatrix_ = Inverse(worldMatrix_);
 
+    // プロジェクション行列およびその逆行列を再計算
     projectionMatrix_ = MakePrespectiveFovMatrix(horizontalFov_, aspectRatio_, nearClip_, farClip_);
     projectionInverseMatrix_ = Inverse(projectionMatrix_);
 
+    // ビュープロジェクション行列を合成
     viewProjectionMatrix_ = Multiply(viewMatrix_, projectionMatrix_);
 }
 }
