@@ -7,89 +7,78 @@ namespace MyEngine {
 void Model::Initialize(const std::string& directorypath, const std::string& filename)
 {
     modelCommon_ = ModelCommon::GetInstance();
-
     modelData_ = Object3d::LoadObjFile(directorypath, filename);
 
-    // 頂点データ初期化
+    // 各種GPUリソースを初期化
     VertexResourceInitialize();
     IndexResourceInitialize();
     MaterialResourceInitialize();
-    SkinningInformationResourceInitialize(); // CS用
+    SkinningInformationResourceInitialize();
 }
 
 void Model::Draw()
 {
-    modelCommon_->GetDxCommon()->GetCommandList()->IASetVertexBuffers(0, 1, &vertexBufferView_);
+    auto* commandList = modelCommon_->GetDxCommon()->GetCommandList();
 
-    modelCommon_->GetDxCommon()->GetCommandList()->IASetIndexBuffer(&indexBufferView_);
+    // 頂点・インデックスバッファおよびマテリアル・テクスチャを設定
+    commandList->IASetVertexBuffers(0, 1, &vertexBufferView_);
+    commandList->IASetIndexBuffer(&indexBufferView_);
+    commandList->SetGraphicsRootConstantBufferView(0, materialResource_->GetGPUVirtualAddress());
+    commandList->SetGraphicsRootDescriptorTable(2, TextureManager::GetInstance()->GetSrvHandelGPU(modelData_.material.textureFilePath));
 
-    modelCommon_->GetDxCommon()->GetCommandList()->SetGraphicsRootConstantBufferView(0, materialResource_->GetGPUVirtualAddress());
-    modelCommon_->GetDxCommon()->GetCommandList()->SetGraphicsRootDescriptorTable(2, TextureManager::GetInstance()->GetSrvHandelGPU(modelData_.material.textureFilePath));
-
+    // 環境マップテクスチャを設定（未設定時はダミーテクスチャを使用）
     if (!texturefilePath_.empty()) {
-        modelCommon_->GetDxCommon()->GetCommandList()->SetGraphicsRootDescriptorTable(7, TextureManager::GetInstance()->GetSrvHandelGPU(texturefilePath_));
+        commandList->SetGraphicsRootDescriptorTable(7, TextureManager::GetInstance()->GetSrvHandelGPU(texturefilePath_));
     } else {
-        // Skyboxがない場合は、既にロードされている適当なテクスチャをダミーとしてバインドしてエラーを防ぐ
-        modelCommon_->GetDxCommon()->GetCommandList()->SetGraphicsRootDescriptorTable(7, TextureManager::GetInstance()->GetSrvHandelGPU("resources/rostock_laage_airport_4k.dds"));
+        commandList->SetGraphicsRootDescriptorTable(7, TextureManager::GetInstance()->GetSrvHandelGPU("resources/rostock_laage_airport_4k.dds"));
     }
 
-    modelCommon_->GetDxCommon()->GetCommandList()->DrawIndexedInstanced(UINT(modelData_.indices.size()), 1, 0, 0, 0);
+    commandList->DrawIndexedInstanced(UINT(modelData_.indices.size()), 1, 0, 0, 0);
 }
 
 void Model::Draw(const SkinCluster& skinCluster)
 {
-    modelCommon_->GetDxCommon()->GetCommandList()->IASetVertexBuffers(0, 1, &skinCluster.outputVerticesBufferView);
+    auto* commandList = modelCommon_->GetDxCommon()->GetCommandList();
 
-    modelCommon_->GetDxCommon()->GetCommandList()->IASetIndexBuffer(&indexBufferView_);
+    // スキニング済み出力頂点バッファおよびインデックス・マテリアルを設定
+    commandList->IASetVertexBuffers(0, 1, &skinCluster.outputVerticesBufferView);
+    commandList->IASetIndexBuffer(&indexBufferView_);
+    commandList->SetGraphicsRootConstantBufferView(0, materialResource_->GetGPUVirtualAddress());
+    commandList->SetGraphicsRootDescriptorTable(2, TextureManager::GetInstance()->GetSrvHandelGPU(modelData_.material.textureFilePath));
 
-    modelCommon_->GetDxCommon()->GetCommandList()->SetGraphicsRootConstantBufferView(0, materialResource_->GetGPUVirtualAddress());
-    modelCommon_->GetDxCommon()->GetCommandList()->SetGraphicsRootDescriptorTable(2, TextureManager::GetInstance()->GetSrvHandelGPU(modelData_.material.textureFilePath));
-
+    // 環境マップテクスチャを設定（未設定時はダミーテクスチャを使用）
     if (!texturefilePath_.empty()) {
-        modelCommon_->GetDxCommon()->GetCommandList()->SetGraphicsRootDescriptorTable(7, TextureManager::GetInstance()->GetSrvHandelGPU(texturefilePath_));
+        commandList->SetGraphicsRootDescriptorTable(7, TextureManager::GetInstance()->GetSrvHandelGPU(texturefilePath_));
     } else {
-        // Skyboxがない場合は、既にロードされている適当なテクスチャをダミーとしてバインドしてエラーを防ぐ
-        modelCommon_->GetDxCommon()->GetCommandList()->SetGraphicsRootDescriptorTable(7, TextureManager::GetInstance()->GetSrvHandelGPU("resources/rostock_laage_airport_4k.dds"));
+        commandList->SetGraphicsRootDescriptorTable(7, TextureManager::GetInstance()->GetSrvHandelGPU("resources/rostock_laage_airport_4k.dds"));
     }
 
-    modelCommon_->GetDxCommon()->GetCommandList()->DrawIndexedInstanced(UINT(modelData_.indices.size()), 1, 0, 0, 0);
+    commandList->DrawIndexedInstanced(UINT(modelData_.indices.size()), 1, 0, 0, 0);
 }
 
 void Model::CSDraw(const SkinCluster& skinCluster)
 {
-    auto cmdList = modelCommon_->GetDxCommon()->GetCommandList();
+    auto* cmdList = modelCommon_->GetDxCommon()->GetCommandList();
 
-    // b0
+    // Compute Shader用のCBV/SRV/UAVを設定（b0, t0, t1, t2, u0）
     cmdList->SetComputeRootConstantBufferView(0, skinningInformationResource_->GetGPUVirtualAddress());
-
-    // t0
     cmdList->SetComputeRootShaderResourceView(1, skinCluster.paletteResource->GetGPUVirtualAddress());
-
-    // t1
     cmdList->SetComputeRootShaderResourceView(2, vertexResource_->GetGPUVirtualAddress());
-
-    // t2
     cmdList->SetComputeRootShaderResourceView(3, skinCluster.influenceResource->GetGPUVirtualAddress());
-
-    // u0
     cmdList->SetComputeRootUnorderedAccessView(4, skinCluster.outputVerticesResource->GetGPUVirtualAddress());
 
-    // 2. コンピュートシェーダーを実行 (スレッドグループ数を計算)
-    // HLSL側が [numthreads(1024, 1, 1)] なので、1024で割る（切り上げ処理）
+    // スレッドグループ数（1グループ1024スレッド、切り上げ）を算出してディスパッチ
     uint32_t numVertices = static_cast<uint32_t>(modelData_.vertices.size());
     uint32_t groupCount = (numVertices + 1023) / 1024;
-
     cmdList->Dispatch(groupCount, 1, 1);
 }
 
 void Model::VertexResourceInitialize()
 {
+    // 頂点バッファリソースおよびビューを生成して頂点データを転送
     vertexResource_ = modelCommon_->GetDxCommon()->CreateBufferResource(sizeof(VertexData) * modelData_.vertices.size());
-    // リソースの先端のアドレスから使う
     vertexBufferView_.BufferLocation = vertexResource_->GetGPUVirtualAddress();
-    // 使用するサイズ
     vertexBufferView_.SizeInBytes = UINT(sizeof(VertexData) * modelData_.vertices.size());
-    // 1ツ当たりのサイズ
     vertexBufferView_.StrideInBytes = sizeof(VertexData);
 
     vertexResource_->Map(0, nullptr, reinterpret_cast<void**>(&vertexData_));
@@ -100,29 +89,23 @@ void Model::IndexResourceInitialize()
 {
     size_t sizeInBytes = sizeof(uint32_t) * modelData_.indices.size();
 
-    // バッファリソースの作成
+    // インデックスバッファリソースおよびビューを生成してデータを転送
     indexResource_ = modelCommon_->GetDxCommon()->CreateBufferResource(sizeInBytes);
-
-    // インデックスバッファビュー
     indexBufferView_.BufferLocation = indexResource_->GetGPUVirtualAddress();
     indexBufferView_.SizeInBytes = UINT(sizeInBytes);
     indexBufferView_.Format = DXGI_FORMAT_R32_UINT;
 
-    // GPUマッピング
     indexResource_->Map(0, nullptr, reinterpret_cast<void**>(&indexData_));
     std::memcpy(indexData_, modelData_.indices.data(), sizeInBytes);
-
     indexResource_->Unmap(0, nullptr);
 }
 
 void Model::MaterialResourceInitialize()
 {
-    // model用のマテリアルリソースを作る
+    // マテリアル用定数バッファを生成して初期値を書き込み
     materialResource_ = modelCommon_->GetDxCommon()->CreateBufferResource(sizeof(Material));
-    // mapして書き込み
     materialResource_->Map(0, nullptr, reinterpret_cast<void**>(&materialData_));
 
-    // 今回は白を書き込んでみる
     materialData_->color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
     materialData_->enableEnvironmentMap = false;
     materialData_->shininess = 20.0f;
@@ -132,13 +115,11 @@ void Model::MaterialResourceInitialize()
 
 void Model::SkinningInformationResourceInitialize()
 {
+    // スキニングCompute Shader用の頂点数バッファを生成して書き込み
     skinningInformationResource_ = modelCommon_->GetDxCommon()->CreateBufferResource(sizeof(uint32_t));
-
     uint32_t* mappedData = nullptr;
     skinningInformationResource_->Map(0, nullptr, reinterpret_cast<void**>(&mappedData));
-
     *mappedData = static_cast<uint32_t>(modelData_.vertices.size());
-
     skinningInformationResource_->Unmap(0, nullptr);
 }
 }

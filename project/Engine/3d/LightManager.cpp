@@ -3,6 +3,8 @@
 #include "LightManager.h"
 #include "../base/Math.h"
 #include "Object3dCommon.h"
+#include <algorithm>
+#include <cmath>
 #include <numbers>
 #ifdef USE_IMGUI
 #include "../externals/imgui/imgui.h"
@@ -17,6 +19,7 @@ LightManager* LightManager::GetInstance()
 
 void LightManager::Initialize()
 {
+    // 各ライトの定数バッファを初期化
     DirectionalLightInitialize();
     PointLightInitialize();
     SpotLightInitialize();
@@ -24,9 +27,10 @@ void LightManager::Initialize()
 
 void LightManager::Update()
 {
-    // 正規化など更新系はここに記述
+    // 平行光源の方向ベクトルを正規化
     directionalLightData_->direction = Normalize(directionalLightData_->direction);
 
+    // 登録済み点光源のうち上限数までをGPUバッファへコピー
     size_t count = std::min(activePointLights_.size(), kMaxPointLights);
     pointLightData_->numPointLights = static_cast<int32_t>(count);
 
@@ -43,7 +47,8 @@ void LightManager::DrawImGui()
 {
 #ifdef USE_IMGUI
     ImGui::Begin("Light Control");
-    // --- Directional Light ---
+
+    // 平行光源の編集UI
     if (ImGui::CollapsingHeader("Directional Light")) {
         ImGui::Indent();
         ImGui::SliderFloat3("direction##Directional", &directionalLightData_->direction.x, -1.0f, 1.0f);
@@ -56,7 +61,7 @@ void LightManager::DrawImGui()
         ImGui::Unindent();
     }
 
-    // --- Point Light(list化中) ---
+    // 点光源リストの編集UI
     if (ImGui::CollapsingHeader("Point Light (Active List)")) {
         ImGui::Indent();
         ImGui::Text("Active Lights: %d / %zu", pointLightData_->numPointLights, kMaxPointLights);
@@ -73,7 +78,7 @@ void LightManager::DrawImGui()
         ImGui::Unindent();
     }
 
-    // --- Spot Light ---
+    // スポットライトの編集UI
     if (ImGui::CollapsingHeader("Spot Light")) {
         ImGui::Indent();
         ImGui::ColorEdit4("color##Spot", &(spotLightData_->color).x);
@@ -90,15 +95,18 @@ void LightManager::DrawImGui()
         }
         ImGui::Unindent();
     }
+
     ImGui::End();
 #endif
 }
 
 void LightManager::RegisterPointLight(PointLight* light)
 {
-    if (!light)
+    if (!light) {
         return;
-    // 重複登録防止
+    }
+
+    // 重複登録を防いでリストに追加
     auto it = std::find(activePointLights_.begin(), activePointLights_.end(), light);
     if (it == activePointLights_.end()) {
         activePointLights_.push_back(light);
@@ -107,8 +115,11 @@ void LightManager::RegisterPointLight(PointLight* light)
 
 void LightManager::UnregisterPointLight(PointLight* light)
 {
-    if (!light)
+    if (!light) {
         return;
+    }
+
+    // 該当ポインタを検索して削除
     auto it = std::find(activePointLights_.begin(), activePointLights_.end(), light);
     if (it != activePointLights_.end()) {
         activePointLights_.erase(it);
@@ -119,10 +130,9 @@ void LightManager::DirectionalLightInitialize()
 {
     auto dxCommon = Object3dCommon::GetInstance()->GetDxCommon();
 
+    // 定数バッファを作成してマップし初期値を設定
     directionalLightResource_ = dxCommon->CreateBufferResource(sizeof(DirectionalLight));
-    // アドレスを取得
     directionalLightResource_->Map(0, nullptr, reinterpret_cast<void**>(&directionalLightData_));
-    // 書き込み
     directionalLightData_->color = { 1.0f, 1.0f, 1.0f, 1.0f };
     directionalLightData_->direction = { 0.0f, -1.0f, 0.0f };
     directionalLightData_->intensity = 1.0f;
@@ -132,9 +142,10 @@ void LightManager::DirectionalLightInitialize()
 void LightManager::PointLightInitialize()
 {
     auto dxCommon = Object3dCommon::GetInstance()->GetDxCommon();
+
+    // 点光源グループ用定数バッファを作成して全スロットを非アクティブで初期化
     pointLightResource_ = dxCommon->CreateBufferResource(sizeof(PointLightGroup));
     pointLightResource_->Map(0, nullptr, reinterpret_cast<void**>(&pointLightData_));
-
     pointLightData_->numPointLights = 0;
     for (size_t i = 0; i < kMaxPointLights; ++i) {
         pointLightData_->pointLights[i].active = 0;
@@ -144,11 +155,10 @@ void LightManager::PointLightInitialize()
 void LightManager::SpotLightInitialize()
 {
     auto dxCommon = Object3dCommon::GetInstance()->GetDxCommon();
-    spotLightResource_ = dxCommon->CreateBufferResource(sizeof(SpotLight));
 
-    // mapして書き込み
+    // 定数バッファを作成してマップし初期値を設定
+    spotLightResource_ = dxCommon->CreateBufferResource(sizeof(SpotLight));
     spotLightResource_->Map(0, nullptr, reinterpret_cast<void**>(&spotLightData_));
-    // 今回は白を書き込んでみる
     spotLightData_->color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
     spotLightData_->position = Vector3(0.0f, 2.0f, 0.0f);
     spotLightData_->distance = 1.0f;

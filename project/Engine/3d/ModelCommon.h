@@ -18,24 +18,45 @@ public:
         friend class ModelCommon;
     };
 
-    // passkeyを受け取るコンストラクタ
+    // --- コンストラクタ / シングルトン管理 ---
+    /// <summary>
+    /// passkeyを受け取るコンストラクタ
+    /// </summary>
     explicit ModelCommon(ConstructorKey) { }
-
-    // Singleton 取得
-    static ModelCommon* GetInstance();
-
-    void Initialize(DirectXCommon* dxCommon);
 
     ModelCommon(const ModelCommon&) = delete;
     ModelCommon& operator=(const ModelCommon&) = delete;
+
+    /// <summary>
+    /// シングルトンインスタンスを取得する
+    /// </summary>
+    /// <returns>ModelCommonのインスタンス</returns>
+    static ModelCommon* GetInstance();
+
+    // --- ライフサイクル ---
+    /// <summary>
+    /// 共通利用するDirectXCommonへの参照を設定して初期化する
+    /// </summary>
+    /// <param name="dxCommon">DirectXCommonへのポインタ</param>
+    void Initialize(DirectXCommon* dxCommon);
+
+    // --- Getter ---
+    /// <summary>
+    /// 保持しているDirectXCommonを取得する
+    /// </summary>
+    /// <returns>DirectXCommonへのポインタ</returns>
     DirectXCommon* GetDxCommon() const { return dxCommon_; }
 
 private:
-    ~ModelCommon() = default;
-
     friend struct std::default_delete<ModelCommon>;
 
+    /// <summary>
+    /// デストラクタ
+    /// </summary>
+    ~ModelCommon() = default;
+
 private:
+    // --- 外部システム参照 ---
     DirectXCommon* dxCommon_ = nullptr;
 };
 }

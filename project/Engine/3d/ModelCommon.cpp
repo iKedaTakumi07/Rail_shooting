@@ -10,6 +10,7 @@ ModelCommon* ModelCommon::GetInstance()
 
 void ModelCommon::Initialize(DirectXCommon* dxCommon)
 {
+    // 共通利用するDirectXCommonのポインタを保持
     dxCommon_ = dxCommon;
 }
 }
