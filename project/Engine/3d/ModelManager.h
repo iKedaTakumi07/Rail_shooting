@@ -1,9 +1,8 @@
 #pragma once
+#include "Model.h"
 #include <map>
 #include <memory>
 #include <string>
-
-#include "Model.h"
 
 namespace MyEngine {
 class DirectXCommon;
@@ -25,45 +24,64 @@ public:
         friend class ModelManager;
     };
 
-    // passkeyを受け取るコンストラクタ
+    // --- コンストラクタ / シングルトン管理 ---
+    /// <summary>
+    /// passkeyを受け取るコンストラクタ
+    /// </summary>
     explicit ModelManager(ConstructorKey) { }
-
-    /// <summary>
-    /// モデルファイルの読み込み
-    /// </summary>
-    /// <param name="filePath">モデルファイルのパス</param>
-    void LoadModel(const std::string& filePath);
-
-    /// <summary>
-    /// モデルの検索
-    /// </summary>
-    /// <param name="filePath">モデルファイルのパス</param>
-    /// <returns></returns>
-    Model* FindModel(const std::string& filePath);
-
-    // シングルトンインスタンスの取得
-    static ModelManager* GetInstance();
-    // 終了
-    void Finalize();
-
-    // 初期化
-    void Initialize(DirectXCommon* dxCommon);
 
     ModelManager(const ModelManager&) = delete;
     ModelManager& operator=(const ModelManager&) = delete;
 
-private:
-    // ModelManager() = default;
-    ~ModelManager() = default;
+    /// <summary>
+    /// シングルトンインスタンスを取得する
+    /// </summary>
+    /// <returns>ModelManagerのインスタンス</returns>
+    static ModelManager* GetInstance();
 
+    // --- ライフサイクル ---
+    /// <summary>
+    /// モデル管理を初期化し、ModelCommonへDirectXCommonを渡す
+    /// </summary>
+    /// <param name="dxCommon">DirectXCommonへのポインタ</param>
+    void Initialize(DirectXCommon* dxCommon);
+
+    /// <summary>
+    /// 保持している全モデルを解放して終了処理を行う
+    /// </summary>
+    void Finalize();
+
+    // --- モデル管理 ---
+    /// <summary>
+    /// モデルファイルを読み込んでキャッシュに登録する
+    /// </summary>
+    /// <param name="filePath">モデルファイルのパス（resources配下）</param>
+    void LoadModel(const std::string& filePath);
+
+    /// <summary>
+    /// キャッシュからモデルを検索する
+    /// </summary>
+    /// <param name="filePath">モデルファイルのパス</param>
+    /// <returns>見つかったモデルへのポインタ（未登録時は nullptr）</returns>
+    Model* FindModel(const std::string& filePath);
+
+private:
     friend struct std::default_delete<ModelManager>;
 
-private:
-    // モデルデータ
-    std::map<std::string, std::unique_ptr<Model>> models_;
-    ModelCommon* modelCommon_ = nullptr;
+    /// <summary>
+    /// デストラクタ
+    /// </summary>
+    ~ModelManager() = default;
 
+private:
+    // --- シングルトン ---
     static std::unique_ptr<ModelManager> instance_;
     static bool finalized_;
+
+    // --- 外部システム参照 ---
+    ModelCommon* modelCommon_ = nullptr;
+
+    // --- モデルデータコンテナ ---
+    std::map<std::string, std::unique_ptr<Model>> models_;
 };
 }
