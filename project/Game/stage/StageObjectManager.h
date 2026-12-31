@@ -70,7 +70,7 @@ private:
 
     uint32_t nextObjectId_ = 1; // オブジェクトのIDカウンター
 
-    MyEngine::Vector3 center_ { 0.0f, -7.5f, 0.0f }; // 地面高さ
+    MyEngine::Vector3 center_ { 0.0f, -10.0f, 0.0f }; // 地面高さ
     MyEngine::Vector3 size_ { 500.0f, 1.0f, 200.0f };
 
     MyEngine::Transform grauondtransform_ = { { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } }; // 座標
