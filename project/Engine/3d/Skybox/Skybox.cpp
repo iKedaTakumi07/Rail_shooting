@@ -7,10 +7,9 @@ namespace MyEngine {
 void Skybox::Initialize(const std::string& texturefilePath)
 {
     skyBoxCommon_ = SkyBoxCommon::GetInstance();
-
     texturefilePath_ = texturefilePath;
 
-    // 頂点データ
+    // 各種GPUリソースを初期化
     VertexResourceInitialize();
     MaterialResourceInitialize();
     TransMatrixResourceInitialize();
@@ -18,65 +17,57 @@ void Skybox::Initialize(const std::string& texturefilePath)
 
 void Skybox::Update()
 {
+    // ワールド行列を単位行列で設定
     MyEngine::Matrix4x4 worldMatrix = MakeIdentity4x4();
 
-    // 2. View行列（カメラの回転だけを反映し、平行移動を無効化する）
+    // ビュー行列から平行移動成分を無効化し、カメラの回転のみを反映
     MyEngine::Matrix4x4 viewMatrix = camera_->GetViewMatrix();
-    viewMatrix.m[3][0] = 0.0f; // X移動をリセット
-    viewMatrix.m[3][1] = 0.0f; // Y移動をリセット
-    viewMatrix.m[3][2] = 0.0f; // Z移動をリセット
+    viewMatrix.m[3][0] = 0.0f;
+    viewMatrix.m[3][1] = 0.0f;
+    viewMatrix.m[3][2] = 0.0f;
 
-    // 3. Projection行列（遠近投影行列を使用）
+    // 遠近投影行列を取得してWVP行列を合成・転送
     MyEngine::Matrix4x4 projectionMatrix = camera_->GetProjectionMatrix();
-
-    // 合成：WVP
     transformationMatrixData_->WVP = Multiply(worldMatrix, Multiply(viewMatrix, projectionMatrix));
     transformationMatrixData_->world = worldMatrix;
 }
 
 void Skybox::Draw()
 {
-    // skyBoxの描画
-    // VertexBufferView
-    SkyBoxCommon::GetInstance()->GetDxCommon()->GetCommandList()->IASetVertexBuffers(0, 1, &vertexBufferView_);
-    // IndexBufferView
-    SkyBoxCommon::GetInstance()->GetDxCommon()->GetCommandList()->IASetIndexBuffer(&indexBufferView_);
+    auto* commandList = SkyBoxCommon::GetInstance()->GetDxCommon()->GetCommandList();
 
-    // マテリアルCBufferの場所を設定
-    SkyBoxCommon::GetInstance()->GetDxCommon()->GetCommandList()->SetGraphicsRootConstantBufferView(0, materialResource_->GetGPUVirtualAddress());
-    // wvp用のCBufferの場所を設定
-    SkyBoxCommon::GetInstance()->GetDxCommon()->GetCommandList()->SetGraphicsRootConstantBufferView(1, transformationMatrixResource_->GetGPUVirtualAddress());
+    // 頂点バッファビューおよびインデックスバッファビューを設定
+    commandList->IASetVertexBuffers(0, 1, &vertexBufferView_);
+    commandList->IASetIndexBuffer(&indexBufferView_);
 
-    SkyBoxCommon::GetInstance()->GetDxCommon()->GetCommandList()->SetGraphicsRootDescriptorTable(2, TextureManager::GetInstance()->GetSrvHandelGPU(texturefilePath_));
+    // マテリアル・WVP用の定数バッファとキューブマップSRVを設定
+    commandList->SetGraphicsRootConstantBufferView(0, materialResource_->GetGPUVirtualAddress());
+    commandList->SetGraphicsRootConstantBufferView(1, transformationMatrixResource_->GetGPUVirtualAddress());
+    commandList->SetGraphicsRootDescriptorTable(2, TextureManager::GetInstance()->GetSrvHandelGPU(texturefilePath_));
 
-    // 描画
-    SkyBoxCommon::GetInstance()->GetDxCommon()->GetCommandList()->DrawIndexedInstanced(36, 1, 0, 0, 0);
+    // インデックス付き描画を実行（6面 × 2三角形 × 3頂点 = 36）
+    commandList->DrawIndexedInstanced(36, 1, 0, 0, 0);
 }
 
 void Skybox::VertexResourceInitialize()
 {
-    vertexResource_ = SkyBoxCommon::GetInstance()->GetDxCommon()->CreateBufferResource(sizeof(SkyboxVertexData) * 24);
-    // リソースの先端のアドレスから使う
-    vertexBufferView_.BufferLocation = vertexResource_->GetGPUVirtualAddress();
-    // 使用するサイズ
-    vertexBufferView_.SizeInBytes = sizeof(SkyboxVertexData) * 24;
-    // 1ツ当たりのサイズ
-    vertexBufferView_.StrideInBytes = sizeof(SkyboxVertexData);
+    auto* dxCommon = SkyBoxCommon::GetInstance()->GetDxCommon();
 
+    // 頂点バッファリソースおよびビューを生成（6面 × 4頂点 = 24）
+    vertexResource_ = dxCommon->CreateBufferResource(sizeof(SkyboxVertexData) * 24);
+    vertexBufferView_.BufferLocation = vertexResource_->GetGPUVirtualAddress();
+    vertexBufferView_.SizeInBytes = sizeof(SkyboxVertexData) * 24;
+    vertexBufferView_.StrideInBytes = sizeof(SkyboxVertexData);
     vertexResource_->Map(0, nullptr, reinterpret_cast<void**>(&vertexData_));
 
-    // インデックスリソースにデータを書き込む
-    indexResource_ = SkyBoxCommon::GetInstance()->GetDxCommon()->CreateBufferResource(sizeof(uint32_t) * 36);
-    // リソースの先頭のアドレスから使う
+    // インデックスバッファリソースおよびビューを生成（6面 × 6インデックス = 36）
+    indexResource_ = dxCommon->CreateBufferResource(sizeof(uint32_t) * 36);
     indexBufferView_.BufferLocation = indexResource_->GetGPUVirtualAddress();
-    // 使用するリソースのサイズはインデックス6つ分のサイズ
     indexBufferView_.SizeInBytes = sizeof(uint32_t) * 36;
-    // インデックスはuint32_Tとする
     indexBufferView_.Format = DXGI_FORMAT_R32_UINT;
-
-    // インデックスリソースにデータを書きこむ
     indexResource_->Map(0, nullptr, reinterpret_cast<void**>(&indexData_));
 
+    // 右面 (X+)
     vertexData_[0].position = { 1.0f, 1.0f, 1.0f, 1.0f };
     vertexData_[0].texcoord = { 1.0f, 1.0f, 1.0f };
     vertexData_[1].position = { 1.0f, 1.0f, -1.0f, 1.0f };
@@ -136,7 +127,7 @@ void Skybox::VertexResourceInitialize()
     vertexData_[23].position = { 1.0f, -1.0f, -1.0f, 1.0f };
     vertexData_[23].texcoord = { 1.0f, -1.0f, -1.0f };
 
-    // インデックス設定 (ループで全6面分生成)
+    // 全6面分のインデックスを生成
     for (uint32_t i = 0; i < 6; ++i) {
         uint32_t vOff = i * 4;
         uint32_t iOff = i * 6;
@@ -151,25 +142,21 @@ void Skybox::VertexResourceInitialize()
 
 void Skybox::MaterialResourceInitialize()
 {
-    // Sprite用のマテリアルリソースを作る
+    // マテリアル用定数バッファを生成して初期値を書き込み
     materialResource_ = SkyBoxCommon::GetInstance()->GetDxCommon()->CreateBufferResource(sizeof(Material));
-    // mapして書き込み
     materialResource_->Map(0, nullptr, reinterpret_cast<void**>(&materialData_));
 
-    // 今回は白を書き込んでみる
     materialData_->color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-
     materialData_->enableEnvironmentMap = false;
     materialData_->uvTransform = MakeIdentity4x4();
 }
 
 void Skybox::TransMatrixResourceInitialize()
 {
+    // 座標変換行列用定数バッファを生成して単位行列で初期化
     transformationMatrixResource_ = SkyBoxCommon::GetInstance()->GetDxCommon()->CreateBufferResource(sizeof(TransformationMatrix));
-
-    // 書き込むためのアドレス取得
     transformationMatrixResource_->Map(0, nullptr, reinterpret_cast<void**>(&transformationMatrixData_));
-    // 単位行列を書き込む
+
     transformationMatrixData_->WVP = MakeIdentity4x4();
     transformationMatrixData_->world = MakeIdentity4x4();
 }

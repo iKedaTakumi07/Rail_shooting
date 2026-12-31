@@ -15,12 +15,13 @@ void SkyBoxCommon::Initialize(DirectXCommon* dxcommon)
 {
     dxCommon_ = dxcommon;
 
+    // グラフィックスパイプラインを初期化
     GraphicsPipelineInitialize(dxCommon_);
 }
 
 void SkyBoxCommon::PrepareObjectDraw()
 {
-    // RootSignatureを設定。PSOに設定しているけど別途設定が必要
+    // ルートシグネチャ、PSO、プリミティブトポロジをコマンドリストへ設定
     dxCommon_->GetCommandList()->SetGraphicsRootSignature(rootSignature_.Get());
     dxCommon_->GetCommandList()->SetPipelineState(graphicsPipelineState_.Get());
     dxCommon_->GetCommandList()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
@@ -28,17 +29,18 @@ void SkyBoxCommon::PrepareObjectDraw()
 
 void SkyBoxCommon::RootSignatureInitialize(DirectXCommon* dxcommon)
 {
-    // RootSignature作成
+    // ルートシグネチャ記述子の設定
     D3D12_ROOT_SIGNATURE_DESC descriptionRootSignature { };
     descriptionRootSignature.Flags = D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT;
 
+    // テクスチャSRV用ディスクリプタレンジの設定
     D3D12_DESCRIPTOR_RANGE descriptorRange[1] = { };
     descriptorRange[0].BaseShaderRegister = 0;
     descriptorRange[0].NumDescriptors = 1;
     descriptorRange[0].RangeType = D3D12_DESCRIPTOR_RANGE_TYPE_SRV;
     descriptorRange[0].OffsetInDescriptorsFromTableStart = D3D12_DESCRIPTOR_RANGE_OFFSET_APPEND;
 
-    //// RootParameter作成
+    // ルートパラメータの設定（0:マテリアルCBV, 1:WVP行列CBV, 2:テクスチャSRV, 3:ピクセル用追加CBV）
     D3D12_ROOT_PARAMETER rootParameters[4] = { };
     rootParameters[0].ParameterType = D3D12_ROOT_PARAMETER_TYPE_CBV;
     rootParameters[0].ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL;
@@ -57,6 +59,7 @@ void SkyBoxCommon::RootSignatureInitialize(DirectXCommon* dxcommon)
     rootParameters[3].ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL;
     rootParameters[3].Descriptor.ShaderRegister = 1;
 
+    // 静的サンプラーの設定（バイリニア・ラップ）
     D3D12_STATIC_SAMPLER_DESC staticSamplers[1] = { };
     staticSamplers[0].Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR;
     staticSamplers[0].AddressU = D3D12_TEXTURE_ADDRESS_MODE_WRAP;
@@ -74,7 +77,7 @@ void SkyBoxCommon::RootSignatureInitialize(DirectXCommon* dxcommon)
 
     HRESULT hr;
 
-    // シリアスライズしてバイナリにする
+    // ルートシグネチャをシリアライズしてバイナリ化
     Microsoft::WRL::ComPtr<ID3DBlob> signatureBlob = nullptr;
     Microsoft::WRL::ComPtr<ID3DBlob> errorBlob = nullptr;
     hr = D3D12SerializeRootSignature(&descriptionRootSignature, D3D_ROOT_SIGNATURE_VERSION_1, &signatureBlob, &errorBlob);
@@ -83,7 +86,7 @@ void SkyBoxCommon::RootSignatureInitialize(DirectXCommon* dxcommon)
         assert(false);
     }
 
-    // バイナリを元に生成
+    // バイナリを元にルートシグネチャを生成
     rootSignature_ = nullptr;
     hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature_));
     assert(SUCCEEDED(hr));
@@ -91,10 +94,10 @@ void SkyBoxCommon::RootSignatureInitialize(DirectXCommon* dxcommon)
 
 void SkyBoxCommon::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
 {
-    // ルートシグネチャ作成
+    // ルートシグネチャを作成
     RootSignatureInitialize(dxcommon);
 
-    // InputLayout
+    // 入力レイアウトの設定（POSITION, TEXCOORD）
     D3D12_INPUT_ELEMENT_DESC inputElementDescs[2] = { };
     inputElementDescs[0].SemanticName = "POSITION";
     inputElementDescs[0].SemanticIndex = 0;
@@ -110,9 +113,8 @@ void SkyBoxCommon::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
     inputLayoutDesc.pInputElementDescs = inputElementDescs;
     inputLayoutDesc.NumElements = _countof(inputElementDescs);
 
-    // BlendStateの設定
+    // ブレンドステートの設定（通常のアルファブレンド）
     D3D12_BLEND_DESC blendDesc { };
-    // 全ての色要素を書き込む
     blendDesc.RenderTarget[0].RenderTargetWriteMask = D3D12_COLOR_WRITE_ENABLE_ALL;
     blendDesc.RenderTarget[0].BlendEnable = true;
     blendDesc.RenderTarget[0].SrcBlend = D3D12_BLEND_SRC_ALPHA;
@@ -122,20 +124,19 @@ void SkyBoxCommon::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
     blendDesc.RenderTarget[0].BlendOpAlpha = D3D12_BLEND_OP_ADD;
     blendDesc.RenderTarget[0].DestBlendAlpha = D3D12_BLEND_ZERO;
 
-    // RasterizerStateの設定
+    // ラスタライザステートの設定（カリングなし・ソリッド描画）
     D3D12_RASTERIZER_DESC rasterizerDesc { };
-    // 裏面(時計回り)を表示しない
     rasterizerDesc.CullMode = D3D12_CULL_MODE_NONE;
-    // 三角形の中を塗りつぶす
     rasterizerDesc.FillMode = D3D12_FILL_MODE_SOLID;
 
-    // Shaderをコンパイルする
+    // 頂点・ピクセルシェーダーのコンパイル
     Microsoft::WRL::ComPtr<IDxcBlob> vertexShaderBlob = dxcommon->CompileShader(L"resources/shaders/Skybox.VS.hlsl", L"vs_6_0");
     assert(vertexShaderBlob != nullptr);
 
     Microsoft::WRL::ComPtr<IDxcBlob> pixeShaderBlob = dxcommon->CompileShader(L"resources/shaders/Skybox.PS.hlsl", L"ps_6_0");
     assert(pixeShaderBlob != nullptr);
 
+    // パイプラインステート記述子の設定
     D3D12_GRAPHICS_PIPELINE_STATE_DESC graphicsPipelineStateDesc { };
     graphicsPipelineStateDesc.pRootSignature = rootSignature_.Get();
     graphicsPipelineStateDesc.InputLayout = inputLayoutDesc;
@@ -143,28 +144,22 @@ void SkyBoxCommon::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
     graphicsPipelineStateDesc.PS = { pixeShaderBlob->GetBufferPointer(), pixeShaderBlob->GetBufferSize() };
     graphicsPipelineStateDesc.BlendState = blendDesc;
     graphicsPipelineStateDesc.RasterizerState = rasterizerDesc;
-    // 書き込むRTVの情報
     graphicsPipelineStateDesc.NumRenderTargets = 1;
     graphicsPipelineStateDesc.RTVFormats[0] = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
-    // 利用するとぽろじのタイプ
     graphicsPipelineStateDesc.PrimitiveTopologyType = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE;
-    // どのように画面に色を打ち込むかの設定
     graphicsPipelineStateDesc.SampleDesc.Count = 1;
     graphicsPipelineStateDesc.SampleMask = D3D12_DEFAULT_SAMPLE_MASK;
 
-    // depthStencilStateの設定
+    // 深度ステンシルステートの設定（深度テスト有効・書き込み無効・LessEqual）
     D3D12_DEPTH_STENCIL_DESC depthStencilDesc { };
-    // depthを有効化
     depthStencilDesc.DepthEnable = true;
-    // 書き込み(しない)
     depthStencilDesc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
-    // 比較関数はLessEqual
     depthStencilDesc.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
 
-    // DepthStencilの設定
     graphicsPipelineStateDesc.DepthStencilState = depthStencilDesc;
     graphicsPipelineStateDesc.DSVFormat = DXGI_FORMAT_D24_UNORM_S8_UINT;
-    // 実際に生成
+
+    // グラフィックスパイプラインステートを生成
     HRESULT hr;
     graphicsPipelineState_ = nullptr;
     hr = dxcommon->GetDevice()->CreateGraphicsPipelineState(&graphicsPipelineStateDesc, IID_PPV_ARGS(&graphicsPipelineState_));
