@@ -17,33 +17,32 @@ ParticleEmitter::ParticleEmitter(const std::string& groupName, const Transform& 
 void ParticleEmitter::Update()
 {
     if (isLoop_) {
-        // ループ再生
+        // 発生頻度が0以下の場合は発生させない
         if (emitRate_ <= 0.0f) {
             return;
         }
 
-        // 時刻を進める
+        // 経過時間を加算し、発生間隔を算出
         elapsedTime_ += SceneManager::GetInstance()->GetDeltaTime();
-
-        // 1回発生するのに必要な時間
         const float emitInterval = 1.0f / emitRate_;
 
-        // 発生可能な回数を計算（余剰時間を保持）
+        // 発生可能な回数分だけEmitを実行し、余剰時間を保持
         while (elapsedTime_ >= emitInterval) {
             Emit();
             elapsedTime_ -= emitInterval;
         }
     } else {
-        // notループ
+        // 単発モード時は未発生の場合のみ1度だけEmitを実行
         if (!hasEmitted_) {
             Emit();
-            hasEmitted_ = true; // 二度と実行されないようにロック
+            hasEmitted_ = true;
         }
     }
 }
 
 void ParticleEmitter::Emit()
 {
+    // マネージャを介して対象グループへパーティクルを放出
     CPUParticleManager::GetInstance()->Emit(groupName_, transform_, emitCount_, param_);
 }
 }
