@@ -26,6 +26,7 @@ void Animator::Initialize(Object3dCommon* object3dCommon, const ModelData& model
 
 void Animator::Update(float deltaTime)
 {
+    // 再生中であれば再生時刻を進めてジョイントへアニメーションを適用
     if (isAnimating_ && currentAnimation_) {
         animationTime_ += deltaTime;
         if (isLoop_) {
@@ -40,6 +41,7 @@ void Animator::Update(float deltaTime)
         isSkinClusterDirty_ = true;
     }
 
+    // 姿勢変化時のみスケルトンとスキンクラスターの行列を更新
     if (isSkinClusterDirty_) {
         UpdateSkeleton(skeleton_);
         UpdateSkinCluster(skinCluster_, skeleton_);
@@ -48,15 +50,15 @@ void Animator::Update(float deltaTime)
 
 #ifdef USE_IMGUI
     UpdateSkeletonLines();
-#endif // USE_IMGUI
+#endif
 }
 
 void Animator::UpdateSkeleton(Skeleton& skeleton)
 {
-    // すべてのjointを更新。親がわっ回ので通常ループで処理可
+    // 全ジョイントのローカル行列とスケルトン空間行列を親から順に更新
     for (Joint& joint : skeleton.joints) {
         joint.localMatrix = MakeAffineMatrix(joint.transform.scale, joint.transform.rotate, joint.transform.translate);
-        if (joint.parent) { // 親がいれば親の行列をかける
+        if (joint.parent) {
             joint.skeletonSpaceMatrix = joint.localMatrix * skeleton.joints[*joint.parent].skeletonSpaceMatrix;
         } else {
             joint.skeletonSpaceMatrix = joint.localMatrix;
@@ -69,72 +71,70 @@ void Animator::UpdateSkinCluster(SkinCluster& skinCluster, Skeleton& skeleton)
     for (size_t jointIndex = 0; jointIndex < skeleton.joints.size(); ++jointIndex) {
         assert(jointIndex < skinCluster.inverseBindPoseMatrices.size());
 
-        // 仮計算
+        // 逆バインドポーズ行列と現在のスケルトン空間行列からパレット行列を算出
         Matrix4x4 currentPaletteMatrix = skinCluster.inverseBindPoseMatrices[jointIndex] * skeleton.joints[jointIndex].skeletonSpaceMatrix;
 
-        // 比較
+        // 前回フレームから変化がない場合は転送をスキップ
         if (AreMatricesEqual(currentPaletteMatrix, skinCluster.lastPaletteMatrices[jointIndex])) {
             continue;
         }
 
+        // GPUバッファへパレット行列および法線変換用の逆転置行列を書き込み
         skinCluster.mappedPalette[jointIndex].skeletonSpaceMatrix = currentPaletteMatrix;
         skinCluster.mappedPalette[jointIndex].skeletonSpaceInverseTransposeMatrix = Transpose(Inverse(currentPaletteMatrix));
 
-        // 過去座標更新
+        // 比較用の過去行列を更新
         skinCluster.lastPaletteMatrices[jointIndex] = currentPaletteMatrix;
     }
 }
 
 Animation Animator::LoadAinmationFile(const std::string& directoryPath, const std::string& filename)
 {
-    Animation animation; // 構築するアニメーション
+    Animation animation;
 
+    // Assimpでファイルを読み込み、先頭のアニメーションを取得
     Assimp::Importer importer;
     std::string filePath = directoryPath + "/" + filename;
     const aiScene* scene = importer.ReadFile(filePath.c_str(), 0);
     assert(scene->mNumAnimations != 0);
-    aiAnimation* animationAssimp = scene->mAnimations[0]; // 最初のアニメーションだけ採用。//[後日]複数対応予定。
-    animation.duration = float(animationAssimp->mDuration / animationAssimp->mTicksPerSecond); // 時間の単位を秒に変更
+    aiAnimation* animationAssimp = scene->mAnimations[0];
+    // 時間の単位を秒に変換
+    animation.duration = float(animationAssimp->mDuration / animationAssimp->mTicksPerSecond);
 
-    // nodeAnimationを解析
+    // 各ノードのアニメーションチャンネルを解析
     for (uint32_t channelIndex = 0; channelIndex < animationAssimp->mNumChannels; ++channelIndex) {
         aiNodeAnim* nodeAnimatonAssimp = animationAssimp->mChannels[channelIndex];
         NodeAnimation& nodeAnimation = animation.nodeAnimations[nodeAnimatonAssimp->mNodeName.C_Str()];
 
-        // 座標
+        // 平行移動キーフレームの読み込み（右手系から左手系へ変換）
         for (uint32_t keyIndex = 0; keyIndex < nodeAnimatonAssimp->mNumPositionKeys; ++keyIndex) {
             aiVectorKey& keyAssimp = nodeAnimatonAssimp->mPositionKeys[keyIndex];
             keyframeVector3 keyframe;
-            keyframe.time = float(keyAssimp.mTime / animationAssimp->mTicksPerSecond); // 秒に変換
-            keyframe.value = { -keyAssimp.mValue.x, keyAssimp.mValue.y, keyAssimp.mValue.z }; // 右手->左手
-
+            keyframe.time = float(keyAssimp.mTime / animationAssimp->mTicksPerSecond);
+            keyframe.value = { -keyAssimp.mValue.x, keyAssimp.mValue.y, keyAssimp.mValue.z };
             nodeAnimation.translate.keyframes.push_back(keyframe);
         }
 
-        // 回転
+        // 回転キーフレームの読み込み（右手系から左手系へ変換）
         for (uint32_t keyIndex = 0; keyIndex < nodeAnimatonAssimp->mNumRotationKeys; ++keyIndex) {
             aiQuatKey& keyAssimp = nodeAnimatonAssimp->mRotationKeys[keyIndex];
             keyframeQuaternion keyframe;
             keyframe.time = float(keyAssimp.mTime / animationAssimp->mTicksPerSecond);
-
             keyframe.value = {
                 keyAssimp.mValue.x,
                 -keyAssimp.mValue.y,
                 -keyAssimp.mValue.z,
                 keyAssimp.mValue.w
             };
-
             nodeAnimation.rotate.keyframes.push_back(keyframe);
         }
 
-        // 縮尺
+        // スケールキーフレームの読み込み
         for (uint32_t keyIndex = 0; keyIndex < nodeAnimatonAssimp->mNumScalingKeys; ++keyIndex) {
             aiVectorKey& keyAssimp = nodeAnimatonAssimp->mScalingKeys[keyIndex];
             keyframeVector3 keyframe;
             keyframe.time = float(keyAssimp.mTime / animationAssimp->mTicksPerSecond);
-
             keyframe.value = { keyAssimp.mValue.x, keyAssimp.mValue.y, keyAssimp.mValue.z };
-
             nodeAnimation.scale.keyframes.push_back(keyframe);
         }
     }
@@ -144,11 +144,12 @@ Animation Animator::LoadAinmationFile(const std::string& directoryPath, const st
 
 void Animator::LoadAnimation(const std::string& directoryPath, const std::string& filename, const std::string& animName)
 {
-    // すでに同じ名前で登録されている場合はスキップ
+    // 同名アニメーションがすでに登録されている場合はスキップ
     if (animation_.find(animName) != animation_.end()) {
         return;
     }
-    // アニメーションファイルをロードしてマップに登録
+
+    // アニメーションファイルを読み込んで登録
     animation_[animName] = LoadAinmationFile(directoryPath, filename);
 }
 
@@ -157,6 +158,7 @@ void Animator::PlayAnimation(const std::string& animName, bool loop)
     auto it = animation_.find(animName);
     assert(it != animation_.end() && "指定されたアニメーションはロードされていません。");
 
+    // 再生状態と対象アニメーションを設定
     currentAnimation_ = &it->second;
     currentAnimationName_ = animName;
     animationTime_ = 0.0f;
@@ -172,10 +174,11 @@ void Animator::StopAnimation()
     currentAnimationName_ = "";
     animationTime_ = 0.0f;
 }
+
 void Animator::ApplyAnimation(Skeleton& skeleton, const Animation& animation, float animationTime)
 {
+    // 各ジョイントに対応するアニメーションチャンネルがあれば補間値を適用
     for (Joint& joint : skeleton.joints) {
-        // 対象のjointのanimationがあれば、値の適応を行う。下記のif分はC++17から可能な奴
         if (auto it = animation.nodeAnimations.find(joint.name); it != animation.nodeAnimations.end()) {
             const NodeAnimation& rootNodeAnimaiton = (*it).second;
             joint.transform.translate = CalculateValue(rootNodeAnimaiton.translate.keyframes, animationTime);
@@ -190,6 +193,7 @@ Skeleton Animator::CreateSkeleton(const Node& rootNode)
     Skeleton skeleton;
     skeleton.root = CreateJoint(rootNode, { }, skeleton.joints);
 
+    // 名前からジョイントインデックスを引けるマップを構築
     for (const Joint& joint : skeleton.joints) {
         skeleton.jointMap.emplace(joint.name, joint.index);
     }
@@ -204,26 +208,29 @@ int32_t Animator::CreateJoint(const Node& node, const std::optional<int32_t>& pa
     joint.localMatrix = node.localMatrix;
     joint.skeletonSpaceMatrix = MakeIdentity4x4();
     joint.transform = node.transfrom;
-    joint.index = int32_t(joints.size()); // 現在登録されている数をindex
+    joint.index = int32_t(joints.size());
     joint.parent = parent;
     joints.push_back(joint);
+
+    // 子ノードを再帰的にジョイント化し、子インデックスを登録
     for (const Node& child : node.childrem) {
-        // 子jointを作成,index登録
         int32_t childIndex = CreateJoint(child, joint.index, joints);
         joints[joint.index].childern.push_back(childIndex);
     }
-    // 自身のindexを返す
+
     return joint.index;
 }
 
 SkinCluster Animator::CreateSkinCluster(const Microsoft::WRL::ComPtr<ID3D12Device>& device, const Skeleton& skeleton, const ModelData& modelData)
 {
     SkinCluster skinCluster;
-    // Palette余用のResource確保
+
+    // マトリクスパレット用リソースの確保とマップ
     skinCluster.paletteResource = object3dCommon_->GetDxCommon()->CreateBufferResource(sizeof(WellForGPU) * skeleton.joints.size());
     WellForGPU* mappedPalette = nullptr;
     skinCluster.paletteResource->Map(0, nullptr, reinterpret_cast<void**>(&mappedPalette));
     skinCluster.mappedPalette = { mappedPalette, skeleton.joints.size() };
+
     uint32_t srvIndex = object3dCommon_->GetSrvManager()->Allocate();
     skinCluster.paletteSrvHandel.first = object3dCommon_->GetSrvManager()->GetCPUDescriptorHandle(srvIndex);
     skinCluster.paletteSrvHandel.second = object3dCommon_->GetSrvManager()->GetGPUDescriptorHandle(srvIndex);
@@ -233,7 +240,7 @@ SkinCluster Animator::CreateSkinCluster(const Microsoft::WRL::ComPtr<ID3D12Devic
         static_cast<UINT>(skeleton.joints.size()),
         sizeof(WellForGPU));
 
-    // Palette用のsrvを作成
+    // パレット用SRVを作成
     D3D12_SHADER_RESOURCE_VIEW_DESC paletteSrvDesc { };
     paletteSrvDesc.Format = DXGI_FORMAT_UNKNOWN;
     paletteSrvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
@@ -244,40 +251,37 @@ SkinCluster Animator::CreateSkinCluster(const Microsoft::WRL::ComPtr<ID3D12Devic
     paletteSrvDesc.Buffer.StructureByteStride = sizeof(WellForGPU);
     device->CreateShaderResourceView(skinCluster.paletteResource.Get(), &paletteSrvDesc, skinCluster.paletteSrvHandel.first);
 
-    // influence用のResourceを確保
+    // 頂点インフルエンス用リソースの確保とゼロ初期化
     skinCluster.influenceResource = object3dCommon_->GetDxCommon()->CreateBufferResource(sizeof(VertexInfluence) * modelData.vertices.size());
     VertexInfluence* mappedInfluence = nullptr;
     skinCluster.influenceResource->Map(0, nullptr, reinterpret_cast<void**>(&mappedInfluence));
     std::memset(mappedInfluence, 0, sizeof(VertexInfluence) * modelData.vertices.size());
     skinCluster.mappedInfluence = { mappedInfluence, modelData.vertices.size() };
 
-    //  influence用のVBVを作成
+    // インフルエンス用VBVの作成
     skinCluster.influenceResourceView.BufferLocation = skinCluster.influenceResource->GetGPUVirtualAddress();
     skinCluster.influenceResourceView.SizeInBytes = UINT(sizeof(VertexInfluence) * modelData.vertices.size());
     skinCluster.influenceResourceView.StrideInBytes = sizeof(VertexInfluence);
 
-    // InverseBindPoseMatrixの保存領域を作成
+    // 逆バインドポーズ行列とキャッシュ用行列を単位行列で初期化
     skinCluster.inverseBindPoseMatrices.resize(skeleton.joints.size());
     skinCluster.lastPaletteMatrices.resize(skeleton.joints.size());
-    // 範囲ベースforループで1つずつ単位行列を代入
     for (size_t i = 0; i < skeleton.joints.size(); ++i) {
         skinCluster.inverseBindPoseMatrices[i] = MakeIdentity4x4();
         skinCluster.lastPaletteMatrices[i] = MakeIdentity4x4();
     }
 
-    // ModelDataのSkinCluster情報を解析してinfluenceの中身を埋める
+    // モデルのスキンクラスター情報を解析し、逆バインドポーズ行列と頂点ウェイトを設定
     for (const auto& JointWeightData : modelData.skinClusterData) {
-        // modelのskinClusterの情報を解析
-        auto it = skeleton.jointMap.find(JointWeightData.first); // skelrtonに対象となるjointが含まれているか判断
+        auto it = skeleton.jointMap.find(JointWeightData.first);
         if (it == skeleton.jointMap.end()) {
-            continue; // 存在しない場合。次に回す
+            continue;
         }
-        // 存在する,該当のindexのinverseBindPosMatrixを代入―(*it).secondにはjointのindexがはいいている。
         skinCluster.inverseBindPoseMatrices[(*it).second] = JointWeightData.second.inverseBindPoseMatrix;
         for (const auto& VertexWeight : JointWeightData.second.vertexWeights) {
-            auto& currentInfluence = skinCluster.mappedInfluence[VertexWeight.vertexIndex]; // 該当のvertexindexのInfluence情報を参照
+            auto& currentInfluence = skinCluster.mappedInfluence[VertexWeight.vertexIndex];
             for (uint32_t index = 0; index < kNumMaxInfluence; index++) {
-                if (currentInfluence.weights[index] == 0.0f) { // weigth==0が空いている状態。weightとjointのindexを代入
+                if (currentInfluence.weights[index] == 0.0f) {
                     currentInfluence.weights[index] = VertexWeight.weight;
                     currentInfluence.jointIndices[index] = (*it).second;
                     break;
@@ -286,15 +290,13 @@ SkinCluster Animator::CreateSkinCluster(const Microsoft::WRL::ComPtr<ID3D12Devic
         }
     }
 
+    // Compute Shaderスキニング出力用のUAV頂点バッファを作成
     uint32_t numVertices = static_cast<uint32_t>(modelData.vertices.size());
     UINT sizeInBytes = sizeof(VertexData) * numVertices;
 
-    // ヒーププロパティ
     D3D12_HEAP_PROPERTIES uploadHeapProps { };
     uploadHeapProps.Type = D3D12_HEAP_TYPE_DEFAULT;
 
-    // リソース作成
-    // uavの生成
     D3D12_RESOURCE_DESC resDesc { };
     resDesc.Dimension = D3D12_RESOURCE_DIMENSION_BUFFER;
     resDesc.Width = sizeInBytes;
@@ -325,15 +327,13 @@ SkinCluster Animator::CreateSkinCluster(const Microsoft::WRL::ComPtr<ID3D12Devic
 #ifdef USE_IMGUI
 void Animator::InitializeSkeletonBuffer()
 {
-    // 100ジョイント分(100本)の線を想定
+    // 最大100本分のボーン線分を格納する頂点バッファをアップロードヒープに作成
     uint32_t maxLines = 100;
     uint32_t bufferSize = sizeof(LineVertex) * maxLines * 2;
 
-    // ヒーププロパティの設定 (アップロードヒープ)
     D3D12_HEAP_PROPERTIES heapProps { };
     heapProps.Type = D3D12_HEAP_TYPE_UPLOAD;
 
-    // リソース記述
     D3D12_RESOURCE_DESC resDesc { };
     resDesc.Dimension = D3D12_RESOURCE_DIMENSION_BUFFER;
     resDesc.Width = bufferSize;
@@ -344,11 +344,9 @@ void Animator::InitializeSkeletonBuffer()
     resDesc.SampleDesc.Count = 1;
     resDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
 
-    // リソースの生成
     auto device = object3dCommon_->GetDxCommon()->GetDevice();
     device->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &resDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&skeletonVertexBuffer_));
 
-    // ビューの作成
     skeletonVertexBufferView_.BufferLocation = skeletonVertexBuffer_->GetGPUVirtualAddress();
     skeletonVertexBufferView_.SizeInBytes = (UINT)bufferSize;
     skeletonVertexBufferView_.StrideInBytes = sizeof(LineVertex);
@@ -356,42 +354,41 @@ void Animator::InitializeSkeletonBuffer()
 
 void Animator::UpdateSkeletonLines()
 {
-    if (skeleton_.joints.empty())
+    if (skeleton_.joints.empty()) {
         return;
+    }
 
     skeletonVertexBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&lineVertices_));
 
+    // 親子関係にあるジョイント同士を結ぶ線分頂点を生成
     skeletonLineCount_ = 0;
     for (const Joint& joint : skeleton_.joints) {
         if (joint.parent) {
-            // 親の位置 (ローカルの累積行列の4列目)
             const Matrix4x4& parentMat = skeleton_.joints[*joint.parent].skeletonSpaceMatrix;
             Vector3 parentPos = { parentMat.m[3][0], parentMat.m[3][1], parentMat.m[3][2] };
 
-            // 自分の位置
             const Matrix4x4& childMat = joint.skeletonSpaceMatrix;
             Vector3 childPos = { childMat.m[3][0], childMat.m[3][1], childMat.m[3][2] };
 
-            // 頂点にセット（ワールド行列の適用はシェーダー側で行うため、ここではそのまま）
             lineVertices_[skeletonLineCount_ * 2 + 0].position = { parentPos.x, parentPos.y, parentPos.z, 1.0f };
             lineVertices_[skeletonLineCount_ * 2 + 1].position = { childPos.x, childPos.y, childPos.z, 1.0f };
             skeletonLineCount_++;
         }
     }
+
     skeletonVertexBuffer_->Unmap(0, nullptr);
 }
 
 void Animator::DrawSkeleton(ID3D12GraphicsCommandList* cmdList, D3D12_GPU_VIRTUAL_ADDRESS wvpAddress)
 {
-    if (skeletonLineCount_ == 0)
+    if (skeletonLineCount_ == 0) {
         return;
+    }
+
+    // 頂点バッファおよびWVP行列定数バッファを設定して線分を描画
     cmdList->IASetVertexBuffers(0, 1, &skeletonVertexBufferView_);
-
-    // b0レジスタに WVP行列（transformationMatrixResource）を渡す
     cmdList->SetGraphicsRootConstantBufferView(0, wvpAddress);
-
-    // 1本の線につき2頂点なので、総頂点数は LineCount * 2
     cmdList->DrawInstanced(skeletonLineCount_ * 2, 1, 0, 0);
 }
-#endif // USE_IMGUI
+#endif
 }

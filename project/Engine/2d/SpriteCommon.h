@@ -21,17 +21,32 @@ public:
         friend class SpriteCommon;
     };
 
-    // passkeyを受け取るコンストラクタ
+    /// <summary>
+    /// passkeyを受け取るコンストラクタ
+    /// </summary>
     explicit SpriteCommon(ConstructorKey) { }
-    // Singleton 取得
+
+    /// <summary>
+    /// シングルトンインスタンスを取得する
+    /// </summary>
+    /// <returns>SpriteCommonのインスタンス</returns>
     static SpriteCommon* GetInstance();
 
-    // 初期化
+    /// <summary>
+    /// スプライト共通リソースを初期化する
+    /// </summary>
+    /// <param name="dxcommon">DirectXCommonへのポインタ</param>
     void Initialize(DirectXCommon* dxcommon);
 
+    /// <summary>
+    /// 保持しているDirectXCommonを取得する
+    /// </summary>
+    /// <returns>DirectXCommonへのポインタ</returns>
     DirectXCommon* GetDxCommon() const { return dxCommon_; }
 
-    // 共通描画設定
+    /// <summary>
+    /// スプライト描画前の共通設定をコマンドリストへ反映する
+    /// </summary>
     void PrepareSpriteDraw();
 
     SpriteCommon(const SpriteCommon&) = delete;
@@ -40,14 +55,19 @@ public:
 private:
     friend struct std::default_delete<SpriteCommon>;
 
-    // SpriteCommon() = default;
     ~SpriteCommon() = default;
 
 private:
-    // ルートシグネチャの作成
+    /// <summary>
+    /// ルートシグネチャを作成・初期化する
+    /// </summary>
+    /// <param name="dxcommon">DirectXCommonへのポインタ</param>
     void RootSignatureInitialize(DirectXCommon* dxcommon);
 
-    // グラフィックスパイプラインの生成
+    /// <summary>
+    /// グラフィックスパイプラインステートを生成・初期化する
+    /// </summary>
+    /// <param name="dxcommon">DirectXCommonへのポインタ</param>
     void GraphicsPipelineInitialize(DirectXCommon* dxcommon);
 
     DirectXCommon* dxCommon_ = nullptr;

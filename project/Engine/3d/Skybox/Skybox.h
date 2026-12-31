@@ -1,16 +1,16 @@
 #pragma once
+#include "../../base/Math.h"
 #include <cstdint>
 #include <d3d12.h>
 #include <string>
 #include <wrl.h>
-
-#include "../../base/Math.h"
 
 namespace MyEngine {
 class SkyBoxCommon;
 class Camera;
 class WinApp;
 class TextureManager;
+
 /**
  * @brief 3D空間の背景（スカイボックス）を描画するクラス
  *
@@ -19,52 +19,75 @@ class TextureManager;
  */
 class Skybox {
 public:
-    // 初期化
+    // --- ライフサイクル ---
+    /// <summary>
+    /// スカイボックスの各種リソースを初期化する
+    /// </summary>
+    /// <param name="texturefilePath">キューブマップテクスチャのファイルパス</param>
     void Initialize(const std::string& texturefilePath);
 
-    // 更新
+    /// <summary>
+    /// 座標変換行列（WVP・ワールド行列）を更新する
+    /// </summary>
     void Update();
 
-    // 更新
+    /// <summary>
+    /// スカイボックスの描画コマンドを発行する
+    /// </summary>
     void Draw();
 
-    // Set
-    void SetCamera(Camera* camera) { this->camera_ = camera; }
-
-    // Get
+    // --- Getter ---
+    /// <summary>
+    /// 使用しているテクスチャのファイルパスを取得する
+    /// </summary>
+    /// <returns>テクスチャのファイルパス</returns>
     const std::string& GetTextureFilePath() const { return texturefilePath_; }
 
+    // --- Setter ---
+    /// <summary>
+    /// 描画に使用するカメラを設定する
+    /// </summary>
+    /// <param name="camera">カメラへのポインタ</param>
+    void SetCamera(Camera* camera) { this->camera_ = camera; }
+
 private:
+    // --- 内部初期化関数 ---
+    /// <summary>
+    /// 頂点・インデックスバッファリソースおよび各ビューを初期化する
+    /// </summary>
     void VertexResourceInitialize();
+
+    /// <summary>
+    /// マテリアル定数バッファリソースを初期化する
+    /// </summary>
     void MaterialResourceInitialize();
+
+    /// <summary>
+    /// 座標変換行列定数バッファリソースを初期化する
+    /// </summary>
     void TransMatrixResourceInitialize();
 
 private:
+    // --- 外部システム参照 ---
     SkyBoxCommon* skyBoxCommon_ = nullptr;
     Camera* camera_ = nullptr;
 
-    SkyboxVertexData* vertexData_ = nullptr;
-
-    // Skybox用のマテリアルリソースを作る
-    Microsoft::WRL::ComPtr<ID3D12Resource> materialResource_;
-    // バッファリソース
-    Material* materialData_;
-
-    // 頂点バッファビューを作る
-    D3D12_VERTEX_BUFFER_VIEW vertexBufferView_ { };
-    D3D12_INDEX_BUFFER_VIEW indexBufferView_ { };
-    // Skybox用の頂点リソースを作る
+    // --- 頂点・インデックスリソース ---
     Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource_;
     Microsoft::WRL::ComPtr<ID3D12Resource> indexResource_;
-
-    // バッファリソース
-    TransformationMatrix* transformationMatrixData_;
-
-    // Skybox用のtransformMatrix用のリソースを作る
-    Microsoft::WRL::ComPtr<ID3D12Resource> transformationMatrixResource_;
-
-    uint32_t textureIndex_ = 0;
+    D3D12_VERTEX_BUFFER_VIEW vertexBufferView_ { };
+    D3D12_INDEX_BUFFER_VIEW indexBufferView_ { };
+    SkyboxVertexData* vertexData_ = nullptr;
     uint32_t* indexData_ = nullptr;
+
+    // --- 定数バッファリソース ---
+    Microsoft::WRL::ComPtr<ID3D12Resource> materialResource_;
+    Microsoft::WRL::ComPtr<ID3D12Resource> transformationMatrixResource_;
+    Material* materialData_ = nullptr;
+    TransformationMatrix* transformationMatrixData_ = nullptr;
+
+    // --- テクスチャ情報 ---
+    uint32_t textureIndex_ = 0;
     std::string texturefilePath_;
 };
 }

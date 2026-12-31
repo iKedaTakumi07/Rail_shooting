@@ -18,11 +18,12 @@ CameraManager* CameraManager::GetInstance()
 
 Camera* CameraManager::CreateCamera(const std::string& name)
 {
+    // 新規カメラを生成してマップへ登録
     auto camera = std::make_unique<Camera>();
     Camera* ptr = camera.get();
     cameras_[name] = std::move(camera);
 
-    // 最初に作られたカメラを自動的にアクティブにする
+    // 最初に登録されたカメラを自動でアクティブに設定
     if (!activeCamera_) {
         SetActiveCamera(name);
     }
@@ -33,9 +34,9 @@ Camera* CameraManager::CreateCamera(const std::string& name)
 void CameraManager::AddCamera(const std::string& name, std::unique_ptr<Camera> camera)
 {
     assert(camera != nullptr);
-    Camera* ptr = camera.get();
     cameras_[name] = std::move(camera);
 
+    // アクティブカメラが未設定の場合は自動でアクティブに設定
     if (!activeCamera_) {
         SetActiveCamera(name);
     }
@@ -48,7 +49,6 @@ Camera* CameraManager::GetCamera(const std::string& name) const
         return it->second.get();
     }
 
-    // ない場合エラーにする?適当にセットするかは、審議。
     return nullptr;
 }
 
@@ -59,19 +59,17 @@ void CameraManager::SetActiveCamera(const std::string& name)
         activeCamera_ = target;
         activeCameraName_ = name;
 
-        // カメラ切り替え
+        // 各描画システムのデフォルトカメラを更新
         Object3dCommon::GetInstance()->SetDefaultCamera(activeCamera_);
-
         PostProcess::GetInstance()->SetDefaultCamera(activeCamera_);
-
         GPUParticleManager::GetInstance()->SetDefaultCamera(activeCamera_);
-
         CPUParticleManager::GetInstance()->SetDefaultCamera(activeCamera_);
     }
 }
 
 void CameraManager::Update()
 {
+    // アクティブカメラが存在する場合のみ更新
     if (activeCamera_) {
         activeCamera_->Update();
     }
@@ -79,7 +77,6 @@ void CameraManager::Update()
 
 void CameraManager::Clear()
 {
-    // 安全設計にするならデフォルトカメラをこのクラス内に作る。
     cameras_.clear();
     activeCamera_ = nullptr;
     activeCameraName_ = "";

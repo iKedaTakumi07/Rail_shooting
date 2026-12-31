@@ -6,7 +6,6 @@
 #include "../../scene/SceneManager.h"
 #include "../Camera.h"
 #include "../CameraManager.h"
-
 #include "../IParticleMesh.h"
 #include <cassert>
 #include <numbers>
@@ -15,8 +14,7 @@
 namespace MyEngine {
 CPUParticle MakeNewParticle(std::mt19937& randomEngine, const Transform& translate, const EmitterParam& param)
 {
-    // GPU実用化優先
-
+    // 指定範囲からランダムな浮動小数点数を生成するラムダ
     auto randomFloat = [&](float min, float max) {
         std::uniform_real_distribution<float> dist(min, max);
         return dist(randomEngine);
@@ -24,7 +22,7 @@ CPUParticle MakeNewParticle(std::mt19937& randomEngine, const Transform& transla
 
     CPUParticle particle;
 
-    // サイズ
+    // 開始・終了サイズをランダムに設定
     particle.transform.scale = {
         randomFloat(param.minScale.x, param.maxScale.x),
         randomFloat(param.minScale.y, param.maxScale.y),
@@ -38,24 +36,24 @@ CPUParticle MakeNewParticle(std::mt19937& randomEngine, const Transform& transla
         randomFloat(param.minEndScale.z, param.maxEndScale.z)
     };
 
-    // 回転
+    // 回転角をランダムに設定
     particle.transform.rotate = {
         randomFloat(param.minRotate.x, param.maxRotate.x),
         randomFloat(param.minRotate.y, param.maxRotate.y),
         randomFloat(param.minRotate.z, param.maxRotate.z)
     };
 
-    // 座標(必要になればランダム化)
+    // 発生座標を設定
     particle.transform.translate = translate.translate;
 
-    // 速度
+    // 速度をランダムに設定
     particle.velocity = {
         randomFloat(param.minVelocity.x, param.maxVelocity.x),
         randomFloat(param.minVelocity.y, param.maxVelocity.y),
         randomFloat(param.minVelocity.z, param.maxVelocity.z)
     };
 
-    // 色の設定(グラデーション)
+    // 開始色・終了色をランダムに設定
     particle.startColor = {
         randomFloat(param.minStartColor.x, param.maxStartColor.x),
         randomFloat(param.minStartColor.y, param.maxStartColor.y),
@@ -70,7 +68,7 @@ CPUParticle MakeNewParticle(std::mt19937& randomEngine, const Transform& transla
     };
     particle.color = particle.startColor;
 
-    // 寿命
+    // 寿命および無限寿命フラグを設定
     particle.lifeTime = randomFloat(param.minLifeTime, param.maxLifeTime);
     particle.currentTime = 0.0f;
     particle.isInfinite = param.isInfinite;
@@ -98,39 +96,35 @@ void CPUParticleManager::Initialize(DirectXCommon* DirectXCollision, SrvManager*
     this->srvManager_ = srvManager;
     this->winApp_ = WinApp::GetInstance();
 
-    // ランダムエンジン初期化
+    // ランダムエンジンを初期化
     std::random_device seedGenerator;
     randomEngine_ = std::mt19937(seedGenerator());
 
-    // パイプライン生成
+    // グラフィックスパイプラインを生成
     GraphicsPipelineInitialize(dxCommon_);
-
-    // 頂点データの初期化
 }
 
 void CPUParticleManager::Update()
 {
+    // アクティブカメラとビュー行列を取得
     camera_ = CameraManager::GetInstance()->GetActiveCamera();
-
-    const Matrix4x4& viewProjection = camera_->GetViewProjectionMatrix();
     Matrix4x4 viewMatrix = Inverse(camera_->GetWorldMatrix());
-
     const float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
 
+    // ビルボード行列を作成（平行移動成分を打ち消し）
     Matrix4x4 backToFrontMatrix = MakeRotateYMatrix(std::numbers::pi_v<float>);
     Matrix4x4 billboardMatrix = Multiply(backToFrontMatrix, camera_->GetWorldMatrix());
     billboardMatrix.m[3][0] = 0.0f;
     billboardMatrix.m[3][1] = 0.0f;
     billboardMatrix.m[3][2] = 0.0f;
 
-    // 全パーティクルグループ
+    // 全パーティクルグループを更新
     for (auto& [name, group] : particleGroups_) {
-
-        // スクロールの計算
+        // UVスクロールオフセットを進める
         group.uvOffset.x += group.uvScrollSpeed.x * deltaTime;
         group.uvOffset.y += group.uvScrollSpeed.y * deltaTime;
 
-        // UV行列を送り込む
+        // マテリアル用定数バッファへ書き込み
         ParticleMaterial* materialData = nullptr;
         group.materialResource->Map(0, nullptr, reinterpret_cast<void**>(&materialData));
 
@@ -138,59 +132,47 @@ void CPUParticleManager::Update()
         materialData->enableLighting = false;
         materialData->uvTransform = MakeTranslateMatrix({ group.uvOffset.x, group.uvOffset.y, 0.0f });
 
-        // サンプラー再設定
+        // メッシュ形状に応じてサンプラーモードを切り替え
         if (group.meshType == ParticleMeshType::kPlane) {
             materialData->useClampSampler = 0;
         } else {
             materialData->useClampSampler = 1;
         }
-
         group.materialResource->Unmap(0, nullptr);
 
-        // インスタンス数リセット
+        // インスタンス数をリセットし、インスタンシングバッファをMap
         group.instanceCount = 0;
-
-        // インスタンシングバッファ Map
         ParticleForGPU* instancingData = nullptr;
         group.instancingResource->Map(0, nullptr, reinterpret_cast<void**>(&instancingData));
 
-        // グループ内全パーティクル
-        for (auto it = group.particles.begin();
-            it != group.particles.end();) {
-
+        // グループ内の全パーティクルを更新
+        for (auto it = group.particles.begin(); it != group.particles.end();) {
             CPUParticle& particle = *it;
 
-            // 寿命判定
+            // 有限寿命かつ寿命到達時は削除
             if (!particle.isInfinite && particle.currentTime >= particle.lifeTime) {
                 it = group.particles.erase(it);
                 continue;
             }
 
-            // 移動
+            // 位置を更新
             particle.transform.translate += particle.velocity * deltaTime;
 
-            // グラデーション(有限寿命の場合)
+            // 色とスケールを補間（有限寿命の場合）
             Vector4 finalColor = particle.startColor;
-
             if (!particle.isInfinite) {
-                // 経過時間を算出
                 float t = particle.currentTime / particle.lifeTime;
-                if (t > 1.0f)
+                if (t > 1.0f) {
                     t = 1.0f;
-
-                // スタート色からエンド色へ補間
+                }
                 finalColor = Lerp(particle.startColor, particle.endColor, t);
                 particle.transform.scale = Lerp(particle.startScale, particle.endScale, t);
-
-            } else {
-                // 後に経過時間で変化できるようにする
-                finalColor = particle.startColor;
             }
 
-            // 経過時間加算
+            // 経過時間を加算
             particle.currentTime += deltaTime;
 
-            // ワールド行列
+            // ワールド行列およびWVP行列を算出
             Matrix4x4 worldMatrix = MakeAffineMatrix(particle.transform.scale, particle.transform.rotate, particle.transform.translate);
             if (useBillboard_) {
                 worldMatrix = Multiply(worldMatrix, billboardMatrix);
@@ -198,7 +180,7 @@ void CPUParticleManager::Update()
             Matrix4x4 projectionMatrix = MakePrespectiveFovMatrix(0.45f, float(winApp_->kClientWidth) / float(winApp_->kClientHeight), 0.1f, 100.0f);
             Matrix4x4 worldViewProjectionMatrix = Multiply(worldMatrix, Multiply(viewMatrix, projectionMatrix));
 
-            // インスタンシングデータ書き込み
+            // インスタンシングデータを書き込み
             instancingData[group.instanceCount].world = worldMatrix;
             instancingData[group.instanceCount].WVP = worldViewProjectionMatrix;
             instancingData[group.instanceCount].color = finalColor;
@@ -213,67 +195,60 @@ void CPUParticleManager::Update()
 
 void CPUParticleManager::Draw()
 {
-
     auto* commandList = dxCommon_->GetCommandList();
 
-    // ルートシグネチャ設定
+    // ルートシグネチャとプリミティブトポロジを設定
     commandList->SetGraphicsRootSignature(rootSignature_.Get());
-
-    // PSO設定
-    BlendMode currentBoundBlendMode = static_cast<BlendMode>(-1);
-
-    // プリミティブトポロジー
     commandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-    // VBV設定（板ポリ）
+    BlendMode currentBoundBlendMode = static_cast<BlendMode>(-1);
 
-    // 全パーティクルグループ
+    // 全パーティクルグループを描画
     for (auto& [name, group] : particleGroups_) {
-
-        // 生存パーティクルがなければ描画しない
+        // 生存パーティクルがないグループはスキップ
         if (group.instanceCount == 0) {
             continue;
         }
 
+        // ブレンドモードが切り替わった場合のみPSOを変更
         if (group.blendMode != currentBoundBlendMode) {
             size_t modeIndex = static_cast<size_t>(group.blendMode);
             commandList->SetPipelineState(graphicsPipelineStates_[modeIndex].Get());
             currentBoundBlendMode = group.blendMode;
         }
 
+        // 頂点バッファ・マテリアルCBV・各SRVを設定
         commandList->IASetVertexBuffers(0, 1, &group.mesh->GetVertexBufferView());
-
         commandList->SetGraphicsRootConstantBufferView(0, group.materialResource->GetGPUVirtualAddress());
-
-        // テクスチャSRV
         srvManager_->SetGraphicsRootDescriptorTable(1, group.instancingSrvIndex);
-
-        // インスタンシングSRV
         srvManager_->SetGraphicsRootDescriptorTable(2, group.textureSrvIndex);
 
-        // DrawCall（1グループ = 1回）
+        // グループ単位でインスタンシング描画を実行
         commandList->DrawInstanced(group.mesh->GetVertexCount(), group.instanceCount, 0, 0);
     }
 }
 
 void CPUParticleManager::RootSignatureInitialize(DirectXCommon* dxcommon)
 {
-    // RootSignature作成
+    // ルートシグネチャ記述子の設定
     D3D12_ROOT_SIGNATURE_DESC descriptionRootSignature { };
     descriptionRootSignature.Flags = D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT;
 
+    // インスタンシングSRV用ディスクリプタレンジの設定
     D3D12_DESCRIPTOR_RANGE descriptorRangeForInstancing[1] = { };
     descriptorRangeForInstancing[0].BaseShaderRegister = 0;
     descriptorRangeForInstancing[0].NumDescriptors = 1;
     descriptorRangeForInstancing[0].RangeType = D3D12_DESCRIPTOR_RANGE_TYPE_SRV;
     descriptorRangeForInstancing[0].OffsetInDescriptorsFromTableStart = D3D12_DESCRIPTOR_RANGE_OFFSET_APPEND;
 
+    // テクスチャSRV用ディスクリプタレンジの設定
     D3D12_DESCRIPTOR_RANGE descriptorRange[1] = { };
     descriptorRange[0].BaseShaderRegister = 0;
     descriptorRange[0].NumDescriptors = 1;
     descriptorRange[0].RangeType = D3D12_DESCRIPTOR_RANGE_TYPE_SRV;
     descriptorRange[0].OffsetInDescriptorsFromTableStart = D3D12_DESCRIPTOR_RANGE_OFFSET_APPEND;
 
+    // ルートパラメータの設定（0:マテリアルCBV, 1:インスタンシングSRV, 2:テクスチャSRV, 3:ピクセル用追加CBV）
     D3D12_ROOT_PARAMETER rootParameters[4] = { };
     rootParameters[0].ParameterType = D3D12_ROOT_PARAMETER_TYPE_CBV;
     rootParameters[0].ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL;
@@ -293,8 +268,8 @@ void CPUParticleManager::RootSignatureInitialize(DirectXCommon* dxcommon)
     rootParameters[3].ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL;
     rootParameters[3].Descriptor.ShaderRegister = 1;
 
+    // 静的サンプラーの設定（s0: WRAP, s1: V方向CLAMP）
     D3D12_STATIC_SAMPLER_DESC staticSamplers[2] = { };
-    // [0] WRAP用 (主にPlane用) -> register(s0)
     staticSamplers[0].Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR;
     staticSamplers[0].AddressU = D3D12_TEXTURE_ADDRESS_MODE_WRAP;
     staticSamplers[0].AddressV = D3D12_TEXTURE_ADDRESS_MODE_WRAP;
@@ -304,7 +279,6 @@ void CPUParticleManager::RootSignatureInitialize(DirectXCommon* dxcommon)
     staticSamplers[0].ShaderRegister = 0;
     staticSamplers[0].ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL;
 
-    // [1] CLAMP用 (主にRing用) -> register(s1)
     staticSamplers[1].Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR;
     staticSamplers[1].AddressU = D3D12_TEXTURE_ADDRESS_MODE_WRAP;
     staticSamplers[1].AddressV = D3D12_TEXTURE_ADDRESS_MODE_CLAMP;
@@ -316,13 +290,12 @@ void CPUParticleManager::RootSignatureInitialize(DirectXCommon* dxcommon)
 
     descriptionRootSignature.pStaticSamplers = staticSamplers;
     descriptionRootSignature.NumStaticSamplers = _countof(staticSamplers);
-
     descriptionRootSignature.pParameters = rootParameters;
     descriptionRootSignature.NumParameters = _countof(rootParameters);
 
     HRESULT hr;
 
-    // シリアスライズしてバイナリにする
+    // ルートシグネチャをシリアライズしてバイナリ化
     Microsoft::WRL::ComPtr<ID3DBlob> signatureBlob = nullptr;
     Microsoft::WRL::ComPtr<ID3DBlob> errorBlob = nullptr;
     hr = D3D12SerializeRootSignature(&descriptionRootSignature, D3D_ROOT_SIGNATURE_VERSION_1, &signatureBlob, &errorBlob);
@@ -331,7 +304,7 @@ void CPUParticleManager::RootSignatureInitialize(DirectXCommon* dxcommon)
         assert(false);
     }
 
-    // バイナリを元に生成
+    // バイナリを元にルートシグネチャを生成
     rootSignature_ = nullptr;
     hr = dxcommon->GetDevice()->CreateRootSignature(0, signatureBlob->GetBufferPointer(), signatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature_));
     assert(SUCCEEDED(hr));
@@ -341,7 +314,7 @@ void CPUParticleManager::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
 {
     RootSignatureInitialize(dxcommon);
 
-    // InputLayout
+    // 入力レイアウトの設定（POSITION, TEXCOORD, COLOR）
     D3D12_INPUT_ELEMENT_DESC inputElementDescs[3] = { };
     inputElementDescs[0].SemanticName = "POSITION";
     inputElementDescs[0].SemanticIndex = 0;
@@ -362,25 +335,25 @@ void CPUParticleManager::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
     inputLayoutDesc.pInputElementDescs = inputElementDescs;
     inputLayoutDesc.NumElements = _countof(inputElementDescs);
 
-    // RasterizerStateの設定
+    // ラスタライザステートの設定（カリングなし・ソリッド描画）
     D3D12_RASTERIZER_DESC rasterizerDesc { };
     rasterizerDesc.CullMode = D3D12_CULL_MODE_NONE;
     rasterizerDesc.FillMode = D3D12_FILL_MODE_SOLID;
 
-    // Shaderのコンパイル
+    // 頂点・ピクセルシェーダーのコンパイル
     Microsoft::WRL::ComPtr<IDxcBlob> vertexShaderBlob = dxcommon->CompileShader(L"resources/shaders/CPUParticle.VS.hlsl", L"vs_6_0");
     assert(vertexShaderBlob != nullptr);
 
     Microsoft::WRL::ComPtr<IDxcBlob> pixeShaderBlob = dxcommon->CompileShader(L"resources/shaders/CPUParticle.PS.hlsl", L"ps_6_0");
     assert(pixeShaderBlob != nullptr);
 
-    // DepthStencil設定
+    // 深度ステンシル設定（パーティクル描画のため深度書き込みは無効）
     D3D12_DEPTH_STENCIL_DESC depthStencilDesc { };
     depthStencilDesc.DepthEnable = true;
-    depthStencilDesc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO; // パーティクル描画のため深度書き込みはオフ
+    depthStencilDesc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
     depthStencilDesc.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
 
-    // 共通のベース PSO 記述子を作成
+    // 全ブレンドモード共通のベースPSO記述子を作成
     D3D12_GRAPHICS_PIPELINE_STATE_DESC basePsoDesc { };
     basePsoDesc.pRootSignature = rootSignature_.Get();
     basePsoDesc.InputLayout = inputLayoutDesc;
@@ -395,7 +368,7 @@ void CPUParticleManager::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
     basePsoDesc.DepthStencilState = depthStencilDesc;
     basePsoDesc.DSVFormat = DXGI_FORMAT_D24_UNORM_S8_UINT;
 
-    // 各ブレンドモード設定の生成ループ
+    // 各ブレンドモードごとのPSOを生成
     for (size_t i = 0; i < static_cast<size_t>(BlendMode::kCount); ++i) {
         BlendMode mode = static_cast<BlendMode>(i);
         D3D12_GRAPHICS_PIPELINE_STATE_DESC psoDesc = basePsoDesc;
@@ -411,36 +384,31 @@ void CPUParticleManager::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
         case BlendMode::kBlendModeNone:
             renderTarget.BlendEnable = false;
             break;
-        case BlendMode::kBlendModeNormal: // 透過合成
+        case BlendMode::kBlendModeNormal:
             renderTarget.SrcBlend = D3D12_BLEND_SRC_ALPHA;
             renderTarget.BlendOp = D3D12_BLEND_OP_ADD;
             renderTarget.DestBlend = D3D12_BLEND_INV_SRC_ALPHA;
             break;
-
-        case BlendMode::kBlendModeAdd: // 加算合成
+        case BlendMode::kBlendModeAdd:
             renderTarget.SrcBlend = D3D12_BLEND_SRC_ALPHA;
             renderTarget.BlendOp = D3D12_BLEND_OP_ADD;
             renderTarget.DestBlend = D3D12_BLEND_ONE;
             break;
-
-        case BlendMode::kBlendModeSubtract: // 減算合成
+        case BlendMode::kBlendModeSubtract:
             renderTarget.SrcBlend = D3D12_BLEND_SRC_ALPHA;
             renderTarget.BlendOp = D3D12_BLEND_OP_REV_SUBTRACT;
             renderTarget.DestBlend = D3D12_BLEND_ONE;
             break;
-
-        case BlendMode::kBlendModeMultily: // 乗算合成
+        case BlendMode::kBlendModeMultily:
             renderTarget.SrcBlend = D3D12_BLEND_ZERO;
             renderTarget.BlendOp = D3D12_BLEND_OP_ADD;
             renderTarget.DestBlend = D3D12_BLEND_SRC_COLOR;
             break;
-
-        case BlendMode::kBlendModeScreen: // スクリーン合成
+        case BlendMode::kBlendModeScreen:
             renderTarget.SrcBlend = D3D12_BLEND_INV_DEST_COLOR;
             renderTarget.BlendOp = D3D12_BLEND_OP_ADD;
             renderTarget.DestBlend = D3D12_BLEND_ONE;
             break;
-
         default:
             assert(false);
             break;
@@ -453,19 +421,16 @@ void CPUParticleManager::GraphicsPipelineInitialize(DirectXCommon* dxcommon)
 
 void CPUParticleManager::CreateParticleGroup(const std::string& name, const std::string& textureFilePath, const ParticleMeshType& meshType, const BlendMode& blendMode)
 {
-    // 登録済みチェック
-    auto it = particleGroups_.find(name);
+    // すでに同名グループが登録済みの場合はスキップ
     if (particleGroups_.contains(name)) {
         return;
     }
 
-    //  空のグループを作成＆登録
     ParticleGroup group { };
-
     group.meshType = meshType;
     group.blendMode = blendMode;
 
-    // 形状タイプに応じて個別クラスを生成
+    // 指定された形状タイプに応じてメッシュを生成
     if (meshType == ParticleMeshType::kPlane) {
         group.mesh = std::make_unique<PlaneMesh>(dxCommon_->GetDevice());
     } else if (meshType == ParticleMeshType::kRing) {
@@ -480,48 +445,30 @@ void CPUParticleManager::CreateParticleGroup(const std::string& name, const std:
         group.mesh = std::make_unique<HalfConeMesh>(dxCommon_->GetDevice());
     }
 
-    // マテリアルにファイルパス設定
+    // テクスチャパスとSRVインデックスを設定
     group.material.textureFilePath = textureFilePath;
-
-    // テクスチャ読み込み[TextureLoadで先読みに変更]
-
-    // SRVインデクス取得
     uint32_t textureSrvIndex = TextureManager::GetInstance()->GetSrvIndex(textureFilePath);
-
     group.textureSrvIndex = textureSrvIndex;
     group.material.textureIndex = textureSrvIndex;
 
-    // インスタンシング用リソース生成
+    // インスタンシング用リソースおよびStructuredBuffer用SRVを作成
     group.instancingResource = dxCommon_->CreateBufferResource(sizeof(ParticleForGPU) * kMaxInstanceCount);
-
-    // インスタンシング用SRV確保
     group.instancingSrvIndex = srvManager_->Allocate();
-
-    // StructuredBuffer用SRV作成
     srvManager_->CreateSRVforStructuredBuffer(group.instancingSrvIndex, group.instancingResource.Get(), kMaxInstanceCount, sizeof(ParticleForGPU));
 
-    // マテリアル用のリソースを作る
+    // マテリアル用定数バッファを作成して初期値を書き込み
     group.materialResource = dxCommon_->CreateBufferResource(sizeof(ParticleMaterial));
-    // マテリアルにデータを書き込む
     ParticleMaterial* materialData = nullptr;
-    // 書き込むためのアドレスを取得
     group.materialResource->Map(0, nullptr, reinterpret_cast<void**>(&materialData));
 
-    // 今回は赤を書き込んでみる
     materialData->color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
     materialData->enableLighting = false;
     materialData->uvTransform = MakeIdentity4x4();
-
-    // 形状タイプに応じてフラグ変更
-    if (meshType == ParticleMeshType::kPlane) {
-        materialData->useClampSampler = 0;
-    } else {
-        materialData->useClampSampler = 1;
-    }
+    materialData->useClampSampler = (meshType == ParticleMeshType::kPlane) ? 0 : 1;
 
     group.materialResource->Unmap(0, nullptr);
 
-    // 登録
+    // グループをコンテナへ登録
     particleGroups_.emplace(name, std::move(group));
 }
 
@@ -532,6 +479,7 @@ void CPUParticleManager::Emit(const std::string& name, const Transform& transfor
 
     ParticleGroup& group = it->second;
 
+    // 指定個数分のパーティクルを生成して追加
     for (uint32_t i = 0; i < count; ++i) {
         CPUParticle particle = MakeNewParticle(randomEngine_, transform, param);
         group.particles.push_back(particle);

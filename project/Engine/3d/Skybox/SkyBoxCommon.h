@@ -24,46 +24,80 @@ public:
         friend class SkyBoxCommon;
     };
 
-    // passkeyを受け取るコンストラクタ
+    // --- コンストラクタ / シングルトン管理 ---
+    /// <summary>
+    /// passkeyを受け取るコンストラクタ
+    /// </summary>
     explicit SkyBoxCommon(ConstructorKey) { }
 
-    // Singleton 取得
-    static SkyBoxCommon* GetInstance();
-
-    // 初期化
-    void Initialize(DirectXCommon* dxcommon);
-
-    // 共通描画設定
-    void PrepareObjectDraw();
-
-    // get
-    DirectXCommon* GetDxCommon() const { return dxCommon_; }
-    Camera* GetDefaultCamera() const { return defaultCamera_; }
-
-    // set
-    void SetDefaultCamera(Camera* camera) { this->defaultCamera_ = camera; }
-
-    // コピー禁止
     SkyBoxCommon(const SkyBoxCommon&) = delete;
     SkyBoxCommon& operator=(const SkyBoxCommon&) = delete;
+
+    /// <summary>
+    /// シングルトンインスタンスを取得する
+    /// </summary>
+    /// <returns>SkyBoxCommonのインスタンス</returns>
+    static SkyBoxCommon* GetInstance();
+
+    // --- ライフサイクル / 描画準備 ---
+    /// <summary>
+    /// スカイボックス共通リソースおよびパイプラインを初期化する
+    /// </summary>
+    /// <param name="dxcommon">DirectXCommonへのポインタ</param>
+    void Initialize(DirectXCommon* dxcommon);
+
+    /// <summary>
+    /// スカイボックス描画前の共通設定をコマンドリストへ反映する
+    /// </summary>
+    void PrepareObjectDraw();
+
+    // --- Getter ---
+    /// <summary>
+    /// 保持しているDirectXCommonを取得する
+    /// </summary>
+    /// <returns>DirectXCommonへのポインタ</returns>
+    DirectXCommon* GetDxCommon() const { return dxCommon_; }
+
+    /// <summary>
+    /// デフォルトカメラを取得する
+    /// </summary>
+    /// <returns>デフォルトカメラへのポインタ</returns>
+    Camera* GetDefaultCamera() const { return defaultCamera_; }
+
+    // --- Setter ---
+    /// <summary>
+    /// デフォルトカメラを設定する
+    /// </summary>
+    /// <param name="camera">カメラへのポインタ</param>
+    void SetDefaultCamera(Camera* camera) { this->defaultCamera_ = camera; }
 
 private:
     friend struct std::default_delete<SkyBoxCommon>;
 
-    // コンストラクタ・デストラクタは private
-    // SkyBoxCommon() = default;
+    /// <summary>
+    /// デストラクタ
+    /// </summary>
     ~SkyBoxCommon() = default;
 
-private:
-    Camera* defaultCamera_ = nullptr;
-
-    // ルートシグネチャの作成
+    // --- 内部初期化関数 ---
+    /// <summary>
+    /// ルートシグネチャを作成・初期化する
+    /// </summary>
+    /// <param name="dxcommon">DirectXCommonへのポインタ</param>
     void RootSignatureInitialize(DirectXCommon* dxcommon);
 
-    // グラフィックスパイプラインの生成
+    /// <summary>
+    /// グラフィックスパイプラインステートを生成・初期化する
+    /// </summary>
+    /// <param name="dxcommon">DirectXCommonへのポインタ</param>
     void GraphicsPipelineInitialize(DirectXCommon* dxcommon);
 
+private:
+    // --- 外部システム参照 ---
     DirectXCommon* dxCommon_ = nullptr;
+    Camera* defaultCamera_ = nullptr;
+
+    // --- DirectXパイプラインリソース ---
     Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature_ = nullptr;
     Microsoft::WRL::ComPtr<ID3D12PipelineState> graphicsPipelineState_ = nullptr;
 };
