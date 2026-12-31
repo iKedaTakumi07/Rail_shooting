@@ -213,7 +213,7 @@ void GamePlayScene::Draw()
     GPUParticleManager::GetInstance()->Draw();
 
     // 早期割り込み描画(そのうちインスタンス化したオーダー型実行関数作るカモメ)
-    bool isEarlyBlur = (playerManager_ && playerManager_->GetPlayer() && playerManager_->GetPlayer()->IsSpeedChange());
+    bool isEarlyBlur = PostProcess::GetInstance()->IsRadialBlur();
     if (isEarlyBlur) {
         PostProcess::GetInstance()->ExecuteEarlyAndBeginInterrupt(
             PostProcess::EffectType::RadialBlur,
@@ -274,7 +274,7 @@ void GamePlayScene::FinishAndChangeScene(const std::string& nextSceneName)
     SceneManager::GetInstance()->ChangeScene(nextSceneName);
 }
 
-void GamePlayScene::UpdateCollisions(bool includeStageObjectRoot)
+void GamePlayScene::UpdateCollisions()
 {
     collisionManager_->Clear();
     playerManager_->RegisterColliders(collisionManager_.get());
@@ -288,9 +288,8 @@ void GamePlayScene::UpdateCollisions(bool includeStageObjectRoot)
     for (auto& stageObj : stageObject_->GetstageObjects()) {
         collisionManager_->AddCollider(stageObj.get());
     }
-    if (includeStageObjectRoot) {
-        collisionManager_->AddCollider(stageObject_.get());
-    }
+
+    collisionManager_->AddCollider(stageObject_.get());
 
     collisionManager_->CheckAllCollisions();
 }

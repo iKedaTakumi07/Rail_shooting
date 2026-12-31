@@ -49,7 +49,7 @@ public:
     void PushPauseState();
     void PopPauseState();
     void FinishAndChangeScene(const std::string& nextSceneName);
-    void UpdateCollisions(bool includeStageObjectRoot = false);
+    void UpdateCollisions();
 
     // 各get
     StageManager* GetStageManager() const { return stageManager_.get(); }

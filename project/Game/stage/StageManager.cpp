@@ -66,7 +66,7 @@ void StageManager::SetScrollSpeedMultiplier(int speedDir)
 
 void StageManager::BulrUpdate()
 {
-    constexpr float kBlurThreshold = 1.005f;
+    constexpr float kBlurThreshold = 1.001f;
 
     // ブラー消去
     if (scrollSpeedMultiplier_ <= kBlurThreshold) {

@@ -137,7 +137,7 @@ void PlayState::Update(GamePlayScene& scene, float deltaTime)
     scene.GetStageObjectManager()->Update();
 
     // 当たり判定一括更新
-    scene.UpdateCollisions(false);
+    scene.UpdateCollisions();
 
     // クリア条件判定
     if (enemyManager->IsAllEnemiesCleared() && stageManager->IsReachedEnd()) {
@@ -192,7 +192,7 @@ void DeadState::Update(GamePlayScene& scene, float deltaTime)
     scene.GetEnemyManager()->Update();
     scene.GetStageObjectManager()->Update();
 
-    scene.UpdateCollisions(true);
+    scene.UpdateCollisions();
 }
 
 // ゲームオーバー
