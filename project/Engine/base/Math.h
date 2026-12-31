@@ -14,84 +14,168 @@
 namespace MyEngine {
 class Camera;
 
+// ============================================================================
+// 基本ベクトル・行列・トランスフォーム構造体
+// ============================================================================
+
+/**
+ * @brief 2次元ベクトルを表す構造体
+ */
 struct Vector2 {
     float x;
     float y;
 };
+
+/**
+ * @brief 3次元ベクトルを表す構造体
+ */
 struct Vector3 {
     float x;
     float y;
     float z;
 };
+
+/**
+ * @brief 4次元ベクトルおよびクォータニオンを表す構造体
+ */
 struct Vector4 {
     float x;
     float y;
     float z;
     float w;
 };
+
+/**
+ * @brief 4x4の行列を表す構造体
+ */
 struct Matrix4x4 {
     float m[4][4];
 };
-struct LineVertex {
-    Vector4 position;
-};
 
+/**
+ * @brief オイラー角ベースの拡縮・回転・平行移動情報を保持する構造体
+ */
 struct Transform {
     Vector3 scale;
     Vector3 rotate;
     Vector3 translate;
 };
 
-struct Sphere {
-    Vector3 center;
-    float radius;
-};
-
-struct AABB {
-    Vector3 min;
-    Vector3 max;
-};
-
-struct Segment {
-    MyEngine::Vector3 origin; // 開始点 (前フレームの座標)
-    MyEngine::Vector3 diff; // 移動量ベクトル (現在座標 - 前フレーム座標)
-};
-
-struct AllAABB {
-    AABB wholeBox; // 分割しないオブジェクト自体の大きさ
-    std::vector<AABB> dividBoxes; // 分割した判定
-};
-
-struct OBB {
-    Vector3 center; // OBBの中心座標 (ワールド座標)
-    Vector3 orientations[3]; // ローカルのX, Y, Z軸の方向ベクトル (正規化済み)
-    Vector3 size; // 各ローカル軸方向の半径 (幅/2, 高さ/2, 奥行き/2)
-};
-
-struct AllOBB {
-    OBB wholeBox; // 分割しないオブジェクト自体の大きさ
-    std::vector<OBB> dividBoxes; // 分割した詳細判定用OBB
-};
-
+/**
+ * @brief クォータニオンベースの拡縮・回転・平行移動情報を保持する構造体
+ */
 struct QuaternionTransform {
     Vector3 scale;
     Vector4 rotate;
     Vector3 translate;
 };
+
+// ============================================================================
+// 衝突判定・幾何構造体
+// ============================================================================
+
+/**
+ * @brief 球体を表す構造体
+ */
+struct Sphere {
+    Vector3 center;
+    float radius;
+};
+
+/**
+ * @brief 軸平行境界ボックス（AABB）を表す構造体
+ */
+struct AABB {
+    Vector3 min;
+    Vector3 max;
+};
+
+/**
+ * @brief 全体AABBと分割AABB群を保持する複合境界ボックス構造体
+ */
+struct AllAABB {
+    AABB wholeBox;
+    std::vector<AABB> dividBoxes;
+};
+
+/**
+ * @brief 有向境界ボックス（OBB）を表す構造体
+ */
+struct OBB {
+    Vector3 center;
+    Vector3 orientations[3];
+    Vector3 size;
+};
+
+/**
+ * @brief 全体OBBと分割OBB群を保持する複合境界ボックス構造体
+ */
+struct AllOBB {
+    OBB wholeBox;
+    std::vector<OBB> dividBoxes;
+};
+
+/**
+ * @brief 始点と移動量ベクトルで表現される線分構造体
+ */
+struct Segment {
+    Vector3 origin;
+    Vector3 diff;
+};
+
+// ============================================================================
+// 描画・頂点・マテリアル・ライト・カメラ構造体
+// ============================================================================
+
+/**
+ * @brief ブレンドモードの種類を表す列挙体
+ */
+enum BlendMode {
+    kBlendModeNone,
+    kBlendModeNormal,
+    kBlendModeAdd,
+    kBlendModeSubtract,
+    kBlendModeMultily,
+    kBlendModeScreen,
+    kCount,
+};
+
+/**
+ * @brief デバッグ用ライン描画の頂点データ構造体
+ */
+struct LineVertex {
+    Vector4 position;
+};
+
+/**
+ * @brief 通常3Dモデルの頂点データ構造体
+ */
 struct VertexData {
     Vector4 position;
     Vector2 texcoord;
     Vector3 normal;
 };
+
+/**
+ * @brief スカイボックス描画用の頂点データ構造体
+ */
 struct SkyboxVertexData {
     Vector4 position;
     Vector3 texcoord;
 };
-struct ParticleForGPU {
+
+/**
+ * @brief GPU側へ転送する座標変換行列の定数バッファ構造体
+ */
+struct TransformationMatrix {
     Matrix4x4 WVP;
     Matrix4x4 world;
-    Vector4 color;
+    Matrix4x4 worldInverseTranspose;
 };
+
+/**
+ * @brief モデルのマテリアルパラメータ構造体
+ */
 struct Material {
     Vector4 color;
     int32_t enableEnvironmentMap;
@@ -100,6 +184,10 @@ struct Material {
     float time;
     Matrix4x4 uvTransform;
 };
+
+/**
+ * @brief パーティクル用のマテリアルパラメータ構造体
+ */
 struct ParticleMaterial {
     Matrix4x4 uvTransform;
     Vector4 color;
@@ -107,37 +195,107 @@ struct ParticleMaterial {
     int32_t useClampSampler;
     float padding[2];
 };
-struct TransformationMatrix {
-    Matrix4x4 WVP;
-    Matrix4x4 world;
-    Matrix4x4 worldInverseTranspose;
+
+/**
+ * @brief モデルのテクスチャ参照情報を保持する構造体
+ */
+struct MaterialData {
+    std::string textureFilePath;
+    uint32_t textureIndex = 0;
 };
+
+/**
+ * @brief GPU側へ転送するカメラ情報構造体
+ */
+struct CameraForGPU {
+    Vector3 worldPosition;
+};
+
+/**
+ * @brief 平行光源（DirectionalLight）のパラメータ構造体
+ */
 struct DirectionalLight {
     Vector4 color;
     Vector3 direction;
     float intensity;
     int32_t active;
 };
-struct MaterialData {
-    std::string textureFilePath;
-    uint32_t textureIndex = 0;
+
+/**
+ * @brief 点光源（PointLight）のパラメータ構造体
+ */
+struct PointLight {
+    Vector4 color;
+    Vector3 position;
+    float intensity;
+    float radius;
+    float decay;
+    int32_t active;
+    float padding;
 };
 
+/**
+ * @brief スポットライト（SpotLight）のパラメータ構造体
+ */
+struct SpotLight {
+    Vector4 color;
+    Vector3 position;
+    float intensity;
+    Vector3 direction;
+    float distance;
+    float decay;
+    float cosAngle;
+    float cosFalloffStart;
+    int32_t active;
+};
+
+/**
+ * @brief フレームごとの時間情報を保持する構造体
+ */
+struct PreFrame {
+    float time;
+    float deltaTime;
+};
+
+/**
+ * @brief GPUパーティクル描画用のビュー・ビルボード行列構造体
+ */
+struct PerView {
+    Matrix4x4 viewProjection;
+    Matrix4x4 billboardMatrix;
+};
+
+// ============================================================================
+// モデル・スケルトン・スキニング・アニメーション構造体
+// ============================================================================
+
+const uint32_t kNumMaxInfluence = 4;
+
+/**
+ * @brief スケルトンを構成する単一ジョイント（ボーン）情報構造体
+ */
 struct Joint {
-    QuaternionTransform transform; // transform情報
-    Matrix4x4 localMatrix; // localMatrix
-    Matrix4x4 skeletonSpaceMatrix; // skeletonSpaceでの変換行列
-    std::string name; // 名前
-    std::vector<int32_t> childern; // 子jointのindexのリスト。いなければ空
-    int32_t index; // 自身のindex
-    std::optional<int32_t> parent; // 親jointのindex.いないならnull
+    QuaternionTransform transform;
+    Matrix4x4 localMatrix;
+    Matrix4x4 skeletonSpaceMatrix;
+    std::string name;
+    std::vector<int32_t> childern;
+    int32_t index;
+    std::optional<int32_t> parent;
 };
 
+/**
+ * @brief モデルのジョイント階層全体を保持するスケルトン構造体
+ */
 struct Skeleton {
-    int32_t root; // rootjointのindex
-    std::map<std::string, int32_t> jointMap; // joint名とindexとの辞書
-    std::vector<Joint> joints; // 所属しているジョイント
+    int32_t root;
+    std::map<std::string, int32_t> jointMap;
+    std::vector<Joint> joints;
 };
+
+/**
+ * @brief モデル内のノード階層を表す構造体
+ */
 struct Node {
     QuaternionTransform transfrom;
     Matrix4x4 localMatrix;
@@ -145,6 +303,9 @@ struct Node {
     std::vector<Node> childrem;
 };
 
+/**
+ * @brief 任意の値型のキーフレーム情報を保持するテンプレート構造体
+ */
 template <typename tValue>
 struct Keyframe {
     float time;
@@ -153,39 +314,66 @@ struct Keyframe {
 using keyframeVector3 = Keyframe<Vector3>;
 using keyframeQuaternion = Keyframe<Vector4>;
 
+/**
+ * @brief キーフレーム列を保持するアニメーションカーブ構造体
+ */
 template <typename tValue>
 struct AnimationCurve {
     std::vector<Keyframe<tValue>> keyframes;
 };
 
+/**
+ * @brief 単一ノードに対する移動・回転・拡縮アニメーションデータ構造体
+ */
 struct NodeAnimation {
     AnimationCurve<Vector3> translate;
     AnimationCurve<Vector4> rotate;
     AnimationCurve<Vector3> scale;
 };
 
+/**
+ * @brief アニメーション全体の尺と各ノードのアニメーション情報を保持する構造体
+ */
 struct Animation {
-    float duration; // アニメーション全体の尺
+    float duration;
     std::map<std::string, NodeAnimation> nodeAnimations;
 };
 
+/**
+ * @brief 頂点ごとのボーンウェイト情報を保持する構造体
+ */
 struct VertexWeightData {
     float weight;
     uint32_t vertexIndex;
 };
+
+/**
+ * @brief ジョイントごとのInverseBindPoseMatrixと影響頂点リストを保持する構造体
+ */
 struct JointWeightData {
     Matrix4x4 inverseBindPoseMatrix;
     std::vector<VertexWeightData> vertexWeights;
 };
-const uint32_t kNumMaxInfluence = 4;
+
+/**
+ * @brief 1頂点が受ける最大4ボーン分のウェイトとジョイントインデックス構造体
+ */
 struct VertexInfluence {
     std::array<float, kNumMaxInfluence> weights;
     std::array<int32_t, kNumMaxInfluence> jointIndices;
 };
+
+/**
+ * @brief GPU側マトリクスパレット用のジョイント変換行列構造体
+ */
 struct WellForGPU {
     Matrix4x4 skeletonSpaceMatrix;
     Matrix4x4 skeletonSpaceInverseTransposeMatrix;
 };
+
+/**
+ * @brief スキニング計算に必要なGPUリソースとビュー情報をまとめた構造体
+ */
 struct SkinCluster {
     std::vector<Matrix4x4> inverseBindPoseMatrices;
     Microsoft::WRL::ComPtr<ID3D12Resource> influenceResource;
@@ -199,6 +387,9 @@ struct SkinCluster {
     std::vector<Matrix4x4> lastPaletteMatrices;
 };
 
+/**
+ * @brief 読み込んだ3Dモデルの頂点・インデックス・マテリアル・階層・スキン情報を保持する構造体
+ */
 struct ModelData {
     std::map<std::string, JointWeightData> skinClusterData;
     std::vector<VertexData> vertices;
@@ -206,20 +397,37 @@ struct ModelData {
     MaterialData material;
     Node rootNode;
 };
-struct PointLight {
-    Vector4 color; // 色
-    Vector3 position; // 位置
-    float intensity; // 輝度
-    float radius; // ライトの届く最大距離
-    float decay; // 減衰率
-    int32_t active;
-    float padding;
+
+// ============================================================================
+// パーティクル・エミッター構造体
+// ============================================================================
+
+/**
+ * @brief パーティクル描画用のメッシュ形状種別を表す列挙体
+ */
+enum class ParticleMeshType {
+    kPlane,
+    kRing,
+    kCylinder,
+    kSphere,
+    kTorus,
+    kCone,
+    kHalfCone,
+    kLine,
+    kBox
 };
 
+/**
+ * @brief 領域内のパーティクルへ加速度を与えるフィールド構造体
+ */
 struct AccelerationField {
     Vector3 acceleration;
     AABB area;
 };
+
+/**
+ * @brief CPUパーティクルの個別状態データ構造体
+ */
 struct CPUParticle {
     Transform transform;
     Vector3 endScale;
@@ -233,6 +441,18 @@ struct CPUParticle {
     bool isInfinite;
 };
 
+/**
+ * @brief GPUパーティクル描画用のインスタンス定数データ構造体
+ */
+struct ParticleForGPU {
+    Matrix4x4 WVP;
+    Matrix4x4 world;
+    Vector4 color;
+};
+
+/**
+ * @brief GPUパーティクルの個別状態データ構造体
+ */
 struct Particle {
     Vector3 translate;
     float currentTime;
@@ -255,18 +475,31 @@ struct Particle {
     Vector4 endColor;
 };
 
-enum class ParticleMeshType {
-    kPlane,
-    kRing,
-    kCylinder,
-    kSphere,
-    kTorus,
-    kCone,
-    kHalfCone,
-    kLine,
-    kBox
+/**
+ * @brief CPUパーティクル用エミッターの基本情報構造体
+ */
+struct Emitter {
+    Transform transform;
+    uint32_t count;
+    float frequency;
+    float ferquencyTime;
 };
 
+/**
+ * @brief 球状パーティクルエミッターの基本パラメータ構造体
+ */
+struct EmitterSphere {
+    Vector3 translate;
+    float radius;
+    uint32_t count;
+    float frequency;
+    float frequencyTime;
+    uint32_t emit;
+};
+
+/**
+ * @brief GPUパーティクルエミッターの詳細射出パラメータ構造体
+ */
 struct EmitterSphereData {
     Vector3 translate;
     float radius;
@@ -311,6 +544,10 @@ struct EmitterSphereData {
     Vector4 minEndColor;
     Vector4 maxEndColor;
 };
+
+/**
+ * @brief GPUパーティクルエミッターの実行時インスタンス情報構造体
+ */
 struct GPUEmitterInstance {
     std::string groupName;
     Microsoft::WRL::ComPtr<ID3D12Resource> bufferResource;
@@ -320,132 +557,221 @@ struct GPUEmitterInstance {
     float emitDurationTimer = 0.0f;
 };
 
-struct PerView {
-    Matrix4x4 viewProjection;
-    Matrix4x4 billboardMatrix;
-};
-enum BlendMode {
-    kBlendModeNone, // ブレンドなし
-    kBlendModeNormal, // 通常αブレンド
-    kBlendModeAdd, // 加算
-    kBlendModeSubtract, // 減算
-    kBlendModeMultily, // 乗算
-    kBlendModeScreen, // スクリーン
+// ============================================================================
+// ベクトル演算・補間・イージング関数
+// ============================================================================
 
-    kCount,
-};
-struct Emitter {
-    Transform transform;
-    uint32_t count;
-    float frequency;
-    float ferquencyTime;
-};
-struct CameraForGPU {
-    Vector3 worldPosition;
-};
-struct SpotLight {
-    Vector4 color;
-    Vector3 position;
-    float intensity;
-    Vector3 direction;
-    float distance;
-    float decay;
-    float cosAngle;
-    float cosFalloffStart; // スポットライトの内側の角度（減衰開始の余弦）
-    int32_t active;
-};
-struct EmitterSphere {
-    Vector3 translate; // 位置
-    float radius; // 射出半径
-    uint32_t count; // 数
-    float frequency; // 射出時間
-    float frequencyTime; // 射出間隔調整用時間
-    uint32_t emit; // 射出許可
-};
-struct PreFrame {
-    float time;
-    float deltaTime;
-};
-
-bool AreMatricesEqual(const Matrix4x4& a, const Matrix4x4& b, float epsilon = 1e-5f);
-
-Vector3 CalculateValue(const std::vector<keyframeVector3>& keyframes, float time);
-
-Vector4 CalculateValue(const std::vector<keyframeQuaternion>& keyframes, float time);
-
-Vector3 Lerp(const Vector3& start, const Vector3& end, float t);
-
-Vector4 Lerp(const Vector4& start, const Vector4& end, float t);
-
-float Lerp(float start, float end, float t);
-
-Vector3 Slerp(const Vector3& start, const Vector3& end, float t);
-
-Vector4 Slerp(const Vector4& start, const Vector4& end, float t);
-
-Matrix4x4 MakeIdentity4x4();
-
-Matrix4x4 MakeRotateMatrix(const Vector4& quaternion);
-
-Matrix4x4 MakeRotateXMatrix(float radian);
-
-Matrix4x4 MakeRotateYMatrix(float radian);
-
-Matrix4x4 MakeRotateZMatrix(float radian);
-
-Matrix4x4 MakeScaleMatrix(const Vector3& scale);
-
-Vector3 ConvertZXYToXYZ(float rollZ, float pitchX, float yawY);
-
-Vector3 GetForwardDirection(const Vector3& rotate);
-
-Matrix4x4 Multiply(const Matrix4x4& m1, const Matrix4x4& m2);
-
-Vector3 Multiply(const Vector3& m1, float m2);
-
-Matrix4x4 Transpose(const Matrix4x4& m);
-
-Matrix4x4 Inverse(const Matrix4x4& m);
-
-Vector3 Normalize(const Vector3& v);
-
-Matrix4x4 MakeAffineMatrix(const Vector3& scale, const Vector3& rotate, const Vector3& translate);
-
-Matrix4x4 MakeAffineMatrix(const Vector3& scale, const Vector4& rotate, const Vector3& translate);
-
-Matrix4x4 MakePrespectiveFovMatrix(float fovY, float aspectRatio, float nearClip, float farClip);
-
-Matrix4x4 MakeOrthographicMatrix(float left, float top, float right, float bottom, float nearClip, float farClip);
-
-bool IsCollision(const AABB& aabb, const Vector3& point);
+/// <summary>
+/// 2つの3次元ベクトルの内積を計算する
+/// </summary>
 float Dot(const Vector3& v1, const Vector3& v2);
+
+/// <summary>
+/// 2つの3次元ベクトルの外積を計算する
+/// </summary>
 Vector3 Cross(const Vector3& v1, const Vector3& v2);
 
-// --- Matrix4x4 ---
-// 行列の掛け算
+/// <summary>
+/// 3次元ベクトルを正規化する
+/// </summary>
+Vector3 Normalize(const Vector3& v);
+
+/// <summary>
+/// 3次元ベクトルをスカラー倍する
+/// </summary>
+Vector3 Multiply(const Vector3& m1, float m2);
+
+/// <summary>
+/// オイラー角（XYZ）から進行方向（ローカルZ軸）の単位ベクトルを取得する
+/// </summary>
+Vector3 GetForwardDirection(const Vector3& rotate);
+
+/// <summary>
+/// ZXY順のオイラー角をXYZ順のオイラー角へ変換する
+/// </summary>
+Vector3 ConvertZXYToXYZ(float rollZ, float pitchX, float yawY);
+
+/// <summary>
+/// 2つのfloat値を線形補間する
+/// </summary>
+float Lerp(float start, float end, float t);
+
+/// <summary>
+/// 2つのVector3を線形補間する
+/// </summary>
+Vector3 Lerp(const Vector3& start, const Vector3& end, float t);
+
+/// <summary>
+/// 2つのVector4を線形補間する
+/// </summary>
+Vector4 Lerp(const Vector4& start, const Vector4& end, float t);
+
+/// <summary>
+/// 2つのVector3を球面線形補間する
+/// </summary>
+Vector3 Slerp(const Vector3& start, const Vector3& end, float t);
+
+/// <summary>
+/// 2つのクォータニオン（Vector4）を球面線形補間する
+/// </summary>
+Vector4 Slerp(const Vector4& start, const Vector4& end, float t);
+
+/// <summary>
+/// Vector3キーフレーム列から指定時刻の補間値を算出する
+/// </summary>
+Vector3 CalculateValue(const std::vector<keyframeVector3>& keyframes, float time);
+
+/// <summary>
+/// クォータニオンキーフレーム列から指定時刻の補間値を算出する
+/// </summary>
+Vector4 CalculateValue(const std::vector<keyframeQuaternion>& keyframes, float time);
+
+/// <summary>
+/// 3次イージング（EaseOutCubic）を適用する
+/// </summary>
+float EaseOutCubic(float t);
+
+/// <summary>
+/// 2次イージング（EaseInQuad）を適用する
+/// </summary>
+float EaseInQuad(float t);
+
+/// <summary>
+/// Catmull-Romスプライン曲線上の座標を算出する
+/// </summary>
+Vector3 CatmullRom(const Vector3& p0, const Vector3& p1, const Vector3& p2, const Vector3& p3, float t);
+
+// ============================================================================
+// 行列演算・座標変換関数
+// ============================================================================
+
+/// <summary>
+/// 2つの4x4行列が許容誤差内で等しいか判定する
+/// </summary>
+bool AreMatricesEqual(const Matrix4x4& a, const Matrix4x4& b, float epsilon = 1e-5f);
+
+/// <summary>
+/// 4x4の単位行列を生成する
+/// </summary>
+Matrix4x4 MakeIdentity4x4();
+
+/// <summary>
+/// 2つの4x4行列を乗算する
+/// </summary>
+Matrix4x4 Multiply(const Matrix4x4& m1, const Matrix4x4& m2);
+
+/// <summary>
+/// 4x4行列の転置行列を計算する
+/// </summary>
+Matrix4x4 Transpose(const Matrix4x4& m);
+
+/// <summary>
+/// 4x4行列の逆行列を計算する
+/// </summary>
+Matrix4x4 Inverse(const Matrix4x4& m);
+
+/// <summary>
+/// スケール行列を生成する
+/// </summary>
+Matrix4x4 MakeScaleMatrix(const Vector3& scale);
+
+/// <summary>
+/// 平行移動行列を生成する
+/// </summary>
+Matrix4x4 MakeTranslateMatrix(const Vector3& translate);
+
+/// <summary>
+/// クォータニオンから回転行列を生成する
+/// </summary>
+Matrix4x4 MakeRotateMatrix(const Vector4& quaternion);
+
+/// <summary>
+/// X軸回転行列を生成する
+/// </summary>
+Matrix4x4 MakeRotateXMatrix(float radian);
+
+/// <summary>
+/// Y軸回転行列を生成する
+/// </summary>
+Matrix4x4 MakeRotateYMatrix(float radian);
+
+/// <summary>
+/// Z軸回転行列を生成する
+/// </summary>
+Matrix4x4 MakeRotateZMatrix(float radian);
+
+/// <summary>
+/// オイラー角からアフィン変換行列（S * R * T）を生成する
+/// </summary>
+Matrix4x4 MakeAffineMatrix(const Vector3& scale, const Vector3& rotate, const Vector3& translate);
+
+/// <summary>
+/// クォータニオンからアフィン変換行列（S * R * T）を生成する
+/// </summary>
+Matrix4x4 MakeAffineMatrix(const Vector3& scale, const Vector4& rotate, const Vector3& translate);
+
+/// <summary>
+/// 透視投影行列を生成する
+/// </summary>
+Matrix4x4 MakePrespectiveFovMatrix(float fovY, float aspectRatio, float nearClip, float farClip);
+
+/// <summary>
+/// 正射影行列を生成する
+/// </summary>
+Matrix4x4 MakeOrthographicMatrix(float left, float top, float right, float bottom, float nearClip, float farClip);
+
+/// <summary>
+/// ワールド座標をスクリーン座標へ変換する
+/// </summary>
+Vector2 WorldToScreen(const Vector3& worldPos, Camera* camera);
+
+// ============================================================================
+// 衝突判定関数
+// ============================================================================
+
+/// <summary>
+/// AABBと点の衝突判定を行う
+/// </summary>
+bool IsCollision(const AABB& aabb, const Vector3& point);
+
+// ============================================================================
+// 演算子オーバーロード
+// ============================================================================
+
+/// <summary>
+/// 4x4行列同士の乗算演算子
+/// </summary>
 Matrix4x4 operator*(const Matrix4x4& m1, const Matrix4x4& m2);
 
+/// <summary>
+/// Vector3とスカラーの乗算演算子
+/// </summary>
 Vector3 operator*(const Vector3& m1, float m2);
+
+/// <summary>
+/// Vector3の複合加算代入演算子
+/// </summary>
 Vector3& operator+=(Vector3& lhv, const Vector3& rhv);
+
+/// <summary>
+/// Vector3の複合減算代入演算子
+/// </summary>
 Vector3& operator-=(Vector3& lhv, const Vector3& rhv);
 
+/// <summary>
+/// Vector3同士の加算演算子
+/// </summary>
 inline Vector3 operator+(const Vector3& lhv, const Vector3& rhv)
 {
     return Vector3 { lhv.x + rhv.x, lhv.y + rhv.y, lhv.z + rhv.z };
 }
 
+/// <summary>
+/// Vector3同士の減算演算子
+/// </summary>
 inline Vector3 operator-(const Vector3& lhv, const Vector3& rhv)
 {
     return Vector3 { lhv.x - rhv.x, lhv.y - rhv.y, lhv.z - rhv.z };
 }
 
-Matrix4x4 MakeTranslateMatrix(const Vector3& translate);
-
-float EaseOutCubic(float t);
-
-float EaseInQuad(float t);
-
-Vector3 CatmullRom(const Vector3& p0, const Vector3& p1, const Vector3& p2, const Vector3& p3, float t);
-
-Vector2 WorldToScreen(const Vector3& worldPos, Camera* camera);
 }
