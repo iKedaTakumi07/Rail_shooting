@@ -180,4 +180,12 @@ void Audio::MarkVoiceForDeletion(IXAudio2SourceVoice* voice)
     std::lock_guard<std::mutex> lock(voiceMutex_);
     finishedVoices_.push_back(voice);
 }
+bool Audio::IsVoiceActive(IXAudio2SourceVoice* voice) const
+{
+    if (!voice) {
+        return false;
+    }
+    std::lock_guard<std::mutex> lock(voiceMutex_);
+    return activeVoices_.contains(voice);
+}
 }

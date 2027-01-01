@@ -6,6 +6,7 @@
 #include "../../../Engine/3d/Model.h"
 #include "../../../Engine/3d/ModelManager.h"
 #include "../../../Engine/3d/Object3d.h"
+#include "../../../Engine/audio/SoundManager.h"
 #include "../../../Engine/base/TextureManager.h"
 #include "../../../Engine/io/Input.h"
 #include "../../../Engine/scene/SceneManager.h"
@@ -134,7 +135,6 @@ void ArmBoss::Draw()
 {
     mainBodyObject_->Draw();
     for (auto& armObj : armObjects_) {
-       
 
         if (armObj) {
             armObj->Draw();
@@ -280,6 +280,8 @@ void ArmBoss::OnCollision(Collider* other)
         }
         int damage = other->GetDamage();
 
+        SoundManager::GetInstance()->Play("enemyDead");
+
         if (isCoreExposed_) {
             coreHp_ -= damage;
             currentHp_ = std::max(0, coreHp_);
@@ -356,6 +358,7 @@ void ArmBoss::UpdateDeathProduction(float deltaTime)
 {
     deathTimer_ += deltaTime;
     if (deathTimer_ >= kdeathTimer_) {
+        SoundManager::GetInstance()->Play("bossDead",0.5f);
         isAvile_ = false;
         return;
     }

@@ -4,6 +4,7 @@
 #include <memory>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 namespace MyEngine {
 enum class SoundCategory {
@@ -29,11 +30,13 @@ public:
 
     static SoundManager* GetInstance();
 
+    void Finalize();
+
     // 名前・ファイルパス・カテゴリ・ループ有無を登録して読み込み
     bool Register(const std::string& name, const std::string& filePath, SoundCategory category, bool isLoop = false, bool allowOverlap = false);
 
     // 再生（未再生ならそのまま再生、再生中なら停止して一から再生し直し）
-    void Play(const std::string& name, float volumeScale = 1.0f);
+    void Play(const std::string& name, float volumeScale = 0.5f);
 
     // 名前指定で停止
     void Stop(const std::string& name);

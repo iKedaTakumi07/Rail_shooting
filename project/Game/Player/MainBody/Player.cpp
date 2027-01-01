@@ -4,6 +4,7 @@
 #include "../../../Engine/3d/CameraManager.h"
 #include "../../../Engine/3d/ModelManager.h"
 #include "../../../Engine/3d/Object3d.h"
+#include "../../../Engine/audio/SoundManager.h"
 #include "../../../Engine/base/Math.h"
 #include "../../../Engine/io/Input.h"
 #include "../../../Engine/scene/SceneManager.h"
@@ -265,6 +266,8 @@ void Player::HandleActiveCollision(Collider* other)
             return;
         }
 
+        SoundManager::GetInstance()->Play("enemyDead");
+
         // チュートリアルでないなら、ダメージを入れる
         if (!isTutorialMode_) {
             hp_ -= other->GetDamage();
@@ -276,6 +279,8 @@ void Player::HandleActiveCollision(Collider* other)
 
         ChangeState(std::make_unique<PlayerInvincibleState>());
     } else if (other->GetCollisionGroup() == CollisionGroup::kStageObject) {
+        SoundManager::GetInstance()->Play("enemyDead");
+
         // チュートリアルでないなら、ダメージを入れる
         if (!isTutorialMode_) {
             hp_ -= other->GetDamage();
@@ -387,6 +392,11 @@ void Player::SpeedChangeInput(Vector3& inputDir)
     bool hasInput = (pushBoost != pushBrake);
 
     if (hasInput) {
+        if (!isSpeedChangeSE_) {
+            SoundManager::GetInstance()->Play("playerBoost");
+            isSpeedChangeSE_ = true;
+        }
+
         if (!isSpeedChange_) {
             // クールタイム完了済みなら発動開始
             if (speedChangeCoolTimer_ <= 0.0f) {
@@ -401,6 +411,9 @@ void Player::SpeedChangeInput(Vector3& inputDir)
             inputDir.z += pushBoost ? 1.0f : -1.0f;
         }
     } else {
+        SoundManager::GetInstance()->Stop("playerBoost");
+        isSpeedChangeSE_ = false;
+
         // 途中でボタンを離した場合は即座に解除し、使用した時間分のクールタイムのみ課す
         if (isSpeedChange_) {
             isSpeedChange_ = false;
@@ -681,6 +694,10 @@ void Player::BulletUpdate()
     bool isTriggered = (isChargePushed && !wasFirePushed_);
 
     if (isChargePushed) {
+        if (!isChargeSE_) {
+            SoundManager::GetInstance()->Play("bulletCharge", 1.0f);
+            isChargeSE_ = true;
+        }
         if (isTriggered) {
             buttonHoldTimer_ = 0.0f;
 
@@ -704,6 +721,9 @@ void Player::BulletUpdate()
             // チャージ加算
             lookOnChargeTimer_ += deltaTime;
         }
+    } else {
+        SoundManager::GetInstance()->Stop("bulletCharge");
+        isChargeSE_ = false;
     }
 
     if (isChargeMode_) {
@@ -742,6 +762,7 @@ void Player::BulletUpdate()
         if (isChargeMode_) {
             auto playerbullet = std::make_unique<PlayerBullet>();
             playerbullet->Initialize(camera_, basetransform_.translate, basetransform_.rotate);
+
             // チャージショット扱い
             if (lookOnChargeTimer_ >= status_.chargeTime) {
                 playerbullet->SetIsChargeBullet(true);
@@ -958,6 +979,7 @@ void Player::ColliderUpdate(Collider* other)
 void Player::ExplosionInitialize()
 {
     explosionParticle_->NewParticle(basetransform_);
+    SoundManager::GetInstance()->Play("bossDead");
 }
 
 void Player::UpdateExplosion()

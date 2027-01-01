@@ -3,6 +3,7 @@
 #include "../../../Engine/3d/Camera.h"
 #include "../../../Engine/3d/ModelManager.h"
 #include "../../../Engine/3d/Object3d.h"
+#include "../../../Engine/audio/SoundManager.h"
 #include "../../../Engine/base/Math.h"
 #include "../../../Engine/base/TextureManager.h"
 #include "../../../Engine/io/Input.h"
@@ -19,6 +20,8 @@ TargetBullet::~TargetBullet()
 }
 void TargetBullet::Initialize(const Vector3& pos, const Vector3& rotation)
 {
+    SoundManager::GetInstance()->Play("enemyBullet", 0.1f);
+
     TextureManager::GetInstance()->LoadTexture("resources/test/uvChecker.png");
     TextureManager::GetInstance()->FlushUploads();
     ModelManager::GetInstance()->LoadModel("test/test.obj");

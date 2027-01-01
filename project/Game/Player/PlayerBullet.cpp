@@ -3,13 +3,13 @@
 #include "../../Engine/3d/Camera.h"
 #include "../../Engine/3d/ModelManager.h"
 #include "../../Engine/3d/Object3d.h"
+#include "../../Engine/audio/SoundManager.h"
 #include "../../Engine/base/Math.h"
 #include "../../Engine/base/TextureManager.h"
-#include "../stage/StageObjectManager.h"
-
 #include "../../Engine/io/Input.h"
 #include "../Enemy/EnemyManager.h"
 #include "../Enemy/base/BaseEnemy.h"
+#include "../stage/StageObjectManager.h"
 
 #include "../Particle/ChargeParticle.h"
 #include "../Particle/LaserParticle.h"
@@ -24,6 +24,8 @@ PlayerBullet::~PlayerBullet()
 
 void PlayerBullet::Initialize(MyEngine::Camera* camera, const MyEngine::Vector3& position, const MyEngine::Vector3& rotation)
 {
+    SoundManager::GetInstance()->Play("playerBullet");
+
     // 座標セット
     transform_.translate = position;
     transform_.rotate = rotation;
@@ -179,7 +181,7 @@ void PlayerBullet::Draw()
 }
 
 void PlayerBullet::ApplyHomingToTarget(const MyEngine::Vector3& targetPos, float deltaTime)
-{// 弾がターゲットより奥（+Z側）へ進んだ場合はホーミングを切る
+{ // 弾がターゲットより奥（+Z側）へ進んだ場合はホーミングを切る
     if (transform_.translate.z > targetPos.z) {
         targetId_ = 0;
         return;
