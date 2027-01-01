@@ -4,6 +4,7 @@
 #include "../../../Engine/3d/CameraManager.h"
 #include "../../../Engine/3d/ModelManager.h"
 #include "../../../Engine/3d/Object3d.h"
+#include "../../../Engine/audio/SoundManager.h"
 #include "../../../Engine/base/Math.h"
 #include "../../../Engine/base/TextureManager.h"
 #include "../../../Engine/io/Input.h"
@@ -22,6 +23,7 @@ EnemyHomingBullet::~EnemyHomingBullet()
 
 void EnemyHomingBullet::Initialize(const Vector3& pos, const Vector3& rotation)
 {
+    SoundManager::GetInstance()->Play("enemyBullet", 0.1f);
 
     // 座標セット
     transform_.translate = pos;

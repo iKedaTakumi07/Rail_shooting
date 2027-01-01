@@ -86,6 +86,7 @@ void ResultWait::Update(ResultScene& scene, float deltaTime)
 
 void PlanetEscape::Enter(ResultScene& scene)
 {
+
     scene.GetResultUI()->SetVisible(false);
     scene.GetResultObject()->StartEscape();
 }

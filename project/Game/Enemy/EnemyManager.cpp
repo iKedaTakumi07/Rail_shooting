@@ -15,6 +15,7 @@
 #include "../../../Engine/base/TextureManager.h"
 
 #include "../../Engine/3d/CameraManager.h"
+#include "../../Engine/audio/SoundManager.h"
 #include "../../resources/nlohmann/json.hpp"
 #include "../Loader/GameScoreManager.h"
 #include <algorithm>
@@ -173,7 +174,7 @@ void EnemyManager::LoadJsonPopData()
                 popData.popPosition = { 0.0f, 0.0f, 40.0f };
             }
 
-            int defaultScore = (popData.enemyPopType == "FourEyesBoss"|| popData.enemyPopType == "ArmBoss") ? 50 : 1;
+            int defaultScore = (popData.enemyPopType == "FourEyesBoss" || popData.enemyPopType == "ArmBoss") ? 50 : 1;
             popData.score = enemyData.value("score", defaultScore);
 
             popData.useBullet = enemyData.value("UseBullet", "TargetBullet");
@@ -250,6 +251,11 @@ void EnemyManager::PopEnemyCheck(const EnemyPopData& data)
         newEnemy = std::make_unique<FixedEnemy>();
     }
 
+    if (data.enemyPopType == "ArmBoss" || data.enemyPopType == "FourEyesBoss") {
+        SoundManager::GetInstance()->Play("bossBGM");
+        SoundManager::GetInstance()->Stop("gameBGM");
+    }
+
     if (newEnemy) {
         newEnemy->Initialize(data.popPosition);
         newEnemy->SetBasePos(data.popPosition);
@@ -268,7 +274,7 @@ void EnemyManager::PopEnemyCheck(const EnemyPopData& data)
             newEnemy->SetUseBullet(0); // 0番をTargetBullet
         }
 
-        if (data.enemyPopType == "LaserEnemy" || data.enemyPopType == "ArmBoss") {
+        if (data.enemyPopType == "LaserEnemy") {
             Vector3 endPos = { data.popPosition.x + data.moveDirection.x, data.popPosition.y + data.moveDirection.y, data.popPosition.z + data.moveDirection.z };
             newEnemy->SetLastStopPos(endPos);
         }

@@ -146,6 +146,13 @@ public:
     /// <param name="voice">解放予約するソースボイスへのポインタ</param>
     void MarkVoiceForDeletion(IXAudio2SourceVoice* voice);
 
+    /// <summary>
+    /// 生存確認
+    /// </summary>
+    /// <param name="voice">対象のボイス</param>
+    /// <returns></returns>
+    bool IsVoiceActive(IXAudio2SourceVoice* voice) const;
+
 private:
     // --- XAudio2 リソース ---
     Microsoft::WRL::ComPtr<IXAudio2> xAudio2_;
@@ -155,6 +162,6 @@ private:
     // --- 再生中ボイス管理・同期 ---
     std::unordered_set<IXAudio2SourceVoice*> activeVoices_;
     std::vector<IXAudio2SourceVoice*> finishedVoices_;
-    std::mutex voiceMutex_;
+    mutable std::mutex voiceMutex_;
 };
 }

@@ -1,4 +1,5 @@
 #include "ArmBossState.h"
+#include "../../../Engine/audio/SoundManager.h"
 #include "ArmBoss.h"
 #include <algorithm>
 #include <cmath>
@@ -7,6 +8,7 @@ using namespace MyEngine;
 
 void ArmPunchState::Enter(ArmBoss& boss)
 {
+
     phase_ = Phase::kAim;
     timer_ = 0.0f;
     partIndex_ = boss.PickRandomPartIndex(); // 破壊済みも使用可
@@ -30,8 +32,10 @@ void ArmPunchState::Update(ArmBoss& boss, float deltaTime)
             timer_ = 0.0f;
             startPos_ = boss.GetPartWorldPos(partIndex_);
             phase_ = Phase::kRush;
+            SoundManager::GetInstance()->Play("enemyPunch");
         }
     } else if (phase_ == Phase::kRush) {
+
         float t = std::clamp(timer_ / kRushTime, 0.0f, 1.0f);
         boss.SetPartWorldPos(partIndex_, { std::lerp(startPos_.x, targetPos_.x, t), std::lerp(startPos_.y, targetPos_.y, t), std::lerp(startPos_.z, targetPos_.z, t) });
         if (t >= 1.0f) {
@@ -91,10 +95,12 @@ void ArmStaggeredPunchState::Update(ArmBoss& boss, float deltaTime)
             h.targetPos = boss.GetPlayerWorldPos();
             if (h.timer >= kAimTime) {
                 h.timer = 0.0f;
+                SoundManager::GetInstance()->Play("enemyPunch");
                 h.startPos = boss.GetPartWorldPos(idx);
                 h.phase = HandMotion::Phase::kRush;
             }
         } else if (h.phase == HandMotion::Phase::kRush) {
+
             float t = std::clamp(h.timer / kRushTime, 0.0f, 1.0f);
             boss.SetPartWorldPos(idx, { std::lerp(h.startPos.x, h.targetPos.x, t), std::lerp(h.startPos.y, h.targetPos.y, t), std::lerp(h.startPos.z, h.targetPos.z, t) });
             if (t >= 1.0f) {

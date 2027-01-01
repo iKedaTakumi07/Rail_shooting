@@ -9,6 +9,12 @@ SoundManager* SoundManager::GetInstance()
     return instance.get();
 }
 
+void SoundManager::Finalize()
+{
+    StopAll();
+    entries_.clear(); // 保持中の全 Sound バッファ（PCMデータ）を確実に解放
+}
+
 bool SoundManager::Register(const std::string& name, const std::string& filePath, SoundCategory category, bool isLoop, bool allowOverlap)
 {
     auto it = entries_.find(name);
@@ -36,6 +42,11 @@ void SoundManager::Play(const std::string& name, float volumeScale)
     }
 
     SoundEntry& entry = it->second;
+
+    std::erase_if(entry.activeVoices, [](IXAudio2SourceVoice* voice) {
+        return !Audio::GetInstance()->IsVoiceActive(voice);
+    });
+
     // 多重再生しない場合のみボイスを止めてから再生。
     if (!entry.allowOverlap) {
         for (IXAudio2SourceVoice* voice : entry.activeVoices) {
@@ -75,12 +86,14 @@ void SoundManager::StopAll()
 void SoundManager::SetBgmVolume(float volume)
 {
     bgmVolume_ = std::clamp(volume, 0.0f, 1.0f);
+    auto* audio = Audio::GetInstance();
     for (auto& [name, entry] : entries_) {
         if (entry.category == SoundCategory::kBGM) {
+            std::erase_if(entry.activeVoices, [audio](IXAudio2SourceVoice* voice) {
+                return !audio->IsVoiceActive(voice);
+            });
             for (IXAudio2SourceVoice* voice : entry.activeVoices) {
-                if (voice) {
-                    voice->SetVolume(bgmVolume_);
-                }
+                voice->SetVolume(bgmVolume_);
             }
         }
     }

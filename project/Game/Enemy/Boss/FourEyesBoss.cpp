@@ -6,6 +6,7 @@
 #include "../../../Engine/3d/Model.h"
 #include "../../../Engine/3d/ModelManager.h"
 #include "../../../Engine/3d/Object3d.h"
+#include "../../../Engine/audio/SoundManager.h"
 #include "../../../Engine/base/TextureManager.h"
 #include "../../../Engine/scene/SceneManager.h"
 #include "../../Collision/CollisionManager.h"
@@ -319,6 +320,8 @@ void FourEyesBoss::OnCollision(Collider* other)
 
         const int damage = other->GetDamage();
 
+        SoundManager::GetInstance()->Play("enemyDead");
+
         if (isCoreExposed_) {
             // コア露出中はコアに直接ダメージを与えてとどめを刺す
             coreHp_ -= damage;
@@ -406,6 +409,7 @@ void FourEyesBoss::UpdateDeathProduction(float deltaTime)
     deathTimer_ += deltaTime;
     if (deathTimer_ >= kdeathTimer_) {
         isAvile_ = false;
+        SoundManager::GetInstance()->Play("bossDead", 0.5f);
         return;
     }
 
@@ -413,6 +417,7 @@ void FourEyesBoss::UpdateDeathProduction(float deltaTime)
         float t = (deathTimer_ + 4.0f) / kdeathTimer_;
         t = std::clamp(t, 0.0f, 1.0f);
         if (t >= 1.0f) {
+
             isDeadMoveCompletion_ = true;
         }
 

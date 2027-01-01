@@ -1,5 +1,6 @@
 #include "StageSelectUI.h"
 #include "../../../Engine/2d/Sprite.h"
+#include "../../../Engine/audio/SoundManager.h"
 #include "../../../Engine/base/PostProcess.h"
 #include "../../../Engine/base/WinApp.h"
 #include "../../../Engine/io/Input.h"
@@ -161,6 +162,7 @@ void StageSelectUI::SelectUpdate(float deltaTime)
 
     if (input->TriggerKey(DIK_SPACE) || input->TriggerKey(DIK_RETURN)) {
         state_ = State::kSortie;
+        SoundManager::GetInstance()->Stop("selectBGM");
         gameChangeTimer_ = kGameChangeTimer;
         StartSortie(stageNumber_);
         StageDataLoad::GetInstance()->SetStage(stageNumber_);
@@ -169,6 +171,7 @@ void StageSelectUI::SelectUpdate(float deltaTime)
 
     if (input->TriggerKey(DIK_BACKSPACE) || input->TriggerKey(DIK_ESCAPE)) {
         state_ = State::kTitleBack;
+        SoundManager::GetInstance()->Stop("selectBGM");
         titleChangeTimer_ = 1.0f;
         if (selectUIObject_)
             selectUIObject_->StartTitleBack();

@@ -185,6 +185,8 @@ private:
     float speedChangeTimer_ = 0.0f; // カウント用
     float speedChangeCoolTimer_ = 0.0f;
 
+    bool isSpeedChangeSE_ = false;
+
     // ===============================
     // 射撃関連
     // ===============================
@@ -208,6 +210,8 @@ private:
     int lockonTargetIndex_ = 0; // ロックオン対象のパーツ番号
     uint32_t keepLookOnId_ = 0; // ロックオン範囲内に敵がいない時の最後にロックオンした敵
     int keepLookOnIndex_ = 0; // ロックオン範囲内に敵がいない時の最後にロックオンした敵のパーツ番号
+
+    bool isChargeSE_ = false;
 
     // ===============================
     // 3d照準の距離/ロックオン座標記録

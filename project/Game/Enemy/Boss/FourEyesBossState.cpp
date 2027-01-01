@@ -1,4 +1,5 @@
 #include "FourEyesBossState.h"
+#include "../../../Engine/audio/SoundManager.h"
 #include "FourEyesBoss.h"
 #include <algorithm>
 #include <cmath>
@@ -116,6 +117,7 @@ void BossPunchAttackState::Update(FourEyesBoss& boss, float deltaTime)
         if (timer_ >= kAimTime) {
             timer_ = 0.0f;
             startPos_ = boss.GetPartWorldPos(targetPartIndex_);
+            SoundManager::GetInstance()->Play("enemyPunch");
             phase_ = Phase::kRush;
         }
     } else if (phase_ == Phase::kRush) {

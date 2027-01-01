@@ -127,6 +127,7 @@ void PlayState::Update(GamePlayScene& scene, float deltaTime)
     stageManager->Update();
 
     if (player->IsExplosion()) {
+        SoundManager::GetInstance()->Stop("gameBGM");
         scene.ChangeState(std::make_unique<GameOverState>(true));
         return;
     } else if (player->IsDead()) {
@@ -163,6 +164,7 @@ void PlayState::DrawSprite(GamePlayScene& scene)
 
 void DeadState::Enter(GamePlayScene& scene)
 {
+    SoundManager::GetInstance()->Stop("gameBGM");
     scene.GetGameOverUI()->Start(false);
 }
 
@@ -186,6 +188,7 @@ void DeadState::Update(GamePlayScene& scene, float deltaTime)
 
     if (player->IsExplosion()) {
         gameOverUI->ClearExplosionTrigger();
+
         scene.ChangeState(std::make_unique<GameOverState>(false));
         return;
     }
@@ -200,8 +203,10 @@ void DeadState::Update(GamePlayScene& scene, float deltaTime)
 // ゲームオーバー
 void GameOverState::Enter(GamePlayScene& scene)
 {
+    
     if (auto* stageManager = scene.GetStageManager()) {
         stageManager->ResetBoostEffects();
+        SoundManager::GetInstance()->Play("gameOverBGM");
     }
 
     if (isImmediateExplosion_) {

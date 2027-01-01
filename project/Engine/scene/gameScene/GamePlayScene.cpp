@@ -137,7 +137,7 @@ void GamePlayScene::Initialize()
     stageDataEditor_ = std::make_unique<StageDataEditor>();
     stageDataEditor_->Initialize(enemyManager_.get(), stageObject_.get(), stageManager_.get());
 
-    SoundManager::GetInstance()->Play("gameBGM", 0.5f);
+    SoundManager::GetInstance()->Play("gameBGM");
 
     pausedState_.reset();
     ChangeState(std::make_unique<IntroState>());

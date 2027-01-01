@@ -62,6 +62,8 @@ private:
     size_t firstIndex_ = 0;
     size_t secondIndex_ = 1;
     static constexpr float kStaggerDelay = 1.0f;
+
+   
 };
 
 // 画面横からパンチ
@@ -89,7 +91,7 @@ private:
     MyEngine::Vector3 returnStartPos_ { };
 
     // 進行速度に合わせた先置き予測用定数
-    static constexpr float kPlayerScrollSpeed = 20.0f; 
+    static constexpr float kPlayerScrollSpeed = 20.0f;
     static constexpr float kEdgeX = 12.0f;
 };
 
