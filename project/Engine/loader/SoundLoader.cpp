@@ -51,10 +51,16 @@ std::vector<SoundStatus> SoundLoader::GetTexturePaths(SceneAssetSoundGroup group
         // ゲームシーン限定オーディオ
         return {
             { "resources/Sound/BGM/Game.wav", "gameBGM", true, false, SoundCategory::kBGM },
+            { "resources/Sound/BGM/Boss.wav", "bossBGM", true, false, SoundCategory::kBGM },
+            { "resources/Sound/BGM/GameOver.wav", "gameOverBGM", true, false, SoundCategory::kBGM },
             { "resources/Sound/SE/BEPunch.wav", "enemyPunch", false, true, SoundCategory::kSE },
             { "resources/Sound/SE/Elaser.wav", "enemyLaser", false, true, SoundCategory::kSE },
-            { "resources/Sound/SE/BEDead.wav", "enemyDead", false, true, SoundCategory::kSE },
+            { "resources/Sound/SE/BEDead.wav", "bossDead", false, true, SoundCategory::kSE },
             { "resources/Sound/SE/PBullet.wav", "playerBullet", false, true, SoundCategory::kSE },
+            { "resources/Sound/SE/EBullet.wav", "enemyBullet", false, true, SoundCategory::kSE },
+            { "resources/Sound/SE/ENDead.wav", "enemyDead", false, true, SoundCategory::kSE },
+            { "resources/Sound/SE/PBoost.wav", "playerBoost", false, true, SoundCategory::kSE },
+            { "resources/Sound/SE/PChage.wav", "bulletChage", false, true, SoundCategory::kSE },
         };
     case SceneAssetSoundGroup::kTutorial:
         return {
