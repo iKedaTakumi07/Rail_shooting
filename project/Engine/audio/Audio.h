@@ -127,7 +127,18 @@ public:
     /// <param name="volume">音量（0.0f〜1.0f）</param>
     /// <param name="isLoop">ループ再生を行う場合は true</param>
     /// <returns>再生開始に成功した場合は true、失敗した場合は false</returns>
-    bool Play(const Sound& sound, float volume = 1.0f, bool isLoop = false);
+    IXAudio2SourceVoice* Play(const Sound& sound, float volume = 1.0f, bool isLoop = false);
+
+    /// <summary>
+    /// 指定したボイスを停止
+    /// </summary>
+    /// <param name="voice"></param>
+    void StopVoice(IXAudio2SourceVoice* voice);
+
+    /// <summary>
+    /// 全てのボイスを停止
+    /// </summary>
+    void StopAll();
 
     /// <summary>
     /// 再生終了したソースボイスを解放予約リストへスレッドセーフに追加する
