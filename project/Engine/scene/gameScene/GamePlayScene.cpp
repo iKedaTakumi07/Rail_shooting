@@ -27,7 +27,9 @@
 #include "../../3d/Object3dCommon.h"
 #include "../../3d/Skybox/SkyBoxCommon.h"
 #include "../../3d/Skybox/Skybox.h"
+#include "../../audio/SoundManager.h"
 #include "../../io/Input.h"
+#include "../../loader/SoundLoader.h"
 #include "../../loader/TextureLoader.h"
 #include "../SceneManager.h"
 
@@ -47,10 +49,14 @@ GamePlayScene::~GamePlayScene() = default;
 void GamePlayScene::Initialize()
 {
     TextureLoader::GetInstance()->Load(SceneAssetGroup::kGamePlay);
+    SoundLoader::GetInstance()->Load(SceneAssetSoundGroup::kGamePlay);
+
     isTutorialStage_ = (StageDataLoad::GetInstance()->GetloadNumber() == 1);
     if (isTutorialStage_) {
         TextureLoader::GetInstance()->Load(SceneAssetGroup::kTutorial);
+        SoundLoader::GetInstance()->Load(SceneAssetSoundGroup::kTutorial);
     }
+
     GPUParticleManager::GetInstance()->ParticleGroupClrea();
 
     CameraManager::GetInstance()->Clear();
@@ -64,12 +70,6 @@ void GamePlayScene::Initialize()
     bossCamera->SetTranslate({ 0.0f, 10.0f, -40.0f });
 
     HitUI::GetInstance()->Initialize();
-
-    // skydox = std::make_unique<Skybox>();
-    // skydox->Initialize("resources/rostock_laage_airport_4k.dds");
-
-    // fanfare.SoundLoadFile("resources/fanfare.wav");
-    // clearSe.SoundLoadFile("resources/stage.mp3");
 
     stageManager_ = std::make_unique<StageManager>();
     stageManager_->Initialize(StageDataLoad::GetInstance()->GetStageData());
@@ -137,12 +137,10 @@ void GamePlayScene::Initialize()
     stageDataEditor_ = std::make_unique<StageDataEditor>();
     stageDataEditor_->Initialize(enemyManager_.get(), stageObject_.get(), stageManager_.get());
 
+    SoundManager::GetInstance()->Play("gameBGM", 0.5f);
+
     pausedState_.reset();
     ChangeState(std::make_unique<IntroState>());
-
-    // 音がうるさいので停止中
-    // Audio::GetInstance()->Play(fanfare);
-    // Audio::GetInstance()->Play(clearSe);
 }
 
 void GamePlayScene::Update()
@@ -157,6 +155,7 @@ void GamePlayScene::Update()
 #ifdef USE_IMGUI
     // リリース版使用不可
     if (input->TriggerKey(DIK_T)) {
+        SoundManager::GetInstance()->StopAll();
         FinishAndChangeScene("TITLE");
         return;
     }

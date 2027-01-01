@@ -76,28 +76,30 @@ void Audio::Update()
     {
         std::lock_guard<std::mutex> lock(voiceMutex_);
         toDelete.swap(finishedVoices_);
+        for (auto it = toDelete.begin(); it != toDelete.end();) {
+            if (*it && activeVoices_.erase(*it) > 0) {
+                ++it;
+            } else {
+                it = toDelete.erase(it); // 既に手動停止済み
+            }
+        }
     }
 
     // 再生終了したソースボイスを停止・フラッシュ・破棄
     for (auto* voice : toDelete) {
-        if (voice) {
-            voice->Stop(0);
-            voice->FlushSourceBuffers();
-            voice->DestroyVoice();
-            activeVoices_.erase(voice);
-        }
+        voice->Stop(0);
+        voice->FlushSourceBuffers();
+        voice->DestroyVoice();
     }
 }
 
-bool Audio::Play(const Sound& sound, float volume, bool isLoop)
+IXAudio2SourceVoice* Audio::Play(const Sound& sound, float volume, bool isLoop)
 {
-    // サウンドデータが未読み込みの場合は安全に中断
     const auto& soundData = sound.GetSoundData();
     if (soundData.buffer.empty()) {
-        return false;
+        return nullptr;
     }
 
-    // コールバック付きのソースボイスを生成
     IXAudio2SourceVoice* sourceVoice = nullptr;
     HRESULT hr = xAudio2_->CreateSourceVoice(
         &sourceVoice,
@@ -106,10 +108,9 @@ bool Audio::Play(const Sound& sound, float volume, bool isLoop)
         XAUDIO2_DEFAULT_FREQ_RATIO,
         &voiceCallback_);
     if (FAILED(hr)) {
-        return false;
+        return nullptr;
     }
 
-    // 再生用バッファ情報を設定して送信
     XAUDIO2_BUFFER buffer { };
     buffer.pAudioData = soundData.buffer.data();
     buffer.AudioBytes = static_cast<UINT32>(soundData.buffer.size());
@@ -120,26 +121,57 @@ bool Audio::Play(const Sound& sound, float volume, bool isLoop)
     hr = sourceVoice->SubmitSourceBuffer(&buffer);
     if (FAILED(hr)) {
         sourceVoice->DestroyVoice();
-        return false;
+        return nullptr;
     }
 
-    // 音量を0.0〜1.0の範囲にクランプして設定
     sourceVoice->SetVolume(std::clamp(volume, 0.0f, 1.0f));
 
-    // 再生を開始
     hr = sourceVoice->Start();
     if (FAILED(hr)) {
         sourceVoice->DestroyVoice();
-        return false;
+        return nullptr;
     }
 
-    // アクティブボイス一覧へスレッドセーフに登録
     {
         std::lock_guard<std::mutex> lock(voiceMutex_);
         activeVoices_.insert(sourceVoice);
     }
 
-    return true;
+    return sourceVoice;
+}
+
+void Audio::StopVoice(IXAudio2SourceVoice* voice)
+{
+    if (!voice) {
+        return;
+    }
+    {
+        std::lock_guard<std::mutex> lock(voiceMutex_);
+        // activeVoices_ に存在しない場合は既に破棄済みのため何もしない
+        if (activeVoices_.erase(voice) == 0) {
+            return;
+        }
+    }
+    voice->Stop(0);
+    voice->FlushSourceBuffers();
+    voice->DestroyVoice();
+}
+
+void Audio::StopAll()
+{
+    std::unordered_set<IXAudio2SourceVoice*> toDelete;
+    {
+        std::lock_guard<std::mutex> lock(voiceMutex_);
+        toDelete.swap(activeVoices_);
+        finishedVoices_.clear();
+    }
+    for (auto* voice : toDelete) {
+        if (voice) {
+            voice->Stop(0);
+            voice->FlushSourceBuffers();
+            voice->DestroyVoice();
+        }
+    }
 }
 
 void Audio::MarkVoiceForDeletion(IXAudio2SourceVoice* voice)

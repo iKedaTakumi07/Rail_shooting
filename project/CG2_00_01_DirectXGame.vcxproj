@@ -328,6 +328,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Game\Loader\StageDataPreview.cpp" />
     <ClCompile Include="Game\Player\PlayerTutorial.cpp" />
     <ClCompile Include="Game\stage\StageObjectTutorial.cpp" />
+    <ClCompile Include="Engine\audio\SoundManager.cpp" />
+    <ClCompile Include="Engine\loader\SoundLoader.cpp" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="resources\shaders\Particle.PS.hlsl">
@@ -771,6 +773,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\loader\TextureLoader.h" />
     <ClInclude Include="Game\Loader\StageDataPreview.h" />
     <ClInclude Include="Game\stage\StageObjectTutorial.h" />
+    <ClInclude Include="Engine\audio\SoundManager.h" />
+    <ClInclude Include="Engine\loader\SoundLoader.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="externals\DirectXTex\DirectXTex_Desktop_2022_Win10.vcxproj">

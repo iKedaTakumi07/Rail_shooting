@@ -4,6 +4,7 @@
 #include "../../../Game/UI//Result/ResultUI.h"
 #include "../../../Game/stage/Skydome.h"
 #include "../../3d/CameraManager.h"
+#include "../../audio/SoundManager.h"
 #include "../../io/Input.h"
 #include "../gameScene/ResultScene.h"
 #include <memory>
@@ -107,6 +108,7 @@ void ReturnSelect::Update(ResultScene& scene, float deltaTime)
 {
     stateTimer_ -= deltaTime;
     if (stateTimer_ <= 0.0f) {
+        SoundManager::GetInstance()->StopAll();
         scene.FinishAndChangeScene("SELECT");
         return;
     }

@@ -15,12 +15,14 @@
 #include "../../3d/Object3d.h"
 #include "../../3d/Object3dCommon.h"
 #include "../../3d/Skybox/SkyBoxCommon.h"
-#include "../../loader/TextureLoader.h"
+#include "../../audio/SoundManager.h"
 #include "../../base/Math.h"
 #include "../../base/PostProcess.h"
 #include "../../base/TextureManager.h"
 #include "../../base/WinApp.h"
 #include "../../io/Input.h"
+#include "../../loader/SoundLoader.h"
+#include "../../loader/TextureLoader.h"
 #include "../SceneManager.h"
 #include <random>
 
@@ -34,6 +36,8 @@ void TitleScene::Initialize()
 {
     TextureLoader::GetInstance()->Load(SceneAssetGroup::kCommon);
     TextureLoader::GetInstance()->Load(SceneAssetGroup::kTitle);
+    SoundLoader::GetInstance()->Load(SceneAssetSoundGroup::kCommon);
+    SoundLoader::GetInstance()->Load(SceneAssetSoundGroup::kTitle);
 
     Camera* mainCamera = CameraManager::GetInstance()->CreateCamera("PlayMain");
     mainCamera->SetTranslate({ 0.0f, 0.0f, -30.0f });
@@ -74,6 +78,8 @@ void TitleScene::Initialize()
     meteorite_ = std::make_unique<Meteorite>();
     meteorite_->Initialize();
 
+    SoundManager::GetInstance()->Play("titleBGM", 0.5f);
+
     transition_->Start(SceneTransition::State::kIn, 1.0f);
 }
 
@@ -108,6 +114,7 @@ void TitleScene::Update()
     transition_->Update(deltaTime);
 
     if (titleUI_->GetIsEndGame()) {
+        SoundManager::GetInstance()->StopAll();
         SceneManager::GetInstance()->RequestEnd();
         return;
     }
@@ -136,6 +143,7 @@ void TitleScene::Update()
     } else {
         sceneChangeTimer_ -= deltaTime;
         if (sceneChangeTimer_ <= 0.0f) {
+            SoundManager::GetInstance()->StopAll();
             SceneManager::GetInstance()->ChangeScene("SELECT");
         }
     }

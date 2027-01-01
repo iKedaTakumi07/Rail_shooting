@@ -12,10 +12,11 @@
 #include "../../3d/Object3d.h"
 #include "../../3d/Object3dCommon.h"
 #include "../../3d/Skybox/SkyBoxCommon.h"
-#include "../../loader/TextureLoader.h"
+#include "../../audio/SoundManager.h"
 #include "../../io/Input.h"
+#include "../../loader/SoundLoader.h"
+#include "../../loader/TextureLoader.h"
 #include "../SceneManager.h"
-
 namespace MyEngine {
 SelectScene::SelectScene()
 {
@@ -31,6 +32,9 @@ void SelectScene::Initialize()
 {
     TextureLoader::GetInstance()->Load(SceneAssetGroup::kCommon); // 必要ないはず。念入りに
     TextureLoader::GetInstance()->Load(SceneAssetGroup::kSelect);
+
+    SoundLoader::GetInstance()->Load(SceneAssetSoundGroup::kCommon);
+    SoundLoader::GetInstance()->Load(SceneAssetSoundGroup::kSelect);
 
     Camera* mainCamera = CameraManager::GetInstance()->CreateCamera("PlayMain");
     mainCamera->SetTranslate({ 0.0f, 2.0f, -15.0f });
@@ -51,6 +55,8 @@ void SelectScene::Initialize()
     galaxyParticle_->Initialize();
 
     particleTimer_ = 0.0f;
+
+    SoundManager::GetInstance()->Play("selectBGM", 0.5f);
 }
 
 void SelectScene::Update()
@@ -77,8 +83,10 @@ void SelectScene::Update()
 
     if (stageSelectUI_->IsGameChangeFinished()) {
         SceneManager::GetInstance()->ChangeScene("GAMEPLAY");
+        SoundManager::GetInstance()->StopAll();
     } else if (stageSelectUI_->IsTitleBackFinished()) {
         SceneManager::GetInstance()->ChangeScene("TITLE");
+        SoundManager::GetInstance()->StopAll();
     }
 }
 

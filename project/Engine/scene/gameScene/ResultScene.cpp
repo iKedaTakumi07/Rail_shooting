@@ -16,11 +16,13 @@
 #include "../../3d/Object3dCommon.h"
 #include "../../3d/Skybox/SkyBoxCommon.h"
 #include "../../3d/Skybox/Skybox.h"
-#include "../../loader/TextureLoader.h"
+#include "../../audio/SoundManager.h"
 #include "../../base/PostProcess.h"
 #include "../../base/TextureManager.h"
 #include "../../base/WinApp.h"
 #include "../../io/Input.h"
+#include "../../loader/SoundLoader.h"
+#include "../../loader/TextureLoader.h"
 #include "../SceneManager.h"
 #include "math.h"
 #include <random>
@@ -37,6 +39,9 @@ void ResultScene::Initialize()
 {
     GPUParticleManager::GetInstance()->ParticleGroupClrea();
     TextureLoader::GetInstance()->Load(SceneAssetGroup::kResult);
+
+    SoundLoader::GetInstance()->Load(SceneAssetSoundGroup::kCommon);
+    SoundLoader::GetInstance()->Load(SceneAssetSoundGroup::kResult);
 
     Camera* mainCamera = CameraManager::GetInstance()->CreateCamera("PlayMain");
     mainCamera->SetTranslate({ 0.0f, 2.0f, -15.0f });
@@ -55,6 +60,8 @@ void ResultScene::Initialize()
     skydome_ = std::make_unique<Skydome>();
     skydome_->Initialize();
 
+    SoundManager::GetInstance()->Play("clearBGM", 0.5f);
+
     ChangeState(std::make_unique<SceneChange>());
 }
 
@@ -67,6 +74,7 @@ void ResultScene::Update()
     float deltaTime = SceneManager::GetInstance()->GetDeltaTime();
 
     if (isSceneFinished_) {
+        SoundManager::GetInstance()->StopAll();
         return;
     }
 

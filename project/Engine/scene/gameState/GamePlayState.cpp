@@ -15,6 +15,7 @@
 #include "../../../Game/stage/StageObjectManager.h"
 #include "../../../Game/stage/StageObjectTutorial.h"
 #include "../../3d/CameraManager.h"
+#include "../../audio/SoundManager.h"
 #include "../SceneManager.h"
 #include "../gameScene/GamePlayScene.h"
 #include <memory>
@@ -110,6 +111,7 @@ void PlayState::Update(GamePlayScene& scene, float deltaTime)
             }
             // ESC / START による途中中断のみ即 SELECT へ戻る
             if (playerTutorial->ShouldExitToSelect()) {
+                SoundManager::GetInstance()->StopAll();
                 scene.FinishAndChangeScene("SELECT");
                 return;
             }
@@ -219,8 +221,10 @@ void GameOverState::Update(GamePlayScene& scene, float deltaTime)
 
     if (gameOverUI->IsInteractive() && gameOverUI->IsSelected()) {
         if (gameOverUI->GetSelectedOption() == GameOverUI::SelectOption::kRetry) {
+            SoundManager::GetInstance()->StopAll();
             scene.FinishAndChangeScene("GAMEPLAY");
         } else {
+            SoundManager::GetInstance()->StopAll();
             scene.FinishAndChangeScene("SELECT");
         }
     }
@@ -245,6 +249,7 @@ void PauseState::Update(GamePlayScene& scene, float deltaTime)
     if (pauseUI->GetResetOrder()) {
         if (!isChange_ && !isReset_) {
             isReset_ = true;
+            SoundManager::GetInstance()->StopAll();
             scene.FinishAndChangeScene("GAMEPLAY");
         }
         return;
@@ -258,6 +263,7 @@ void PauseState::Update(GamePlayScene& scene, float deltaTime)
 
         changeTimer_ -= deltaTime;
         if (changeTimer_ <= 0.0f) {
+            SoundManager::GetInstance()->StopAll();
             scene.FinishAndChangeScene("SELECT");
         }
         return;
@@ -292,8 +298,10 @@ void ClearState::Update(GamePlayScene& scene, float deltaTime)
 
     if (clearTimer_ >= 5.0f) {
         if (scene.IsTutorialStage()) {
+            SoundManager::GetInstance()->StopAll();
             scene.FinishAndChangeScene("SELECT");
         } else {
+            SoundManager::GetInstance()->StopAll();
             scene.FinishAndChangeScene("RESULT");
         }
     }
