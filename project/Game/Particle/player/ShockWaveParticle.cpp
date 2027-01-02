@@ -8,7 +8,7 @@ void ShockWaveParticle::Initialize()
     auto* gpuParticleMgr = GPUParticleManager::GetInstance();
     // 新規登録
     gpuParticleMgr->CreateParticleGroup(
-        "testSnockWave", "resources/powerUnitLaser.png", ParticleMeshType::kSphere, kBlendModeAdd, Vector4(1.0f, 1.0f, 1.0f, 1.0f));
+        "testSnockWave", "resources/powerUnitLaser.png", ParticleMeshType::kSphere, kBlendModeAdd, Vector4(1.0f, 1.0f, 1.0f, 1.0f), false);
 
     // 生成
     testSphereEmit_ = gpuParticleMgr->AddEmitter(
@@ -44,7 +44,7 @@ void ShockWaveParticle::Initialize()
     }
 
     gpuParticleMgr->CreateParticleGroup(
-        "shockWaveRingGroup", "resources/gradationLine.png", ParticleMeshType::kRing, kBlendModeAdd, Vector4(1.0f, 1.0f, 1.0f, 1.0f));
+        "shockWaveRingGroup", "resources/gradationLine.png", ParticleMeshType::kRing, kBlendModeAdd, Vector4(1.0f, 1.0f, 1.0f, 1.0f), false);
 
     testRingEmit_ = gpuParticleMgr->AddEmitter(
         "shockWaveRingGroup", particlePos_, 0.4f, emitCount_, 0.05f, emitTimer_, gravity_, acceleration_, airResistance_);

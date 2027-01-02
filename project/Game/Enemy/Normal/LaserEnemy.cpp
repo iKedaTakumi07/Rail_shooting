@@ -60,6 +60,20 @@ void LaserEnemy::Update()
         allIsAvile_ = false;
     }
 
+    if (fromIsAvile_ && toIsAvile_) {
+        // 両方生存時はお互い（レーザ方向）を向く
+        fromPointTransform_.rotate = CalcLookAtRotate(fromPointTransform_.translate, toStopTransform_.translate, true);
+        toStopTransform_.rotate = CalcLookAtRotate(toStopTransform_.translate, fromPointTransform_.translate, true);
+    } else if (player_) {
+        // 片方破壊時は生存側がプレイヤーを向く
+        if (fromIsAvile_) {
+            fromPointTransform_.rotate = CalcLookAtRotate(fromPointTransform_.translate, player_->GetTranslate(), true);
+        }
+        if (toIsAvile_) {
+            toStopTransform_.rotate = CalcLookAtRotate(toStopTransform_.translate, player_->GetTranslate(), true);
+        }
+    }
+
     BulletUpdate();
 
     fromPointObject3d_->SetTranslate(fromPointTransform_.translate);
@@ -144,23 +158,11 @@ AllOBB LaserEnemy::GetAllOBB() const
     AllOBB compound;
 
     if (fromIsAvile_) {
-        OBB startOBB;
-        startOBB.center = fromPointTransform_.translate;
-        startOBB.orientations[0] = { 1.0f, 0.0f, 0.0f };
-        startOBB.orientations[1] = { 0.0f, 1.0f, 0.0f };
-        startOBB.orientations[2] = { 0.0f, 0.0f, 1.0f };
-        startOBB.size = { size_, size_, size_ };
-        compound.dividBoxes.push_back(startOBB);
+        compound.dividBoxes.push_back(makeOBB(fromPointTransform_, size_));
     }
 
     if (toIsAvile_) {
-        OBB endOBB;
-        endOBB.center = toStopTransform_.translate;
-        endOBB.orientations[0] = { 1.0f, 0.0f, 0.0f };
-        endOBB.orientations[1] = { 0.0f, 1.0f, 0.0f };
-        endOBB.orientations[2] = { 0.0f, 0.0f, 1.0f };
-        endOBB.size = { size_, size_, size_ };
-        compound.dividBoxes.push_back(endOBB);
+        compound.dividBoxes.push_back(makeOBB(toStopTransform_, size_));
     }
 
     // 全体範囲 (wholeBox) の計算
@@ -295,16 +297,14 @@ void LaserEnemy::PartsDamage(Collider* other)
 
     // 始点パーツの判定
     if (fromIsAvile_) {
-        OBB startOBB { fromPointTransform_.translate, { { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, 1 } }, { size_, size_, size_ } };
-        if (isHitPart(startOBB)) {
+        if (isHitPart(makeOBB(fromPointTransform_, size_))) {
             starthealth_ = std::max(0, starthealth_ - damage);
         }
     }
 
     // 終点パーツの判定
     if (toIsAvile_) {
-        OBB endOBB { toStopTransform_.translate, { { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, 1 } }, { size_, size_, size_ } };
-        if (isHitPart(endOBB)) {
+        if (isHitPart(makeOBB(toStopTransform_, size_))) {
             lasthealth_ = std::max(0, lasthealth_ - damage);
         }
     }

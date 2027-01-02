@@ -112,36 +112,42 @@ void BossPunchAttackState::Update(FourEyesBoss& boss, float deltaTime)
     constexpr float kReturnTime = 0.75f;
 
     if (phase_ == Phase::kAim) {
-        // 溜め中にプレイヤーの最新座標へ照準を合わせる
+        // 溜め中にプレイヤーの最新座標へイージングを用いて回転させる
         targetPos_ = boss.GetPlayerWorldPos();
+        Vector3 partPos = boss.GetPartWorldPos(targetPartIndex_);
+
+        float t = std::clamp(timer_ / kAimTime, 0.0f, 1.0f);
+        float easeT = EaseOutCubic(t);
+
+        // bossEnemyGun.obj の銃口は -Z 方向のため第3引数は true
+        Vector3 targetRotate = CalcLookAtRotate(partPos, targetPos_, true);
+        boss.SetPartWorldRotate(targetPartIndex_, LerpAngle(startRotate_, targetRotate, easeT));
+
         if (timer_ >= kAimTime) {
             timer_ = 0.0f;
-            startPos_ = boss.GetPartWorldPos(targetPartIndex_);
+            startPos_ = partPos;
             SoundManager::GetInstance()->Play("enemyPunch");
             phase_ = Phase::kRush;
         }
     } else if (phase_ == Phase::kRush) {
         float t = std::clamp(timer_ / kRushTime, 0.0f, 1.0f);
-        Vector3 pos = {
-            std::lerp(startPos_.x, targetPos_.x, t),
-            std::lerp(startPos_.y, targetPos_.y, t),
-            std::lerp(startPos_.z, targetPos_.z, t)
-        };
+        Vector3 pos = Lerp(startPos_, targetPos_, t);
         boss.SetPartWorldPos(targetPartIndex_, pos);
         if (t >= 1.0f) {
             timer_ = 0.0f;
             startPos_ = pos;
+            startRotate_ = boss.GetPartWorldRotate(targetPartIndex_);
             phase_ = Phase::kReturn;
         }
     } else if (phase_ == Phase::kReturn) {
         float t = std::clamp(timer_ / kReturnTime, 0.0f, 1.0f);
+        float easeT = EaseOutCubic(t);
+
         Vector3 homePos = boss.GetPartHomeWorldPos(targetPartIndex_);
-        Vector3 pos = {
-            std::lerp(startPos_.x, homePos.x, t),
-            std::lerp(startPos_.y, homePos.y, t),
-            std::lerp(startPos_.z, homePos.z, t)
-        };
-        boss.SetPartWorldPos(targetPartIndex_, pos);
+        Vector3 homeRotate = boss.GetPartHomeWorldRotate();
+        boss.SetPartWorldPos(targetPartIndex_, Lerp(startPos_, homePos, t));
+        boss.SetPartWorldRotate(targetPartIndex_, LerpAngle(startRotate_, homeRotate, easeT));
+
         if (t >= 1.0f) {
             boss.OnSpecialAttackFinished();
         }
@@ -181,31 +187,16 @@ void BossEdgeLaserState::Update(FourEyesBoss& boss, float deltaTime)
     constexpr float kFireTime = 1.5f;
     constexpr float kReturnTime = 0.6f;
 
-    auto calcLookAtRotate = [](const Vector3& from, const Vector3& to) -> Vector3 {
-        Vector3 dir = { to.x - from.x, to.y - from.y, to.z - from.z };
-        float len = std::sqrt(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
-        if (len <= 0.0001f) {
-            return { 0.0f, 0.0f, 0.0f };
-        }
-        dir.x /= len;
-        dir.y /= len;
-        dir.z /= len;
-
-        float rotY = std::atan2(dir.x, dir.z);
-        float rotX = std::atan2(-dir.y, std::sqrt(dir.x * dir.x + dir.z * dir.z));
-        return { rotX, -rotY, 0.0f };
-    };
-
     if (phase_ == Phase::kMoveToEdge) {
         float t = std::clamp(timer_ / kMoveTime, 0.0f, 1.0f);
-        Vector3 posA = { std::lerp(startA_.x, edgeA_.x, t), std::lerp(startA_.y, edgeA_.y, t), std::lerp(startA_.z, edgeA_.z, t) };
-        Vector3 posB = { std::lerp(startB_.x, edgeB_.x, t), std::lerp(startB_.y, edgeB_.y, t), std::lerp(startB_.z, edgeB_.z, t) };
+        Vector3 posA = Lerp(startA_, edgeA_, t);
+        Vector3 posB = Lerp(startB_, edgeB_, t);
         boss.SetPartWorldPos(partA_, posA);
         boss.SetPartWorldPos(partB_, posB);
 
-        // 射出方向に向きを変更
-        boss.SetPartWorldRotate(partA_, calcLookAtRotate(posA, posB));
-        boss.SetPartWorldRotate(partB_, calcLookAtRotate(posB, posA));
+        // 射出方向（お互いの方向）に向きを変更（銃口が -Z のため true）
+        boss.SetPartWorldRotate(partA_, CalcLookAtRotate(posA, posB, true));
+        boss.SetPartWorldRotate(partB_, CalcLookAtRotate(posB, posA, true));
 
         if (t >= 1.0f) {
             timer_ = 0.0f;
@@ -214,8 +205,8 @@ void BossEdgeLaserState::Update(FourEyesBoss& boss, float deltaTime)
     } else if (phase_ == Phase::kCharge) {
         Vector3 posA = boss.GetPartWorldPos(partA_);
         Vector3 posB = boss.GetPartWorldPos(partB_);
-        boss.SetPartWorldRotate(partA_, calcLookAtRotate(posA, posB));
-        boss.SetPartWorldRotate(partB_, calcLookAtRotate(posB, posA));
+        boss.SetPartWorldRotate(partA_, CalcLookAtRotate(posA, posB, true));
+        boss.SetPartWorldRotate(partB_, CalcLookAtRotate(posB, posA, true));
 
         if (timer_ >= kChargeTime) {
             timer_ = 0.0f;
@@ -223,18 +214,32 @@ void BossEdgeLaserState::Update(FourEyesBoss& boss, float deltaTime)
             phase_ = Phase::kFire;
         }
     } else if (phase_ == Phase::kFire) {
+        Vector3 posA = boss.GetPartWorldPos(partA_);
+        Vector3 posB = boss.GetPartWorldPos(partB_);
+        boss.SetPartWorldRotate(partA_, CalcLookAtRotate(posA, posB, true));
+        boss.SetPartWorldRotate(partB_, CalcLookAtRotate(posB, posA, true));
+
         if (timer_ >= kFireTime) {
             timer_ = 0.0f;
-            startA_ = boss.GetPartWorldPos(partA_);
-            startB_ = boss.GetPartWorldPos(partB_);
+            startA_ = posA;
+            startB_ = posB;
+            startRotateA_ = boss.GetPartWorldRotate(partA_);
+            startRotateB_ = boss.GetPartWorldRotate(partB_);
             phase_ = Phase::kReturn;
         }
     } else if (phase_ == Phase::kReturn) {
         float t = std::clamp(timer_ / kReturnTime, 0.0f, 1.0f);
+        float easeT = EaseOutCubic(t);
+
         Vector3 homeA = boss.GetPartHomeWorldPos(partA_);
         Vector3 homeB = boss.GetPartHomeWorldPos(partB_);
-        boss.SetPartWorldPos(partA_, { std::lerp(startA_.x, homeA.x, t), std::lerp(startA_.y, homeA.y, t), std::lerp(startA_.z, homeA.z, t) });
-        boss.SetPartWorldPos(partB_, { std::lerp(startB_.x, homeB.x, t), std::lerp(startB_.y, homeB.y, t), std::lerp(startB_.z, homeB.z, t) });
+        Vector3 homeRot = boss.GetPartHomeWorldRotate();
+
+        boss.SetPartWorldPos(partA_, Lerp(startA_, homeA, t));
+        boss.SetPartWorldPos(partB_, Lerp(startB_, homeB, t));
+        boss.SetPartWorldRotate(partA_, LerpAngle(startRotateA_, homeRot, easeT));
+        boss.SetPartWorldRotate(partB_, LerpAngle(startRotateB_, homeRot, easeT));
+
         if (t >= 1.0f) {
             boss.OnSpecialAttackFinished();
         }

@@ -15,6 +15,8 @@ void ArmPunchState::Enter(ArmBoss& boss)
     boss.SetPartDetached(partIndex_, true);
     startPos_ = boss.GetPartWorldPos(partIndex_);
     targetPos_ = boss.GetPlayerWorldPos();
+    startRot_ = boss.GetPartWorldRotate(partIndex_);
+    targetRot_ = CalcLookAtRotate(startPos_, targetPos_, true);
 }
 
 void ArmPunchState::Update(ArmBoss& boss, float deltaTime)
@@ -28,25 +30,34 @@ void ArmPunchState::Update(ArmBoss& boss, float deltaTime)
 
     if (phase_ == Phase::kAim) {
         targetPos_ = boss.GetPlayerWorldPos();
+        float t = std::clamp(timer_ / kAimTime, 0.0f, 1.0f);
+        float easeT = EaseOutCubic(t);
+        Vector3 currentPos = boss.GetPartWorldPos(partIndex_);
+        targetRot_ = CalcLookAtRotate(currentPos, targetPos_, true);
+        boss.SetPartWorldRotate(partIndex_, LerpAngle(startRot_, targetRot_, easeT));
+
         if (timer_ >= kAimTime) {
             timer_ = 0.0f;
-            startPos_ = boss.GetPartWorldPos(partIndex_);
+            startPos_ = currentPos;
             phase_ = Phase::kRush;
             SoundManager::GetInstance()->Play("enemyPunch");
         }
     } else if (phase_ == Phase::kRush) {
-
         float t = std::clamp(timer_ / kRushTime, 0.0f, 1.0f);
         boss.SetPartWorldPos(partIndex_, { std::lerp(startPos_.x, targetPos_.x, t), std::lerp(startPos_.y, targetPos_.y, t), std::lerp(startPos_.z, targetPos_.z, t) });
         if (t >= 1.0f) {
             timer_ = 0.0f;
             startPos_ = boss.GetPartWorldPos(partIndex_);
+            startRot_ = boss.GetPartWorldRotate(partIndex_); // ★追加
             phase_ = Phase::kReturn;
         }
     } else if (phase_ == Phase::kReturn) {
         float t = std::clamp(timer_ / kReturnTime, 0.0f, 1.0f);
+        float easeT = EaseOutCubic(t); // ★追加
         Vector3 home = boss.GetPartHomeWorldPos(partIndex_);
         boss.SetPartWorldPos(partIndex_, { std::lerp(startPos_.x, home.x, t), std::lerp(startPos_.y, home.y, t), std::lerp(startPos_.z, home.z, t) });
+
+        boss.SetPartWorldRotate(partIndex_, LerpAngle(startRot_, boss.GetBodyRotate(), easeT));
         if (t >= 1.0f) {
             boss.OnStateFinished();
         }
@@ -55,6 +66,7 @@ void ArmPunchState::Update(ArmBoss& boss, float deltaTime)
 
 void ArmPunchState::Exit(ArmBoss& boss)
 {
+    boss.SetPartWorldRotate(partIndex_, boss.GetBodyRotate());
     boss.SetPartDetached(partIndex_, false);
 }
 
@@ -63,8 +75,26 @@ void ArmStaggeredPunchState::Enter(ArmBoss& boss)
     firstIndex_ = boss.PickRandomPartIndex();
     secondIndex_ = (firstIndex_ == 0) ? 1 : 0;
 
-    hands_[firstIndex_] = { HandMotion::Phase::kAim, 0.0f, boss.GetPartWorldPos(firstIndex_), boss.GetPlayerWorldPos() };
-    hands_[secondIndex_] = { HandMotion::Phase::kWait, 0.0f, boss.GetPartWorldPos(secondIndex_), boss.GetPlayerWorldPos() };
+    Vector3 firstPos = boss.GetPartWorldPos(firstIndex_);
+    Vector3 secondPos = boss.GetPartWorldPos(secondIndex_);
+    Vector3 playerPos = boss.GetPlayerWorldPos();
+
+    hands_[firstIndex_] = {
+        HandMotion::Phase::kAim,
+        0.0f,
+        firstPos,
+        playerPos,
+        boss.GetPartWorldRotate(firstIndex_),
+        CalcLookAtRotate(firstPos, playerPos, true)
+    };
+    hands_[secondIndex_] = {
+        HandMotion::Phase::kWait,
+        0.0f,
+        secondPos,
+        playerPos,
+        boss.GetPartWorldRotate(secondIndex_),
+        CalcLookAtRotate(secondPos, playerPos, true)
+    };
 
     boss.SetPartDetached(firstIndex_, true);
     boss.SetPartDetached(secondIndex_, false);
@@ -89,31 +119,43 @@ void ArmStaggeredPunchState::Update(ArmBoss& boss, float deltaTime)
                 boss.SetPartDetached(idx, true);
                 h.startPos = boss.GetPartWorldPos(idx);
                 h.targetPos = boss.GetPlayerWorldPos();
+                h.startRot_ = boss.GetPartWorldRotate(idx); // ★追加
+                h.targetRot_ = CalcLookAtRotate(h.startPos, h.targetPos, true); // ★追加
                 h.phase = HandMotion::Phase::kAim;
             }
         } else if (h.phase == HandMotion::Phase::kAim) {
             h.targetPos = boss.GetPlayerWorldPos();
+            float t = std::clamp(h.timer / kAimTime, 0.0f, 1.0f);
+            float easeT = EaseOutCubic(t);
+            Vector3 currentPos = boss.GetPartWorldPos(idx);
+            h.targetRot_ = CalcLookAtRotate(currentPos, h.targetPos, true);
+            boss.SetPartWorldRotate(idx, LerpAngle(h.startRot_, h.targetRot_, easeT));
+
             if (h.timer >= kAimTime) {
                 h.timer = 0.0f;
                 SoundManager::GetInstance()->Play("enemyPunch");
-                h.startPos = boss.GetPartWorldPos(idx);
+                h.startPos = currentPos;
                 h.phase = HandMotion::Phase::kRush;
             }
         } else if (h.phase == HandMotion::Phase::kRush) {
-
             float t = std::clamp(h.timer / kRushTime, 0.0f, 1.0f);
             boss.SetPartWorldPos(idx, { std::lerp(h.startPos.x, h.targetPos.x, t), std::lerp(h.startPos.y, h.targetPos.y, t), std::lerp(h.startPos.z, h.targetPos.z, t) });
             if (t >= 1.0f) {
                 h.timer = 0.0f;
                 h.startPos = boss.GetPartWorldPos(idx);
+                h.startRot_ = boss.GetPartWorldRotate(idx); // ★追加
                 h.phase = HandMotion::Phase::kReturn;
             }
         } else if (h.phase == HandMotion::Phase::kReturn) {
             float t = std::clamp(h.timer / kReturnTime, 0.0f, 1.0f);
+            float easeT = EaseOutCubic(t); // ★追加
             Vector3 home = boss.GetPartHomeWorldPos(idx);
             boss.SetPartWorldPos(idx, { std::lerp(h.startPos.x, home.x, t), std::lerp(h.startPos.y, home.y, t), std::lerp(h.startPos.z, home.z, t) });
+
+            boss.SetPartWorldRotate(idx, LerpAngle(h.startRot_, boss.GetBodyRotate(), easeT));
             if (t >= 1.0f) {
                 h.phase = HandMotion::Phase::kDone;
+                boss.SetPartWorldRotate(idx, boss.GetBodyRotate()); // ★追加
                 boss.SetPartDetached(idx, false);
             }
         }
@@ -129,6 +171,8 @@ void ArmStaggeredPunchState::Update(ArmBoss& boss, float deltaTime)
 
 void ArmStaggeredPunchState::Exit(ArmBoss& boss)
 {
+    boss.SetPartWorldRotate(0, boss.GetBodyRotate());
+    boss.SetPartWorldRotate(1, boss.GetBodyRotate());
     boss.SetPartDetached(0, false);
     boss.SetPartDetached(1, false);
 }
@@ -149,6 +193,9 @@ void ArmSidePunchState::Enter(ArmBoss& boss)
 
     edgeStartPos_ = { fromLeft_ ? (center.x - kEdgeX) : (center.x + kEdgeX), playerY, playerZ };
     edgeEndPos_ = { fromLeft_ ? (center.x + kEdgeX) : (center.x - kEdgeX), playerY, playerZ };
+
+    startRot_ = boss.GetPartWorldRotate(partIndex_);
+    targetRot_ = CalcLookAtRotate(edgeStartPos_, edgeEndPos_, true);
 }
 
 void ArmSidePunchState::Update(ArmBoss& boss, float deltaTime)
@@ -164,13 +211,19 @@ void ArmSidePunchState::Update(ArmBoss& boss, float deltaTime)
         Vector3 playerPos = boss.GetPlayerWorldPos();
         Vector3 center = boss.GetSpecialTargetCenter();
         edgeStartPos_ = { fromLeft_ ? (center.x - kEdgeX) : (center.x + kEdgeX), playerPos.y, playerPos.z };
+        edgeEndPos_ = { fromLeft_ ? (center.x + kEdgeX) : (center.x - kEdgeX), playerPos.y, playerPos.z };
 
         float t = std::clamp(timer_ / kMoveToEdgeTime, 0.0f, 1.0f);
+        float easeT = EaseOutCubic(t); // ★追加
         boss.SetPartWorldPos(partIndex_, { std::lerp(moveStartPos_.x, edgeStartPos_.x, t), std::lerp(moveStartPos_.y, edgeStartPos_.y, t), std::lerp(moveStartPos_.z, edgeStartPos_.z, t) });
+
+        targetRot_ = CalcLookAtRotate(edgeStartPos_, edgeEndPos_, true);
+        boss.SetPartWorldRotate(partIndex_, LerpAngle(startRot_, targetRot_, easeT));
 
         if (t >= 1.0f) {
             timer_ = 0.0f;
             boss.SetSidePunchWarning(true, fromLeft_, edgeStartPos_.y);
+            startRot_ = boss.GetPartWorldRotate(partIndex_); // ★追加
             phase_ = Phase::kWarning;
         }
     } else if (phase_ == Phase::kWarning) {
@@ -184,6 +237,11 @@ void ArmSidePunchState::Update(ArmBoss& boss, float deltaTime)
         edgeEndPos_.z = predictedZ;
         boss.SetPartWorldPos(partIndex_, edgeStartPos_);
 
+        float t = std::clamp(timer_ / kWarningTime, 0.0f, 1.0f);
+        float easeT = EaseOutCubic(t);
+        targetRot_ = CalcLookAtRotate(edgeStartPos_, edgeEndPos_, true);
+        boss.SetPartWorldRotate(partIndex_, LerpAngle(startRot_, targetRot_, easeT));
+
         if (timer_ >= kWarningTime) {
             timer_ = 0.0f;
             boss.SetSidePunchWarning(false, fromLeft_, edgeStartPos_.y);
@@ -195,12 +253,16 @@ void ArmSidePunchState::Update(ArmBoss& boss, float deltaTime)
         if (t >= 1.0f) {
             timer_ = 0.0f;
             returnStartPos_ = boss.GetPartWorldPos(partIndex_);
+            startRot_ = boss.GetPartWorldRotate(partIndex_); // ★追加
             phase_ = Phase::kReturn;
         }
     } else if (phase_ == Phase::kReturn) {
         float t = std::clamp(timer_ / kReturnTime, 0.0f, 1.0f);
+        float easeT = EaseOutCubic(t); // ★追加
         Vector3 home = boss.GetPartHomeWorldPos(partIndex_);
         boss.SetPartWorldPos(partIndex_, { std::lerp(returnStartPos_.x, home.x, t), std::lerp(returnStartPos_.y, home.y, t), std::lerp(returnStartPos_.z, home.z, t) });
+
+        boss.SetPartWorldRotate(partIndex_, LerpAngle(startRot_, boss.GetBodyRotate(), easeT));
         if (t >= 1.0f) {
             boss.OnStateFinished();
         }
@@ -210,6 +272,7 @@ void ArmSidePunchState::Update(ArmBoss& boss, float deltaTime)
 void ArmSidePunchState::Exit(ArmBoss& boss)
 {
     boss.SetSidePunchWarning(false, fromLeft_, 0.0f);
+    boss.SetPartWorldRotate(partIndex_, boss.GetBodyRotate());
     boss.SetPartDetached(partIndex_, false);
 }
 

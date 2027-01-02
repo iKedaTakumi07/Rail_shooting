@@ -84,8 +84,11 @@ public:
     size_t PickRandomPartIndex();
     MyEngine::Vector3 GetPartWorldPos(size_t index) const { return parts_[index].transform.translate; }
     MyEngine::Vector3 GetPartHomeWorldPos(size_t index) const { return GetPartMuzzleWorldPos(index); }
+    MyEngine::Vector3 GetPartWorldRotate(size_t index) const { return parts_[index].transform.rotate; }
+    MyEngine::Vector3 GetBodyRotate() const { return transform_.rotate; }
     void SetPartDetached(size_t index, bool detached) { parts_[index].isDetached = detached; }
     void SetPartWorldPos(size_t index, const MyEngine::Vector3& pos) { parts_[index].transform.translate = pos; }
+    void SetPartWorldRotate(size_t index, const MyEngine::Vector3& rot) { parts_[index].transform.rotate = rot; }
 
     bool IsPartBroken(size_t index) const { return parts_[index].hp <= 0 || parts_[index].isBroken; }
     bool CanHeadFire() const { return !IsPartBroken(kPartHead); }

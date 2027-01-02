@@ -193,7 +193,8 @@ struct ParticleMaterial {
     Vector4 color;
     int32_t enableLighting;
     int32_t useClampSampler;
-    float padding[2];
+    int32_t useBillboard;
+    float padding;
 };
 
 /**
@@ -641,6 +642,24 @@ float EaseInQuad(float t);
 /// </summary>
 Vector3 CatmullRom(const Vector3& p0, const Vector3& p1, const Vector3& p2, const Vector3& p3, float t);
 
+/// <summary>
+/// 2つのVector3の差分方向を向くオイラー角（XYZ）を算出する
+/// </summary>
+/// <param name="from">自身のワールド座標</param>
+/// <param name="to">ターゲットのワールド座標</param>
+/// <param name="frontIsNegativeZ">モデルの正面がローカル-Z軸の場合 true</param>
+Vector3 CalcLookAtRotate(const Vector3& from, const Vector3& to, bool frontIsNegativeZ = false);
+
+/// <summary>
+/// 角度（ラジアン）を最短経路で線形補間する
+/// </summary>
+float LerpAngle(float start, float end, float t);
+
+/// <summary>
+/// オイラー角（XYZ）を各軸最短経路で線形補間する
+/// </summary>
+Vector3 LerpAngle(const Vector3& start, const Vector3& end, float t);
+
 // ============================================================================
 // 行列演算・座標変換関数
 // ============================================================================
@@ -724,6 +743,8 @@ Matrix4x4 MakeOrthographicMatrix(float left, float top, float right, float botto
 /// ワールド座標をスクリーン座標へ変換する
 /// </summary>
 Vector2 WorldToScreen(const Vector3& worldPos, Camera* camera);
+
+OBB makeOBB(const Transform& tr, float size);
 
 // ============================================================================
 // 衝突判定関数

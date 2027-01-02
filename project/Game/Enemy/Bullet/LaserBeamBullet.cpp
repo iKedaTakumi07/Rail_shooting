@@ -20,6 +20,7 @@ LaserBeamBullet::~LaserBeamBullet()
 {
     // 弾破棄時に自動解約
     LightManager::GetInstance()->UnregisterPointLight(&pointLight_);
+    SoundManager::GetInstance()->Stop("enemyLaser");
 }
 
 void LaserBeamBullet::Initialize(const Vector3& pos, const Vector3& rotation)
@@ -37,8 +38,6 @@ void LaserBeamBullet::Initialize(const Vector3& pos, const Vector3& rotation)
 
     enemyLaserParticle_ = std::make_unique<EnemyLaserParticle>();
     enemyLaserParticle_->Initialize();
-    enemyLaserParticle_->SetStartColor(Vector4(1.0f, 0.2f, 0.2f, 1.0f));
-    enemyLaserParticle_->SetEndColor(Vector4(1.0f, 0.2f, 0.2f, 0.0f));
 
     isDead_ = false;
 

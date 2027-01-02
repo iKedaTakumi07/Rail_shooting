@@ -68,6 +68,10 @@ void CircleMoveEnemy::Update()
     transform_.translate.y = centerPos_.y + radius_ * std::sin(angle_);
     transform_.translate.z = centerPos_.z;
 
+    if (player_) {
+        transform_.rotate = CalcLookAtRotate(transform_.translate, player_->GetTranslate(), true);
+    }
+
     object3d_->SetTranslate(transform_.translate);
     object3d_->SetRotate(transform_.rotate);
     object3d_->Update();

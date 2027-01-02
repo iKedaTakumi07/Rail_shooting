@@ -30,6 +30,7 @@ struct GPUParticleGroup {
     ParticleMeshType meshType = ParticleMeshType::kPlane;
     Vector4 color = { 1.0f, 1.0f, 1.0f, 1.0f };
     int32_t useClampSampler = 0;
+    bool useBillboard = true;
 
     // --- マテリアルリソース ---
     Microsoft::WRL::ComPtr<ID3D12Resource> materialResource;
@@ -107,7 +108,8 @@ public:
         const std::string& textureFilePath,
         ParticleMeshType meshType = ParticleMeshType::kPlane,
         BlendMode blendMode = kBlendModeAdd,
-        const Vector4& color = { 1.0f, 1.0f, 1.0f, 1.0f });
+        const Vector4& color = { 1.0f, 1.0f, 1.0f, 1.0f },
+        bool useBillboard = true);
 
     /// <summary>
     /// 全パーティクルグループおよびエミッターを解放予約へ移してクリアする
