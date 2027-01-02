@@ -53,6 +53,10 @@ void NormalMoveEnemy::Update()
     // スプライン補間ウェイポイント移動へ置換
     UpdateWaypointMove(deltaTime);
 
+    if (player_) {
+        transform_.rotate = CalcLookAtRotate(transform_.translate, player_->GetTranslate(), true);
+    }
+
     object3d_->SetTranslate(transform_.translate);
     object3d_->SetRotate(transform_.rotate);
     object3d_->Update();

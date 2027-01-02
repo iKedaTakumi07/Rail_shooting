@@ -2,623 +2,785 @@
     "enemies": [
         {
             "type": "FixedEnemy",
-            "spawn_z": 0.0,
-          "pos": {
-            "x": 0.0,
-            "y": -5.0,
-            "z": 120.0
-          },
-            "UseBullet": "TargetBullet",
+            "spawn_z": -20.0,
+            "pos": {
+                "x": -1.0,
+                "y": -1.0,
+                "z": 138.0
+            },
             "score": 1,
-            "hp": 3
+            "UseBullet": "TargetBullet",
+            "hp": 5
         },
         {
             "type": "FixedEnemy",
-            "spawn_z": 0.0,
-          "pos": {
-            "x": 4.0,
-            "y": -5.0,
-            "z": 120.0
-          },
-            "UseBullet": "TargetBullet",
+            "spawn_z": -20.0,
+            "pos": {
+                "x": 1.0,
+                "y": -1.0,
+                "z": 138.0
+            },
             "score": 1,
-            "hp": 3
+            "UseBullet": "TargetBullet",
+            "hp": 5
         },
         {
             "type": "FixedEnemy",
-            "spawn_z": 100.0,
-          "pos": {
-            "x": -4.0,
-            "y": -5.0,
-            "z": 120.0
-          },
-            "UseBullet": "TargetBullet",
+            "spawn_z": 40.0,
+            "pos": {
+                "x": -6.0,
+                "y": -1.0,
+                "z": 150.5
+            },
             "score": 1,
-            "hp": 3
+            "UseBullet": "TargetBullet",
+            "hp": 5
         },
         {
             "type": "FixedEnemy",
-            "spawn_z": 100.0,
-          "pos": {
-            "x": -8.0,
-            "y": -5.0,
-            "z": 135.0
-          },
-            "UseBullet": "TargetBullet",
+            "spawn_z": 40.0,
+            "pos": {
+                "x": 6.0,
+                "y": -1.0,
+                "z": 150.5
+            },
             "score": 1,
-            "hp": 3
+            "UseBullet": "TargetBullet",
+            "hp": 5
         },
         {
-            "type": "FixedEnemy",
-            "spawn_z": 100.0,
-          "pos": {
-            "x": 4.0,
-            "y": -5.0,
-            "z": 240.0
-          },
-            "UseBullet": "TargetBullet",
+            "type": "NormalMoveEnemy",
+            "spawn_z": 150.0,
+            "pos": {
+                "x": -5.0,
+                "y": 2.0,
+                "z": 300.0
+            },
             "score": 1,
-            "hp": 3
-        },
-        {
-            "type": "FixedEnemy",
-            "spawn_z": 100.0,
-          "pos": {
-            "x": 8.0,
-            "y": -5.0,
-            "z": 255.0
-          },
             "UseBullet": "TargetBullet",
-            "score": 1,
-            "hp": 3
-        },
-        {
-            "type": "FixedEnemy",
-            "spawn_z": 100.0,
-          "pos": {
-            "x": -4.0,
-            "y": -5.0,
-            "z": 240.0
-          },
-            "UseBullet": "TargetBullet",
-            "score": 1,
-            "hp": 3
-        },
-        {
-            "type": "FixedEnemy",
-            "spawn_z": 100.0,
-          "pos": {
-            "x": -8.0,
-            "y": -5.0,
-            "z": 255.0
-          },
-            "UseBullet": "TargetBullet",
-            "score": 1,
-            "hp": 3
-        },
-        {
-            "type": "FixedEnemy",
-            "spawn_z": 100.0,
-          "pos": {
-            "x": 0.0,
-            "y": -5.0,
-            "z": 240.0
-          },
-            "UseBullet": "TargetBullet",
-            "score": 1,
-            "hp": 3
-        },
-        {
-            "type": "FixedEnemy",
-            "spawn_z": 115.0,
-          "pos": {
-            "x": 0.0,
-            "y": -5.0,
-            "z": 270.0
-          },
-            "UseBullet": "TargetBullet",
-            "score": 1,
-            "hp": 3
-        },
-        {
-           "type": "NormalMoveEnemy",
-            "spawn_z": 220.0,
-            "pos": { "x": -5.0, "y": 3.0, "z": 360.0 },
-            "UseBullet": "TargetBullet",
-            "score": 1,
-            "hp": 4,
+            "hp": 6,
             "waypoints": [
                 {
-                    "pos": { "x": -2.0, "y": 2.0, "z": 440.0 },
-                    "moveDuration": 1.5,
+                    "pos": {
+                        "x": -2.0,
+                        "y": 1.0,
+                        "z": 336.0
+                    },
+                    "moveDuration": 3.0,
                     "stayDuration": 0.5
                 },
                 {
-                    "pos": { "x": 4.0, "y": 4.0, "z": 540.0 },
-                    "moveDuration": 2.0,
+                    "pos": {
+                        "x": 2.0,
+                        "y": 2.0,
+                        "z": 372.0
+                    },
+                    "moveDuration": 3.0,
                     "stayDuration": 0.5
-                },
-                {
-                    "pos": { "x": 0.0, "y": 1.0, "z": 660.0 },
-                    "moveDuration": 2.0,
-                    "stayDuration": 1.0
                 }
             ]
         },
         {
             "type": "NormalMoveEnemy",
-            "spawn_z": 220.0,
-            "pos": { "x": 5.0, "y": 3.0, "z": 360.0 },
-            "UseBullet": "TargetBullet",
+            "spawn_z": 150.0,
+            "pos": {
+                "x": 5.0,
+                "y": 2.0,
+                "z": 300.0
+            },
             "score": 1,
-            "hp": 4,
-            "MoveDirection": { "x": -4.0, "y": -2.0, "z": 0.0 }
+            "UseBullet": "TargetBullet",
+            "hp": 6,
+            "waypoints": [
+                {
+                    "pos": {
+                        "x": 2.0,
+                        "y": 1.0,
+                        "z": 336.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                },
+                {
+                    "pos": {
+                        "x": -2.0,
+                        "y": 2.0,
+                        "z": 372.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                }
+            ]
         },
         {
-            "type": "NormalMoveEnemy",
-            "spawn_z": 100.0,
-          "pos": {
-            "x": 0.0,
-            "y": -5.0,
-            "z": 240.0
-          },
-            "UseBullet": "TargetBullet",
+            "type": "LaserEnemy",
+            "spawn_z": 300.0,
+            "pos": {
+                "x": 9.0,
+                "y": 3.0,
+                "z": 445.5
+            },
             "score": 1,
-            "hp": 3
+            "UseBullet": "TargetBullet",
+            "hp": 8,
+            "MoveDirection": {
+                "x": -5.5,
+                "y": -10.0,
+                "z": 0.0
+            }
         },
         {
-            "type": "NormalMoveEnemy",
-            "spawn_z": 110.0,
-            "pos": { "x": 3.0, "y": -5.0, "z": 255.0 },
-            "UseBullet": "TargetBullet",
+            "type": "FixedEnemy",
+            "spawn_z": 340.0,
+            "pos": {
+                "x": -6.0,
+                "y": -8.5,
+                "z": 490.0
+            },
             "score": 1,
-            "hp": 3
+            "UseBullet": "TargetBullet",
+            "hp": 5
         },
         {
-            "type": "NormalMoveEnemy",
-            "spawn_z": 220.0,
-            "pos": { "x": -5.0, "y": 3.0, "z": 360.0 },
-            "UseBullet": "TargetBullet",
+            "type": "FixedEnemy",
+            "spawn_z": 340.0,
+            "pos": {
+                "x": -3.5999999046325684,
+                "y": -8.5,
+                "z": 490.0
+            },
             "score": 1,
-            "hp": 4,
-            "MoveDirection": { "x": 4.0, "y": -2.0, "z": 0.0 }
+            "UseBullet": "TargetBullet",
+            "hp": 5
         },
         {
-            "type": "NormalMoveEnemy",
-            "spawn_z": 235.0,
-            "pos": { "x": -9.0, "y": 5.0, "z": 380.0 },
-            "UseBullet": "TargetBullet",
+            "type": "LaserEnemy",
+            "spawn_z": 470.0,
+            "pos": {
+                "x": -10.0,
+                "y": 3.5,
+                "z": 615.5
+            },
             "score": 1,
-            "hp": 4,
-            "MoveDirection": { "x": 4.0, "y": -2.0, "z": 0.0 }
-        },
-        {
-            "type": "NormalMoveEnemy",
-            "spawn_z": 350.0,
-            "pos": { "x": -10.0, "y": 2.0, "z": 520.0 },
             "UseBullet": "TargetBullet",
-            "score": 1,
-            "hp": 5,
-            "MoveDirection": { "x": 0.0, "y": -4.0, "z": 0.0 }
-        },
-        {
-            "type": "NormalMoveEnemy",
-            "spawn_z": 350.0,
-            "pos": { "x": 10.0, "y": 2.0, "z": 520.0 },
-            "UseBullet": "TargetBullet",
-            "score": 1,
-            "hp": 5,
-            "MoveDirection": { "x": 0.0, "y": -4.0, "z": 0.0 }
-        },
-        {
-            "type": "NormalMoveEnemy",
-            "spawn_z": 350.0,
-            "pos": { "x": -18.0, "y": -2.0, "z": 540.0 },
-            "UseBullet": "TargetBullet",
-            "score": 1,
-            "hp": 5,
-            "MoveDirection": { "x": 0.0, "y": 4.0, "z": 0.0 }
-        },
-        {
-            "type": "NormalMoveEnemy",
-            "spawn_z": 350.0,
-            "pos": { "x": 18.0, "y": -2.0, "z": 540.0 },
-            "UseBullet": "TargetBullet",
-            "score": 1,
-            "hp": 5,
-            "MoveDirection": { "x": 0.0, "y": 4.0, "z": 0.0 }
+            "hp": 8,
+            "MoveDirection": {
+                "x": 0.0,
+                "y": -10.899999618530273,
+                "z": 0.0
+            }
         },
         {
             "type": "CircleMoveEnemy",
             "spawn_z": 520.0,
-            "pos": { "x": 5.0, "y": 3.0, "z": 700.0 },
+            "pos": {
+                "x": -10.0,
+                "y": 2.0,
+                "z": 670.0
+            },
+            "score": 1,
             "UseBullet": "HomingBullet",
-            "score": 2,
-            "hp": 5,
-            "MoveDirection": { "x": 1.0, "y": 0.0, "z": 0.0 }
+            "hp": 6,
+            "MoveDirection": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            }
         },
         {
             "type": "CircleMoveEnemy",
             "spawn_z": 520.0,
-            "pos": { "x": -5.0, "y": 3.0, "z": 700.0 },
+            "pos": {
+                "x": -7.599999904632568,
+                "y": 2.0,
+                "z": 670.0
+            },
+            "score": 1,
             "UseBullet": "HomingBullet",
-            "score": 2,
-            "hp": 5,
-            "MoveDirection": { "x": -1.0, "y": 0.0, "z": 0.0 }
+            "hp": 6,
+            "MoveDirection": {
+                "x": -1.0,
+                "y": 0.0,
+                "z": 0.0
+            }
         },
         {
             "type": "CircleMoveEnemy",
-            "spawn_z": 540.0,
-            "pos": { "x": 10.0, "y": 4.0, "z": 740.0 },
+            "spawn_z": 580.0,
+            "pos": {
+                "x": 4.0,
+                "y": 3.0,
+                "z": 730.0
+            },
+            "score": 1,
             "UseBullet": "HomingBullet",
-            "score": 2,
-            "hp": 5,
-            "MoveDirection": { "x": 1.0, "y": 0.0, "z": 0.0 }
+            "hp": 6,
+            "MoveDirection": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            }
         },
         {
             "type": "CircleMoveEnemy",
-            "spawn_z": 540.0,
-            "pos": { "x": -10.0, "y": 4.0, "z": 740.0 },
+            "spawn_z": 580.0,
+            "pos": {
+                "x": 10.0,
+                "y": 3.0,
+                "z": 730.0
+            },
+            "score": 1,
             "UseBullet": "HomingBullet",
-            "score": 2,
-            "hp": 5,
-            "MoveDirection": { "x": -1.0, "y": 0.0, "z": 0.0 }
+            "hp": 6,
+            "MoveDirection": {
+                "x": -1.0,
+                "y": 0.0,
+                "z": 0.0
+            }
         },
         {
-            "type": "threeShotsEnemy",
-            "spawn_z": 720.0,
-            "pos": { "x": 5.0, "y": 0.0, "z": 900.0 },
+            "type": "NormalMoveEnemy",
+            "spawn_z": 680.0,
+            "pos": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 830.0
+            },
+            "score": 1,
             "UseBullet": "TargetBullet",
-            "score": 2,
-            "hp": 6,
-            "MoveDirection": { "x": -3.0, "y": -2.0, "z": 0.0 }
+            "hp": 7,
+            "waypoints": [
+                {
+                    "pos": {
+                        "x": 3.0,
+                        "y": 2.0,
+                        "z": 866.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                },
+                {
+                    "pos": {
+                        "x": 0.0,
+                        "y": 1.0,
+                        "z": 902.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                }
+            ]
         },
         {
-            "type": "threeShotsEnemy",
-            "spawn_z": 720.0,
-            "pos": { "x": -5.0, "y": 0.0, "z": 900.0 },
+            "type": "NormalMoveEnemy",
+            "spawn_z": 680.0,
+            "pos": {
+                "x": 2.4000000953674316,
+                "y": 1.0,
+                "z": 830.0
+            },
+            "score": 1,
             "UseBullet": "TargetBullet",
-            "score": 2,
-            "hp": 6,
-            "MoveDirection": { "x": 3.0, "y": -2.0, "z": 0.0 }
+            "hp": 7,
+            "waypoints": [
+                {
+                    "pos": {
+                        "x": 5.4,
+                        "y": 2.0,
+                        "z": 866.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                },
+                {
+                    "pos": {
+                        "x": 2.4,
+                        "y": 1.0,
+                        "z": 902.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                }
+            ]
         },
         {
             "type": "FixedEnemy",
-            "spawn_z": 800.0,
-            "pos": { "x": -5.0, "y": -4.0, "z": 980.0 },
-            "UseBullet": "TargetBullet",
+            "spawn_z": 780.0,
+            "pos": {
+                "x": -4.0,
+                "y": -8.5,
+                "z": 930.0
+            },
             "score": 1,
-            "hp": 5
+            "UseBullet": "TargetBullet",
+            "hp": 6
         },
         {
             "type": "FixedEnemy",
-            "spawn_z": 800.0,
-            "pos": { "x": -11.0, "y": -1.0, "z": 980.0 },
-            "UseBullet": "TargetBullet",
+            "spawn_z": 780.0,
+            "pos": {
+                "x": 4.0,
+                "y": -8.5,
+                "z": 930.0
+            },
             "score": 1,
-            "hp": 5
+            "UseBullet": "TargetBullet",
+            "hp": 6
+        },
+        {
+            "type": "LaserEnemy",
+            "spawn_z": 870.0,
+            "pos": {
+                "x": 3.0,
+                "y": 4.0,
+                "z": 1020.0
+            },
+            "score": 1,
+            "UseBullet": "TargetBullet",
+            "hp": 9,
+            "MoveDirection": {
+                "x": 0.0,
+                "y": -10.0,
+                "z": 0.0
+            }
+        },
+        {
+            "type": "CircleMoveEnemy",
+            "spawn_z": 940.0,
+            "pos": {
+                "x": -8.0,
+                "y": 1.0,
+                "z": 1090.0
+            },
+            "score": 1,
+            "UseBullet": "HomingBullet",
+            "hp": 6,
+            "MoveDirection": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            }
+        },
+        {
+            "type": "CircleMoveEnemy",
+            "spawn_z": 940.0,
+            "pos": {
+                "x": -5.599999904632568,
+                "y": 1.0,
+                "z": 1090.0
+            },
+            "score": 1,
+            "UseBullet": "HomingBullet",
+            "hp": 6,
+            "MoveDirection": {
+                "x": -1.0,
+                "y": 0.0,
+                "z": 0.0
+            }
+        },
+        {
+            "type": "LaserEnemy",
+            "spawn_z": 1060.0,
+            "pos": {
+                "x": -12.0,
+                "y": 4.0,
+                "z": 1210.0
+            },
+            "score": 1,
+            "UseBullet": "TargetBullet",
+            "hp": 9,
+            "MoveDirection": {
+                "x": 0.0,
+                "y": -12.0,
+                "z": 0.0
+            }
+        },
+        {
+            "type": "NormalMoveEnemy",
+            "spawn_z": 1120.0,
+            "pos": {
+                "x": -6.0,
+                "y": 2.0,
+                "z": 1270.0
+            },
+            "score": 1,
+            "UseBullet": "TargetBullet",
+            "hp": 7,
+            "waypoints": [
+                {
+                    "pos": {
+                        "x": -2.0,
+                        "y": 1.0,
+                        "z": 1306.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                },
+                {
+                    "pos": {
+                        "x": 4.0,
+                        "y": 2.0,
+                        "z": 1342.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                }
+            ]
+        },
+        {
+            "type": "NormalMoveEnemy",
+            "spawn_z": 1120.0,
+            "pos": {
+                "x": 6.0,
+                "y": 2.0,
+                "z": 1270.0
+            },
+            "score": 1,
+            "UseBullet": "TargetBullet",
+            "hp": 7,
+            "waypoints": [
+                {
+                    "pos": {
+                        "x": 2.0,
+                        "y": 1.0,
+                        "z": 1306.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                },
+                {
+                    "pos": {
+                        "x": -4.0,
+                        "y": 2.0,
+                        "z": 1342.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                }
+            ]
         },
         {
             "type": "FixedEnemy",
-            "spawn_z": 800.0,
-            "pos": { "x": 5.0, "y": -4.0, "z": 980.0 },
-            "UseBullet": "TargetBullet",
+            "spawn_z": 1220.0,
+            "pos": {
+                "x": 0.0,
+                "y": -1.0,
+                "z": 1392.0
+            },
             "score": 1,
-            "hp": 5
+            "UseBullet": "TargetBullet",
+            "hp": 6
         },
         {
             "type": "FixedEnemy",
-            "spawn_z": 800.0,
-            "pos": { "x": 11.0, "y": -1.0, "z": 980.0 },
-            "UseBullet": "TargetBullet",
+            "spawn_z": 1220.0,
+            "pos": {
+                "x": 2.4000000953674316,
+                "y": -1.0,
+                "z": 1392.0
+            },
             "score": 1,
-            "hp": 5
+            "UseBullet": "TargetBullet",
+            "hp": 6
         },
         {
-            "type": "NormalMoveEnemy",
-            "spawn_z": 950.0,
-            "pos": { "x": -14.0, "y": 4.0, "z": 1150.0 },
-            "UseBullet": "TargetBullet",
+            "type": "CircleMoveEnemy",
+            "spawn_z": 1340.0,
+            "pos": {
+                "x": -4.0,
+                "y": 3.0,
+                "z": 1490.0
+            },
             "score": 1,
-            "hp": 5,
-            "MoveDirection": { "x": -4.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "NormalMoveEnemy",
-            "spawn_z": 950.0,
-            "pos": { "x": 14.0, "y": 4.0, "z": 1150.0 },
-            "UseBullet": "TargetBullet",
-            "score": 1,
-            "hp": 5,
-            "MoveDirection": { "x": 4.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "NormalMoveEnemy",
-            "spawn_z": 960.0,
-            "pos": { "x": -22.0, "y": 1.0, "z": 1170.0 },
-            "UseBullet": "TargetBullet",
-            "score": 1,
-            "hp": 5,
-            "MoveDirection": { "x": 4.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "NormalMoveEnemy",
-            "spawn_z": 960.0,
-            "pos": { "x": 22.0, "y": 1.0, "z": 1170.0 },
-            "UseBullet": "TargetBullet",
-            "score": 1,
-            "hp": 5,
-            "MoveDirection": { "x": -4.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "threeShotsEnemy",
-            "spawn_z": 1000.0,
-            "pos": { "x": -18.0, "y": 6.0, "z": 1220.0 },
-            "UseBullet": "TargetBullet",
-            "score": 2,
-            "hp": 6,
-            "MoveDirection": { "x": 0.0, "y": -3.0, "z": 0.0 }
-        },
-        {
-            "type": "threeShotsEnemy",
-            "spawn_z": 1000.0,
-            "pos": { "x": 18.0, "y": 6.0, "z": 1220.0 },
-            "UseBullet": "TargetBullet",
-            "score": 2,
-            "hp": 6,
-            "MoveDirection": { "x": 0.0, "y": -3.0, "z": 0.0 }
-        },
-        {
-            "type": "LaserEnemy",
-            "spawn_z": 1200.0,
-            "pos": { "x": 14.0, "y": 2.0, "z": 1380.0 },
-            "UseBullet": "TargetBullet",
-            "score": 3,
+            "UseBullet": "HomingBullet",
             "hp": 7,
-            "MoveDirection": { "x": 0.0, "y": -4.0, "z": 0.0 }
+            "MoveDirection": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            }
         },
         {
-            "type": "LaserEnemy",
-            "spawn_z": 1200.0,
-            "pos": { "x": -14.0, "y": 2.0, "z": 1380.0 },
-            "UseBullet": "TargetBullet",
-            "score": 3,
+            "type": "CircleMoveEnemy",
+            "spawn_z": 1340.0,
+            "pos": {
+                "x": 4.0,
+                "y": 3.0,
+                "z": 1490.0
+            },
+            "score": 1,
+            "UseBullet": "HomingBullet",
             "hp": 7,
-            "MoveDirection": { "x": 0.0, "y": -4.0, "z": 0.0 }
-        },
-        {
-            "type": "CircleMoveEnemy",
-            "spawn_z": 1250.0,
-            "pos": { "x": 18.0, "y": 0.0, "z": 1430.0 },
-            "UseBullet": "HomingBullet",
-            "score": 2,
-            "hp": 5,
-            "MoveDirection": { "x": 1.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "CircleMoveEnemy",
-            "spawn_z": 1250.0,
-            "pos": { "x": -18.0, "y": 0.0, "z": 1430.0 },
-            "UseBullet": "HomingBullet",
-            "score": 2,
-            "hp": 5,
-            "MoveDirection": { "x": -1.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "CircleMoveEnemy",
-            "spawn_z": 1260.0,
-            "pos": { "x": 18.0, "y": 0.0, "z": 1445.0 },
-            "UseBullet": "HomingBullet",
-            "score": 2,
-            "hp": 5,
-            "MoveDirection": { "x": 1.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "CircleMoveEnemy",
-            "spawn_z": 1260.0,
-            "pos": { "x": -18.0, "y": 0.0, "z": 1445.0 },
-            "UseBullet": "HomingBullet",
-            "score": 2,
-            "hp": 5,
-            "MoveDirection": { "x": -1.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "threeShotsEnemy",
-            "spawn_z": 1420.0,
-            "pos": { "x": 4.0, "y": 11.0, "z": 1600.0 },
-            "UseBullet": "TargetBullet",
-            "score": 2,
-            "hp": 6,
-            "MoveDirection": { "x": -3.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "threeShotsEnemy",
-            "spawn_z": 1430.0,
-            "pos": { "x": 10.0, "y": 13.0, "z": 1615.0 },
-            "UseBullet": "TargetBullet",
-            "score": 2,
-            "hp": 6,
-            "MoveDirection": { "x": -3.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "threeShotsEnemy",
-            "spawn_z": 1420.0,
-            "pos": { "x": -4.0, "y": 7.0, "z": 1600.0 },
-            "UseBullet": "TargetBullet",
-            "score": 2,
-            "hp": 6,
-            "MoveDirection": { "x": 3.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "threeShotsEnemy",
-            "spawn_z": 1430.0,
-            "pos": { "x": -10.0, "y": 5.0, "z": 1615.0 },
-            "UseBullet": "TargetBullet",
-            "score": 2,
-            "hp": 6,
-            "MoveDirection": { "x": 3.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "LaserEnemy",
-            "spawn_z": 1600.0,
-            "pos": { "x": -12.0, "y": -2.0, "z": 1780.0 },
-            "UseBullet": "TargetBullet",
-            "score": 3,
-            "hp": 8,
-            "MoveDirection": { "x": 3.0, "y": -2.0, "z": 0.0 }
-        },
-        {
-            "type": "LaserEnemy",
-            "spawn_z": 1600.0,
-            "pos": { "x": 12.0, "y": -2.0, "z": 1780.0 },
-            "UseBullet": "TargetBullet",
-            "score": 3,
-            "hp": 8,
-            "MoveDirection": { "x": -3.0, "y": -2.0, "z": 0.0 }
-        },
-        {
-            "type": "LaserEnemy",
-            "spawn_z": 1620.0,
-            "pos": { "x": -18.0, "y": -6.0, "z": 1810.0 },
-            "UseBullet": "TargetBullet",
-            "score": 3,
-            "hp": 8,
-            "MoveDirection": { "x": -3.0, "y": 2.0, "z": 0.0 }
-        },
-        {
-            "type": "LaserEnemy",
-            "spawn_z": 1620.0,
-            "pos": { "x": 18.0, "y": -6.0, "z": 1810.0 },
-            "UseBullet": "TargetBullet",
-            "score": 3,
-            "hp": 8,
-            "MoveDirection": { "x": 3.0, "y": 2.0, "z": 0.0 }
+            "MoveDirection": {
+                "x": -1.0,
+                "y": 0.0,
+                "z": 0.0
+            }
         },
         {
             "type": "NormalMoveEnemy",
-            "spawn_z": 1650.0,
-            "pos": { "x": -10.0, "y": -3.0, "z": 1840.0 },
-            "UseBullet": "TargetBullet",
+            "spawn_z": 1460.0,
+            "pos": {
+                "x": -6.0,
+                "y": 0.0,
+                "z": 1610.0
+            },
             "score": 1,
-            "hp": 5,
-            "MoveDirection": { "x": -4.0, "y": 0.0, "z": 0.0 }
+            "UseBullet": "TargetBullet",
+            "hp": 8,
+            "waypoints": [
+                {
+                    "pos": {
+                        "x": -6.0,
+                        "y": 2.0,
+                        "z": 1646.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                },
+                {
+                    "pos": {
+                        "x": -2.0,
+                        "y": 1.0,
+                        "z": 1682.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                }
+            ]
         },
         {
             "type": "NormalMoveEnemy",
-            "spawn_z": 1650.0,
-            "pos": { "x": 10.0, "y": -3.0, "z": 1840.0 },
-            "UseBullet": "TargetBullet",
+            "spawn_z": 1460.0,
+            "pos": {
+                "x": -3.5999999046325684,
+                "y": 0.0,
+                "z": 1610.0
+            },
             "score": 1,
-            "hp": 5,
-            "MoveDirection": { "x": 4.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "CircleMoveEnemy",
-            "spawn_z": 1820.0,
-            "pos": { "x": 12.0, "y": 5.0, "z": 2000.0 },
-            "UseBullet": "HomingBullet",
-            "score": 2,
-            "hp": 6,
-            "MoveDirection": { "x": 1.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "CircleMoveEnemy",
-            "spawn_z": 1820.0,
-            "pos": { "x": -12.0, "y": 5.0, "z": 2000.0 },
-            "UseBullet": "HomingBullet",
-            "score": 2,
-            "hp": 6,
-            "MoveDirection": { "x": -1.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "CircleMoveEnemy",
-            "spawn_z": 1830.0,
-            "pos": { "x": 15.0, "y": 5.0, "z": 2015.0 },
-            "UseBullet": "HomingBullet",
-            "score": 2,
-            "hp": 6,
-            "MoveDirection": { "x": 1.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "CircleMoveEnemy",
-            "spawn_z": 1830.0,
-            "pos": { "x": -15.0, "y": 5.0, "z": 2015.0 },
-            "UseBullet": "HomingBullet",
-            "score": 2,
-            "hp": 6,
-            "MoveDirection": { "x": -1.0, "y": 0.0, "z": 0.0 }
-        },
-        {
-            "type": "threeShotsEnemy",
-            "spawn_z": 1850.0,
-            "pos": { "x": 18.0, "y": 2.0, "z": 2040.0 },
             "UseBullet": "TargetBullet",
-            "score": 2,
+            "hp": 8,
+            "waypoints": [
+                {
+                    "pos": {
+                        "x": -3.6,
+                        "y": 2.0,
+                        "z": 1646.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                },
+                {
+                    "pos": {
+                        "x": 0.4,
+                        "y": 1.0,
+                        "z": 1682.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                }
+            ]
+        },
+        {
+            "type": "FixedEnemy",
+            "spawn_z": 1580.0,
+            "pos": {
+                "x": -8.0,
+                "y": -8.5,
+                "z": 1730.0
+            },
+            "score": 1,
+            "UseBullet": "TargetBullet",
+            "hp": 7
+        },
+        {
+            "type": "FixedEnemy",
+            "spawn_z": 1580.0,
+            "pos": {
+                "x": 5.5,
+                "y": -8.5,
+                "z": 1730.0
+            },
+            "score": 1,
+            "UseBullet": "TargetBullet",
+            "hp": 7
+        },
+        {
+            "type": "CircleMoveEnemy",
+            "spawn_z": 1680.0,
+            "pos": {
+                "x": -1.2000000476837158,
+                "y": 1.0,
+                "z": 1830.0
+            },
+            "score": 1,
+            "UseBullet": "HomingBullet",
             "hp": 7,
-            "MoveDirection": { "x": -4.0, "y": 2.0, "z": 0.0 }
+            "MoveDirection": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            }
         },
         {
-            "type": "threeShotsEnemy",
-            "spawn_z": 1850.0,
-            "pos": { "x": -18.0, "y": 2.0, "z": 2040.0 },
-            "UseBullet": "TargetBullet",
-            "score": 2,
+            "type": "CircleMoveEnemy",
+            "spawn_z": 1680.0,
+            "pos": {
+                "x": 1.2000000476837158,
+                "y": 1.0,
+                "z": 1830.0
+            },
+            "score": 1,
+            "UseBullet": "HomingBullet",
             "hp": 7,
-            "MoveDirection": { "x": 4.0, "y": 2.0, "z": 0.0 }
+            "MoveDirection": {
+                "x": -1.0,
+                "y": 0.0,
+                "z": 0.0
+            }
         },
         {
-            "type": "LaserEnemy",
-            "spawn_z": 2020.0,
-            "pos": { "x": -5.0, "y": 3.0, "z": 2200.0 },
+            "type": "NormalMoveEnemy",
+            "spawn_z": 1800.0,
+            "pos": {
+                "x": -5.0,
+                "y": 2.0,
+                "z": 1950.0
+            },
+            "score": 1,
             "UseBullet": "TargetBullet",
-            "score": 3,
             "hp": 8,
-            "MoveDirection": { "x": 0.0, "y": -4.0, "z": 0.0 }
+            "waypoints": [
+                {
+                    "pos": {
+                        "x": -2.0,
+                        "y": 0.0,
+                        "z": 1986.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                },
+                {
+                    "pos": {
+                        "x": 2.0,
+                        "y": 2.0,
+                        "z": 2022.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                }
+            ]
         },
         {
-            "type": "LaserEnemy",
-            "spawn_z": 2020.0,
-            "pos": { "x": -11.0, "y": 5.0, "z": 2200.0 },
+            "type": "NormalMoveEnemy",
+            "spawn_z": 1800.0,
+            "pos": {
+                "x": 5.0,
+                "y": 2.0,
+                "z": 1950.0
+            },
+            "score": 1,
             "UseBullet": "TargetBullet",
-            "score": 3,
             "hp": 8,
-            "MoveDirection": { "x": 0.0, "y": -4.0, "z": 0.0 }
+            "waypoints": [
+                {
+                    "pos": {
+                        "x": 2.0,
+                        "y": 0.0,
+                        "z": 1986.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                },
+                {
+                    "pos": {
+                        "x": -2.0,
+                        "y": 2.0,
+                        "z": 2022.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                }
+            ]
         },
         {
-            "type": "LaserEnemy",
-            "spawn_z": 2020.0,
-            "pos": { "x": 5.0, "y": -3.0, "z": 2200.0 },
-            "UseBullet": "TargetBullet",
-            "score": 3,
+            "type": "CircleMoveEnemy",
+            "spawn_z": 1920.0,
+            "pos": {
+                "x": -8.0,
+                "y": 3.0,
+                "z": 2070.0
+            },
+            "score": 1,
+            "UseBullet": "HomingBullet",
             "hp": 8,
-            "MoveDirection": { "x": 0.0, "y": 4.0, "z": 0.0 }
+            "MoveDirection": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            }
         },
         {
-            "type": "LaserEnemy",
-            "spawn_z": 2020.0,
-            "pos": { "x": 11.0, "y": -5.0, "z": 2200.0 },
-            "UseBullet": "TargetBullet",
-            "score": 3,
+            "type": "CircleMoveEnemy",
+            "spawn_z": 1920.0,
+            "pos": {
+                "x": 8.0,
+                "y": 3.0,
+                "z": 2070.0
+            },
+            "score": 1,
+            "UseBullet": "HomingBullet",
             "hp": 8,
-            "MoveDirection": { "x": 0.0, "y": 4.0, "z": 0.0 }
+            "MoveDirection": {
+                "x": -1.0,
+                "y": 0.0,
+                "z": 0.0
+            }
         },
         {
-            "type": "threeShotsEnemy",
-            "spawn_z": 2100.0,
-            "pos": { "x": 0.0, "y": 2.0, "z": 2300.0 },
+            "type": "NormalMoveEnemy",
+            "spawn_z": 2080.0,
+            "pos": {
+                "x": -1.2000000476837158,
+                "y": 1.0,
+                "z": 2230.0
+            },
+            "score": 1,
             "UseBullet": "TargetBullet",
-            "score": 5,
-            "hp": 20,
-            "MoveDirection": { "x": 3.0, "y": 0.0, "z": 0.0 }
+            "hp": 8,
+            "waypoints": [
+                {
+                    "pos": {
+                        "x": -1.2,
+                        "y": 1.0,
+                        "z": 2266.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                }
+            ]
         },
         {
-            "type": "threeShotsEnemy",
-            "spawn_z": 2100.0,
-            "pos": { "x": -6.0, "y": -2.0, "z": 2310.0 },
+            "type": "NormalMoveEnemy",
+            "spawn_z": 2080.0,
+            "pos": {
+                "x": 1.2000000476837158,
+                "y": 1.0,
+                "z": 2230.0
+            },
+            "score": 1,
             "UseBullet": "TargetBullet",
-            "score": 5,
-            "hp": 20,
-            "MoveDirection": { "x": -3.0, "y": 0.0, "z": 0.0 }
+            "hp": 8,
+            "waypoints": [
+                {
+                    "pos": {
+                        "x": 1.2,
+                        "y": 1.0,
+                        "z": 2266.0
+                    },
+                    "moveDuration": 3.0,
+                    "stayDuration": 0.5
+                }
+            ]
         },
         {
             "type": "ArmBoss",
@@ -626,8 +788,9 @@
             "pos": {
                 "x": 0.0,
                 "y": 20.0,
-                "z": 2360.0
+                "z": 2450.0
             },
+            "score": 50,
             "UseBullet": "TargetBullet",
             "hp": 300
         }

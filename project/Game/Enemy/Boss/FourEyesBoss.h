@@ -49,6 +49,8 @@ public:
     MyEngine::Vector3 GetPartHomeWorldPos(size_t index) const { return GetPartMuzzleWorldPos(index); }
     void SetPartDetached(size_t index, bool detached) { parts_[index].isDetached = detached; }
     void SetPartWorldPos(size_t index, const MyEngine::Vector3& pos) { parts_[index].transform.translate = pos; }
+    MyEngine::Vector3 GetPartWorldRotate(size_t index) const { return parts_[index].transform.rotate; }
+    MyEngine::Vector3 GetPartHomeWorldRotate() const { return transform_.rotate; }
     void SetPartWorldRotate(size_t index, const MyEngine::Vector3& rot) { parts_[index].transform.rotate = rot; }
     MyEngine::Vector3 GetPlayerWorldPos() const;
 

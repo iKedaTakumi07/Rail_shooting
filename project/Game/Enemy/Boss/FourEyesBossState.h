@@ -88,15 +88,17 @@ public:
     bool ShouldMoveBody() const override { return true; }
 
 private:
-    enum class Phase { 
+    enum class Phase {
         kAim,
         kRush,
-        kReturn };
+        kReturn
+    };
     Phase phase_ = Phase::kAim;
     size_t targetPartIndex_ = 0;
     float timer_ = 0.0f;
     MyEngine::Vector3 startPos_ { };
     MyEngine::Vector3 targetPos_ { };
+    MyEngine::Vector3 startRotate_ { };
 };
 
 // レーザー攻撃
@@ -120,4 +122,5 @@ private:
     float timer_ = 0.0f;
     MyEngine::Vector3 startA_ { }, startB_ { };
     MyEngine::Vector3 edgeA_ { }, edgeB_ { };
+    MyEngine::Vector3 startRotateA_ { }, startRotateB_ { };
 };

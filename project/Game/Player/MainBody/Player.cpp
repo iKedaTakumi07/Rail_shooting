@@ -455,7 +455,7 @@ void Player::MoveUpdate()
 #ifdef USE_IMGUI
     // チートコード(一発即発状態にする)
     if (Input::GetInstance()->PushKey(DIK_X)) {
-        hp_ = 10;
+        hp_ = 100;
     }
 #endif // DEBUG
 

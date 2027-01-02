@@ -177,7 +177,7 @@ void GPUParticleManager::ParticleGroupClrea()
     emitters_.clear();
 }
 
-void GPUParticleManager::CreateParticleGroup(const std::string& name, const std::string& textureFilePath, ParticleMeshType meshType, BlendMode blendMode, const Vector4& color)
+void GPUParticleManager::CreateParticleGroup(const std::string& name, const std::string& textureFilePath, ParticleMeshType meshType, BlendMode blendMode, const Vector4& color, bool useBillboard)
 {
     // すでに登録済みの場合はスキップ
     if (groups_.find(name) != groups_.end()) {
@@ -199,6 +199,7 @@ void GPUParticleManager::CreateParticleGroup(const std::string& name, const std:
     group.meshType = meshType;
     group.color = color;
     group.useClampSampler = (meshType == ParticleMeshType::kRing) ? 1 : 0;
+    group.useBillboard = useBillboard;
     group.maxParticles = 1024;
 
     // マテリアル定数バッファを生成・初期化
@@ -208,6 +209,7 @@ void GPUParticleManager::CreateParticleGroup(const std::string& name, const std:
     group.mappedMaterialData->enableLighting = false;
     group.mappedMaterialData->uvTransform = MakeIdentity4x4();
     group.mappedMaterialData->useClampSampler = group.useClampSampler;
+    group.mappedMaterialData->useBillboard = group.useBillboard ? 1 : 0;
 
     // パーティクル配列用UAVバッファとSRVを生成
     auto* device = dxCommon_->GetDevice();
@@ -446,6 +448,8 @@ void GPUParticleManager::CSEmit()
 {
     auto* cmdList = dxCommon_->GetCommandList();
 
+    std::unordered_map<std::string, bool> transitionedToUAV;
+
     for (const auto& emitter : emitters_) {
         if (!emitter.active || emitter.mappedData->emit == 0) {
             continue;
@@ -457,14 +461,17 @@ void GPUParticleManager::CSEmit()
         }
         auto& group = groupIt->second;
 
-        // SRV状態からUAV状態へ遷移
-        D3D12_RESOURCE_BARRIER barrier = { };
-        barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
-        barrier.Transition.pResource = group.particleResource.Get();
-        barrier.Transition.StateBefore = D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE;
-        barrier.Transition.StateAfter = D3D12_RESOURCE_STATE_UNORDERED_ACCESS;
-        barrier.Transition.Subresource = D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES;
-        cmdList->ResourceBarrier(1, &barrier);
+        if (!transitionedToUAV[emitter.groupName]) {
+            D3D12_RESOURCE_BARRIER barrier = { };
+            barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
+            barrier.Transition.pResource = group.particleResource.Get();
+            barrier.Transition.StateBefore = D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE;
+            barrier.Transition.StateAfter = D3D12_RESOURCE_STATE_UNORDERED_ACCESS;
+            barrier.Transition.Subresource = D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES;
+            cmdList->ResourceBarrier(1, &barrier);
+
+            transitionedToUAV[emitter.groupName] = true;
+        }
 
         // UAVおよびCBVを設定して射出CSをディスパッチ
         cmdList->SetComputeRootUnorderedAccessView(0, group.particleResource->GetGPUVirtualAddress());
@@ -540,12 +547,12 @@ void GPUParticleManager::RootSignatureInitialize(DirectXCommon* dxcommon)
     // ルートパラメータの設定（0:マテリアルCBV, 1:ビューCBV, 2:インスタンシングSRV, 3:テクスチャSRVテーブル）
     D3D12_ROOT_PARAMETER rootParameters[4] = { };
     rootParameters[0].ParameterType = D3D12_ROOT_PARAMETER_TYPE_CBV;
-    rootParameters[0].ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL;
-    rootParameters[0].Descriptor.ShaderRegister = 0;
+    rootParameters[0].ShaderVisibility = D3D12_SHADER_VISIBILITY_ALL;
+    rootParameters[0].Descriptor.ShaderRegister = 0; // b0
 
     rootParameters[1].ParameterType = D3D12_ROOT_PARAMETER_TYPE_CBV;
     rootParameters[1].ShaderVisibility = D3D12_SHADER_VISIBILITY_VERTEX;
-    rootParameters[1].Descriptor.ShaderRegister = 0;
+    rootParameters[1].Descriptor.ShaderRegister = 1;
 
     rootParameters[2].ParameterType = D3D12_ROOT_PARAMETER_TYPE_DESCRIPTOR_TABLE;
     rootParameters[2].ShaderVisibility = D3D12_SHADER_VISIBILITY_VERTEX;

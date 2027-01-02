@@ -34,6 +34,8 @@ private:
     float timer_ = 0.0f;
     MyEngine::Vector3 startPos_ { };
     MyEngine::Vector3 targetPos_ { };
+    MyEngine::Vector3 startRot_ { };
+    MyEngine::Vector3 targetRot_ { };
 };
 
 // 時差パンチ
@@ -57,13 +59,13 @@ private:
         float timer = 0.0f;
         MyEngine::Vector3 startPos { };
         MyEngine::Vector3 targetPos { };
+        MyEngine::Vector3 startRot_ { };
+        MyEngine::Vector3 targetRot_ { };
     };
     HandMotion hands_[2];
     size_t firstIndex_ = 0;
     size_t secondIndex_ = 1;
     static constexpr float kStaggerDelay = 1.0f;
-
-   
 };
 
 // 画面横からパンチ
@@ -89,6 +91,8 @@ private:
     MyEngine::Vector3 edgeStartPos_ { };
     MyEngine::Vector3 edgeEndPos_ { };
     MyEngine::Vector3 returnStartPos_ { };
+    MyEngine::Vector3 startRot_ { };
+    MyEngine::Vector3 targetRot_ { };
 
     // 進行速度に合わせた先置き予測用定数
     static constexpr float kPlayerScrollSpeed = 20.0f;

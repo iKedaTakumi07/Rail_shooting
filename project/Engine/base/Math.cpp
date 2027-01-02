@@ -251,6 +251,48 @@ Vector3 CatmullRom(const Vector3& p0, const Vector3& p1, const Vector3& p2, cons
     return result;
 }
 
+Vector3 CalcLookAtRotate(const Vector3& from, const Vector3& to, bool frontIsNegativeZ)
+{
+    Vector3 dir = frontIsNegativeZ ? (from - to) : (to - from);
+    float len = std::sqrt(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+    if (len <= 1e-5f) {
+        return { 0.0f, 0.0f, 0.0f };
+    }
+    dir.x /= len;
+    dir.y /= len;
+    dir.z /= len;
+
+    // MakeRotateXMatrix * MakeRotateYMatrix の第3行(Z軸)と一致させる
+    // Z = (sinY * cosX, -sinX, cosY * cosX)
+    float horizontalLen = std::sqrt(dir.x * dir.x + dir.z * dir.z);
+    float rotY = std::atan2(dir.x, dir.z);
+    float rotX = std::atan2(-dir.y, horizontalLen);
+    return { rotX, rotY, 0.0f };
+}
+
+float LerpAngle(float start, float end, float t)
+{
+    constexpr float kPi = 3.14159265358979323846f;
+    constexpr float kTwoPi = kPi * 2.0f;
+
+    float diff = std::fmod(end - start, kTwoPi);
+    if (diff > kPi) {
+        diff -= kTwoPi;
+    } else if (diff < -kPi) {
+        diff += kTwoPi;
+    }
+    return start + diff * t;
+}
+
+Vector3 LerpAngle(const Vector3& start, const Vector3& end, float t)
+{
+    return {
+        LerpAngle(start.x, end.x, t),
+        LerpAngle(start.y, end.y, t),
+        LerpAngle(start.z, end.z, t)
+    };
+}
+
 // ============================================================================
 // 行列演算・座標変換関数
 // ============================================================================
@@ -490,6 +532,21 @@ Vector2 WorldToScreen(const Vector3& worldPos, Camera* camera)
     return Vector2(
         (ndcX + 1.0f) * 0.5f * static_cast<float>(WinApp::kClientWidth),
         (1.0f - ndcY) * 0.5f * static_cast<float>(WinApp::kClientHeight));
+}
+
+OBB makeOBB(const Transform& tr, float size)
+{
+    OBB obb;
+    obb.center = tr.translate;
+    Matrix4x4 rotX = MakeRotateXMatrix(tr.rotate.x);
+    Matrix4x4 rotY = MakeRotateYMatrix(tr.rotate.y);
+    Matrix4x4 rotZ = MakeRotateZMatrix(tr.rotate.z);
+    Matrix4x4 rotMat = Multiply(Multiply(rotY, rotX), rotZ);
+    obb.orientations[0] = Normalize({ rotMat.m[0][0], rotMat.m[0][1], rotMat.m[0][2] });
+    obb.orientations[1] = Normalize({ rotMat.m[1][0], rotMat.m[1][1], rotMat.m[1][2] });
+    obb.orientations[2] = Normalize({ rotMat.m[2][0], rotMat.m[2][1], rotMat.m[2][2] });
+    obb.size = { size * tr.scale.x, size * tr.scale.y, size * tr.scale.z };
+    return obb;
 }
 
 // ============================================================================

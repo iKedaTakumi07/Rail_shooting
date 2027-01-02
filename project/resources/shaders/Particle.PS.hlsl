@@ -6,7 +6,8 @@ struct Material
     float32_t4 color;
     int32_t enableLighting;
     int32_t useClampSampler;
-    int32_t padding[2];
+    int32_t useBillboard; 
+    int32_t padding; 
 };
 
 ConstantBuffer<Material> gMaterial : register(b0);
