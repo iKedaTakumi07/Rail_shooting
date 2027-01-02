@@ -55,7 +55,7 @@ void ObjectRoof::Draw()
 
 void ObjectRoof::SetTexture(const std::string& texturePath)
 {
-    objectModel_->SetTextureFilePath("texturePath");
+    objectModel_->SetTextureFilePath(texturePath);
 }
 
 MyEngine::AllAABB ObjectRoof::GetAllAABB() const
